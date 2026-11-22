@@ -1,4 +1,4 @@
-.PHONY: check-uv check-node setup precommit-install precommit-run encrypt decrypt notes-pdf-setup notes-pdf notes-pdf-t3 mermaid-setup mermaid-validate
+.PHONY: check-uv check-node setup precommit-install precommit-run encrypt decrypt notes-pdf-setup notes-pdf notes-pdf-t3 mermaid-setup mermaid-validate md-convert
 
 check-uv:
 	@command -v uv >/dev/null 2>&1 || { \
@@ -48,6 +48,11 @@ notes-pdf: check-uv
 
 notes-pdf-t3: check-uv
 	cd scripts && uv run python ../notes-pdf-compact.py $(ARGS)
+
+# Markdown -> .docx (+ .pdf with PDF=1). Example:
+#   make md-convert FILE=path/to/answers.md NAME=2025EM1100506_Himanshu_Soni_X PDF=1
+md-convert: check-uv
+	cd scripts && uv run md-to-docx-pdf.py "$(abspath $(FILE))" $(if $(PDF),--pdf) $(if $(NAME),--name "$(NAME)") $(if $(OUT),--out-dir "$(abspath $(OUT))")
 
 mermaid-setup: check-node
 	npm install
