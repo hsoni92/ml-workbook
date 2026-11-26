@@ -1,10 +1,23 @@
 ---
 name: lumen-course-materials
 description: >-
-  Downloads lecture recording transcripts (.vtt) and module presentations (.pptx as PDF) from BITS Pilani Lumen (Brightspace) courses and organizes them on the user Desktop. Use when the user shares a lumen.bitspilani-digital.edu.in course or lessons URL, asks to download transcripts, module decks, or weekly materials from Lumen, or references a prior Deep Learning / Retail / E-Commerce course download.
+  Downloads Lumen (BITS Pilani Brightspace) course materials: lecture MP4s, official VTT/plain-text transcripts, and module PDFs. Use for lumen.bitspilani-digital.edu.in lesson URLs, weekly lecture recordings, transcripts into ml-workbook notes, slide decks, or re-running downloads for another subject (manifest + lumen_lectures.py).
 ---
 
 # Lumen course materials
+
+## Lecture videos and plain-text transcripts
+
+For **weekly MP4 recordings** and **transcriptions** under `bits-pilani/.../transcriptions/`, follow [lecture-recordings.md](lecture-recordings.md).
+
+Quick run after `lectures_manifest.json` and `.session_cookie` are in `~/Downloads/<Course>_Lumen/`:
+
+```bash
+python3 .cursor/skills/lumen-course-materials/scripts/lumen_lectures.py \
+  --dir ~/Downloads/<Course>_Lumen all
+```
+
+Example manifest: [examples/optimization-methods.lectures_manifest.json](examples/optimization-methods.lectures_manifest.json).
 
 ## Prerequisites
 
@@ -153,6 +166,8 @@ Iframe refs (e.g. `f51e5`) change per page — always `find` or `snapshot -i` be
 
 | Script | Purpose |
 |--------|---------|
+| [scripts/lumen_lectures.py](scripts/lumen_lectures.py) | Lecture MP4 + VTT download; export `.txt` transcripts |
+| [scripts/transcribe_video.py](scripts/transcribe_video.py) | Local MP4 → text via faster-whisper (no upload) |
 | [scripts/download_materials.py](scripts/download_materials.py) | `curl --compressed` downloader + WEBVTT/PDF checks |
 
 Optional: copy `download_materials.py` into the course Desktop folder so the user can re-run after updating `manifest.json`.

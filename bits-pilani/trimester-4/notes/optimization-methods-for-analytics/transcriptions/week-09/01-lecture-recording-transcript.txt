@@ -1,0 +1,544 @@
+Hello, ANISH?
+Can you speak?
+Yes, sir?
+Sorry, oh, it's ANISHA.
+Okay, okay.
+I thought it's, ANISHA, who's a TA. I spared it from you.
+No, I'm the student.
+Okay, okay, thank you so much. No, no worries, no explanation.
+TK, so we'll start in a minute, let's, the people join.
+Cheers.
+So, obviously, we are going one class behind, but I will try to…
+Make it late, because the… Next.
+After the next class, there are two classes which I can take simultaneously.
+Due to the… means, like, the length of the material is very short, so I can take two classes. So today, we'll have… we'll go through some part of, quadratic programming, though it is difficult to explain everything in one class, so…
+I will try to explain, but let's see. I mean…
+We'll go in short, not, not, not as detailed as.
+We'll stick… give me a second.
+I'm going to share the screen and start talking about it.
+Wouldn't they?
+B.
+Okay, so let me open week 7… Programming.
+Let me share the screen.
+Sweet.
+Okay
+Sweet.
+Okay, so screen is visible, so I'm sure.
+was not required.
+Okay, so you can see, it talks a little bit about the quadratic forms first, so we'll understand what is a quadratic form, and then we'll move to quadratic Optimization.
+So let us see how…
+the surface structure is related to the quadratic form. So, let's first understand what exactly the quadratic form is, and then we'll get into this.
+Plus, okay? So, any quadratic forms Q of X, so… Sort of.
+Any quadratic form.
+What happened?
+your fix.
+It can be returned X transpose QX. This is the definition of a quadratic form.
+And… Here, we assume that Q is always a symmetric matrix, so Q is equal to Q transpose.
+So, Kutter, this… This is a metrics, and it belongs to,
+RN plus N, that means it's…
+n squared dimensional entries are there. It's a matrix, actually. So you can see that if Q is something like this.
+A, B, B, C, then this belongs to
+It's 2x2 metrics, so we write 2x2, okay? It's a 4-dimensional vector, but we write it 2 by 2.
+So, no… any quadratic form, as I told you, Q of X can be written as X transpose QX,
+You can see this is the way we write, where X is basically a vector, X1X2.
+Okay, Q is a matrix.
+A, B, B, C, you see it's a symmetric matrix.
+That is, if you take a transpose of this, it becomes the same thing, and if you take a transpose of X,
+It becomes a column vector.
+Right? So, if you write… this Q of X.
+Where X is basically X on X2.
+You can see that Q of X can be written as the first vector, x1 x2.
+multiplied by the matrix A, B, B, C,
+multiplied by the column vector X1X2. If you really multiply it, you see it becomes… X…
+transpose, so we can… this is my bad, this is a transpose, and this is a vector column. We'll take X to be a column vector.
+Okay, we'll take… consider X to be a column vector.
+Not a row vector, so by default, X is basically a column vector.
+And its transpose happens to be…
+X1, X2 is the row vector.
+So if you multiply this out, you will get A times X1 squared, plus… 2BX1X2.
+plus C times X2 squared. And this is what exactly is the quadratic form, right? So, basically.
+In general, if you look at… this has just a square term.
+This is just a square term.
+Okay.
+But there's a difference between quadratic form and quadratic objective, right? So quadratic objective function will look like this. So, we call it F of X. It looks like we write it as
+First, a quadratic term.
+Then a linear term.
+and then some constant R. So, this does not have any great effect, but these two terms, where we have a quadratic term and we have a linear term, this is just a linear term, please understand. Now, just focus on this part, which is basically
+this part, AX1 squared plus 2BX1X2 plus CX12, right? Just focus on this part. And let's see how the different values of A and B and C
+will basically…
+So, if you… if you try to grab this, if you try to grab this, you will see it will be graph… you will be able to graph it like a bound, okay? This quadratic form.
+if you try to plot in three dimensions, it will look like a bowl. But now, the different values, I'm… I have… I'm having a slider here.
+different slider of A, different slider of B, different slider of C. It will take a different values, and it will then multiply here, and will give you some value here, okay? Just first value is X1 squared, second value is 2BX1X2,
+for value is basically CX, X2 squared. Now, if I try to, you know, adjust this slider, or, you know, if you try to make this slider, the surface will change. Okay, if I take A negative, see how it is changing.
+If I take B to be somewhere else here, how it is changing, how the values of A and B will change, and values of C.
+And you can also take a different value of X1, X2 here on the surface. These values will be on the surface. X1 and X2 will be on the surface, but the shape… shape of this quadratic surface changes. What happens if all of them are negative? Let's see.
+What happens if this is negative? If, let's say, this is negative, and this is negative, okay? What happens if all three are negative? You see that the shape of this surface has changed.
+ABC, okay? What happens if all of them are positive, if I make them positive?
+Okay? It will be something like this. If one of them is negative, then it will have a saddle kind of shape. You see that it is one of… see, if C is negative, or let's say B is negative, let's make C posture, and let's make B negative.
+You see, it appears to be a subtle kind of shape if any one of them is negative. So let's take A negative, for example, but taking A negative is not affecting the
+It's not getting a saddle shape.
+So, quadratic shape basically happens to be something like this. That's pretty much left. We have a… and if you want to hover over this, if you want to take different X1, X2 values on this surface, or different X1, X2, you will have
+Because if you take, for example.
+X1 to be 0.9, and X2 to be 0.8. Then the height, which is seemingly to be… we are going to get this as height, which is good… which is shown here on the surface. So these are the different ways that we can actually deal with the quadratic surfaces.
+Now, some of the properties of quadratic forms, you must understand that if you have a Q to be a… again, you see, these two entries are same, then it is a symmetric matrix.
+Always, and if you look… if you try to compute this, okay.
+And then, if you look at the properties that Q of T times X,
+Okay, it's always T squared tense.
+Q of X, and it's very, very, very much clear about it, okay? So, that there's no… not a big deal that
+if you have a Q of X to be a quadratic surface, like AX1 square.
+plus 2AB, X1, X2, if you go…
+Previous, slide, you will see.
+Let me take you to the previous slide again.
+If you have this form, sorry, my bad.
+If you have this form, 2B, X1, X2, C, X2 squared, and if you try to put TX, for example, here itself will try to do it.
+So, if Q of X is this, AX1 squared plus B, 2B, X1X2.
+plus CX2 square. So, instead of X, if you put TX, so what do you get?
+ATX1 whole square plus 2B TX1, TX2, okay, and then plus 3 times
+TX2 squared. So, what you can do, you can take T squared outside from here, you can take T into T outside for… T squared outside from here, you can take T squared outside from here, and you can write this as AX1 squared.
+plus 2BX on X2 plus C times X2 squared, and this is nothing but t squared times Q of X. So Q of TX is always Q, T squared times Q of X. This is one of the properties of quadratic form.
+Please note, when you differentiate a quadratic form.
+Where you differentiate a quadratic form, okay? So, let's differentiate this quadratic form.
+3X squared plus 8XY.
+plus 5Y squared. Let's… let's try to differentiate this. First, with respect to X.
+So, and then, with respect to Y.
+Because it's a function of two variables.
+With respect to X, if you differentiate it, you will get 6x plus A do I?
+Which can be written as 2 times 3X plus 4Y.
+And if you… if you differentiate it with respect to Y, you'll get 8Y, 8X.
+plus 10Y.
+Which can be written as 2 times 4x… Sorry.
+6x, okay, that is, that is X.
+Fully.
+If you differentiate this, let's differentiate this.
+8xy plus 5Y squared.
+Let's differentiate this with respect to X, and differentiate with respect to Y. With respect to X, this will give you 6X. With respect to X, this will give you
+AWR.
+And with respect to Y, This will give you 8X.
+Plus, with respect to Y, this will give you 10Y.
+This can be written as 2 times
+3X plus 4Y, and this can be done as 2 times 4X plus
+firewall. Now, if you look at the gradient of this S,
+So, the gradient of this F, which is this, with respect to X and with respect to Y,
+Which you can see, it can be written as 2 times 3X plus 4Y?
+4X plus 5R.
+Good.
+That's the whole idea. So, gradient… of this, You know?
+gradient of this can be written as 2 times these two,
+values, okay? So we'll come back to these values later. And if you differentiate it again, if you differentiate it again, then you will be seeing that something different happens, and I mean, if you try to differentiate this with respect to X, you'll get 6.
+And if you try to differentiate this with respect to Y, you'll get 10.
+the… the metrics like this. So…
+This is basically what is happening. It's slightly interesting. This double differentiation will talk about the curvature, and the first differentiation, which is the gradient, will talk about the direction of the surface, where exactly the surface is increasing.
+Okay, so now… So if you have a…
+any… so let's… let's try to do one thing. For example, suppose I try to differentiate this quadratic form, like, let's… let's get back, okay?
+Okay, okay, so let me show you general differentiation.
+So let's try to differentiate this quadratic form, which is… which looks like A X1 squared.
+plus 2BX1X2 plus CX2 squared. Okay, let's try to differentiate this again. Okay, if you differentiate with respect to X, you will get 2AX1,
+plus… The derivative of this with respect to X1 is 2B
+X2, okay? And derivative of this is 0. And similarly, if you differentiate it with respect to X2,
+you'll get 2BX2, plus… 2C.
+X1. Now, please understand that you can write this as 2 times AX1 plus DX2.
+and BX2 plus CX1.
+This can be further written as 2 times, if you look at it very carefully.
+A, B, B, C, times X.
+1…
+X2, okay? Or you can write, similarly, I mean, you can, let's do it, something like this.
+Okay.
+It's not proper. So I write it something like this.
+2… X1, X2 into A, B, B, C. This is the gradient.
+This is basically the gradient, which is this, which is… which is this, which can be written… broken down, sorry. This can be broken down like this. And if you look at it very carefully, this can… this is nothing but
+X… Q. This is Q, right?
+So, the derivative… And, so, when you differentiate the quadratic form, this quadratic form, which is basically this.
+Q of X is X transpose QX, and if you find the gradient of Q, the gradient of Q happens to be
+2… QX.
+Right? The gradient of X happens to be 2QX. And if you multiply by half initially.
+This 2, 2Go goes cancel, so gradient of Q is just QX.
+Okay, and now when you differentiate it again, okay, let's differentiate it again. Let's differentiate it again. So, what are you gonna get? You're gonna get…
+you know, the derivative of this with respect to X1 is A, and the derivative of
+This with respect to
+X1 again, I'm trying to find out the derivative of this with respect to X1, and derivative of this with respect to X2.
+Okay, so we'll get B.
+So, we are interested Okay, so let me do it again. Let me show you that in…
+clear motives, so we'll get back to that, so just… some confusion.
+He's stiff.
+Okay, so…
+Here you can see, so I think, yeah. So that's all. I mean, this is the basics, and these are some of the slides which has more basics, which I don't want to get into. So we'll get back to our quadratic programming. I just introduced you a little bit of a quadratic form. That's not…
+That was not really, you know, meant for…
+But basic understanding is important, that's why I just talked about it a little. Now, we'll go back to our quadratic programming.
+So, what is quadratic programming? So, quadratic programming is a mathematical optimization technique in which the objective function is quadratic, okay?
+in the decision variable. So decision… suppose you have a decision variable X1, X2, XN, And you see that
+Whenever your objective function is quadratic, quadratic means 2 power in decision variable, the constraints are linear equalities or inequalities.
+Okay.
+The objective is to find the values of decision variables that either minimizes or maximizes the quadratic function while satisfying all constraints.
+Okay, and this is what… the whole idea. Now, let's talk about quadratic function in detail.
+So, what is quadratic objective? Okay, so consider some manufacturing production, producing two products, A and B.
+X1 is the number of units of A, X2 is the number of units of B. Suppose the production cost is now… have a look at the production cost.
+to X1 squared. See, X1 is a decision variable.
+plus 3X2 squared, X2 is a decision variable.
+plus 4X1X2.
+plus 5X1 plus 6X2.
+Nope.
+Decision variables are not linear.
+we have… Second-order, determined variables.
+So here also order is 2, even though here is 1, but important is, we start with the quadratic order, right? Subject to, okay, subject to X1 plus X2 less than or equal to 100,
+2X1 plus X2 less than equal to 150.
+and X1X2 greater than or equal to 0. Now see, the object2 function is a second order, that is quadratic.
+Whereas the constraints are linear, okay? The constraints are linear.
+So this is a quadratic programming problem because its objective function contains square terms.
+And a product of two decision variables.
+While constraints are all linear, okay? So this is the problem called quadratic programming problem.
+Basically.
+No.
+Let's get to this. The general form of quadratic programming problem will look like.
+minimize… Half… X transpose, now C, this is a quadratic form, plus C transpose X,
+subject to… we want to find that X for which we want to minimize this, subject to AX less than equal to B, and some of the equality, EX equal to D. Here, X is a vector of decision variables, so it's…
+A n-dimensional vector.
+Q. Q is always a symmetric matrix of quadratic coefficients.
+C.
+C is a vector of linear coefficients.
+Okay?
+So, A. A is… inequality constant coefficient matrix E.
+equality constant… sorry, equality constraint equivalent matrix B is inequality constant bounds, and this D is equality constant bounds, equality constant bounds. Okay? So this is a general form of quadratic programming. Now.
+Please note, sometimes we add some R, which is a constant. So, since this R does not depend on X, it does not affect the location of the optimal solution. So, this is just a extra thing that we add sometimes, okay? You can add, you know, in the previous problem, you can add some… some extra constant
+let's say you can add plus some… plus some 7, or something like this to this particular problem. So that will not affect the location of the optimal X1, X2 here.
+Nope.
+Here, a very interesting example, you can see.
+that an investor splits the money across NSS, the decision vector of which W, where WI is a fraction of money in the asset's eye, okay? So this is basically a portfolio return, okay? So, which is going to be a linear in W.
+So, we can minimize W using this quadratic form. This is again a quadratic form, subject to these conditions.
+Okay? And this is one of the examples where we can have a quadratic programming.
+Okay. So this I don't want to get into. And if you get into… if you want to have a look at the different, you know, decision variables, it can be two-dimensional, it can be three-dimensional, it can be…
+Three-dimensional can be… It can be in diabetic. And now, if you look at this, This is a quadratic…
+And this is a linear term.
+So this is called quadratic part, and this is called linear part. So the quadratic part generally is written like this, and linear part is written like this, and the factor half is introduced mainly for mathematical convenience. You might have seen that before, because once you introduce the
+Once you introduce the, factor half.
+then it already become Q times X. We have seen that, plus some constant, maybe, probably if needed.
+For the first-order derivative, or gradient, okay?
+No… Okay, let's get into this. We have already seen all these things.
+Okay, we don't want to get into that, it's really simple.
+feasibility and everything, everyone knows. And now… now let's have a look at how do you represent it as a matrix.
+So, this is basically, you know, a quadratic programming problem, which can be written like this, and here you see that if you look at this part of the problem, it can be written like this.
+Okay? Which is… which looks like this. But Q is… and you see, these two entries, if Q is a symmetric matrix, these two entries are always the same, and I have already explained you all these things, no.
+Not to worry about.
+Okay.
+Okay, these are some metrics representation of the constraint, and I don't want to get into this. Now, this is important, please note.
+So, when you are given this…
+quadratic programming objective, if you take a derivative of this, the derivative always becomes C.
+Okay, the derivative always becomes QX plus C. And if you again differentiate it.
+Okay, if you again differentiate it with respect to X,
+the… so, the derivative becomes Q. So, this is called Haitian.
+Asian matrix, which is second-order derivative, okay? The first-order derivative of a contract, I have shown the first-order derivative
+of this… becomes… if Q is not symmetric, then probably you will not get this.
+If Q is symmetric, then only the derivative will become
+QX plus C, because this will give you… the derivative of this with respect to X is Q.
+Basically, it is just a square term, and X transpose X is a square term, so 2 will come, 2 will get canceled.
+And we're differentiating with respect to X, therefore it will become QX plus C, and if you differentiate this, you'll get Q.
+So these are some of the ideas that we must know.
+Okay, now… Now, look at just…
+a very important thing. So here, this is kind of a convex surface.
+Now, if you look at this quadratic function, or quadratic objective function, which is X1 square plus X2 squared, and this has a minimum 0, okay? Look at this, X1 squared plus X2 squared. This is a graph of X1 squared plus X2 squared, and we know that the minimum of this is 0,
+0, okay? The minimum of this is 0, and if you look at the Haitian metrics related to it.
+Okay, first derivative is… 2X1?
+to X2, right? Your second derivative is…
+Second derivative is, fohesion matrix is The double derivative?
+The mixed partial derivative.
+Again, the mixed partial derivative.
+Again, the double derivative, with respect to Y squared. So this guy is 2, next partial derivative is 0, 0, 0.
+Now, look at this quadratic form, and look at this Haitian.
+If you try to find out, the eigenvalues of a diagonal matrix are diagonal entities. Now, see, both eigenvalues are positive. Therefore, Haitian is positive definite. So the objective function is strictly convex here, okay? This… when you have to understand whether the given
+quadratic…
+objective is convex or not, you need to look at… you need to find out the eigenvalues of this matrix.
+If the eigenvalues are strictly positive.
+Then we say the equation itself is positive definite, and the objective function is strictly convex.
+Okay, so you can just play along with this. Next.
+Now… So… What is the mathematical condition for convexity? So, given
+given, objective function is set to be convex if it's Haitian, greater than or equal to 0.
+And for a quadratic function, it's always pos… it's always true that its agent is Q.
+So if Q is greater than or equal to 0, then FX… F is convex, okay?
+And we know that a symmetric matrix Q is positive semi-definite if Z transpose QZ is greater than or equal to 0.
+Or equivalently, lambda at Q is greater than or equal to 0 for all the
+Virus of Lambra. Now, look at this. Why convexity is important? Because every local minimum is a global minimum, so if you have a convex bowl.
+Then it has… Just a one minimum always, and that is always called global minimum.
+Okay.
+If the objective is strictly convex, there's at most one optimal solution always. Any feasible point satisfying an appropriate first-order optimality condition is globally optimal.
+Standard convex QP algorithms can solve such problems without complication. Non-global, minima. So if you don't have a convex function, then you have a complications of the global minima, because your algorithm may stuck here, and it will not reach here. That's the problem.
+So, we want some function to be strictly convex to reach to the global minimum, because it has… it does not have any local Optimas there.
+Okay, now you see that…
+these are the gradients, you know, if you look at the gradients, and here, if you look at the surface, now this is the quadratic object 2 is X1 square minus X2 squared.
+But unfortunately, if you look at this, and if you look at the Haitian of this, the Haitian happens to be
+200 minus 2.
+Now, if you look at the eigenvalues of… one eigenvalue is positive, one eigenvalue is negative, so because of this.
+Haitian is indefinite, and the function is non-convex. So this is basically, you know, I'm showing some gradient. The gradient vector is this, which is
+Gradient at every point.
+2, minus 2.
+This is a gradient at 1, and…
+Gradient is just a vector which is… which emerges out of a surface, so normal vector to the surface.
+Tangent plane of the surface, and which will always be in the direction of surface increasing, all the gradients you see in the direction of surface increasing.
+AIC.
+These are the gradient. If I don't want to show the gradient, or show the gradient, okay? So, basically, if you look at it very carefully.
+So, the gradients are shown, but unfortunately, this is non-convex quadratic.
+Programming problem where you have this kind of surface.
+Okay, now there is some relation between, eigenvalues of Q. If all eigenvalues of symmetric matrix is greater than zero, you have a positive definite, and you have a strictly convex function.
+All lambda is greater than or equal to 0, now equal to 0, positive semi-definite, it's a convex.
+All lambda is less than or equal to 0, negative semi-definite, strictly concave. This is a convex, and this is something like concave.
+All lambdas are negative. It is again con Q.
+Both positive and negative, if you have a mixed value, it's indefinite, and neither convex or not concave. None of that.
+Okay, so here you can see…
+This is the condition where I'm adding. So all lamma are greater than 0.
+Okay? So this is strictly convex. Strictly convex, you can see that this surface happens to be strictly convex. What do you mean by strictly convex, and what do you mean by convex? So, this is an example of a strictly convex function.
+Which you can see, that stick bowl is there. But this is an example of Convex only.
+Okay, so here you see… probably a sharp…
+sharp turn, but here you see the curvature is a bit not that sharp as compared to this. You see both the surfaces? Here, this is an example where all lambda i greater than or equal to zero, okay? You see the difference between this, see?
+Here, we have a sharp tongue, but here we don't have that much sharp tongue.
+Now, if the queue has
+Eigenvalue 1 positive, 1 negative, you see the surface looks like this, and it has a saddle point.
+And if this… If some of the Lambda is not
+Some of the lambda is less than equal to zero. So again, you see that this is concave, but
+But this is just a concave, and this is strictly concave, okay?
+Concule means a flat, again.
+Little bit flat. If you want strictly conchure, it is strictly conchure, but if you don't want strictly concave, this is not strictly conchure. You see that there's a sharp here, and there's no sharp tongue here.
+That's the whole idea.
+Okay, now…
+let's try to understand how these coefficients, A and B, will affect the surface, okay? Now, let's suppose
+And you see the Haitian also, okay? At the moment, both A and B are greater than zero, okay? So if you look at the Haitian metrics, both are positive.
+Now, therefore, it is strictly convex. The function happens to be a strictly convex, but if I slightly change one of the values, focus on Haitian.
+Now, see, Asian is still… positive, even if I change the coefficient to A.
+Haitian is still positive, okay? I mean, eigenvalues are still… still, the function is strictly convex. Let me make slightly different, let me make just, like, 2 squared. Still, we have convex function. Now, we don't have strictly convex, okay? If A is 0,
+So, original function was AX1 squared.
+Original function is AXN squared plus BX2 squared.
+Out of which, suppose this term is 0, so we have only this, X2 square. Now, if you look at X2 square, one value, eigenvalue is
+0 and 1 eigenvalue is positive, and therefore it is just a convex. It is not strictly convex. Before, it was a strictly convex. Let's go a little bit negative.
+Okay, 1 negative, one positive, so we got a saddle here.
+We got a saddle here. Let's go both negative. Okay, so we got… concave.
+Let's take more… Again, KOL, again, CONQ.
+Let's take more… okay, let me make coefficient A to be 0.
+Okay.
+Okay, let me make quotient A to be 0.
+Now you see, it is concave, still…
+It is not strictly concave, it is just a concave. But both are negative, it will change to strictly concave. So you can play along with this to understand how this…
+Function changes.
+Copy.
+Now, these are the interpretations of what eigenvalues are, how they are basically, you know,
+Relates to the minimum and maximum.
+If…
+Both are greater than zero, so we have a positive difference, I already told you, the surface looks like a bowel, and every bowel
+Has a unique global minimum.
+And it has a unique minimizer, always.
+But… One is… Either one is equal to zero, then we have positive semidefinite.
+That it has a valley, but unfortunately, the valley will look like this, it will be flat.
+A minimum may not be unique, because it has several minimums, okay?
+And please understand that if it has a minimum, F star will be zero on the whole line of minimizers. So this is whole… these are all minimizers here. Here we have a single minimizer.
+Please note for this, all eigenvalues.
+are greater than zero. For this, probably one of the eigenvalues is 0, okay? Now, here, if one is positive, 1 is negative.
+It has a saddle point and unbounded below, so we don't have any minimum maximum.
+Unfortunately, if both are negative, And then a maximum, but not unique.
+So… sorry, my bad. Both are negative, and one… both are either negative, or one of them is zero. Then we have…
+this kind of structure, and it has a set of maximizers, so many maximizers.
+If both are strictly negative, then we have strictly convex, and in that case, we have a unique
+global maximum, which is this particular point, we have a maximum. Here, we have a bunch of maximums, unfortunately. So many maximums, okay? At every point, the gradient is always going to be zero.
+And if both eigenvalues are zero, If both eigenvalues are zero, Okay.
+its zero matrix is always positive semi-definite, as well as negative semi-definite. So we have a flat plane in that case. So here, in this case, the surface will look like this, and every point is a minimum, as well as
+Maxim. So that… That is a different story altogether. So these cases, you must understand.
+Okay.
+you'll always see that any portfolio risk is always going to be a complex, convex function. I don't want to get into this, because this is not…
+Okay, now, let's get into…
+unconstrained quadratic programming. So, first, we'll move to unconstrained, and then we'll talk about constant quadratic programming. So, any unconstrained quadratic programming problem will be written like this, and there are no constraints. So, the first job is to find its gradient, okay?
+And then, once you find a gradient, the next is
+Equate the gradient to zero, and that's always a normal thing.
+Then go for Haitian metrics.
+If the eigenvalues are both positive.
+then H is positive semi-definite, and therefore the stationary point is the unique global minimum, here in this case.
+So…
+This is the stationary point, and this stationary point, if you really, you know, if you want to see this, how it does look, basically, this was a bowel, and if you, you know.
+This bowel is basically… we can see this bowel looks like this.
+It will be easy to see all these things. And if you project it in two dimensions, basically.
+You know?
+It will look like this.
+Which is shown here, okay? And this particular point, here at 2, 3, so I don't know where is 2 and where do we can take 3, but if you look at it very carefully.
+on x-axis, I can take 2. On Y axis, I can take 3. So this 0.2, 3, for example.
+Which is shown somewhere else here.
+Okay.
+And this is basically, you know, a global minima.
+For this function.
+So, you can have… an F-value at that particular point happens to be, you know.
+the… the 6.25. So, let's try to see what we can do. So, you can… you can just go along with this any point of surface, if you want, whatever it is.
+We'll just, go along with this.
+I think, where's 2,3? Let me take 2,3… Here, my bad.
+Okay, sorry. Yeah, it's 2 comma, it's 3, slightly. So, here is the global minimum of this function.
+I think I have plotted this surface, though.
+You can see the surface is spotted like this.
+This is the surface.
+And… 2,3 is the global minima.
+Because at 2, 3, the derivative is 0. The partial derivative, I mean, the gradient is 0.
+You see? And the same is reflected here. These… these circles are drawn here.
+And you see the global minimizer.
+It is moved to 2, KOMA3, okay? Now, so basically, unfortunately, okay, so if I move anywhere else, but if I move to 2, KOMA3, we'll get…
+this. So please note, this is unconstructed quadratic programming. It's very simple, just have to look at the Haitian based on the Haitian, look at diagonal values of the Haitian.
+If it is positive definite, therefore the stationary point is the unique global minimum.
+Nope.
+Another example, so this is calculated doable minima, that's true.
+Now…
+Now, quadratic programming with the equality construct. Suppose, you have a quadratic programming, and now you want equality construct, and this is a very interesting aspect of the quadratic programming. Have a look at it, okay? So let me zoom this…
+If I can zoom it up.
+I'm not sure if I can zoom it up.
+Okay, zooming surface is not possible, but now look at this very carefully.
+This is the problem.
+Okay, this is the… this is the problem. Okay? And the condition is linear inequality. So, I don't want to… I don't want to minimize this function now.
+Okay.
+I don't want to minimize this function, but I want to minimize this function over this constraint.
+Okay? So, how does it look like? So, it will look like…
+So, this is the original surface.
+And this is the constraint. So, if you cut the constraint.
+So, the final job is to minimize this only, that's all.
+Okay, if you just look at the height… height value on this line, okay, you want to minimize the green line, that's what. You want… and this is the green line minimization. This… this actually line
+You don't want to minimize the whole surface, but you want to minimize the surface
+Which is defined on this slide, okay?
+Please note, the actual minima, if you look at the actual minima of this, who will tell me the actual minima? The actual minima of this is X1 equal to 2 and X2 equal to 3, because it will give value 0. Okay? So, this is the actual minima, 2, 3.
+But we don't want this actual minimum. Why? Because… and this cannot be… this cannot be minimum over this. Why? Because the actual minimum is 2,3
+And if you look at… we want to see whether it satisfies this condition. You see, 2 plus 3 is not equal to 3.
+Therefore, this minimizes useless force. This is a minimum for the surface.
+Not for the constraint. So we want to minimize our function on this constraint, on this green line only. Okay, and that's the whole idea.
+Okay, so,
+Fine. So, where do you… how do you go about this, particularly, whenever you have an equality constraint?
+Without the constraint, though, minima is very simple, 2, 3. The constraint says, stray on the straight line, which is this, and this line becomes a curve path, which is the green path. So the question becomes, what is the lowest point on this green path? And that can be seen to be exactly here somewhere else, okay?
+Now, if you take… using this, if you look at this X1 plus X2 equal to 3,
+If you take X2 equal to 3 minus X1 using this, and if you replace here.
+it will become a function of one variable. And when you have a function of one variable, you can always
+You know, use, the one variable, single derivative, and find a critical point.
+And that critical point, obviously, You know?
+will become the… the… the global minima for this particular… on this particular construct. So, job was simple. I was given F, which is X1 minus 2 squared plus
+X2 minus 3 squared, and I want to find it on the line.
+equality constraints, so what I did, I have replaced
+X2 by 3 minus X1 in this one, and then I have converted into a single dimensional function, and once I convert it into a single dimensional function, I got the critical point, X1 equal to 1. Because it has just one critical point, no need to check
+You can see, if you differentiate F double dashed it.
+twice, and if you try to find it at 1, you will see that it's always going to be greater than 0. Okay, because, again, I mean, if you differentiate with respect to… differentiate this with respect to X1, because it has… it will be 4x1 minus 4, and if you put 1, it will be greater than 0. And therefore, this happens to be its minimum on the… on these constraints, okay? Now.
+Here, there… there are some interesting things that we must understand.
+That whenever it comes to, constraint optimization, constraint quadratic optimization, you see, that when… Okay.
+These blue lines, they're called contours, okay?
+And if you look at the green line here, which was… which I told you, the green line, when it intersects on the…
+When it intersects, okay?
+When it intersects the… This one, the contours, the green line.
+Now, the… if you look at the orange arrow, Okay?
+Okay, it is pointing uphill, and this orange arrow is the gradient of this, you know, this…
+This original surface, the orange arrow.
+It's the granite of the original surface.
+Okay, and interestingly, what will happen.
+that if you have a minimum or any optimum at X star, okay.
+You will always see the gradient of F at X star is always equal to minus lambda times gradient at H.
+Times X star.
+So…
+they are going to be parallel to each other, obviously. Now, let's… let's have a look at it, how… how… how… what I'm trying to say.
+This is what is actually called Lagrangian's multiplier condition, okay? And this is… lambda is called Lagrangian's multiplier, because they are always going to be parallel to each other. So, two vectors are set to be parallel, because this is a vector, this is a vector. Two vectors are set to be parallel to each other.
+If vector A happens to be some lambda times vector B, then we can always say, you can see, this is A, and let's say this is B, okay?
+You see that
+A or B, whatever it is, I mean, you can take either A or B, whatever it is. You can always see A is lambda times B, or you can say B is lambda times A. Then we can say always that two vectors are parallel to each other, even if they are in opposite direction. So this is A and this is B, so we can say A is equal to minus B, where lambda is minus 1 here.
+Okay, now, exactly at the minimum.
+Exactly at… so, if you look at the minimum in the last… Basically, the last,
+this one, minimum is at 1, okay? So, have a look at, at minimum, what happens, okay?
+Have a look at it.
+So, basically, let me move to optimum. As soon as I move to optimum, you see that the gradient…
+This is the gradient of the… of the surface, and this is the gradient of the line.
+Which is this line.
+Okay? And you see, at the optimum, at the optimum, they are parallel to each other. That's what the… that's what the… the Lagranges multiplier condition says. If you're not at the optimum.
+If you move somewhere else.
+somewhere else, they will not be. Both the arrows, orange arrows and green arrows, will not be parallel to each other if you go beyond Octane. Okay, on this line.
+See, this is the line, and on this line, exactly of the optimum, they become parallel to each other, they become in straight line.
+And then, you see the angle between the theta, the angle, that either increases as it goes away from the optimum. These are called Lagrange's multiplier conditions, so this you must understand.
+Okay, and then… Here, the Lagrange's multiplier method, step by step. So, how to solve
+the problem using Lagrange's multiplier method. So you have this, and then you add this, then you take a gradient.
+Okay, then you… you define a Lagranges function, which is just, in original objective function, you add lambda times this.
+Okay, then you differentiate it, and then you also differentiate with respect to lambda.
+Using these three.
+you find out the value of X star, okay? You find the value of lambda, and based on the lambda, you find the value of X star.
+Okay, and then that extra value will give you the minimum value, or maximum value whatsoever.
+Now here, this is, another problem, which is basically another equality constraint, which is X1 plus X2 equal to 10.
+And then now, what we want to do is, we want to minimize this
+scoradic surface on this straight line, and as soon as you try to see that this is the straight line in two dimensions, which is drawn on this plane, and if you look at the image of this straight line on this surface, it looks like this. You want to minimize the same way, like the last problem, using Lagrange's multiplier.
+Okay, so I don't want to get into this geometry interpretation, and we have already told. And this condition always holds at the optimum, as I told you. As soon as I jump to the optimum.
+Okay, you always see that that's true. Sweep along all lines, it will not do the rest, but, you know, at optimum, exactly, you see things are working so well.
+Now, quadratic programming with inequality constraint. So, we have seen equality constraint, but now we want to have a quadratic programming using inequality constraint.
+In case of equality constraint, so what I want is
+Now, instead of… now, just have a look at it.
+This is given to me.
+Okay, I want to minimize this quadratic object 2 on this triangle. You see, the triangle is, if you really try to see this triangle, so this is a feasible region, X1 plus X2 less than or equal to 4, X1 greater than or equal to 0, X2 greater than or equal to 0, this triangle, which is shown here down.
+Okay.
+But if you look at the surface.
+values on that triangle, so we don't want this minimum, original minimum, no. We want the minimum on this
+image of the triangle. So, how do you do about it? How do you go about it? So, first thing, you differentiate with respect to X, differentiate with respect to X2, you get a critical point.
+But unfortunately, at this critical point, if you take these two values to be the optimum, this condition will not get satisfied, because you want your X1 and X2, the sum of them, to be less than or equal to 4, but here, if you do it.
+It will be 3 and 2 will be 5. So, this is not the minimum that we want. Now, again, we are going to use the Lagrangian's multiplier condition here. Now, what I'm going to do is.
+So the idea is pretty simple.
+One thing, without using, like, randomness multiplier, I will write it as X1 plus X2 equal to 4, and I will replace this, and then I will try to find out the minimum. And minimum happens to be exactly at 2.5, okay? So, you can see that at the optimum, what happens? And if you slide along the boundary, what happens? See?
+See, exactly. Okay, so here, we are differentiating and we're converting it to one variable, but at this particular point, which is 2.5,
+Which is 2.5. If you differentiate this, okay, and try to find out what is the critical point.
+So, this is function X1, so it will be 4x1 minus 5 minus 10, so 4x1 minus 10 equal to 0, so 4x1 equal to 10, and X1 equal to 10 by a 4.
+Which is just a 2.5. At 2.5, we have a minimum. This is one way to solve this problem, but other way is to solve using Lagrangian's multiplier. The Lagrangian's multiplier is a very interesting one. So, this is what the final minimum we got, but now we have a Lagrangian's multiplier also.
+Okay, so let me talk about it.
+So, here, what I did is, okay, okay, so I think this is another way. The standard matrix form, they have converted.
+Okay, fine, that's not… I don't want to explain all these things. I want to get into…
+Two ways of writing it.
+Okay… Okay, this is one… one problem which…
+is written as standard metrics form, but that's okay, that…
+That you can easily do that. And look at the adhesion of this.
+The Haitian of this… this is… we talk about the nonconics, so…
+Hey, where is the Lagrange's condition for 2… have I missed it, or what?
+Just give me a second.
+Yeah. So, yes.
+This is the way. Yeah, so let me show you.
+KKD conditions, huh?
+Okay, now… Suppose… just hold on to me 2 minutes. Okay, now… here.
+let's come back to the leg ranges, but here with just not one single Lambra, but we'll take Lambda on Lambra 2.
+So, subject to this triangle, okay, so we want to…
+And we know that optimum occurs here, because that's true.
+And how do you go about it? It is pretty simple and straightforward. Instead of just one condition, now we have
+2 lambda 1 and lambda 2. So, you will be rewriting this as original objective function, lambda 1 times the first constraint, lambda 2 times the second constraint, and lambda 3 times the third constraint. And then you differentiate it, find the value of lambda lambda 2, and from that, you can find the value of X1, X2.
+Okay, and ensure that you will get the optimum value there.
+So, here,
+It is important that they should satisfy the KKT conditions. It should be stationary in X, stationary in Y.
+Primal feasibility, dual feasibility, and complementary flatness condition must
+Most satisfied. Okay, so let me get back to this.
+Where I've written down, I don't know.
+tick, okay.
+Will you be confused where things are written.
+Okay.
+Just a moment, give me a second.
+Yup.
+So these are the, yeah, so these are the general KKD conditions.
+That when you write, This has a Lagranges format.
+So, this must be there, that lambda times F plus all lambda
+times, the gradient of GI equal to 0.
+The primal condition is GI less than or equal to zero, the dual conditions is lambda greater than or equal to 0, and there is something called complementary slackness. The slackness condition must get satisfied.
+So, you can have some problems here, I don't know whether I'm taking the problems, but it's the same thing.
+So here we can go about that, and this is very useful when it comes to the, you know, least square problems, okay? So, basically, what is happening in the least square, if you remember.
+that… Suppose we want to fit a… fit an equation, W0 equal to W1X1,
+Plus WX2. Let's say we want to fit a line or equation like this.
+then this is called as Y hat, or now…
+Or, some people also call it Beta Zero Plus.
+Beta 1X1+.
+VWX2, right? So, what we want to minimize, we want to minimize the…
+original values minus the this, and we want to minimize the sum of squares of this. This can be written as the norm of Y minus
+Wow.
+It's a square, okay? It's a L2 norm.
+And what is Y hat?
+This you can write as simply a dot product of X with beta.
+Okay, or X with W, or WX, or whatever it is. So this can be written as Y minus X beta.
+Square, which is basically this.
+Okay, so this is what is the condition called least square condition.
+And I have explained to you last time, What we do.
+Now, this norm…
+Please note, any norm of X can be written as X times X transpose. So this is basically, if you look at it, it's half times Y minus X beta norm.
+square. So, can be written as X transpose X, and if you expand the norm, you'll get this, and finally you get F of beta to be like this.
+which you can again write, so let's call this as X transpose X. It is always going to be symmetric matrix, so you can write this beta transpose XB plus C transpose. So this condition of this loss function can be written as a quadratic programming problem.
+And you can solve it.
+You find the Haitian, Haitian happens to be just X transpose X. The linear term C is minus X transpose Y, and
+the constant is half times Y transpose Y, because Y… Y is already given to us, so we don't have to worry too much about Y.
+So, any… any problem which is… and when you… once you solve this.
+the… it will give you some kind of normal equations and the value of beta, which we want, but we don't really use all these things, okay? So please note.
+we use gradient descent algorithm to solve our problem. These are the… this… this kind of solutions don't work at all in machine learning, because these are the solutions of the close and analytic methods, so which are… people are… people don't use it by any means. Okay, so don't worry about using this.
+But…
+just for your understanding, you have to understand that, okay, I'm going to use it… I must know that, how it has happened, because some of the books contains this literature. So it's perfectly fine that you can go along with that.
+So, yes, with that being said, I would like to stop here.
+Thank you so much, and if you have any questions, let me know.
+ANISHA, KUMAR, or, Ashish? Any question?
+Am I interested.
+Okay, fine. So, actually, you don't have a question?
+Okay, thank you so much, let's stop here.
+See you next time.
