@@ -101,6 +101,6 @@ make decrypt
 
 If those packages are already on your `python`, plain `python scripts/secure_vault.py …` is fine.
 
-**Pre-commit and Git index:** the hook checks that the working tree under secured paths has no remaining plaintext (same rules as `encrypt`), then verifies the index. Under secured paths you may only stage **`.enc`** files (except paths in `allow_staged_non_enc`). Run `encrypt` and `git add` the `.enc` paths (and drop plaintext from the index) before committing.
+**Pre-commit and Git index:** the hook checks that the working tree under secured paths has no remaining plaintext (same rules as `encrypt`), then verifies the index. Under secured paths you may only stage **`.enc`** files (except paths in `allow_staged_non_enc`). `make encrypt` encrypts files and then runs **`sync-staging`** so tracked plaintext paths in the Git index are replaced by their `.enc` counterparts. Run `make vault-check` (or `python3 scripts/secure_vault.py pre-commit`) before push.
 
 **Legacy `.vault`:** older versions stored whole directories as a single `dirname.vault` blob. That format is no longer supported. Decrypt any existing `.vault` with the script version that created it (for example from git history) before relying on the current flow.

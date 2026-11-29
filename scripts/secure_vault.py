@@ -237,6 +237,8 @@ def encrypt_path(fernet: Fernet, path: Path) -> None:
 def decrypt_file(fernet: Fernet, path: Path) -> None:
     if not path.name.endswith(".enc"):
         return
+    if not path.is_file():
+        return
     raw = path.read_bytes()
     try:
         plain = fernet.decrypt(raw)
@@ -323,7 +325,7 @@ def cmd_decrypt(root: Path, fernet: Fernet, rel_paths: list[str]) -> None:
             print(f"secure_vault: path escapes repo root: {rel}", file=sys.stderr)
             continue
         batch.extend(collect_enc_files(root, rel))
-    batch.sort(key=lambda p: len(str(p)), reverse=True)
+    batch = sorted({p.resolve() for p in batch}, key=lambda p: len(str(p)), reverse=True)
     for p in batch:
         decrypt_file(fernet, p)
 
@@ -434,6 +436,48 @@ def assert_vault_clean(root: Path, rel_paths: list[str]) -> None:
         sys.exit(1)
 
 
+def cmd_sync_staging(root: Path, rel_paths: list[str], allow: set[str]) -> None:
+    """After encrypt: drop tracked plaintext from the index and stage matching .enc files."""
+    out = subprocess.run(
+        ["git", "ls-files", "-z", "--", *rel_paths],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    )
+    tracked = [p for p in out.stdout.decode("utf-8", errors="surrogateescape").split("\0") if p]
+    synced = 0
+    leftover: list[str] = []
+    for rel in tracked:
+        n = normalize_rel(rel)
+        if n in allow or n.endswith(".enc"):
+            continue
+        if not is_under_secure_path(n, rel_paths):
+            continue
+        plain = root / rel
+        enc = plain.with_name(plain.name + ".enc")
+        if plain.is_file():
+            leftover.append(rel)
+            continue
+        if not enc.is_file():
+            continue
+        enc_rel = rel_posix_under_root(root, enc)
+        if enc_rel is None:
+            continue
+        subprocess.run(["git", "rm", "--cached", "-f", "--", rel], cwd=root, check=False)
+        subprocess.run(["git", "add", "--", enc_rel], cwd=root, check=True)
+        synced += 1
+    if leftover:
+        print(
+            "secure_vault: sync-staging skipped paths that are still plaintext on disk "
+            "(run encrypt first):",
+            file=sys.stderr,
+        )
+        print_path_list(leftover)
+        sys.exit(1)
+    if synced:
+        print(f"secure_vault: synced {synced} plaintext path(s) in the index to .enc", file=sys.stderr)
+
+
 def cmd_pre_commit(root: Path, rel_paths: list[str], allow: set[str]) -> None:
     assert_vault_clean(root, rel_paths)
     check_staged(root, rel_paths, allow)
@@ -454,6 +498,10 @@ def main() -> None:
         "pre-commit",
         help="Verify working tree and index (only .enc under secured paths).",
     )
+    sub.add_parser(
+        "sync-staging",
+        help="Replace tracked plaintext under secured paths in the Git index with .enc files.",
+    )
     args = parser.parse_args()
 
     root = git_toplevel()
@@ -462,6 +510,9 @@ def main() -> None:
     if args.command == "encrypt":
         try_load_key_from_repo(root)
         cmd_encrypt(root, get_fernet(), rel_paths)
+        cmd_sync_staging(root, rel_paths, allow)
+    elif args.command == "sync-staging":
+        cmd_sync_staging(root, rel_paths, allow)
     elif args.command == "decrypt":
         try_load_key_from_repo(root)
         cmd_decrypt(root, get_fernet(), rel_paths)

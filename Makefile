@@ -40,6 +40,10 @@ decrypt: check-uv
 verify-encryption:
 	python3 scripts/secure_vault.py pre-commit
 
+# After encrypt, index must hold .enc only (encrypt runs sync-staging automatically).
+vault-check: check-uv
+	python3 scripts/secure_vault.py pre-commit
+
 notes-pdf-setup: check-uv
 	cd scripts && uv sync && uv run playwright install chromium
 

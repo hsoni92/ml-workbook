@@ -7,8 +7,10 @@ paths: [
   "bits-pilani/trimester-3/assignment-1",
   "bits-pilani/trimester-4/assignment-1",
   "bits-pilani/trimester-2/assignment-1",
-  "bits-pilani/trimester-1/assignments"
+  "bits-pilani/trimester-1/assignments",
 ]
+# Under each path above, every regular file becomes basename.enc (do not list the same file
+# again here — duplicate entries caused decrypt to process one .enc twice and crash).
 
 # Exact repo-relative paths allowed to be staged without .enc (rare exceptions).
 allow_staged_non_enc:
