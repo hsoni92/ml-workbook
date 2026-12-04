@@ -347,7 +347,9 @@ def format_class_notes(raw: str, module_num: int | None = None) -> str:
         if STUDY_NOTES_RE.search(line):
             continue
         if "|" in line and "MODULE" in line.upper() and (
-            "DEEP LEARNING" in line.upper() or "OPTIMIZATION" in line.upper()
+            "DEEP LEARNING" in line.upper()
+            or "OPTIMIZATION" in line.upper()
+            or "RETAIL" in line.upper()
         ):
             continue
 

@@ -1,0 +1,67 @@
+Response modelling gives us the exact mathematical framework to bridge this gap. If marketing
+response were linear, every additional phone call or dollar spent would yield the exact same return.
+We would see a constant slope across the entire curve.
+
+But business environments are dynamic at low effort levels. Each call might convert easily, while at
+high effort levels, incremental gains shrink. Nonlinear models capture this changing slope, replacing
+fixed assumptions with a dynamic rate of return that reflects real market behaviour. Why do returns
+diminish?
+
+Consider a sales team making calls. The first ten calls target hot prospects, generating 180 new sales,
+the next ten target warm leads yielding 110. By the fourth block of ten calls, you gain only 40 sales.
+
+
+
+
+                                                                           L
+Market saturation, prospect fatigue and finite high intent leads cause marginal returns to decay.
+
+
+
+
+                                                                      IA
+This decay pattern is not an anomaly. It is the fundamental law of resource allocation. To manage this
+nonlinear reality, data scientists follow a structured eight step modelling pipeline. We begin by
+collecting historical effort and response data. Plotting scatter diagrams and identifying the underlying
+curve shape.
+                                                  NT
+Then we select a mathematical function, estimate its parameters, evaluate fit quality and forecast
+future outcomes. This pipeline transforms raw historical logs into an actionable, quantitative decision
+                                    DE
+
+framework, enabling managers to allocate budgets with predictive confidence rather than intuition.
+
+The simplest mathematical function to model diminishing returns is the power curve, expressed as y
+                     I
+
+
+equals a times x raised to the power of B. Here x represents marketing effort and y is expected sales.
+                  NF
+
+
+
+Parameter A scales the vertical magnitude of response. Parameter B controls the curvature when b lies
+strictly between 0 and 1.
+
+The model mathematically enforces diminishing returns, forcing the curve to flatten naturally as
+     CO
+
+
+
+
+effort increases. Let us fit a power curve to real historical data. We plot five observed effort levels from
+10 to 50 units against their corresponding sales figures. By applying nonlinear regression or using
+standard software trend line tools.
+
+We estimate parameters A and B. The fitted software routine computes parameter A as 222.53 and
+exponent b as 0.3632, giving us our completed predictive equation. Now we deploy our fitted model to
+forecast outcomes at a new effort level of 60 calls. Substituting 60 into our equation 60 raised to
+0.36322 times 222.53 yields approximately 916 sales. Moving from 50 to 60 calls increases effort by
+20%, but yields only a 2.9% sales gain.
+
+The model quantifies exactly how severely returns diminish. While the power curve excels at simple
+
+
+
+
+                                           BITS Pilani Digital | 21

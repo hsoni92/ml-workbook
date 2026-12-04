@@ -1,0 +1,66 @@
+compete for the same customer need.
+
+Bundling two competing items dilutes customer value and fails to generate incremental profit.
+Effective bundles pair products that naturally reinforce each other.
+
+To find the optimal price. We must understand how price changes affect purchase probability. As the
+bundle price increases, the probability of a customer buying decreases. Multiplying total potential
+customers by purchase probability yields expected sales volume. For instance, at a price of Rs. 1,000,
+purchase probability might be 80%, but at Rs. 1,600 it drops to 35%.
+
+Managing this demand curve is crucial. Revenue alone does not drive profit. Unit costs must be
+accounted for. The total bundle profit formula subtracts total bundle cost from total revenue.
+
+
+
+
+                                                                          L
+Alternatively, profit equals margin per bundle times expected sales volume. If a bundle is priced at Rs.
+
+
+
+
+                                                                      IA
+1,500 with a unit cost of Rs. 900, the margin per bundle is Rs. 600.
+
+Selling 500 units generates Rs. 300,000 in net profit. This dynamic creates a classic pricing trade off.
+                                                  NT
+Setting the price too low yields high volume but tiny unit margins, producing suboptimal profit.
+Setting the price too high yields large margins but negligible volume, also destroying profit. Plotting
+total profit against bundle price reveals an inverted U-shaped curve.
+                                   DE
+
+The optimal bundle price lies at the absolute peak of this curve, where the product of margin and
+volume is fully maximised. Consider a telecom provider evaluating a triple play bundle of internet,
+television and mobile services. The combined unit delivery cost is Rs. 950 across 10,000 potential
+                     I
+
+
+customers.
+                  NF
+
+
+
+Option A prices the bundle at Rs. 1,500, yielding a 70% purchase rate and Rs. 3.85 million profit. Option
+B prices at Rs. 1,800, yielding a 50% rate and Rs. 4.25 million profit. Option B wins because higher
+margin outweighs volume loss.
+     CO
+
+
+
+
+A bundle must always be evaluated against the baseline of separate pricing. Suppose a retailer sells
+laptops for Rs. 60,000 and mice for Rs. 2,000. Offering a bundle at Rs. 61,000 gives a Rs. 1,000 discount.
+If 60% of laptop buyers already bought the mouse separately, offering a deep bundle discount might
+cannibalise high margin separate sales without driving enough incremental volume, ultimately
+reducing total net profit.
+
+To systematically find optimal bundle prices, analysts build quantitative optimisation models using
+tools like Excel Solver. We define total profit as our objective function to maximise, with the bundle
+price as the decision variable. Constraints are set to enforce minimum required profit margins,
+maximum customer discount thresholds and competitive price ceilings.
+
+
+
+
+                                           BITS Pilani Digital | 16

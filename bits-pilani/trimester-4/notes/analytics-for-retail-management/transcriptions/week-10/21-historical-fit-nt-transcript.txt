@@ -1,0 +1,65 @@
+from the model during estimation. Evaluating forecasts against this unseen test window provides an
+honest, realistic baseline of real world forecasting capability.
+
+With partitioning established, the model generates predictions strictly for the test horizon. We
+compute the forecast error for each period by subtracting the predicted value from the actual
+observation. This out-of-sample error sequence exposes true model performance, serving as the raw
+quantitative signal required for systematic error diagnosis.
+
+Comparing training error to test error reveals the model's structural health. When training error is
+extremely low but test error is high, it may indicate overfitting, where the model has captured
+historical noise rather than generalisable demand patterns. However, changes in market conditions
+
+
+
+
+                                                                       L
+can also contribute to poor forecasting performance.
+
+
+
+
+                                                                      IA
+True forecasting capability requires minimising this generalisation gap rather than maximising
+historical fit.                                   NT
+Forecast errors carry vital diagnostic signals. We do not aggregate errors into a single summary
+number immediately. Instead, we inspect the sequential direction and magnitude. A sequence of
+errors clustering persistently on one side of zero indicates a systematic flaw, while random
+fluctuations around zero reflect unavoidable real world uncertainty.
+                                   DE
+
+Systematic errors manifest in recognisable structural patterns. Persistent bias shows constant over or
+under prediction. Missed seasonality displays cyclic error patterns aligned with calendar periods.
+                     I
+
+
+Variance expansion shows error magnitude growing over time. Identifying the specific structural
+                  NF
+
+
+
+pattern directly informs what analytical components are missing from the model. When a significant
+forecast error occurs, automated adjustments can be dangerous, so we execute a systematic root cause
+investigation using a diagnostic decision tree. Large errors stem from four distinct sources: data
+     CO
+
+
+
+
+recording errors, exceptional one time events, structural market shifts or omitted explanatory
+variables. Each root cause requires a fundamentally different corrective action.
+
+Consider a massive error spike in week 15. Actual sales reached 2000 units against a forecast of 800.
+Naive algorithms automatically discard outliers or refit parameters. Professional protocol dictates
+investigation. If the spike resulted from an unplanned social media mention, it represents an
+unrepeatable exception we document without distorting core model parameters.
+
+When errors exhibit systematic patterns caused by missing drivers, we must re-architect the model
+itself rather than applying manual patches. For example, if promotional weeks consistently cause
+under prediction, we expand the regression equation. For example, if promotional weeks consistently
+lead to under forecasting, we can include promotional indicators in the regression model.
+
+
+
+
+                                           BITS Pilani Digital | 21

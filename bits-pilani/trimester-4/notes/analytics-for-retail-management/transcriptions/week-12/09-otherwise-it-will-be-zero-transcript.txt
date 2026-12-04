@@ -1,0 +1,65 @@
+forcing respondents to evaluate trade offs, allowing us to mathematically reverse engineer how much
+value each feature contributes. In general, doing conjoint analysis gives retail and brand managers
+four big benefits.
+
+Number one, it uncovers hidden feature values without asking customers directly. Number two, it
+ranks which product attributes truly drive choice. Number three, it lets you simulate new product
+concepts and price changes before spending money on manufacturing or shelf space. And four, it helps
+prevent over engineering, stopping you from adding costly features that shoppers barely reward.
+
+Look at our data set. We have four soap attributes, each with two levels. Colour: we have pink and
+white. Price: rupees 15 and rupees 20. Fragrance, which can be either floral or citrus, and core
+
+
+
+
+                                                                           L
+ingredient, which can be either shea butter or cocoa butter. That gives two to the power four, equal to
+16 possible combinations.
+
+
+
+
+                                                                      IA
+Here we have 16 evaluated profiles rated on a 1 to 10 preference scale. Notice how P01 has all the
+premium features at rupees 15 and scores 8.8, whereas P16 is white, rupees 20, citrus and cocoa butter,
+                                                  NT
+scoring 2.7. Preference rating is the total overall score a customer gives to a complete product bundle,
+usually on a scale like 1 to 10.
+
+When someone looks at profile P01 where we have pink rupees 15 floral and shea butter. That person
+                                    DE
+
+says I would give this an 8.8 out of ten. That 8.8 is the preference rating. It is the raw holistic reaction
+to the finished product on shelf. Excel's regression engine does not understand text like pink or shea
+butter.
+                        I
+                     NF
+
+
+
+We need to convert text into binary indicators, zeros and ones, for every attribute. With L levels, we
+create L minus one dummy variables. So now let us create those dummy variables. I have inserted the
+dummy variables here.
+     CO
+
+
+
+
+Dummy for pink rupees 15 floral and shea butter.
+
+And now I am going to use the if function in cell G2. If B2 equals pink, then give it a score of one.
+Otherwise it will be zero. That means if here we have pink, then here I will have the number one.
+Otherwise it will be zero.
+
+So I pull it for all the different rows. Similarly, I do it for the other columns before running any math.
+Let us look at the assumptions that we are making on screen, you can see the assumptions. Firstly, we
+assume that this is an additive utility model. Overall utility is the sum of main effects. Interaction
+effects are assumed to be zero.
+
+That means if somebody picks up pink and floral, that does not give any extra synergy. Secondly, this
+
+
+
+
+                                            BITS Pilani Digital | 9

@@ -1,0 +1,67 @@
+click OK here.
+
+And we find that the optimum selling price is Rs. 105, whereby we can expect to have a demand of 825
+units. We will generate revenue of 86,625. The total variable cost will be 41,250. And profit before fixed
+cost is 45,375. So Solver identifies Rs. 105 as the profit maximising price. The retailer earns Rs. 55
+contribution per unit.
+
+As you can see here, 105 minus 50, that is Rs. 55 per unit. This results in Rs. 45,375 total contribution
+margin. And notice that the optimised price lies between the original observations of 100 and Rs. 110.
+Solver finds a more precise price than the values initially examined. The solution is optimal under the
+specified demand equation, cost assumptions and constraints. Now let us compare how we have
+
+
+
+
+                                                                          L
+improved upon the earlier assumption. Earlier, we were thinking about selling at Rs. 80, whereby the
+profit would have been 36,000. And now if we say Rs. 105, the profit is going to be 45,375, which is an
+
+
+
+
+                                                                      IA
+improvement of 26.04%. Notice that the expected sales volume decreases by 375 units.
+
+Here we will be selling 825 units. And earlier we thought of having a predicted demand of 1200 units.
+                                                  NT
+So we are going to sell 375 units less. Total revenue decreases, but the total variable cost decreases by a
+larger amount. Hence we make more profit. Remember that price optimisation seeks the highest
+expected profit, not the highest possible price or sales revenue.
+                                   DE
+
+So we notice that Solver identifies the optimal decision within the mathematical model, not a
+guaranteed real world outcome. The quality of the result depends on the accuracy of the estimated
+demand relationship. The model assumes constant unit variable cost, unchanged market conditions
+                     I
+
+
+and a single product pricing decision.
+                  NF
+
+
+
+The demand equation is based on illustrative data and should not be extrapolated beyond the relevant
+range without justification. If demand becomes more price sensitive, unit cost changes or business
+     CO
+
+
+
+
+constraints are introduced. The optimal price may also change. In practice, retailers should update
+and validate their demand models using relevant market data.
+
+Thus, Excel Solver helps retailers move from comparing a limited set of prices to systematically
+identifying the price that maximises expected profit, subject to demand, cost and business constraints.
+
+
+Lesson 1 · Video 3 — Using SolverTable to Price Multiple Products
+Managing pricing across Amplify Tech's smart home department falls to store leadership. With
+hundreds of interconnected SKUs spanning varied costs and price elasticities, Rohan cannot manually
+calculate profit maximising prices product by product without stalling merchandising updates.
+Optimising a massive retail catalogue demands a scalable, automated, multi-product framework.
+
+
+
+
+                                           BITS Pilani Digital | 12

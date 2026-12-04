@@ -1,0 +1,64 @@
+One customer prioritises brand reputation above all else. Another demands the lowest possible price
+point. A third customer seeks a specific design style. Because these underlying priorities are hidden,
+simply observing overall sales figures will not reveal what individual buyers actually care about.
+
+To design better offerings, we need a systematic method to uncover these invisible preference
+patterns. Why not simply ask customers what they value in a survey? When questioned directly,
+customers frequently state that every single feature is essential. They want maximum quality, instant
+delivery, extended warranties and minimal cost, all at once. Direct surveys measure stated
+preferences, which collapse under real world budget constraints. Conjoint analysis measures revealed
+preferences by forcing customers to evaluate trade offs between concrete product profiles, exposing
+what they actually value. To analyse customer choices statistically, we must first break down a
+
+
+
+
+                                                                         L
+product into its fundamental building blocks: attributes and attribute levels.
+
+
+
+
+                                                                     IA
+An attribute represents a general product feature such as brand, price or type. Levels represent the
+specific variations available for each attribute, such as $2 versus $4. Defining clear, actionable and
+                                                 NT
+non-overlapping attributes is the essential prerequisite for constructing valid conjoint scenarios.
+
+Once attributes and levels are established, we combine them to form hypothetical product profiles.
+Instead of rating individual features, customers rank these complete product profiles from most
+                                   DE
+
+preferred to least preferred. By observing how a customer's ranking changes when we alter a single
+attribute level, we can infer the precise mathematical value they place on that specific feature.
+
+This evaluation forms the foundation of conjoint measurement.
+                     I
+                  NF
+
+
+
+Conjoint analysis follows a structured, six step workflow that transforms raw customer choices into
+strategic market segments. We begin by defining attributes and designing product profiles. Next, we
+collect ranking data from customers. We then apply multiple linear regression to convert rankings
+     CO
+
+
+
+
+into numerical preference coefficients.
+
+Finally, we cluster these coefficients to identify distinct customer segments and derive actionable
+business strategies. Let us trace this quantitative pipeline before running regression models. Customer
+profile rankings must be converted into a structured matrix. Categorical attribute levels are encoded
+using binary dummy variables.
+
+For instance, brand is coded as one for Coke and zero for Pepsi. Regular type is coded as one and diet as
+zero. Price levels are represented numerically. Each row in our data matrix represents a specific
+product profile, while the column stores the customer's numerical preference rank. With our matrix
+constructed, we estimate a multiple linear regression model for each customer.
+
+
+
+
+                                           BITS Pilani Digital | 6

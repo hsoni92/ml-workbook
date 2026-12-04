@@ -1,0 +1,66 @@
+example, sales data from 2023 to 2025 are used to develop the forecasting model, while 2026 data are
+reserved to evaluate and compare different smoothing parameters. We begin by setting the initial
+forecast equal to the first observed sales value.
+
+The forecasting formula is then applied sequentially, updating forecasts as actual sales data become
+available. We measure forecast accuracy on the validation data set using mean absolute percentage
+error, or MAPE. We calculate the absolute error divided by actual sales for each month, sum these
+percentage errors across the year and take the average.
+
+This metric quantifies our average forecast deviation on unseen real world business data, helping us
+select a suitable smoothing parameter. We compare several alpha values: 0.10, 0.30, 0.50 and 0.70. For
+
+
+
+
+                                                                       L
+each value, we calculate the forecasting errors over the same validation period and compare. Lower
+alpha values produce smoother forecasts but may respond slowly to changes, while higher alpha
+
+
+
+
+                                                                      IA
+values react more quickly but may also respond to random fluctuations.
+
+In our illustrative comparison, alpha equal to 0.30 produces the lowest validation MAPE among the
+                                                    NT
+tested values. We therefore select 0.30 as the preferred smoothing parameter. For this example,
+choosing between moving averages and exponential smoothing depends on your operational context.
+Simple moving averages discard history abruptly, whereas exponential smoothing retains all past
+                                   DE
+
+observations with minimal computational storage for data lacking strong explicit trends.
+
+Exponential smoothing provides an elegant, real time demand planning solution that balances
+historical stability with recent market responsiveness.
+                     I
+                  NF
+
+
+
+Let us summarise what we have learned so far. Fixed windows discard past data abruptly. Exponential
+smoothing retains all history by smoothly reducing older weights. A smoothing parameter distributes
+weight between the latest observation and historical momentum. This recursive calculation maintains
+     CO
+
+
+
+
+a balanced forecast.
+
+Testing candidate values against mean absolute percentage error, MAPE, minimises deviation. This
+empirical selection supports sound inventory decisions.
+
+
+Lesson 2 · Video 4 — Trend and Seasonality Forecasting
+Every spring, commercial drone sales at Magneto Drones soar as infrastructure inspections begin. But
+this year, overall business adoption is also steadily climbing month after month. If Sonya forecasts
+demand using only last month's figures, she will completely miss the combined surge of seasonal
+spikes and long term growth. Without accounting for both patterns simultaneously, inventory
+forecasts collapse into catastrophic misalignment.
+
+
+
+
+                                           BITS Pilani Digital | 15

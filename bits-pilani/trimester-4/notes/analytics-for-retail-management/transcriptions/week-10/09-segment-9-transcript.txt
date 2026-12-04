@@ -1,0 +1,64 @@
+Historical sales patterns alone cannot account for how price cuts and advertising budgets reshape
+demand in the same time frame. A mathematical model must isolate each factor's individual impact:
+what happens to sales when price changes while advertising holds steady, and vice versa. Let us
+explore how regression based forecasting uses price, advertising and promotional variables to
+accurately predict future retail demand.
+
+In this session, we will learn how regression based forecasting supports retail management. First, we
+will understand how regression relates business factors to sales. Next, we will calculate a simple
+regression line using a small set of historical observations before extending the idea to several
+explanatory variables.
+
+
+
+
+                                                                            L
+Finally, we will see how Excel estimates a multiple regression model, interpret its main results and
+consider how retailers use the forecasts. Consider a retailer planning monthly sales for a household
+
+
+
+
+                                                                       IA
+essentials category. Sales change from month to month, but past sales totals alone may not explain
+why.                                               NT
+The retailer also records selling prices, advertising expenditure and whether a promotion took place.
+These factors may be associated with sales. The practical question is whether we can estimate their
+relationships from historical observations, and then use the estimates to prepare a sales forecast.
+                                    DE
+
+Regression is a statistical method for estimating the relationship between a dependent variable, here
+monthly sales, and one or more explanatory variables such as price or advertising. When only one
+explanatory variable is used, it is known as simple linear regression. When two or more explanatory
+                     I
+
+
+variables are included simultaneously, it becomes multiple linear regression. The underlying logic
+                  NF
+
+
+
+remains the same.
+
+We use historical observations to estimate coefficients that describe how sales vary with each factor.
+       CO
+
+
+
+
+To understand how the calculation works, consider five illustrative monthly observations. We track
+price, our explanatory variable x, and sales in units, our dependent variable y. When the price is $12,
+sales are 115 units. At $14 sales are 110, at $16 105, at $18 100 and at $20 95.
+
+Even from these five points, a clear pattern emerges. Higher prices are associated with lower unit
+sales. Let us see how regression formalises this relationship.
+
+Ordinary least squares finds the straight line that minimises the sum of squared differences between
+observed sales and the line. The slope coefficient b1 is calculated from the covariance of x and y
+divided by the variance of x using the five points. The average price is 16 and the average sales volume
+is 105.
+
+
+
+
+                                             BITS Pilani Digital | 9

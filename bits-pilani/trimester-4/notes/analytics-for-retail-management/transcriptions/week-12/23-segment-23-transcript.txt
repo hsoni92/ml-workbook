@@ -1,0 +1,61 @@
+simulation run is merely one plausible reality to achieve statistical stability. We repeat this loop at
+scale. At ten runs, the outcome distribution is erratic and unreliable. At 1000 runs, main patterns
+begin to emerge. At 10,000 runs, the distribution converges fully, stabilising the estimated mean,
+median and tail risks, so management can make confident decisions.
+
+Let us apply our model to a practical business decision. An e-commerce retailer spends $50 to acquire
+a new customer. Historical data indicates a 75% chance the customer purchases in period one,
+yielding $40 in profit. If they buy in period one, there is a 65% chance they purchase again in period
+two, generating $35 in profit.
+
+Non purchasers in period one generate zero future revenue. Let us trace two specific simulation runs
+
+
+
+
+                                                                        L
+through this model. In run one, the random draw for period one is 0.85, exceeding the 75% threshold.
+The customer does not purchase, resulting in a net lifetime value of negative $50. In run two, period
+
+
+
+
+                                                                     IA
+one draws 0.45, triggering a purchase. Period two draws 0.60, triggering a second purchase.
+
+Total net value reaches plus $25. Running this model 10,000 times generates a complete outcome
+                                                 NT
+distribution. Analysing the results reveals an average lifetime value of $18.50 per customer. The
+median outcome sits at $25. However, the 25th percentile is negative $50, revealing that 25% of
+acquired customers produce a total loss on acquisition.
+                                   DE
+
+The overall probability of achieving positive customer lifetime value is 75%. Finally, we can evaluate
+strategic decisions under uncertainty. Suppose marketing proposes a $2 promotional follow up in
+period two, boosting repurchase probability from 65 to 80%. Simulating this strategy yields an
+                     I
+
+
+expected lifetime value of $19.60, a net gain despite the added cost.
+                  NF
+
+
+
+Because the simulation quantifies both upside potential and downside risk. Let us summarise what we
+have learned so far. Single values hide natural variation in customer behaviour. Probabilistic
+     CO
+
+
+
+
+distributions reveal true operational risk. Markov state transitions model evolving customer purchase
+journeys.
+
+Repeated computational iterations then create stable empirical histograms. Comparing outcome
+distributions quantifies downside loss and upside gain. Leaders can then fund initiatives with
+statistical confidence.
+
+
+
+
+                                          BITS Pilani Digital | 23

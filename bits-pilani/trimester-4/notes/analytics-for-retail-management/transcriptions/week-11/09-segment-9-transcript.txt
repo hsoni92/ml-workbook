@@ -1,0 +1,66 @@
+scenario.
+
+The profit should be compared rather than summed. Now we will create a scatter chart for that. Let us
+select this A1 through A6 and B1 through B6. We will go to insert, click charts scatter chart and see.
+This has already appeared. We can see that the price here is on the x axis and the demand is on the y
+axis, because price is the independent variable and demand is the dependent variable.
+
+Now if I right click here, I can add the trend line and we will select the linear trend line. We click here
+to display the equation. On the chart you can see here y equals negative 15 x plus 2400 has appeared
+here. We can also display the r squared value on the chart which shows that r squared is equal to one.
+The downward sloping relationship indicates that expected demand decreases as price increases.
+
+
+
+
+                                                                          L
+The slope of negative 15 means that a Rs. 1 increase in price is associated with a reduction of 15 units in
+
+
+
+
+                                                                     IA
+demand. The intercept of 2400 represents theoretical demand at zero price under the estimated
+equation. This is not a verified market forecast. An R square value of one indicates that the straight
+line fits all five observations perfectly. In actual retail settings, remember that demand data generally
+                                                 NT
+contain variation, so a perfect fit is uncommon. A linear curve is selected because our observations
+show a constant reduction in demand as price increases. The appropriate demand model depends on
+the observed data, economic reasoning and the purpose of the analysis.
+                                   DE
+
+Note that a high R square alone is not sufficient justification for selecting a model. Now we will go to
+the next part of this analysis here. First let us write slope, and we calculate slope by the function
+SLOPE. We have to give the known y's, so this is y, and then the known x's, so this is x. And here we get
+                      I
+
+
+that this is negative 15.
+                   NF
+
+
+
+Then in H3 we write intercept. This is equal to INTERCEPT. Again, known y's, comma, known x's, and
+we get 2400. Next we write R squared, and we use the function RSQ. Known y's, so once again B2
+     CO
+
+
+
+
+through B6, and known x's, which is A2 through A6. And we see that r squared value is one. So this is
+another way to find out the slope, intercept and R squared value.
+
+See here it is the same as we got from the graphical method. The RSQ function evaluates how closely
+the fitted equation explains the observed demand values. These coefficients allow Excel to predict
+demand for prices not included in the original observations. For example, at Rs. 95, what would be the
+demand? This shows how this equation helps us predict demand, so we can write here: price,
+predicted demand, unit cost, revenue and profit before fixed cost. And we write 80, 90, 95
+
+100, 110, 120. So what would be the predicted demand. This is equal to negative 15 multiplied by X,
+which is the price, plus 2400. And we see this is 1200. In a similar way, we find out the predicted
+demand for all the different prices associated with it. We know that the unit cost is Rs. 50. For each
+
+
+
+
+                                           BITS Pilani Digital | 9

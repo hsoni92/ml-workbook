@@ -1,0 +1,66 @@
+So using those you can easily filter the data. Or you can also sort the data very easily. See here this
+sorting and filtering options are there.
+
+And with our table one more help is that you can add another, uh, column of data here. And the table
+will automatically know that this is a part of this one. So it will expand the table to that column, or it
+will also expand the column to the row. Once the table is ready, we can start working on it to find out
+the lift value.
+
+For that, we can create another sheet. You click on this plus button and a new sheet will be created. If
+you already have a blank sheet you can use that. So after going to that sheet we have mentioned the
+items here under column A, we have all these items. We have also found out the frequency and the
+
+
+
+
+                                                                           L
+support of each item individually.
+
+
+
+
+                                                                      IA
+For the frequency we have we used a particular function which is indirect. So indirect basically say is
+that we have to check this sales table which we earlier created. We named this data set as sales. So we
+have to look at the sales table and A2. So here in A2 we have bread. So here in sales table it will check
+how many times the bread appears.
+                                                  NT
+So in those cases, as you can see, here is a one. If bread appears only then it will be counted. And this
+comes from our sales table. So
+                                      DE
+
+similarly we can count the number of times that butter appears in the transaction list. So bread
+appears 2414 times, butter appears 2325 times, and so on. Now to find out the support of each item, we
+                     I
+
+
+have divided this frequency of that particular item by 5000, which was the total frequency.
+                  NF
+
+
+
+So similarly we have found out the support of all items here. Next we go to support for finding out the
+support we have. First have these items listed across different rows and in these columns. And then we
+have here used again indirect function and some functions. It looks at the sales table and finds out
+     CO
+
+
+
+
+how many times bread appears.
+
+So both these row and the column must appear and only then it will be counted. So basically we are
+trying to find out the frequency of both these items appearing. And then we will divide it by 5000,
+which is the total number of observations that we had. For example here
+
+for bread and butter check this bar here formula bar. Here we can see that we have used the indirect
+functions. So sales of this butter.
+
+Okay, that has to be there. That is multiplied by sales of B12, which was bread. So if any of these is zero,
+then it is going to be zero. And now it will calculate the sum total of all such cases where the result
+comes out to be one. And then once we divide it by 5000 we get these values. In this way we have
+
+
+
+
+                                            BITS Pilani Digital | 6

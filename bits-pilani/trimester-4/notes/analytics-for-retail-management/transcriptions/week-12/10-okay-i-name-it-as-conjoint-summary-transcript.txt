@@ -1,0 +1,67 @@
+is an orthogonal or balanced design. All 16 combinations are present equally so that dummy predictors
+are uncorrelated with one another. There is no multicollinearity. Thirdly, there are discrete level
+shapes.
+
+Price is modelled as a categorical shift between rupees 15 and rupees 20 rather than a continuous
+slope. Now we will run the regression model in order to find out how people perceive these different
+combinations of attributes in their slope. For that, we are going to follow certain steps on screen. Here
+you can see the steps that we are going to follow.
+
+So first let us go to data. Click on Data Analysis. I already have the Analysis ToolPak installed, so I click
+on regression here. Click okay. My input Y range will be F1 to F17. That is the preference rating that I
+
+
+
+
+                                                                            L
+am taking. And then for my input X range I will take G1 to J17. That is dummy for all the different
+attributes that I have. Because I already have labels here, I have ticked Labels. Okay, I want the output
+
+
+
+
+                                                                       IA
+to be generated on a new worksheet named regression_output.
+
+And then I click on okay. So a new Sheet has been generated called regression_output. Looking at the
+                                                   NT
+sheet, we find that our R squared value is 0.992, meaning these four main effects explain over 99% of
+the variation in ratings in this data sheet. All p values that we find here are well below 0.05.
+
+The intercept is 2.59. The expected score of our baseline soap, which was white, rupees 20, citrus and
+                                    DE
+
+cocoa butter. Every other coefficient is a part worth utility, showing how many extra rating points you
+gain by switching from the baseline to the feature. Regression acts like a prism splitting white light
+into a rainbow.
+                     I
+                  NF
+
+
+
+It takes that overall rating and splits it into individual feature points relative to a baseline soap.
+Adding pink gives you a positive rating of 1.31. Rupees 15 gives 2.76 positive addition, floral gives 0.61
+and shea butter gives 1.84. So you understand that preference rating was the input, what customers
+     CO
+
+
+
+
+told you when evaluating complete products. Part worth utility is the output: the hidden scorecard
+inside the customer's head that explains why they rated one soap higher than another.
+
+Now let us create another sheet called conjoint summary.
+
+Okay I name it as conjoint summary.
+
+And here we will simply fetch the different regression coefficients that we got in our regression
+output. So in this sheet, I have mentioned the different attributes okay. Starting with the baseline then
+colour, price fragrance and ingredient and the different levels okay. Intercept which is beta zero then
+pink white rupees 15 or rupees 20 floral citrus shea butter and cocoa butter.
+
+And I have also mentioned the part worth utility. So these numbers come from the regression output
+
+
+
+
+                                            BITS Pilani Digital | 10

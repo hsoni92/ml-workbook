@@ -1,0 +1,66 @@
+This helps account for the relationship between promotions and sales, potentially reducing systematic
+forecasting errors. Historical models rely on past relationships when structural changes occur, such as
+a competitor opening nearby, history loses relevance. Here, we combine quantitative baselines with
+managerial judgement.
+
+The statistical model provides a rigorous baseline, while expert judgement applies structured
+adjustments to account for forward looking market shifts that data has not yet captured. Model
+improvement requires continuous competition. We evaluate alternative forecasting methods on the
+exact same test horizon using identical accuracy metrics. Comparing exponential smoothing, causal
+regression and machine learning models exposes their trade offs. The superior model is selected based
+on out-of-sample consistency and lower error variance, ensuring objective evidence based selection.
+
+
+
+
+                                                                         L
+Forecasting accuracy is not a one time project.
+
+
+
+
+                                                                     IA
+It is a continuous governance cycle. As new sales data streams in weekly, we track forecast errors
+against threshold baselines. Recurring patterns trigger quarterly model estimation, while isolated
+                                                  NT
+shifts prompt immediate domain review. This closed loop architecture ensures forecasting models
+adapt continuously as retail environments evolve.
+
+Let us summarise what we have learned so far. Strong historical fit often conceals model overfitting.
+                                   DE
+
+Testing on separated data provides an honest baseline of future performance. Random errors
+fluctuate naturally around zero. Persistent directional patterns show that your model omits critical
+causal drivers.
+                     I
+
+
+Market conditions evolve over time. Pairing quantitative tracking with documented expert judgement
+                  NF
+
+
+
+keeps your forecasts reliable.
+
+
+Video 3 — Module Summary
+     CO
+
+
+
+
+Hello everyone, and welcome to our summary session for the Forecasting Sales module. Over the
+course of this module, we have analysed how retail managers transform raw transaction histories into
+forward looking strategy plans. Sales forecasting serves as the operational backbone of retail analytics,
+driving everything from inventory commitments to promotional schedules.
+
+Today, we are going to review our core concepts, synthesise our practical learnings and recap how
+these forecasting tools directly empower data driven retail decisions. Let us start by looking back at
+the primary topics we set out to explore throughout our journey. We covered two primary analytical
+dimensions. First, we examined the foundational role that sales forecasting plays across retail
+planning and executive decision making. We broke down the structured sales forecasting process and
+looked at how to uncover underlying patterns hidden within sales data.
+
+
+
+                                          BITS Pilani Digital | 22

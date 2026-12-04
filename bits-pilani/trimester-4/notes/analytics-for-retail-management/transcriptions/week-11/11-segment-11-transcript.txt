@@ -1,0 +1,66 @@
+curve looks like. We can again go to insert. Click on here profit and see. We get to have our curve like
+this.
+
+We add our trend line. And here we should have a polynomial trendline with an order of two. The
+resulting function is quadratic and forms an inverted U-shaped curve. Profit initially increases as the
+selling price rises, but eventually it decreases because the reduction in demand outweighs the increase
+in contribution per unit.
+
+The highest point of the curve represents the profit maximising price. This explains why our
+nonlinear optimisation method is appropriate. Now let us start with the next part of the calculation,
+and I am deleting this one because this concept is already told. This concept is already explained. And
+
+
+
+
+                                                                          L
+let us write here.
+
+
+
+
+                                                                        IA
+So here I mentioned a couple of things like the selling price, unit, variable cost, predicted demand in
+units, revenue, total variable cost and profit maximisation. What will be the amount there for the
+selling price if we start from 80? We know the unit variable cost is 50. The predicted demand must not
+                                                    NT
+be below zero, so it should be the maximum of zero and negative 15 times I18 plus 2400. This is simply
+what we found earlier. That was negative 15 into price plus 2400. So I have just included that one here.
+And I close the bracket I will get 1200 here. See again it is the same that we had got earlier. The revenue
+                                     DE
+
+is equal to I18, which was here, multiplied by I20, the predicted demand, and the total variable cost is
+equal to unit variable cost multiplied by predicted demand. So the profit before fixed cost that is equal
+to this revenue minus the total variable cost. So we get 36,000 here. This is the same as we had earlier.
+                        I
+
+
+Now we will use Solver to find out the optimum price at which we have the maximum profit.
+                     NF
+
+
+
+For that we need to go to data. Click on Solver. Set the objective which is profit maximisation given
+here at cell J23. Maximum is already selected here by default. We change the variable, which is the
+selling price. And we need to add some constraints, like our selling price must be greater than or equal
+        CO
+
+
+
+
+to our cost. And we can think of an upper boundary. If we solve the earlier equation, which was y equal
+to negative 15 x plus 2400, we find that at Rs. 160 the demand becomes zero. So here we need to ensure
+that this selling price is less than or equal to Rs. 160.
+
+And we click OK. So these come here, and we have already selected GRG Nonlinear. Remember that in
+practical retail situations price constraints may also be determined by market conditions, competitive
+pricing, minimum margins, maximum permitted prices or other business restrictions, company
+policies or government regulations.
+
+Together, these constraints define the feasible range for the optimisation problem. The MAX function
+also prevents negative predicted demand within the feasible interval. The relevant profit function is
+smooth, making GRG Nonlinear appropriate. Now we click on Solve and this window appears. We can
+
+
+
+                                             BITS Pilani Digital | 11

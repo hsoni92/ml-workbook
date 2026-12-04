@@ -1,0 +1,66 @@
+cancel each other out. In summary stats, the negative peaks on one model aligned precisely with
+positive surges on the other, creating the illusion of balanced performance. Let us investigate how
+different error metrics evaluate forecast accuracy to protect retail performance.
+
+In this lecture, we will study statistical measures used to evaluate and compare forecast accuracy.
+First, we will explore what forecast error is and examine why retail planners rely on multiple accuracy
+measures. Next, we will learn how to calculate and interpret common statistical metrics to assess
+forecast precision.
+
+Finally, we will discuss how to use these statistical measures to evaluate and compare alternative
+forecasting models. Imagine two retailers predicting demand for 100 units. Retailer A sells 85 units,
+
+
+
+
+                                                                          L
+leaving 15 unsold. Retailer B sells 115 units, missing out on 15 potential sales. Both missed their target
+by exactly 15 units.
+
+
+
+
+                                                                      IA
+But are these errors equally bad? In retail, direction dictates operational impact. A flat miss number
+hides whether you incurred excess inventory or suffered a stock out. To optimise supply chains, we
+                                                  NT
+must quantify both magnitude and direction systematically. At the core of forecast evaluation is the
+forecast error calculated as actual demand minus forecast demand for a given period. When actual
+demand exceeds the forecast, the error is positive, indicating under forecasting. When actual demand
+                                   DE
+
+is lower than the forecast, the error is negative, indicating over forecasting. Tracking these errors over
+time helps us understand how actual demand differs from predicted demand.
+
+Why does error direction matter so profoundly? Because positive and negative errors trigger distinct
+                     I
+
+
+failure modes in the business node network. A positive error means under forecasting, which depletes
+                  NF
+
+
+
+safety stock, triggering stock outs, back orders and lost revenue. A negative error means over
+forecasting, causing inventory pile ups, soaring holding costs and severe price markdowns.
+     CO
+
+
+
+
+Because both pathways erode profit margins differently, supply chain managers cannot evaluate
+forecasts purely through raw totals without structured metrics. Notice what happens if we simply
+sum raw errors over a four week period, an under forecast of ten units followed by an over forecast of
+ten units yields a cumulative sum of zero. An aggregate zero error suggests perfect forecasting, yet the
+store experienced both stock outs and excess inventory. Raw errors cancel each other out. This
+fundamental math issue motivates the need for aggregate metrics like absolute deviations and
+squared values to truly measure performance. To prevent errors from cancelling out, we convert each
+miss into an absolute value. Mean absolute deviation, or MAD, averages these absolute differences
+across N periods in our four week data set. Errors of negative five plus ten, negative two and plus seven
+become absolute values of five, ten, two and seven.
+
+Summing these yields 24, giving a MAD of six units. MAD provides a direct intuitive metric expressed
+
+
+
+                                           BITS Pilani Digital | 18

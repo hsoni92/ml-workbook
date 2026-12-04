@@ -1,0 +1,68 @@
+quantity, a minus b P. Expanding this expression yields a P minus b P squared minus a c plus b c P.
+Grouping terms by powers of P reveals a downward opening quadratic function: negative b P squared
+plus a plus b c, times P, minus a c.
+
+Consider a concrete example where the demand equation is Q equals 18 minus 2.4 P, with price
+measured in hundreds of rupees and a unit variable cost c of 2. Substituting these values into our
+quadratic function gives profit equals P minus 2, times 18 minus 2.4 P. Expanding this gives negative
+2.4 P squared plus 22.8 P minus 36.
+
+Graphing this quadratic function forms a clear inverted parabola because the leading coefficient,
+negative 2.4, is negative. The curve reaches a single maximum point at its vertex. Mathematically,
+
+
+
+
+                                                                          L
+setting the derivative to zero locates the exact vertex at 4.75, corresponding to Rs. 475. This analytical
+peak proves that price optimisation is not a linear climbing task, but locating the top of a curve.
+
+
+
+
+                                                                     IA
+In complex real world pricing with multiple constraints, solving derivatives manually becomes
+impractical. Instead, we use computational engines like Excel Solver. We structure a spreadsheet
+                                                 NT
+model where one cell represents our decision variable, the product price. Dependent formula cells
+calculate demand, total revenue, variable costs and net profit. We configure Solver with a clear single
+objective. Maximise the profit cell by automatically adjusting the price cell. Unconstrained
+                                       DE
+
+optimisation can produce prices that are operationally impossible or commercially risky.
+
+Real pricing strategy requires adding explicit boundary conditions into Solver. We add constraints
+specifying a minimum allowable price of Rs. 80 to protect brand equity, a maximum cap of Rs. 150 due
+                     I
+
+
+to competitor price points and a required minimum contribution margin of 20%. Solver evaluates all
+                  NF
+
+
+
+these parameters simultaneously during optimisation.
+
+Upon running Solver's optimisation algorithm, the engine converges on the exact constrained optimal
+     CO
+
+
+
+
+price of Rs. 117.50. At this price point, expected demand stands at 15 units, generating Rs. 1,312.50 in
+total profit. Checking our constraints confirms that our margin reaches 74.5%.
+
+Proving that our margin boundary condition was comfortably satisfied rather than binding. Solver
+provides a precise numerical answer, but strategic leadership requires critical validation. We must
+test sensitivity. If baseline demand increases by 10%, the optimal price shifts upward to Rs. 122.50.
+
+Executives must continuously verify underlying demand assumptions, assess potential competitor
+responses and check operational feasibility. Mathematical optimisation provides the analytical
+engine.
+
+Let us summarise what we have learned so far. Higher prices increase unit margins but reduce
+
+
+
+
+                                           BITS Pilani Digital | 7

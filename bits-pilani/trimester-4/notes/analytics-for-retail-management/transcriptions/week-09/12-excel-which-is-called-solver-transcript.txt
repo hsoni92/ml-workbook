@@ -1,0 +1,65 @@
+Basically this is to identify which number denotes which particular item. Now suppose we have got
+four different columns and two different rows. So A and B These are the two different rows and one,
+two, three, four are the four different shelves. And for these we can arrange each of these items. So we
+start with the simple assumption that a1.
+
+In that case we keep item one a two, we keep item two, and so on. Now our job is to ensure that the
+sum total of the items kept in nearby shelves. They create the maximum lift for that here. When we
+have mentioned a one two through B four. So all these eight shelves are being shown. And here we use
+once again the index function.
+
+Once we have made the initial allocation here, then we can start calculation of our lift values for that.
+
+
+
+
+                                                                           L
+Let us arrange these as a1, a2 through b4, all these different uh shelves. And here we will calculate the
+sum of the nearby shelves. Now we start the calculation to find out what is the total lift of the adjacent
+
+
+
+
+                                                                       IA
+cells.
+
+Here you see that we have calculated index lift p3 p4 plus index lift p3 q3. In this case the index
+                                                   NT
+function looks at p3 which says one. So it will be looking at row one. And then the next one was P4. So
+P3 and P4 within this lift range of data. So it will look at P3 for the first part of this formula. It says
+index lift p3 p4.
+                                    DE
+
+Basically it will check this lift range of data. And p3 p4. That is one comma five in this data set. It will
+look at the first row and the fifth column. So first row is for bread and fifth column is for eggs 0.93. And
+then we look at the next adjacent one that is this. So that is why we have added index lift p3. Q3
+                       I
+                    NF
+
+
+
+so P3 and Q3. That means now it will look at the first row P3. That is for first row and Q3. That was two.
+So second column. So it will add these two. And we find this numbers. Similarly we calculate the
+
+sum total for each of these different arrangements. To make it a little easy for our eyes. We can simply
+        CO
+
+
+
+
+reduce the number of decimal points. And we see that the total lift that we have found is 25.62. Once
+we have done this much and found out the initial total lift, then we can use very important tool in
+Excel which is called solver.
+
+For that, you have to go to data and then you will find. Solver here. If it is not visible to you then you
+should go to file. Click here on more. Click on options. After clicking on options you have to come to
+this. Add in part. And here you will find all those application add ins which are not yet active. So if you
+find.
+
+Solver add in is not visible here at the top, then you should find it out from the bottom. Click it and
+then click on okay. And then it will appear on your uh Excel. Now we go to solver set our objective
+
+
+
+
+                                            BITS Pilani Digital | 12

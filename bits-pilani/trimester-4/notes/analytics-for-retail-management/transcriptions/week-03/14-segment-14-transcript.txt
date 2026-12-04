@@ -1,0 +1,65 @@
+We then factor in plan deductions such as markdowns and shrinkage before calculating our planned
+purchases. The actual dollar orders we place with suppliers. Finally, we establish our planned profit
+margins, ensuring our initial pricing can absorb all costs and still deliver our target return.
+
+This is not a static calculation, but a continuous control mechanism. The first step, designating control
+units, requires us to define the exact level of granularity at which we will manage our inventory. A
+control unit is the specific merchandise category for which we gather data and allocate budgets.
+
+For instance, a department store might track women's apparel as a broad category or narrow it down
+to misses' knit tops, while narrower control units give us precise visibility to spot underperforming
+products but dramatically increase administrative complexity and data overhead. Conversely, broader
+
+
+
+
+                                                                           L
+control units simplify management, but mask critical performance problems within subcategories.
+
+
+
+
+                                                                       IA
+Once a category is consolidated into a broad department, it cannot be broken down retrospectively.
+Finding the right balance is a foundational data science decision. Once our control units are set, we
+move to step two. Sales forecasting. This is where we estimate our expected future revenue. Large
+                                                   NT
+retailers employ advanced statistical techniques like trend analysis, time series analysis and multiple
+regression to project demand.
+
+Smaller retailers must often rely on historical experience and judgemental projections to build an
+                                    DE
+
+accurate forecast. We must isolate and adjust for three distinct forces external factors like economic
+shifts, competitor actions and weather. Internal factors such as changes in store hours, promotions or
+remodelling and seasonal trends which dictate how sales fluctuate month by month.
+                     I
+                  NF
+
+
+
+The sales forecast is the critical engine that drives the rest of the entire dollar control process.
+
+With our sales forecast in hand. Step three is inventory level planning. We must determine how much
+stock to have on hand at the beginning of each month to support our sales goals without
+     CO
+
+
+
+
+overstretching. We have three primary mathematical methods to choose from, depending on how fast
+our inventory turns over.
+
+The basic stock method is designed for slow turning merchandise, where we carry a constant physical
+cushion of safety stock. It is calculated as average monthly stock minus average monthly sales, which
+we then add to our planned monthly sales. The percentage variation method is more efficient for fast
+turning, stable categories.
+
+Here we adjust our beginning of month inventory by only one half of the sales variation from the
+monthly average. Finally, the week's supply method ties inventory directly to expected weekly sales,
+keeping a fixed number of weeks of supply on hand. Step four is reduction planning. Retail reductions
+
+
+
+
+                                            BITS Pilani Digital | 14

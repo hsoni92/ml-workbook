@@ -1,0 +1,64 @@
+F12 to H12, comma, F12 to H12, comma, zero. That means this one will check what is the minimum of
+these F12, G12 and H12, and then which centroid is closest and assigns cluster one, 2 or 3 accordingly.
+
+In J12 we use the minimum of F12 to H12, which captures the shortest distance, and in K12 we use J12
+squared. This squares it so we can also track the within cluster sum of squares, that is WCSS. Now we
+drag F12 to K12 down to row 23, which gives every customer's assignment. And in J25 we sum the
+minimum distances, that is, the sum of J12 to J23, starting at roughly 1.477.
+
+Similarly, we can find out the total for this squared minimum distance. Now let us optimise the same
+clusters using Solver. For that we need to go to data. Click on Solver. We set the objective to minimising
+K12. After going to the Solver tool we set the objective as minimising J25. Here you can see J25 is the
+
+
+
+
+                                                                          L
+total of minimum Euclidean distance. By changing the values H6 to I8, which are the normalised
+spend and normalised visit, subject to the constraints that all these cells will be greater than or equal
+
+
+
+
+                                                                      IA
+to zero and less than or equal to one. And here we choose evolutionary solving method, because we
+have used minimum and match functions which create non smooth step changes.
+                                                  NT
+Now we click on the solve button. If a dialogue appears, notice that Solver may say, Solver cannot
+improve the current solution. All constraints are satisfied.
+
+Remember, it is a normal stopping message, not an error, meaning Solver has hit its stopping criteria
+                                     DE
+
+under current settings. Let us check our objective in J25 and our cluster assignments in I12 to I23. So
+here we see that the value we had earlier that has changed to 0.783. And this squared minimum
+distance has also changed to 0.80.
+                     I
+                  NF
+
+
+
+Finally, in A27 to F31 we use COUNTIF, AVERAGEIF and SUMIF functions on the raw spend and visit
+columns. As you can see here in the formula box that we have used these functions. This helps us to
+profile the three segments. We have named these segments as light or occasional buyers for the first
+     CO
+
+
+
+
+cluster. Then for the second cluster, we have named it as frequent top up buyers. And the third one,
+that is C09 to C12, is bulk or stock up shoppers. So we find that our earlier assumption about the
+clusters were valid. We have actually three clusters here because that is how the data looked like. And
+also the assigned clusters have remained same. Now if we want we can also use we can use scatter plot
+okay. Based on these values. Now if we want we can select these two columns and create a scatter
+chart okay. By clicking here.
+
+And we will have a chart like this that I have already created. And we see that there are three different
+clusters. So assortment and pack architecture shows that bulk or stock up shoppers benefit from
+larger pack sizes, monthly staple combos and value bundles. Whereas frequent top up buyers who
+have moderate spend and high frequency of visit, they rely on fresh dairy produce and fast daily
+essentials.
+
+
+
+                                           BITS Pilani Digital | 17

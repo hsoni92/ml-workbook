@@ -1,0 +1,68 @@
+Let us summarise what we have learned so far. Uniform marketing often overlooks customer
+differences. Preference vectors quantify individual choices to capture true market diversity. Short
+geometric distances indicate similar customer preferences. Clustering algorithms group nearest
+neighbours around central anchor points.
+
+Average cluster attributes reveal distinct buyer types. Use these profiles to deploy tailored pricing and
+promotions.
+
+In this session we are doing a hands on demonstration of K-means cluster analysis directly in
+Microsoft Excel. Imagine an Indian grocery retailer. Let us call it Kirana Cart that wants to group its
+customers based on how much they spend and how often they visit. We are using a compact 12
+
+
+
+
+                                                                            L
+customer sample, C01 through C12, so you can see every formula, distance calculation and
+optimisation step clearly without getting lost in thousands of rows.
+
+
+
+
+                                                                       IA
+First, here we are computing min, max and range for monthly spend in rupees and monthly visits.
+Notice that spend ranges from 1200 to 9200, while visits run from 2 to 6. If we calculate straight line
+                                                   NT
+distances on raw numbers, rupees will completely overpower visits. So in this cell we apply min max
+normalisation, that is, for cell D12, it is going to be B12 minus B6 divided by B8, and for this one it is C12
+minus C6 divided by C8, which helps us to rescale both variables onto a common 0 to 1 scale and
+                                    DE
+
+extend it up to row number 23.
+
+Next, in F5 to I8, we set up our starting centroids for k equal to three clusters. So we start with these
+numbers: 0.15 and 0.15 for the first cluster, 0.45 and 0.85 for the next cluster, and 0.85 and 0.20 for the
+                     I
+
+
+third cluster. These are initial guesses, starting points that Solver will refine. Now why are we
+                  NF
+
+
+
+choosing three clusters here?
+
+If we look at these values. We can easily see that. See these ones. They are showing a low normalised
+     CO
+
+
+
+
+spend and low normalised visits. Then these ones actually show more spend and more visits. Whereas
+these last few they show that the spend is more, but the visit is less. So we can identify just by a simple
+look at the data that probably we are having three classes.
+
+That is the reason that we started with three clusters here. Now let us measure how close each
+normalised customer is to each of the three centroids. So in F12, G12 and H12 we use the square root of
+SUMXMY2, D12 to E12, comma, H6 to I6. This helps us to find out the distance between the points
+which are mentioned here.
+
+So D12 to E12. We have this normalised spend and normalised visits. And then we are checking for H6
+to I6 which is here the assumed normalised spend and visit that we have identified here. So similarly
+we do it for the second cluster and the third cluster. Now in I12 we use the formula MATCH, MIN of
+
+
+
+
+                                            BITS Pilani Digital | 16

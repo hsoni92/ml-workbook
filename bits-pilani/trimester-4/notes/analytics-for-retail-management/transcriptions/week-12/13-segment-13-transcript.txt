@@ -1,0 +1,67 @@
+into distinct market segments.
+
+In this session, we will focus on applying cluster analysis to identify and interpret meaningful market
+segments. First, we will examine how cluster analysis transforms individual customer characteristics
+into distinct market segments. Next, we will discuss how to interpret these resulting segments to guide
+strategic business decisions.
+
+A retailer managing 10,000 customers faces a fundamental strategic challenge. Every customer
+possesses distinct preferences regarding price, brand reputation and product features. Treating this
+entire population uniformly with a single pricing tier or marketing campaign wastes resources,
+confuses consumers and leaves substantial market value on the table.
+
+
+
+
+                                                                         L
+To serve customers effectively, we must first analyse the key drivers of their decisions. Some buyers
+
+
+
+
+                                                                     IA
+react primarily to heavy discounts. Others prioritise luxury brand prestige, while a third group
+evaluates technical product specs. When we isolate these specific behaviours, clear pattern clusters
+begin to emerge within our customer scatter plot.
+                                                 NT
+Intuition alone cannot group thousands of complex profiles accurately. We require an objective
+mathematical representation by modelling each customer's historical choices. We convert subjective
+behaviours into a structured preference vector. This multi attribute array quantifies exactly how
+                                   DE
+
+strongly an individual weights brand and feature options. Once preferences are quantified, cluster
+analysis operates directly on the data rather than enforcing arbitrary demographic categories. The
+algorithm identifies natural groupings based on preference patterns. The resulting clusters form
+                     I
+
+
+cohesive market segments, laying the foundation for targeted pricing, tailored messaging and product
+                  NF
+
+
+
+optimisation.
+
+To understand how cluster analysis groups customers, picture a continuous preference space. Here,
+     CO
+
+
+
+
+horizontal displacement represents price sensitivity while vertical position reflects brand loyalty.
+Every customer exists as a unique coordinate point in this space, and its position directly mirrors what
+a customer values in their purchasing decisions.
+
+Spatial proximity quantifies customer similarity. Consider two customers situated close together in
+this coordinate space. Because their coordinates are nearly identical, their underlying preferences
+match closely. The straight line distance between their points measures their difference.
+
+A small spatial distance signifies high behavioural similarity. As the clustering algorithm evaluates all
+pairwise distances, it identifies dense concentrations of points and calculates their central location.
+This anchor point is called the cluster centroid. It represents the mean preference profile of all
+customers within that specific group, summarising their collective behaviour. With centroids
+
+
+
+
+                                          BITS Pilani Digital | 13

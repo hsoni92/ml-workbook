@@ -1,0 +1,65 @@
+bottom line profit.
+
+In this lesson, we will focus on building quantitative profit models to guide effective pricing decisions.
+First, we will learn how to construct a comprehensive profit model using an estimated demand curve.
+Next, we will use Excel Solver to identify the price that maximises profit, subject to operational
+constraints.
+
+Finally, we will critically interpret our findings by examining underlying demand, assumptions,
+feasibility and the broader competitive environment. Imagine setting the price for a retail product. If
+you raise the price, you make more margin on every sale, but fewer customers buy. If you slash the
+price, customer demand skyrockets, but your profit per unit shrinks to near zero. A retailer cannot
+
+
+
+
+                                                                            L
+simply look at price or volume in isolation. Finding the right balance requires evaluating how price
+and demand interact together to shape total financial performance.
+
+
+
+
+                                                                      IA
+To understand this trade-off mathematically, we break down total profit into its core components.
+Revenue equals selling price multiplied by demand quantity. Variable cost equals unit cost multiplied
+                                                  NT
+by demand. When we subtract variable cost from revenue, we discover that total profit equals
+contribution margin, which is price minus unit cost multiplied by total demand.
+
+Every pricing decision alters both terms in this crucial product simultaneously. Let us examine what
+                                    DE
+
+happens across real price points ranging from Rs. 80 to Rs. 120, assuming a unit cost of Rs. 50. At Rs.
+80, demand hits 1200 units, generating Rs. 36,000 in profit. At Rs. 100, demand drops to 900 units, but
+profit reaches Rs. 45,000.
+                     I
+                  NF
+
+
+
+However, pushing price further to Rs. 120 reduces profit down to Rs. 30,000. This data set reveals a
+profound principle. The price that yields the highest sales volume does not yield the highest profit, nor
+does the price that yields the highest revenue. Total profit rises initially, hits a peak at Rs. 100 and then
+     CO
+
+
+
+
+drops off sharply as demand loss outweighs margin gains.
+
+To systematically locate this exact peak without guessing, we must build a unified mathematical
+model of price and demand.
+
+We begin formalising our model by expressing demand as a linear function of price, Q equals a minus
+b times P. The parameter a represents the theoretical baseline demand at a price of zero, while b
+represents consumer price sensitivity, the exact quantity lost for every Rs. 1 price increase. This linear
+equation acts as the central engine connecting our pricing choices directly to customer buying
+behaviour.
+
+Now we substitute our demand equation into the total profit formula. Profit equals P minus c, times
+
+
+
+
+                                            BITS Pilani Digital | 6

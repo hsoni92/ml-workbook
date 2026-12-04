@@ -1,0 +1,64 @@
+spending, current rate and ceiling estimates. Next, compute parameter k using the logarithmic
+inversion formula. Finally, generate a spending table to evaluate predicted rates and select the
+spending level that maximises profit.
+
+Remember two critical rules when deploying these models. First, linear models are dangerous because
+they predict impossible rates above 100%. Second, parameter k and market ceilings change over time
+as competition and products evolve. Re estimate parameters regularly to maintain model accuracy.
+
+Master spending models to turn marketing allocation from intuition into quantitative science. By
+modelling diminishing returns, estimating responsiveness parameters and connecting customer rates
+to financial outcomes, you ensure that every marketing dollar is invested where it yields maximum
+
+
+
+
+                                                                           L
+profitable growth.
+
+
+
+
+                                                                      IA
+Let us summarise what we have learned so far. Customer response rates scale non-linearly with
+marketing expenditure. Natural market ceilings prevent returns from expanding indefinitely.
+Exponential functions capture this saturation dynamic mathematically. You can estimate
+                                                  NT
+responsiveness parameters directly from baseline data.
+
+Connecting these models to lifetime value calculations directs finite budget capital towards channels
+offering higher marginal returns.
+                                    DE
+
+Lesson 2 · Video 2 — Basic Model for Optimising Retention and Acquisition
+Spending
+                     I
+                  NF
+
+
+
+Executive team faces a tough question: invest marketing dollars in aggressive acquisition campaigns
+or prioritise loyalty programmes for existing high value customers. Elena presents steady profitability
+metrics from repeat customers, while Marcus argues that new prospect acquisition drives exponential
+     CO
+
+
+
+
+revenue growth.
+
+Marcus launches Excel Solver, configuring the net present value of cash flows as the objective function
+under strict total marketing budget constraints. The optimisation engine will determine the precise
+spending allocation. The Solver initiates its iterative optimisation algorithm, cycling through
+thousands of candidate allocations.
+
+With each iteration, it progressively narrows towards the optimal allocation. After convergence, Solver
+reveals its optimal recommendation. Allocate $2.18 million to prospect acquisition and $3.02 million to
+VIP retention. Let us examine how to mathematically optimise acquisition and retention spending.
+
+In this session, we will explore the statistical modelling of distributions across distinct risk categories.
+First, we will explain why distinct loss distributions must be constructed for separate categories of
+
+
+
+                                           BITS Pilani Digital | 17

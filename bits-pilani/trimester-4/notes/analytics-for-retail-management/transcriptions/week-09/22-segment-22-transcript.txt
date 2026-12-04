@@ -1,0 +1,66 @@
+diminishing returns, it has a key limitation it assumes response grows immediately from the very first
+unit of effort. In many markets, low initial effort produces almost zero response until a minimum
+threshold of awareness is crossed.
+
+The power curve cannot capture this early inflection point. When market mechanics demand an
+initial warm up phase followed by rapid acceleration. We must transition to a more flexible
+architecture
+
+to represent complex market behaviours. We turn to the ADBUDG curve. Its formula sets expected
+sales y equal to A plus the quantity b minus A times x to the C divided by d plus x to the c. Parameter A
+establishes the base flow response without effort. Parameter B sets the maximum saturation ceiling
+
+
+
+
+                                                                         L
+exponent.
+
+
+
+
+                                                                     IA
+C controls response steepness, while parameter d positions the inflection point where acceleration
+turns into diminishing returns. ADBUDG models three distinct operational zones at low effort. The
+curve remains flat during the awareness threshold zone at intermediate effort response enters the
+                                                 NT
+growth zone, accelerating rapidly as market exposure takes hold.
+
+Finally, at high effort, the curve enters the saturation zone, where market capacity caps further gains
+depending on parameter settings. ADBUDG can smoothly transition between an S-shaped curve and a
+                                     DE
+
+pure diminishing returns pattern. When selecting between these models, data scientists evaluate a
+key trade off between simplicity and flexibility.
+                     I
+
+
+The power curve uses just two parameters, making it fast to fit when modelling straightforward
+                  NF
+
+
+
+diminishing returns. ADBUDG requires four parameters and computational solvers, but accurately
+models complex S curves and upper bounds. Choosing the correct model prevents severe prediction
+errors and ensures resource allocations match real commercial potential across different business
+     CO
+
+
+
+
+contexts.
+
+Ultimately, modelling is not about maximising sales volume at all costs. It is about maximising net
+economic profit by overlaying a linear cost curve onto our estimated response model, we identify the
+profit maximising effort level where marginal revenue equals marginal cost. Beyond this optimal
+threshold spending, additional budget generates less revenue than the effort costs.
+
+Using mathematical response models transform speculative resource allocation into precise profit
+optimising business strategy. Let us summarise what we have learned so far. Effort rarely produces
+equal sales increases across dynamic markets. Diminishing returns create a gap between intuitive
+expectations and real commercial results.
+
+
+
+
+                                          BITS Pilani Digital | 22

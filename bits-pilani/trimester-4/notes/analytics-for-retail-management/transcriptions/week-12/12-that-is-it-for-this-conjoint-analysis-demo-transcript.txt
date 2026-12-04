@@ -1,0 +1,67 @@
+fragrance or colour. Strict non compensatory rules such as I will never buy a white soap, no matter
+how cheap, are not modelled here. Secondly, attribute importance depends on the specific levels
+tested.
+
+Changing the price gap changes prices share of importance. So what are some of the major findings
+that we have here? A soap with pink rupees 15 floral and shea butter gets a predicted score of 9.12.
+Okay, we are basically looking at the regression output that we got earlier, and then we added all
+those. So 2.5938, that was the intercept, and then we added all these coefficients, 1.31, 2.76 and so on,
+and got 9.12. Our actual rating was 8.8. Then for the baseline, we have, uh, white rupees 20 citrus and
+cocoa butter, which gives us a value of 2.5938. Our actual rating earlier was 2.7. So you can see there
+are small differences. These small differences happen because ordinary least squares regression,
+
+
+
+
+                                                                            L
+which we have used here, fits a smooth additive line across all 16 rows at once.
+
+
+
+
+                                                                         IA
+It does not force the prediction to hit every individual row's exact observed rating. And then we look at
+the cost versus price trade off check. Adding shea butter gives plus 1.8375 utility points, while raising
+                                                     NT
+price from rupees 15 to 20 costs 2.7625 utility points, which is a net drop of 0.925 points if the full price
+hike is passed to the shoppers.
+
+So if a category manager asks, should we upgrade to shea butter if it forces us to raise the price from
+                                    DE
+
+rupees 15 to rupees 20? Let us check the maths. Shea butter adds plus 1.84 while moving from rupees
+15 to rupees 20 subtracts 2.76.
+
+The net effect is negative 0.93. That is a sharp managerial takeaway. Shoppers love shea butter, but
+                     I
+
+
+they will not gladly pay rupees 20 for it if rupees 15 is the benchmark. So you would need to look at cost
+                  NF
+
+
+
+efficiency, intermediate pricing or targeted segments rather than assuming premium ingredient
+equals automatic price power.
+     CO
+
+
+
+
+That is it for this conjoint analysis demo.
+
+
+Lesson 1 · Video 3 — Market Segmentation Using Cluster Analysis
+With thousands of driver preference scores calculated across price range and brand prestige, the
+marketing team faces data overload. Shekhar and Maya cannot manually group these
+multidimensional preference patterns into clear customer targets. They need a data driven method to
+group similar preference profiles automatically to reveal hidden structure.
+
+The platform calculates pairwise distances between every customer's preference vector. Natural
+groupings emerge. Customers cluster near common preference anchors, forming distinct market
+segments automatically. Let us learn how cluster analysis transforms complex customer data matrices
+
+
+
+
+                                              BITS Pilani Digital | 12

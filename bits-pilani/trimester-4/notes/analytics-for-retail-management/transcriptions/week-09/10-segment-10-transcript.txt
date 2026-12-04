@@ -1,0 +1,65 @@
+basket histories into structured code. Purchase comes. These raw counts form the baseline data layer
+needed to evaluate product relationships, exposing which categories frequently share a single
+shopping basket.
+
+However, simple co-occurrence counts can be deceptive. High purchase numbers often reflect raw
+product popularity rather than true association. If two items are bought frequently on their own, they
+will appear together, often by pure random chance. To isolate genuine customer affinity. We must
+calculate expected co-occurrences under complete independence, multiplying individual purchase
+probabilities against total store volume.
+
+Lift quantifies whether two products appear together more or less frequently than random
+
+
+
+
+                                                                            L
+independence predicts. A lift value above one signals positive affinity, indicating that purchasing item
+A actively increases the likelihood of buying item B. This metric provides the rigorous signals needed
+
+
+
+
+                                                                       IA
+to optimise department placement.
+
+To evaluate layout suitability systematically, let us analyse the mathematical components of the lift
+                                                   NT
+formula. The numerator represents joint probability, the proportion of total transactions containing
+both items simultaneously. The denominator represents the product of individual probabilities.
+
+The baseline co-occurrence rate if item purchases were independent. Comparing these values
+                                    DE
+
+evaluates whether items complement, resist or ignore each other in store aisles. Let us execute a
+complete step by step calculation using 400 bread purchases and 300 butter purchases across 1000
+store transactions.
+                      I
+                   NF
+
+
+
+First, calculate independent probabilities 0.40 for bread and 0.30 for butter. Multiplying these gives an
+expected co-occurrence probability of 0.12 or 120 transactions. Dividing the observed 180 transactions
+by 120 yields a lift of exactly 1.5. Interpreting lift requires a standardised decision scale.
+     CO
+
+
+
+
+This scale divides into three distinct operational zones. A lift equal to one indicates complete
+independence. Purchases are unrelated. A lift less than one reveals a negative association items
+substitute or repel each other in baskets. A lift greater than one demonstrates positive synergy. Our
+calculated value of 1.5 falls deep into the positive zone, confirming an association for co-location.
+
+Translating lift values into physical aisle arrangements follows three clear rules. Positive affinity
+items with lift above one should be co-located or placed along common traffic pathways to promote
+cross-selling. Neutral pairs with lift near one offer layout flexibility, allowing placement based purely
+on space efficiency.
+
+Negative association pairs with lift below one should be separated. Avoiding wasted adjacency space
+
+
+
+
+                                            BITS Pilani Digital | 10

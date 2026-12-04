@@ -1,0 +1,67 @@
+This mental model reveals that spending efficiency naturally decays as penetration increases. A
+business cannot spend its way to 100% market capture. Recognising your specific ceiling and decay
+rate prevents wasting capital in the flat region of the curve, where returns approach zero.
+
+We model this nonlinear response using an exponential decay function for retention. The fraction of
+customers retained equals ceiling rate times one minus e to the power of negative k sub rate times
+spending per customer. This formula mathematically guarantees that retention starts at zero and
+smoothly approaches its ceiling.
+
+The parameter k sub rate dictates how quickly retention approaches its ceiling. As spending rises, a
+high k sub rate creates a steep curve that hits the ceiling at low spending levels. A lower k sub rate
+
+
+
+
+                                                                        L
+creates a gradual curve, requiring larger investments to achieve the same rate. We can estimate k sub
+rate directly from current company performance.
+
+
+
+
+                                                                     IA
+By rearranging the formula algebraically using natural logarithms. K sub rate equals negative natural
+log of one minus current retention rate over ceiling rate, divided by current spending per customer.
+                                                 NT
+Customer acquisition uses an identical mathematical structure. Acquisition rate equals ceiling sub AQ
+times one minus e to the power of negative k sub AQ times spend per prospect. Parameter k sub AQ is
+estimated using current acquisition rate and spend per prospect against the acquisition ceiling.
+                                   DE
+
+Let us apply this to a SaaS company spending $120 annually per customer on retention, achieving an
+85% retention rate. Leadership estimates the maximum achievable retention ceiling is 92%. We need
+to estimate k sub rate and predict retention if spending increases to $180. First, we calculate k sub
+                    I
+
+
+rate: 85% divided by 92% equals 0.9241. One minus 0.9241 equals 0.076. The natural log of 0.076 is
+                 NF
+
+
+
+negative 2.576. Dividing by 120 gives k equal to 0.0215. Next we predict retention at $180 spend.
+Multiplying negative 0.0215 by 180 gives negative 3.87. E to the power of negative 3.87 is 0.0208. One
+minus that, multiplied by 92%, gives a projected retention rate of 90.1%. Notice the diminishing
+     CO
+
+
+
+
+returns: a 50% spending increase, from 120 to $180, yields only a 5.1 percentage point retention
+increase.
+
+Comparing this against an acquisition channel expansion reveals where the next marketing dollar
+generates higher customer lifetime value.
+
+Spending models are not used in isolation. They serve as direct inputs into multi period customer
+value models. By plugging predicted acquisition and retention rates into lifetime value formulas,
+businesses project long term revenue growth and determine spending levels that maximise net
+profitability.
+
+Implementing these models in spreadsheets follows a simple six step process. First, input current
+
+
+
+
+                                          BITS Pilani Digital | 16

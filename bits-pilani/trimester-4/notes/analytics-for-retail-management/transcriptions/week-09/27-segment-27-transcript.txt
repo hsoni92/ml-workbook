@@ -1,0 +1,68 @@
+optimal balance across any category.
+
+We need an analytical framework that maps input space directly to customer response.
+
+To build our model, we first plot allocated shelf space against profit. Look at the incremental gains.
+Expanding from 2 to 4ft. Adds $2,500 in profit. Expanding from 4 to 6ft. Adds $1,500 from 6 to 8ft adds
+$900 and 8 to 10ft. Yields just $500. As a product occupies more space, each additional foot generates
+progressively smaller gains.
+
+This phenomenon is diminishing returns. To capture this behaviour mathematically, we fit an
+S-shaped Gompertz curve to our data. The formula expresses response y as a times the exponential of
+negative c times the exponential of negative b times x. Here x represents allocated space. Y is resulting
+
+
+
+
+                                                                           L
+profit.
+
+
+
+
+                                                                      IA
+Parameter A sets the maximum saturation limit. Parameter b controls the growth rate and parameter
+C governs curve position. This nonlinear function allows us to predict profit at any space level. The
+                                                  NT
+Gompertz curve divides customer response into three distinct pedagogical zones. In the early stage,
+small allocations yield minimal visibility and low profit in the middle growth stage.
+
+Space reaches a critical threshold where consumer awareness accelerates, producing steep profit
+                                    DE
+
+growth. In the mature stage, the shelf becomes saturated, slope flattens and marginal returns collapse.
+Rational allocation requires identifying which stage each product currently occupies on its curve.
+
+Now let us overlay operational costs. Suppose maintaining each additional foot costs $400 in the
+                     I
+
+
+growth stage. A marginal gain of $800 easily exceeds the $400 cost justifying expansion. But in the
+                  NF
+
+
+
+mature stage, where a foot adds only $200 in profit, expansion destroys value. Optimal allocation stops
+expanding space precisely when marginal response equals marginal cost.
+     CO
+
+
+
+
+Establishing a rigorous rule for resource investment.
+
+Let us apply marginal analysis to solve a three product beverage category across 15ft of space. We start
+at equal five foot allocations, generating $9,400 total profit at five feet. Adding one foot to energy drink
+yields $500. Marginal profit. Adding one foot to juice yields $450. Adding one foot to water yields only
+$200.
+
+Since energy drink offers the highest marginal response, it deserves additional space. We execute an
+iterative reallocation algorithm. First, we remove one foot from water, which has the lowest marginal
+return of $200 and grant it to energy drink, yielding $500. Total profit rises immediately.
+
+We recalculate marginal returns and perform a second step. Shifting one foot from water to juice. We
+
+
+
+
+                                           BITS Pilani Digital | 27

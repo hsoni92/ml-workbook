@@ -1,0 +1,67 @@
+Rohan opens a spreadsheet dashboard connecting product specific quadratic demand parameters into
+a single master sheet. Together, they recognise the need for an automated Solver script, optimising the
+entire retail portfolio in one seamless pass. Let us explore how retailers formulate portfolio wide
+demand models and leverage tools like SolverTable to optimise prices across entire product lines
+efficiently.
+
+In this module, we will explore multi-product pricing strategies and automated portfolio optimisation.
+First, we will focus on constructing distinct demand curves tailored to individual products. Next, we
+will examine how to apply profit maximisation principles systematically across different products.
+
+Finally, we will explore how to use SolverTable to automate pricing optimisation across an entire
+
+
+
+
+                                                                        L
+product portfolio. Imagine running a retail enterprise managing hundreds or thousands of individual
+items. For a single item, setting the right price follows a straightforward sequence. Price drives
+
+
+
+
+                                                                     IA
+customer demand.
+
+Demand determines revenue, and subtracting costs reveals total profit. But when scaling to 500
+                                                 NT
+distinct products, executing 500 separate optimisation routines manually creates an unsustainable
+operational bottleneck. Each product carries unique unit costs, distinct customer sensitivities and
+varying price bounds.
+                                  DE
+
+We need a unified framework that scales individual pricing logic across an entire enterprise portfolio.
+Rather than treating products as isolated decisions. We define a unified objective for the enterprise,
+maximising total portfolio profit. Portfolio profit is simply the mathematical sum of all individual
+                    I
+
+
+product profits from product one to product n. Formally, total profit equals the sum from i equals one
+                 NF
+
+
+
+to n of price sub i minus unit cost sub i, multiplied by quantity demanded at price sub i. This
+formulation allows us to aggregate portfolio performance while preserving each item's unique
+economic structure. To build accurate demand models, we must collect historical price and demand
+     CO
+
+
+
+
+observations for every item.
+
+Consider three sample products from our retail catalogue. For product A, testing prices at Rs. 110, Rs.
+130 and Rs. 150 yields observed demand figures, alongside a unit cost of Rs. 60. Products B and C
+exhibit completely different price ranges and cost structures. Formatted as a structured data matrix,
+these price demand triplets form the empirical foundation required to model customer behaviour.
+
+Customer demand rarely changes in a strictly linear fashion. To capture curved price sensitivity, we fit
+a quadratic demand function for each product defined as Q equals a plus b times P plus c times P
+squared. The intercept a represents base demand, b sets the linear slope and c captures curvature.
+Fitting this curve through our three observations yields distinct parameters for each item. For product
+A, demand equals 3000 minus 15 P sub A plus 0.05 P sub A squared.
+
+
+
+                                          BITS Pilani Digital | 13

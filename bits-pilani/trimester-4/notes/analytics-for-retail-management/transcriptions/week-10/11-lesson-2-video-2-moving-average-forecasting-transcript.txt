@@ -1,0 +1,62 @@
+A regression model reflects statistical association, not guaranteed causation. If price in the data set
+only ranged from $11 to $17, predicting sales at $25 is an extrapolation that may be unreliable.
+Furthermore, competitors may change their behaviour. Consumer preferences may shift, or macro
+conditions may alter the historical relationships.
+
+Retailers should continuously track forecast errors and re-estimate models as new sales data become
+available.
+
+Let us summarise what we have learned so far. First, regression uses historical observations to
+estimate relationships between sales and explanatory variables. Next, a small simple regression can be
+calculated manually to understand slope and intercept, while Excel estimates multiple regression
+
+
+
+
+                                                                         L
+coefficients from larger data sets.
+
+
+
+
+                                                                     IA
+Finally, the estimated equation and selected output statistics support forecasting and retail planning,
+but they must be checked against actual sales and interpreted cautiously. This completes our
+introduction to regression based sales forecasting.
+                                                 NT
+Lesson 2 · Video 2 — Moving Average Forecasting
+In Magneto Drones' parts fulfilment zone, a sudden bulk purchase of carbon fibre propellers triggers
+                                      DE
+
+an automated emergency reorder. Store operations lead Sonya realises that day to day purchasing
+noise is blinding the inventory team to actual steady replenishment needs. Brock steps in with
+historical sales data showing steady average consumption despite weekly blips.
+                     I
+                  NF
+
+
+
+Sonya highlights the erratic peaks on a screen, agreeing that the staging team needs a smooth
+historical baseline to stabilise routine restocking. The team needs to forecast demand using a smooth
+historical average rather than reacting to individual spikes. Let us examine how moving average
+     CO
+
+
+
+
+forecasting smooths out temporary fluctuations to establish a reliable baseline for near-term
+inventory planning.
+
+In this session, we will examine how moving averages are applied to analyse and forecast sales data.
+First, we will explain why moving averages are effective for smoothing noisy fluctuations in sales data.
+Next, we will calculate moving average forecasts across different orders and examine how data
+windows shift over time.
+
+Then we will recognise when moving averages are suitable to implement and identify their practical
+limitations. Finally, we will evaluate overall forecast accuracy using standard error metrics. A retailer
+tracking monthly sales sees 561 units in October, 640 in November and 725 in December.
+
+
+
+
+                                          BITS Pilani Digital | 11

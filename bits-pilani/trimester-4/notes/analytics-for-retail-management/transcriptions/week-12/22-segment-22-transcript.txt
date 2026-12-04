@@ -1,0 +1,63 @@
+businesses to quantify risk, prepare for downside scenarios and allocate marketing capital with
+rigorous statistical clarity.
+
+To build a probabilistic model, we turn to Monte Carlo simulation. Conceptualise this as a thought
+experiment repeated thousands of times. Imagine simulating a single customer's journey by drawing
+random variations for each uncertain event. One roll of the die yields a single path, but repeating this
+process 1000 times reveals the complete distribution of behaviour, turning raw uncertainty into
+actionable insight. The Monte Carlo framework follows a strict four step operational loop. First, define
+the business problem and identify all uncertain inputs. Second, model those inputs by assigning
+suitable probability distributions. Third, run the simulation loop thousands of times, sampling
+random values to compute outcome scenarios.
+
+
+
+
+                                                                          L
+Fourth, analyse the aggregated output distribution to extract decision relevant metrics like percentiles
+
+
+
+
+                                                                     IA
+and expected value. Step two requires selecting the right probability distribution for each uncertain
+variable. For binary events, like whether a customer purchases or churns, we use a Bernoulli
+                                                 NT
+distribution. For continuous parameters with equal likelihood across a range, like discount rates, we
+use a uniform distribution. For parameters clustering around an average, like profit per order, a
+normal distribution captures the symmetric spread. Once inputs are parameterised, the simulation
+engine generates random draws and calculates outcome values across thousands of runs. As these
+                                   DE
+
+individual runs accumulate, they form an empirical outcome histogram. Rather than relying on
+theoretical assumptions, this distribution is built directly from simulated experience, clearly showing
+the central tendency, overall spread and absolute bounds of potential customer lifetime value.
+                      I
+                   NF
+
+
+
+Customers move through distinct stages during their relationship with a brand. We can model this
+dynamic customer lifecycle using a Markov chain state space. Consider three core customer states:
+recent purchaser, less recent purchaser and inactive. A customer's future behaviour is strongly linked
+to their current classification, making state tracking essential for accurate lifetime value forecasting.
+     CO
+
+
+
+
+Transitions between states are governed by a state transition matrix. A key principle of a Markov
+chain is the memoryless property. The probability of transitioning to a future state depends solely on
+the current state, not on past history. For example, a recent purchaser may have a 60% chance of
+staying recent, a 30% chance of becoming less recent and a 10% chance of becoming inactive.
+
+Now let us open the hood of a single simulation run for one period. The system generates a uniform
+random number between 0 and 1. It compares this random value against the cumulative transition
+probability for the customer's current state. If the draw falls within the purchase threshold, a
+purchase occurs, generating profit and the customer state updates.
+
+Otherwise, the customer moves towards inactivity and cumulative value is updated. A single
+
+
+
+                                          BITS Pilani Digital | 22

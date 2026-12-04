@@ -1,0 +1,66 @@
+The intercept b0 is then 105 minus -2.5 times 16, which equals 145. Our estimated regression equation
+is y hat equals 145 minus 2.5 x. The intercept of 145 represents the baseline predicted sales when price
+is zero. While a price of zero is outside our realistic range, the intercept anchors the line
+mathematically.
+
+The slope of -2.5 is directly actionable. For every $1 increase in price, sales are estimated to decrease by
+2.5 units, assuming other factors remain unchanged. If the retailer plans to set the price at $15 next
+month, the forecast is 145 minus 2.5 times 15, which gives 107.5 units. In retail practice, sales depend
+on more than just price.
+
+Consider a 36 month data set from January 2023 to December 2025. For this household essentials
+
+
+
+
+                                                                           L
+category, in addition to unit sales and price, the retailer tracks advertising expenditure in hundreds of
+dollars and records a binary indicator for whether a major promotion occurred in that month. We
+
+
+
+
+                                                                      IA
+now specify a multiple regression model where predicted sales depend on all three factors
+simultaneously: price, advertising and promotion. NT
+Estimating a model with several explanatory variables by hand is cumbersome, but standard
+spreadsheet software performs the calculations in seconds. In Microsoft Excel, the Data Analysis
+ToolPak includes a regression tool. The user specifies the sales column as the input Y range and the
+                                    DE
+
+price, advertising and promotion columns together as the input X range.
+
+Checking the labels box and selecting an output destination generates the full set of regression results.
+                     I
+
+
+The Excel output provides several key diagnostic numbers. R square measures how much of the
+                  NF
+
+
+
+variation in monthly sales is explained by the three factors together, in this case 82.5%. Adjusted R
+square accounts for the number of explanatory variables and remains close at 80.8%. Looking at the
+coefficients, price has a negative coefficient of -15.2, meaning higher prices are associated with lower
+     CO
+
+
+
+
+sales when advertising and promotion are held constant. Advertising shows a positive coefficient of
+12.85 and promotion adds an estimated 114.7 units.
+
+The p values for all three variables are well below 0.05, indicating statistically reliable relationships.
+The estimated equation allows the retailer to generate conditional sales forecasts. If the planned price
+for next month is $14, advertising is $1,500 and a promotion is scheduled. We substitute these values
+into the equation to produce a specific sales estimate.
+
+These forecasts inform order quantities, warehouse space allocation and promotional budgets, but the
+model provides information, not automated decisions. Retailers must combine model outputs with
+margin considerations, vendor lead times and practical constraints. Regression is a powerful tool, but
+it requires careful use.
+
+
+
+
+                                           BITS Pilani Digital | 10

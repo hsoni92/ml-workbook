@@ -1,52 +1,40 @@
-# Analytics For Retail Management
+# Analytics for Retail Management
 
-Lecture and deck notes grouped by teaching week. File names match the
-topic in each note's title. Jump by week below or use the
-[topic index](#topic-index) for alphabetical lookup.
+Crisp Feynman-style notes per teaching week, built from official class notes
+and video transcript PDFs.
 
-**Revision:** [Mind map](mind-map.md) — acronyms and one-liners for the whole course.
+**Revision:** [Mind map](mind-map.md).
 
-## Week 1
+**Sources:** [transcriptions/raw/](transcriptions/raw/) (weekly `ARM_WN_Transcripts.pdf`
+and `ARM Week N` / `ARM_WeekN_Class_Notes` PDFs). Organized output:
+[transcriptions/week-NN/](transcriptions/).
 
-1. [Retail Fundamentals and Course Roadmap](week-01/01-retail-fundamentals-and-course-roadmap-transcript.md)
+Regenerate transcriptions and formatted class notes:
 
-## Week 2
+```bash
+python3 scripts/organize-arm-transcription-raw.py
+```
 
-1. [Retail Strategy: Analysis, Finance, Location and Technology](week-02/01-retail-strategy-analysis-finance-location-and-technology-transcript.md)
+Reformat class notes only:
 
-## Week 3
+```bash
+PYTHONPATH=scripts python3 scripts/arm_class_notes_md.py
+```
 
-1. [Merchandise and Inventory Management in Retail](week-03/01-merchandise-and-inventory-management-in-retail-transcript.md)
+## Weekly notes
 
-## Week 4
-
-1. [Retail Store Organization and Human Resource Strategy](week-04/01-retail-store-organization-and-human-resource-strategy-makeup-transcript.md)
-
-## Week 5
-
-1. [Retail Store Operations and Management Decisions](week-05/01-retail-store-operations-and-management-decisions-transcript.md)
-
-## Week 6
-
-1. [Communicating with Retail Customers: Image and Promotion](week-06/01-communicating-with-retail-customers-image-and-promotion-transcript.md)
-
-## Week 7
-
-1. [Retail Strategy: Planning, 7S, KPIs and Audit](week-07/01-retail-strategy-planning-7s-kpis-and-audit-transcript.md)
-
-## Week 8
-
-1. [Retail Analytics with Excel: Data to Decisions](week-08/01-retail-analytics-with-excel-data-to-decisions-transcript.md)
-
-## Topic index
-
-| Topic | Week |
+| Week | Note |
 | --- | --- |
-| [Communicating with Retail Customers: Image and Promotion](week-06/01-communicating-with-retail-customers-image-and-promotion-transcript.md) | 6 |
-| [Merchandise and Inventory Management in Retail](week-03/01-merchandise-and-inventory-management-in-retail-transcript.md) | 3 |
-| [Retail Analytics with Excel: Data to Decisions](week-08/01-retail-analytics-with-excel-data-to-decisions-transcript.md) | 8 |
-| [Retail Fundamentals and Course Roadmap](week-01/01-retail-fundamentals-and-course-roadmap-transcript.md) | 1 |
-| [Retail Store Operations and Management Decisions](week-05/01-retail-store-operations-and-management-decisions-transcript.md) | 5 |
-| [Retail Store Organization and Human Resource Strategy](week-04/01-retail-store-organization-and-human-resource-strategy-makeup-transcript.md) | 4 |
-| [Retail Strategy: Analysis, Finance, Location and Technology](week-02/01-retail-strategy-analysis-finance-location-and-technology-transcript.md) | 2 |
-| [Retail Strategy: Planning, 7S, KPIs and Audit](week-07/01-retail-strategy-planning-7s-kpis-and-audit-transcript.md) | 7 |
+| 1 | [Introduction to Retailing](week-01/01-introduction-to-retailing-notes.md) |
+| 2 | [Retailing Strategy](week-02/01-retailing-strategy-notes.md) |
+| 3 | [Merchandise and Inventory](week-03/01-merchandise-and-inventory-notes.md) |
+| 4 | [Human Resources and Managing the Store](week-04/01-human-resources-and-managing-the-store-notes.md) |
+| 5 | [Store Management](week-05/01-store-management-notes.md) |
+| 6 | [Communicating with the Customer](week-06/01-communicating-with-the-customer-notes.md) |
+| 7 | [Integrating and Controlling Retail Strategy](week-07/01-integrating-and-controlling-retail-strategy-notes.md) |
+| 8 | [Introduction to Retail Analytics](week-08/01-introduction-to-retail-analytics-notes.md) |
+| 9 | [Retail Analytics and Resource Allocation](week-09/01-retail-analytics-and-resource-allocation-notes.md) |
+| 10 | [Forecasting Sales](week-10/01-forecasting-sales-notes.md) |
+| 11 | [Retail Pricing Analytics](week-11/01-retail-pricing-analytics-notes.md) |
+| 12 | [Managing Customer Base and Customer Value](week-12/01-managing-customer-base-and-customer-value-notes.md) |
+| 13 | [Retail Valuation](week-13/01-retail-valuation-notes.md) |

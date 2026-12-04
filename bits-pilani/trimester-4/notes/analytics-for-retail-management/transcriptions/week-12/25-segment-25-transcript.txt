@@ -1,0 +1,66 @@
+100%. This probabilistic framework transforms customer monitoring from reactive arbitrary
+labelling into a precise, risk stratified engine for strategic retention decision making.
+
+To calculate individual activity likelihood, we extract two fundamental behavioural metrics from raw
+transaction logs: recency and frequency. Recency measures the elapsed time since a customer's most
+recent purchase, serving as an immediate pulse of current activity. Frequency counts total historical
+purchase events, measuring overall customer habit and relationship depth. Plotting recency against
+frequency forms a two by two decision matrix that categorises customer risk. Low recency paired with
+high frequency identifies highly engaged loyal customers. High recency paired with low frequency
+flags likely churned customers. High recency with high frequency signals an at risk customer in
+decline, while low recency with low frequency represents new, untested accounts. Customer state is
+
+
+
+
+                                                                          L
+fundamentally dynamic. As days pass without a purchase, the recency counter increases
+
+
+
+
+                                                                      IA
+automatically, driving a continuous decline in estimated activity likelihood.
+
+Think of recency as a dimming light. Each new purchase resets recency to zero and restores full
+                                                  NT
+brightness, while prolonged silence gradually lowers the probability of future return. Consider a
+customer who bought twice monthly for a year but has remained silent for 15 weeks. A naive model
+flags them as churned.
+                                   DE
+
+However, their high historical frequency offsets the silence, yielding a 65% activity probability. Churn
+models balance recency against frequency, recognising that highly loyal buyers often pause without
+abandoning the brand.
+                     I
+
+
+Probability estimates directly redefine customer lifetime value calculations. Instead of assigning full
+                  NF
+
+
+
+future value to all past buyers, expected value equals potential value multiplied by activity likelihood.
+A customer with $500 potential value and 80% activity probability has $400 expected value. If
+probability drops to 30%, expected value drops to $150. Stratifying customers by activity probability
+     CO
+
+
+
+
+optimises marketing expenditure. High likelihood customers above 70% receive standard low cost
+marketing. Moderate risk customers between 30 and 70% justify intensive re-engagement campaigns
+as recovery is highly probable.
+
+Low likelihood customers below 30% receive automated win back offers only when potential value
+exceeds intervention cost, maximising overall return on investment. Beyond individual prediction,
+churn analysis serves as a macro diagnostic tool. If an e-commerce platform observes churn rates
+rising from 35 to 42% while purchase frequency remains stable, decomposing the data reveals an
+upward shift in recency distribution.
+
+This signals external competitive pressures or friction in purchase intervals rather than declining
+customer loyalty. Effective churn management forms a continuous loop. Transaction histories
+
+
+
+                                           BITS Pilani Digital | 25

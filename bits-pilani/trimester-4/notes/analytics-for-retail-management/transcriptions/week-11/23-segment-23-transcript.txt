@@ -1,0 +1,67 @@
+inventory unsold. Selling too early or holding too much creates two distinct financial and operational
+risks.
+
+When demand falls lower than expected, unsold units accumulate, increasing holding costs and tying
+up valuable capital until markdowns occur. Conversely, when demand surges beyond available stock,
+high paying customers are turned away, leading to lost revenue and missed opportunity. This
+fundamental trade-off lies at the heart of revenue management under uncertainty.
+
+Every unit committed to early, lower paying buyers guarantees immediate cash flow, but reduces
+available capacity for future buyers to maximise performance. Retailers cannot rely on guesswork.
+They must structure uncertain demand using probabilistic methods to determine how much
+
+
+
+
+                                                                         L
+inventory to protect, rather than assuming a single point forecast.
+
+
+
+
+                                                                     IA
+Effective revenue management evaluates a full spectrum of potential outcomes by modelling demand
+as a distribution of scenarios with assigned probabilities. Businesses transform unpredictable market
+behaviour into a structured decision making framework. Next, we will explore how scenario analysis
+                                                 NT
+converts these probabilistic outcomes into concrete inventory limits.
+
+Instead of relying on a single demand estimate, we construct discrete scenarios. Here, historical data
+reveals a 30% chance of low demand at 500 units, a 50% chance of base demand at 800 units and a
+                                   DE
+
+20% chance of high demand at 1200 units. This distribution captures the entire domain of market
+uncertainty.
+                     I
+
+
+To control inventory flow, we establish two governing thresholds. The protection limit represents
+                  NF
+
+
+
+capacity strictly reserved for higher value future demand. The booking limit is the remaining
+inventory made available to early, lower paying customers. Together, the protection limit plus the
+booking limit equals total inventory capacity, creating an operational barrier between customer
+     CO
+
+
+
+
+segments. To calculate expected demand, we sum each scenario's demand multiplied by its
+corresponding probability. Taking 30% of 500 units plus 50% of 800 units plus 20% of 1200 units
+yields an expected demand of 790 units. This weighted average summarises central tendency while
+preserving underlying probabilistic variance. Extending this logic to financial outcomes allows us to
+calculate expected profit by multiplying each scenario's net profit by its probability.
+
+We obtain the expected financial value of a given policy. In this case, expected profit equals 47,000.
+This expected profit equation serves as our primary objective function when comparing competing
+inventory protection limits.
+
+Consider a retailer evaluating two strategies for a 300 unit inventory. Strategy A protects 50 units for
+late buyers, yielding guaranteed early revenue of 10,000, plus an expected late revenue of 1600
+
+
+
+
+                                          BITS Pilani Digital | 23

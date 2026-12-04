@@ -1,0 +1,62 @@
+With demand functions established, we construct profit curves for each product. Multiplying unit
+margin by quantity yields an inverted U-shaped profit function. As price increases from zero, profit
+rises alongside higher margins until it reaches a peak optimal price. Beyond this peak, steep demand
+drops offset price gains, causing profit to collapse.
+
+For product A, profit reaches its maximum of Rs. 4,500 at an optimal price of Rs. 125. Each product
+exhibits its own optimal peak. Running Excel Solver manually 500 times is slow and prone to errors.
+SolverTable automates this workflow into an efficient computational loop. The tool takes a master
+pricing template, iterates through each product's parameters, executes Solver to optimise the price,
+records the optimal price and profit output and seamlessly proceeds to the next product. Instead of
+spending hours performing manual executions, SolverTable evaluates the entire portfolio of 500
+
+
+
+
+                                                                        L
+products automatically in a matter of seconds. Comparing optimised portfolio pricing against a
+
+
+
+
+                                                                      IA
+conventional fixed margin rule highlights substantial commercial value.
+
+Traditional pricing applies a standard mark-up such as 40% across all items, ignoring varying
+                                                  NT
+customer price sensitivities. Portfolio optimisation tailors every price to its specific demand curve.
+Summing individual profits across our portfolio yields Rs. 10,500, generating a significant revenue lift
+over fixed mark-up strategies.
+                                    DE
+
+Customisable optimisation outperforms rigid pricing rules across every catalogue segment. Optimal
+prices are not permanent. They depend on cost inputs and market conditions. If operational costs rise
+by 10%, SolverTable allows pricing teams to update unit costs in the input matrix and optimise the
+                     I
+
+
+entire portfolio immediately.
+                  NF
+
+
+
+The automated loop calculates new optimal prices that protect overall margins, while accounting for
+updated demand elasticities. By transforming pricing from a static calculation into an automated
+dynamic system. Retailers achieve strategic agility and sustained profitability.
+     CO
+
+
+
+
+Let us summarise what we have learned so far. We aggregate product margins to maximise total
+enterprise profit. Quadratic demand functions capture how customer sensitivity varies across items.
+Each item exhibits a profit peak that balances volume against margin. An automated loop calculates
+these optimal prices in seconds.
+
+Tailored pricing delivers higher returns than uniform mark-ups. Teams can quickly update entire
+catalogues when operational costs change.
+
+
+
+
+                                           BITS Pilani Digital | 14

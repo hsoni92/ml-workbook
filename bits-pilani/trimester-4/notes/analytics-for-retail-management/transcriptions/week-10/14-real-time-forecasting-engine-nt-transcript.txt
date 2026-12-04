@@ -1,0 +1,65 @@
+Instead of assigning equal weights to an arbitrary window and zero to everything else, it assigns
+maximum weight to the newest sales observation. Older observations decay exponentially backward
+through time. Every single past observation retains some influence, but its impact continuously
+diminishes as time moves forward.
+
+To control this weighting, we introduce a parameter called alpha. The smoothing constant alpha sits
+on a slider between 0 and 1. Moving alpha towards one makes our forecast highly responsive to recent
+sales spikes. Moving alpha towards zero grounds our predictions in long term historical averages.
+
+Alpha acts as our precision tuning dial for forecast sensitivity by blending the latest actual observation
+with our previous historical forecast. Exponential smoothing creates a flexible dynamic system. We no
+
+
+
+
+                                                                          L
+longer discard valid history, nor do we overreact to temporary noise unless we choose to.
+
+
+
+
+                                                                      IA
+This fundamental principle sets the stage for constructing a mathematically robust, highly efficient
+real time forecasting engine.                     NT
+Exponential smoothing calculates the next period's forecast using a weighted combination of the most
+recent actual sales and the previous forecast. The parameter alpha determines the weight assigned to
+recent actual sales, while one minus alpha represents the weight assigned to the previous forecast.
+                                       DE
+
+Since these two weights add up to 100%, the updated forecast combines recent information with the
+existing forecast. A higher alpha gives greater importance to recent sales, while a lower alpha places
+more weight on the previous forecast. Let us consider a numerical example. Suppose actual sales for
+                     I
+
+
+the current period are 700 units, while the previous forecast was 650 units.
+                  NF
+
+
+
+With alpha set to 0.30, we assign 30% weight to actual sales, giving 210 units and 70% to the previous
+forecast, giving 455 units. Adding these two components produces a forecast of 665 units for the next
+period. What happens when sales suddenly spiked to 750 units next month? With Alpha at 0.30, the
+       CO
+
+
+
+
+new forecast moves moderately to 691, but if we raise alpha to 0.70, the forecast jumps aggressively to
+725.
+
+Higher alpha amplifies responsiveness, while lower alpha smooths out fluctuations. A common
+misconception is that exponential smoothing ignores distant past data. By unrolling the equation
+recursively, we see that F sub t minus one is embedded within F sub t. Distant actuals are weighted by
+powers of one minus alpha.
+
+The influence decays exponentially, but it never reaches absolute zero. All historical observations
+contribute silently to the forecast.
+
+In spreadsheet applications, we apply exponential smoothing to historical retail sales data. In this
+
+
+
+
+                                           BITS Pilani Digital | 14

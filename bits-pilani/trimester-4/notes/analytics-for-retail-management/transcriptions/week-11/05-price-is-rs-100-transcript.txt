@@ -1,0 +1,67 @@
+confirming that every Rs. 1 price rise reduces demand by four units. To estimate a power demand
+curve, we combine current price and volume with an estimated elasticity parameter. Suppose current
+price is Rs. 100.
+
+Current demand is 500 units and elasticity is two. The model takes the form Q equals A times P to the
+negative two. In Excel, we set up this formula with a trial value for A, then run Goal Seek to find the
+exact scaling constant that gives 500 units at Rs. 100. Goal Seek solves A equal to 5 million, giving Q
+equals 5 million times P to the negative two.
+
+A critical pitfall in demand estimation is confusing correlation with causation. If sales fall after a price
+increase, price may not be the sole cause. Competitor price cuts, economic shifts, seasonal downturns
+
+
+
+
+                                                                           L
+or reduced marketing spend may occur simultaneously and suppress demand. Proper demand
+estimation requires controlling for external confounders through multivariable regression or
+
+
+
+
+                                                                      IA
+controlled market tests.
+
+Without isolating the pure price effect, your estimated demand curve will produce biased, misleading
+                                                  NT
+pricing recommendations. Ultimately, a demand curve is not a final pricing decision. It is a prediction
+engine to determine the profit maximising price. We combine the estimated demand curve with unit
+cost structures to generate a total profit curve. While highest volume occurs at the lowest price,
+                                    DE
+
+maximum profit occurs where marginal revenue equals marginal cost. By integrating demand
+modelling, cost analysis and elasticity evaluation, managers transform raw market data into an
+optimised high impact pricing strategy. Let us summarise what we have learned so far. Setting prices
+                       I
+
+
+without data creates severe risk for businesses.
+                    NF
+
+
+
+A demand curve mathematically predicts customer volume at every price point. Linear models
+capture local price adjustments with shifting elasticity, while power curves preserve constant
+sensitivity across wider operational ranges. Demand curves estimate customer volume rather than
+     CO
+
+
+
+
+final choices.
+
+Managers integrate unit cost data to determine optimal profit.
+
+
+Lesson 1 · Video 2 — Using Excel Solver to Optimise Price
+Inside Amplify Tech's gaming zone. High prices on a flagship console yield healthy unit margins, but
+stall turnover, while steep discounts move massive volume at negligible profit. Rohan and Kavya are
+caught between competing targets. Maximising financial returns requires balancing unit cost against
+demand response, margin versus volume. The objective is not the highest mark-up or biggest sales
+count, but the mathematical sweet spot that delivers maximum total profit. Let us examine how
+mathematical profit models and optimisation tools pinpoint the exact price that delivers maximum
+
+
+
+                                            BITS Pilani Digital | 5

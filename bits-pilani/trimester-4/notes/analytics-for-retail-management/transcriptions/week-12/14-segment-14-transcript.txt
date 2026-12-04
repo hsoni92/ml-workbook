@@ -1,0 +1,67 @@
+established, the preference space divides naturally into distinct segment territories. Every customer
+point is assigned to the nearest centroid. Crucially, these boundaries form entirely from mathematical
+distance rules rather than human bias, ensuring an objective partition of the overall customer market.
+
+Transforming raw customer data into actionable strategy follows a rigorous pipeline. We begin by
+ingesting raw transaction logs, tracking purchase history, frequency and cart contents. Next, an
+individual regression model is fitted for each customer, isolating their distinct attribute weightings
+and outputting a structured preference coefficient matrix. With preference coefficients established for
+all customers, the pipeline constructs a pairwise distance matrix. This matrix quantifies spatial
+separation between every customer pair. The distance data then feeds directly into a clustering
+algorithm such as K-means, which iteratively groups nearest neighbours around dynamic centroid
+
+
+
+
+                                                                           L
+points. Once the algorithm converges, stage five extracts the centroid profile of each cluster by
+
+
+
+
+                                                                      IA
+calculating mean attribute coefficients across all cluster members.
+
+We create clear bar chart summaries. These profiles reveal precisely what each segment values, such
+                                                  NT
+as high price sensitivity or strong brand focus. In the final stage, analytical profiles become
+operational market segments. Business teams assign descriptive labels based on observed centroid
+traits and deploy targeted strategies.
+                                    DE
+
+Price focus segments receive promotional discounts, while feature focus segments receive rich
+technical product specifications, completing the data to strategy transformation.
+
+Let us work through a numerical example with three specific customers. Customer A has regression
+                     I
+
+
+coefficients of negative 0.8 for price, 0.2 for brand and 0.1 for features. Customer B has negative 0.7, 0.3
+                  NF
+
+
+
+and 0.2. Customer C displays weak price sensitivity but high brand and feature interest. To determine
+if customer A and customer B belong in the same segment, we calculate their Euclidean distance,
+subtracting their corresponding coefficients, squaring the differences, summing them and taking the
+     CO
+
+
+
+
+square root. This is the square root of 0.01 plus 0.01 plus 0.01, resulting in a distance of approximately
+0.17. Now we compute the remaining distances. The distance between customer A and customer C
+equals 0.9.
+
+The distance between customer b and customer C equals 0.67. Comparing all three metrics
+demonstrates that customers A and B are vastly closer to each other than either is to customer C.
+Because customer A and customer B exhibit a minimum distance of 0.17, the clustering algorithm
+joins them into cluster one, labelled price focussed. Customer C, separated by large distances, forms
+cluster two, labelled brand and feature focussed. Objective mathematical distance has successfully
+generated two market segments.
+
+Traditional marketing relies heavily on demographic segmentation, grouping customers by age,
+
+
+
+                                           BITS Pilani Digital | 14

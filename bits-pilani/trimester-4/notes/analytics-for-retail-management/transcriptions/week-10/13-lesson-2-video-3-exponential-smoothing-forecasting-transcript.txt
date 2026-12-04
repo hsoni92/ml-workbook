@@ -1,0 +1,67 @@
+inventory replenishment and forecasting for mature products with predictable sales patterns.
+
+However, when sales exhibit strong trends, seasonality or are influenced by external factors, retailers
+should consider other forecasting techniques better suited to these patterns.
+
+Let us summarise what we have learned so far. Single sales spikes often mislead inventory planning.
+Averaging past periods extracts a reliable baseline signal. The calculation moves forward as fresh
+numbers arrive. Older values drop off to keep the baseline current. Use this method for steady
+inventory replenishment.
+
+Rapid trends or seasonal spikes require advanced alternative models.
+
+
+
+
+                                                                       L
+Lesson 2 · Video 3 — Exponential Smoothing Forecasting
+
+
+
+
+                                                                     IA
+At Magneto Drones' technical staging bench, customer reservations for new rapid charging drone
+stations are surging faster than the store's three month rolling forecast can track. Supply chain
+                                                 NT
+director Brock notices that simple moving averages treat three month old data with the same weight
+as yesterday's sales explosion, causing chronic stock outs.
+
+Brock opens the inventory parameter settings, preparing to adjust the weighting constant to give
+                                  DE
+
+recent sales velocity more statistical influence. Exponential smoothing replaces the rigid window with
+continuous memory, assigning maximum weight to the newest sales observation. Older observations
+decay exponentially backward through time, retaining influence but continuously diminishing as
+                    I
+
+
+demand shifts forward.
+                 NF
+
+
+
+Let us discover how exponential smoothing weights recent sales to create agile, responsive forecasts.
+
+In this session we will study the foundations and practical applications of exponential smoothing.
+    CO
+
+
+
+
+First, we will explain how exponential smoothing assigns greater weight to recent observations. Next,
+we will apply the fundamental smoothing equation to generate reliable time series forecasts.
+
+Then we will explore how adjusting the smoothing constant alpha allows us to control forecast
+responsiveness. Finally, we will compare exponential smoothing with traditional moving average
+approaches to understand their differences. Imagine managing inventory for a popular retail item. A
+sudden sales jump occurs in month four.
+
+If we apply a three month moving average, all data drops off abruptly, causing artificial step like
+jumps in our forecast. This rigid window treats all recent months equally, then completely forgets
+month one. We need a smoother, smarter approach to balance stability and sudden demand changes.
+Exponential smoothing replaces the rigid window with continuous memory.
+
+
+
+
+                                          BITS Pilani Digital | 13

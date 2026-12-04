@@ -1,0 +1,64 @@
+calculated the support of each of the items in the different cells.
+
+More information about this is given here. On the right hand side you can check the file that is shared
+with you.
+
+Now we find out the confidence value for these items. For example, if I look at this one 25. Here you
+can see the cell number. So in B-25 I am trying to figure out the confidence of bread and butter and
+what we do here. We divide this B14 which was the support for bread and butter by C3. So C3 you see
+this was for butter.
+
+Okay. So next we go to the
+
+
+
+
+                                                                            L
+next cell. And here we divide this B15 by C4. So B15 was for
+
+
+
+
+                                                                      IA
+bread and milk. That divided by C4. C4 was for milk. So that way we find out the confidence of each of
+these items in all the different cells. Next we calculate the lift for this. We divide the
+                                                  NT
+confidence of
+
+these sales respective sales divided by the support of the item. For example. When I go to this
+                                    DE
+
+sale and say this is for bread and butter. So what we are doing B-25, we go to B-25. Here we see that it
+was for bread and butter that is divided by C-2. Now here we had C2 that was for bread, which was the
+support for that item. Similarly, we find out the lift for each of these items. Remember one thing that
+here diagonally.
+                       I
+                    NF
+
+
+
+As you can see, they all are appearing as one that has been done manually because it does not make
+any sense when we say that bread and bread, how much they are supporting each other and what is
+the kind of lift, so it does not make any sense. So we have made all these one manually. And one more
+     CO
+
+
+
+
+thing is that this is basically an identity matrix where you see 1.98 appearing just below this one that is
+same as this 10.94 here.
+
+Okay. For milk and bread that is same here as milk and bread. So we can just look at any of these. What
+do these tell us.
+
+This tell us that. Suppose for chocolate and milk customers are 1.72 times more likely to buy chocolate
+and milk rather than buying these randomly on their own.
+
+So it would be a wise idea to keep milk and chocolate together.
+
+Or if we look at it, it would be a good idea to have bread and butter together. If you have a big table,
+then it may become a little difficult for you to find out which numbers are high, which numbers are
+
+
+
+                                            BITS Pilani Digital | 7

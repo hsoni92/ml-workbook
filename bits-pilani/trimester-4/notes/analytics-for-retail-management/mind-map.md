@@ -1,111 +1,117 @@
 # Analytics for Retail Management — Revision Mind Map
 
-> Concepts Weeks 1–7, Excel analytics Week 8. Pair with weekly transcripts.
+> Weeks 1–13: retail strategy, operations, analytics in Excel, forecasting, pricing, CLV, valuation.
 
 ## Course arc
 
-```
-Weeks 1–7 = retail management concepts (strategy, ops, people, communication)
-Weeks 8–13 (course design) = retail analytics with Excel — notes currently through Week 8
-```
-
-| Week | Topic |
-| --- | --- |
-| 1 | Retail fundamentals, formats, ownership, consumer behaviour, India trends |
-| 2 | Strategy: analysis, finance, location, technology |
-| 3 | Merchandise and inventory |
-| 4 | Store organization and HR (makeup) |
-| 5 | Store operations and management decisions |
-| 6 | Customer communication, image, promotion |
-| 7 | Strategy planning: 7S, KPIs, audit |
-| 8 | Retail analytics with Excel: data to decisions |
-
-**Assessment (from Week 1)** — Quiz 1 (W1–3) 10%; Quiz 2 (W4–6) 15%; Quiz 3 (W7–9) 15%; take-home ~W7 20%; comprehensive 40%
-
----
-
-## Retail fundamentals (Week 1)
-
-```
-RETAILING = selling goods/services to FINAL consumers for personal/household use
-NOT retail = manufacturer → wholesaler (B2B bulk)
+```mermaid
+flowchart TD
+    W1["W1 Introduction<br/>formats, consumer behaviour"] --> W2["W2 Retailing strategy<br/>finance, location, tech"]
+    W2 --> W3["W3 Merchandise<br/>inventory, buying"]
+    W3 --> W4["W4 HR and store org"]
+    W4 --> W5["W5 Store operations"]
+    W5 --> W6["W6 Customer comms<br/>image, promotion"]
+    W6 --> W7["W7 Strategy integration<br/>7S, audit, KPIs"]
+    W7 --> W8["W8 Retail analytics<br/>Excel foundations"]
+    W8 --> W9["W9 Resource allocation<br/>ABC, productivity"]
+    W9 --> W10["W10 Sales forecasting"]
+    W10 --> W11["W11 Pricing analytics<br/>bundles, markdowns"]
+    W11 --> W12["W12 CLV, conjoint, churn"]
+    W12 --> W13["W13 Valuation and spend"]
 ```
 
-| Format | Examples |
-| --- | --- |
-| Store-based | Supermarket, department, specialty |
-| Non-store | E-commerce, mail, vending, direct selling |
-| Non-traditional | Pop-up, subscription boxes |
-
-**Ownership** — corporate chain, franchise, cooperative, independent
-
-**Value chain** — retailer links producer and consumer; creates **assortment, convenience, service**
-
-**Consumer behaviour** — needs → wants → **demand** (want + ability + willingness); motivation theories (Maslow, etc.)
-
-**India context** — unorganized → organized retail; digital + quick commerce; **omnichannel**
-
----
-
-## Retail strategy (Weeks 2, 7)
-
-- **Strategic analysis** — market, competition, positioning, capabilities
-- **Financial lens** — margins, inventory turns, working capital, P&L drivers
-- **Location** — trade area, footfall, catchment, cannibalization
-- **Technology** — POS, CRM, loyalty, supply chain visibility
-- **McKinsey 7S** — strategy, structure, systems, shared values, style, staff, skills — alignment audit
-- **KPIs** — sales/sq.ft, same-store growth, shrinkage, conversion (where measurable)
-- **Retail audit** — systematic review of strategy execution vs plan
+| Week | Theme | One line |
+| --- | --- | --- |
+| 1 | Retailing foundations | What retailing is, formats by ownership/channel, consumer behaviour models |
+| 2 | Strategy | S-C-O-P-E, financial ratios, location, technology posture |
+| 3 | Merchandise | Buying, inventory turns, shrink, category roles |
+| 4 | HR and organisation | Store org charts, HR lifecycle, culture and incentives |
+| 5 | Store management | Layout, queues, standards, local operating decisions |
+| 6 | Communications | Retail image, promotion mix, integrated campaigns |
+| 7 | Controlling strategy | McKinsey 7S, strategy audit, balanced scorecard / KPI trees |
+| 8 | Analytics intro | Data to KPIs in Excel, distributions, pivot thinking |
+| 9 | Resource allocation | ABC analysis, productivity ratios, labour scheduling trade-offs |
+| 10 | Forecasting | Time series steps, regression, seasonality, forecast error |
+| 11 | Pricing | Demand curves, Solver, bundles, skimming, markdown rules |
+| 12 | Customer value | Profiling, conjoint, clustering, CLV, Monte Carlo, churn |
+| 13 | Valuation | Inventory/customer/market value, response curves, optimal spend |
 
 ---
 
-## Merchandise and inventory (Week 3)
+## Week 1 — Introduction to retailing
 
-- **Assortment planning** — width (categories) vs depth (SKUs); seasonal lifecycle
-- **Inventory objectives** — right product, place, time, quantity; avoid stock-out and overstock
-- **Buying** — forecasts, lead time, MOQ, vendor terms
-- **Markdowns and clearance** — lifecycle end; margin vs cash recovery
-- **GMROI** mindset — gross margin return on inventory investment (analytics weeks)
+- **Retailing:** exchange with end consumer; margin on assortment and service
+- **Formats:** ownership (chain, franchise, leased), store vs non-store vs web
+- **Consumer behaviour:** cultural/social/personal/psychological influences; buying models
 
----
+## Week 2 — Retailing strategy
 
-## People and operations (Weeks 4–5)
+- **Strategic planning:** mission, goals, S-C-O-P-E audit
+- **Finance:** GMROII, operating margin, asset productivity
+- **Location** and **technology** as strategic levers
 
-- **Store organization** — roles, spans of control, accountability
-- **HR strategy** — hire, train, schedule, incentives linked to store KPIs
-- **Operations** — receiving, stocking, planograms, checkout, returns
-- **Management decisions** — staffing vs traffic, security, shrink, compliance, local vs central policies
+## Week 3 — Merchandise and inventory
 
----
+- **Buying** cycle; vendor terms; open-to-buy
+- **Inventory** turnover, stock-to-sales, shrink control
+- **Category** roles (destination, routine, seasonal)
 
-## Communication and promotion (Week 6)
+## Week 4 — HR and the store
 
-- **Retail image** — positioning, ambience, consistency across touchpoints
-- **Promotion mix** — advertising, in-store, personal selling, loyalty, digital
-- **Customer relationship** — acquisition expensive; **retention** lowers average acquisition cost
+- **Org design** by format (department store vs convenience)
+- **HR:** recruit, train, compensate, retain
+- **Culture** links to customer experience consistency
 
----
+## Week 5 — Store management
 
-## Retail analytics with Excel (Week 8)
+- **Layout** and circulation; planograms
+- **Service** standards and queue management
+- **Local** decisions within chain policy
 
-- **Descriptive** — sales by store/category/time; pivots, trends
-- **Diagnostic** — why did KPI move? decompose drivers
-- **Forecasting** — moving averages, seasonality (course extends in later weeks)
-- **Pricing / margin** — unit economics, promo lift (where covered in notes)
-- **Data hygiene** — clean keys, dates, handle returns before aggregating
+## Week 6 — Communicating with the customer
 
----
+- **Image** (atmosphere, positioning)
+- **Promotion** mix: advertising, sales promotion, PR, personal selling
+- **Consistency** across touchpoints
 
-## Link to e-commerce analytics (sibling course)
+## Week 7 — Integrating and controlling strategy
 
-Shared ideas: **conversion funnel**, **cohorts**, **RFM**, **KPI dashboards** — retail course grounds them in physical-store decisions first; e-commerce course in digital footprint and events.
+- **7S** alignment (strategy, structure, systems, shared values, skills, style, staff)
+- **Strategy audit** and gap closure
+- **KPIs** linking operations to financial outcomes
 
----
+## Week 8 — Introduction to retail analytics
 
-## Exam traps
+- **Excel** workflow: clean, summarise, visualise
+- **Descriptive** stats for store and SKU decisions
+- **Pivot** logic for cohorts and regions
 
-- **Wholesaling ≠ retailing** — final consumer test
-- Strategy without **inventory cash** angle — overstock locks working capital
-- **Same-store sales** vs new stores — growth mix matters
-- Promotion lift without **baseline** — same mistake as CRO without control group
-- 7S — all seven must **align**; fixing one S while others conflict fails
+## Week 9 — Analytics and resource allocation
+
+- **ABC** / Pareto on sales and margin
+- **Productivity** metrics (sales per labour hour, space)
+- **Trade-offs** when reallocating hours or shelf
+
+## Week 10 — Forecasting sales
+
+- **Process:** define horizon, pick method, measure error
+- **Regression** and **seasonal** patterns
+- **MAPE** and when to re-fit
+
+## Week 11 — Retail pricing analytics
+
+- **Demand curves** and elasticity intuition
+- **Solver** / **Solvertable** for price experiments
+- **Bundles**, skimming, **markdown** timing under uncertainty
+
+## Week 12 — Customer base and value
+
+- **Conjoint** and **cluster** analysis for segments
+- **CLV** building blocks; **Monte Carlo** for uncertainty
+- **Churn** diagnostics and retention levers
+
+## Week 13 — Retail valuation
+
+- **Inventory**, **customer**, and **market** value lenses
+- **Response curves** for marketing spend
+- **Optimising** budget under diminishing returns

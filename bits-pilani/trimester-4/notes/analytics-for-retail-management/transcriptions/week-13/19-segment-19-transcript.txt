@@ -1,0 +1,65 @@
+retained customers equal the retention rate multiplied by the starting customer base.
+
+Adding new acquisitions to retained customers determines our ending customer base. This ending
+count immediately becomes the beginning customer base for the next period. Customers do not
+instantly appear at period boundaries. They enter and churn continuously throughout the year.
+Therefore, calculating annual revenue using only beginning or ending customer accounts distorts
+financial projections.
+
+Instead, we compute average customers served during the period as beginning customers plus ending
+customers, divided by two. Multiplying average customers by the individual profit per customer gives
+gross operating revenue. From this gross revenue, we must subtract our total marketing expenditures
+
+
+
+
+                                                                      L
+to reveal net profit.
+
+
+
+
+                                                                    IA
+How do dollars spent convert into acquisition and retention rates? Marketing responsiveness follows
+diminishing returns curves. Initial spending per prospect yields rapid increases in acquisition rate.
+However, as spending increases, further market saturation sets in and rates approach a mathematical
+ceiling.
+                                                NT
+Retention spending behaves identically. Retaining 95% of customers is exponentially more expensive
+than retaining 80%. Optimisation finds the exact point on these curves where incremental spending
+                                  DE
+
+exceeds incremental financial return. We now assemble the complete financial objective. Total
+acquisition cost equals spending per prospect multiplied by beginning potential customers.
+                      I
+
+
+Total retention cost equals spending per customer multiplied by beginning active customers.
+                   NF
+
+
+
+Subtracting both expenditures from gross revenue yields net annual profit. Finally, we discount each
+year's profit by one plus the discount rate, raised to the power t. Summing these discounted profits
+across our horizon yields net present value.
+     CO
+
+
+
+
+The ultimate objective metric our system maximises.
+
+To find optimal spending, we implement this structural model inside computational engines like Excel
+Solver. We define our target objective cell as total NPV, setting Solver to maximise its value. Our
+decision variables are the specific acquisition and retention spending amounts for each planning
+period.
+
+Finally, we apply realistic operational constraints such as budget ceilings or minimum acceptable
+retention rates. Solver then systematically evaluates parameter combinations to locate the exact
+global maximum. Let us examine a numerical scenario. A retailer spends $10 per prospect on
+acquisition, achieving a 5% conversion rate and $5 per customer on retention, achieving an 80%
+
+
+
+
+                                         BITS Pilani Digital | 19

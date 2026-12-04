@@ -1,0 +1,63 @@
+but fails because two consumers of identical demographic profile often exhibit opposite preferences.
+
+Direct surveys ask customers what they state they value, but fail because respondents rate all features
+as high priority. Conjoint segmentation groups customers by their preference weights, accurately
+predicting real world trade off behaviour. Several common misconceptions surround conjoint
+analysis.
+
+First, conjoint does not ask customers directly what features they value. It infers preferences from
+observed ranking shifts. Second, conjoint analysis does not create rigid, non-overlapping boundaries.
+Segments represent fuzzy statistical clusters with natural internal variation. Finally, conjoint
+rankings on hypothetical profiles are highly predictive of real markets, maintaining 70 to 85%
+
+
+
+
+                                                                       L
+correlation with actual purchase decisions.
+
+
+
+
+                                                                     IA
+Conjoint analysis does not require specialised black box software. It can be implemented within
+standard tools like Excel, Python or R. The workflow starts by structuring customer profile rankings
+in a spreadsheet matrix. Next, automated regression tools estimate individual beta coefficients across
+rows.
+                                                 NT
+The resulting coefficient matrix is passed to a clustering module such as K-means, which assigns
+cluster labels. This transparent workflow allows business teams to define segments interactively.
+                                   DE
+
+Conjoint analysis bridges the gap between statistical modelling and strategic execution by
+decomposing products into attribute levels, capturing revealed customer trade offs, estimating
+individual preference vectors and clustering those vectors.
+                     I
+                  NF
+
+
+
+We transform invisible preferences into precise, actionable market segments. Businesses can
+confidently engineer product tiers, optimise pricing structures and maximise market share by
+delivering exactly what each segment values most.
+     CO
+
+
+
+
+Let us summarise what we have learned so far. Direct surveys often capture unrealistic demands.
+Evaluating concrete trade offs uncovers what buyers truly value. Dummy variables represent distinct
+product features. Regression models then calculate numerical weights for each attribute. Grouping
+similar customer vectors reveals natural market segments.
+
+Businesses can then tailor product tiers and prices effectively.
+
+Suppose you are a category manager for a personal care brand launching a new bar soap. If you run a
+standard survey asking customers do you want a low price? Do you want shea butter? Do you want
+floral fragrance? Everyone says yes to everything. Direct surveys fail because they do not force trade
+offs. In retail analytics, conjoint analysis solves this by presenting complete product bundles and
+
+
+
+
+                                           BITS Pilani Digital | 8

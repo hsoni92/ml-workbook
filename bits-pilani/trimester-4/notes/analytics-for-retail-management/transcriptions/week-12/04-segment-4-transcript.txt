@@ -1,0 +1,67 @@
+framing variables like age, income and occupation. Second, psychographic data captures underlying
+values, lifestyle and brand affinity. Third, purchase behaviour measures tangible transactional
+patterns, including order frequency, recency and average basket size. Fourth, customer preferences
+identify specific product attributes, styles or category choices.
+
+Finally, response behaviour tracks how customers react to promotional offers, pricing adjustments
+and marketing channels. Combining these five vectors creates a rich, holistic customer model.
+Mathematically, we represent a complete customer profile vector for individual i as a set containing
+vectors from each of the five feature spaces: vector d sub i for demographics, p sub i for
+psychographics, b sub i for purchase behaviour, x sub i for preferences and r sub i for response
+behaviour.
+
+
+
+
+                                                                        L
+While collecting all five vectors maximises predictive accuracy, data acquisition involves trade offs.
+
+
+
+
+                                                                     IA
+Transactional and demographic data are low cost and easy to gather via point of sale systems, whereas
+psychographic and preference data require active surveying and advanced tracking. Retailers must
+                                                 NT
+strategically balance data collection costs against decision requirements.
+
+Let us construct a concrete customer profile matrix from raw retail data. Consider a retailer
+organising transactional logs into a structured analytical table across four representative customers,
+                                   DE
+
+A, B, C and D. We track five key variables: age, annual income, purchase frequency, average spend and
+category preference.
+
+By organising raw customer entries into standardised rows and variable columns, summary metrics
+                     I
+
+
+immediately emerge in our data set. The average age is 39, median income is Rs. 65,000 and purchase
+                  NF
+
+
+
+frequencies range from 2 to 24 transactions per year. With our structured profile matrix assembled,
+we perform pattern extraction to identify behavioural divergence across the customer base by
+evaluating feature correlations.
+     CO
+
+
+
+
+Distinct customer groupings immediately become visible. Customers A and C exhibit a clear cluster
+pattern: younger age, moderate income, high purchase frequency and lower average spend favouring
+casual wear. In contrast, customer B represents a middle aged higher income buyer with medium
+frequency and higher spend.
+
+Finally, customer D diverges entirely. Older age, highest income, low frequency but maximum spend
+per transaction. A fundamental point of confusion in analytics is mistaking customer profiling for
+customer segmentation. Profiling is descriptive and analytical. It evaluates the entire customer base to
+reveal attributes, behaviours and underlying variance.
+
+Segmentation is the operational grouping step, taking those profiling insights to partition customers
+
+
+
+
+                                           BITS Pilani Digital | 4

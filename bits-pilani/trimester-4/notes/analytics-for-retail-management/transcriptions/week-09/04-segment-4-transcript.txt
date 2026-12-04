@@ -1,0 +1,65 @@
+To measure association strength. Let us evaluate a store tracking 1000 total transactions in our data
+set. 300 receipts contain meat, 400 contain vegetables and 200 contain both. Our first metric support
+quantifies overall pair frequency, calculated as transactions containing both items over total
+transactions.
+
+Meat and vegetables yield a support of 20%, while support measures baseline frequency. Confidence
+establishes directional probability. Confidence answers. Given that a customer bought meat, what is
+the probability they also buy vegetables? Mathematically, we divide joint support by the support of
+meat alone.
+
+With 200 joint transactions out of 300 meat purchases, confidence equals 66.7%. Uncovering
+
+
+
+
+                                                                          L
+directional buying affinity. However, high confidence can be misleading if the second item is already
+universally popular. To isolate true affinity, we calculate expected co-occurrence under complete
+
+
+
+
+                                                                     IA
+independence, multiplying 1000 total transactions by 30% meat popularity and 40% vegetable
+popularity yields an expected baseline of 120 transactions.
+                                                 NT
+Lift compares actual co-occurrence against this random baseline expectation. Dividing our actual
+count of 200 by the expected baseline of 120 yields a lift of 1.67. Because lift exceeds one, meat and
+vegetables demonstrate a positive association co-occurring 67% more often than chance predicts.
+                                     DE
+
+This single metric isolates genuine product affinity, serving as our primary filter for identifying high
+value cross-selling opportunities.
+                      I
+
+
+In large catalogues, algorithmically mining transactions generates thousands of candidate rules. To
+                   NF
+
+
+
+prevent resource waste, retailers apply a strict two stage filter. First, setting a minimum lift threshold
+above 1.5 eliminates random pairings. Second, applying a minimum support threshold above 2%
+removes rare noise.
+     CO
+
+
+
+
+This funnel narrows 47 raw associations down to 15 actionable business opportunities. A critical
+mistake is confusing high lift with direct causation. Lift measures statistical co-occurrence, not cause
+and effect. A strong association between meat and vegetables does not mean buying meat causes
+vegetable purchases.
+
+Both decisions are often driven by a hidden third variable, such as meal planning. Recognising
+co-occurrence over causation prevents flawed promotional strategies and misaligned layout changes.
+High lift alone does not guarantee high profit. Consider bread and milk. They yield high support and
+volume, but a low lift of 1.17.
+
+Meanwhile, meat and vegetables have lower total volume but a higher lift of 1.67. Ranking
+
+
+
+
+                                           BITS Pilani Digital | 4

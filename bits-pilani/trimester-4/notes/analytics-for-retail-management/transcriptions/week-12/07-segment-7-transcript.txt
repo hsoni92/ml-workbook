@@ -1,0 +1,66 @@
+The dependent variable Y is the customer's profile preference score. The independent variables are the
+dummy coded attribute predictors. The estimated beta coefficients measure the direction and
+magnitude of impact that each feature level has on total preference. A larger positive beta coefficient
+indicates that the feature level strongly increases customer satisfaction.
+
+Running regression for individual customers yields distinct preference vectors. Consider customer A
+and customer B. For customer A, the price coefficient, beta three, is negative 2.0, indicating high
+sensitivity to price increases. For customer B, the price coefficient is only negative 0.5, while the brand
+coefficient, beta one, is positive 2.4.
+
+These individual coefficient vectors quantify exactly how customer preferences diverge across the
+
+
+
+
+                                                                          L
+market.
+
+
+
+
+                                                                     IA
+Let us examine a complete data set where three representative customers rank six soda
+configurations. Customer B ranks premium brand profiles highest, ignoring moderate price increases.
+Customer C prioritises regular over diet formulations, showing balanced sensitivity across all features.
+                                                 NT
+Collecting these rankings across all three customers creates the raw observation data set required for
+statistical market segmentation. By running individual regressions across all customers in our
+sample, we assemble a preference matrix. Each row represents a specific customer, and each column
+                                     DE
+
+contains their estimated beta coefficient for a given attribute. In this matrix, customer A exhibits a
+high price coefficient of 2.0. Customer B shows a low price coefficient of 0.5 but a high brand
+coefficient of 2.4. This matrix structures raw market preferences for automated clustering, which
+                      I
+
+
+groups customers automatically. Cluster analysis calculates the geometric distance between
+                   NF
+
+
+
+individual preference vectors in coefficient space using Euclidean distance. The distance between
+customer i and customer j equals the square root of the sum of squared differences across all beta
+coefficients.
+     CO
+
+
+
+
+Because customer A and customer B have minimal distance between their price coefficients, they are
+grouped into the same cluster. Customer C's distinct vector places it in a separate cluster. Once clusters
+are statistically formed, we interpret mean beta values to assign meaningful business labels.
+
+Cluster one containing customers A and B is defined by high price sensitivity, forming the price
+sensitive bargain hunters segment. Cluster two, defined by balanced feature weights, forms the value
+oriented pragmatist segment. Retailers use these conjoint derived segments to design targeted
+offerings, optimising pricing strategies and features specifically for what each market group values.
+
+To understand why conjoint segmentation is superior, let us compare it directly to traditional
+alternatives. Demographic segmentation groups customers by who they are, such as age or income,
+
+
+
+
+                                           BITS Pilani Digital | 7

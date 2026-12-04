@@ -1,0 +1,67 @@
+Sales naturally bounce around due to temporary shifts in weather, competitor pricing or promotions.
+If we simply take December's peak sales to predict January, we risk over stocking based on a
+temporary surge. Instead of relying on a single volatile data point, we extract the underlying signal by
+averaging the three months, summing 561, 640 and 725 to yield 1926. Dividing by three gives an
+expected demand of 642 units, smoothing away raw sales noise. Formally, a simple moving average
+calculates the arithmetic mean of n consecutive historical periods in a three month window. Each
+historical observation carries an identical weight of one third. No single month dominates,
+establishing an unbiased baseline prediction for the immediate future.
+
+Now let us see how this moving average updates as new sales data become available. Once January
+ends, we observe actual sales of 710 units. Our forecasting window now moves forward, dropping
+
+
+
+
+                                                                         L
+October's 561 units and incorporating January sales instead. The updated three month window now
+
+
+
+
+                                                                     IA
+includes November, December and January to calculate the February forecast.
+
+We add the sales from these three months: 640, 725 and 710 units. Their sum is 2075, and dividing by
+                                                 NT
+three gives us approximately 692 units. This updated forecast reflects the most recent sales
+information, demonstrating how the moving average adapts as the forecasting window moves
+forward. In spreadsheet tools like Excel, this sliding mechanism is automated effortlessly by applying
+the average formula to cells C2 through C4 for the first forecast month, copying the cell downward
+                                  DE
+
+automatically shifts the relative references to C3 through C5, maintaining an automated continuous
+three month sliding window.
+                     I
+
+
+When actual February sales arrive at 680 units, we evaluate our forecast's accuracy by subtracting the
+                  NF
+
+
+
+forecast of 692 from actual sales, which yields an error of -12 units. A negative value indicates our
+moving average slightly over predicted actual demand for that period.
+
+An important decision in moving average forecasting is choosing the window size, or order. A shorter
+    CO
+
+
+
+
+window, such as three months, responds more quickly to recent changes in sales. In contrast, a longer
+window such as 12 months smooths out short term fluctuations but responds more slowly to sudden
+demand changes.
+
+This creates a trade-off between responsiveness and smoothness when selecting an appropriate
+moving average window. Despite its simplicity, simple moving averages have clear boundary
+conditions because all observations inside the window carry equal weight. The model cannot capture
+upward trends or seasonal spikes in November and December.
+
+It perpetually lags behind recurring patterns, failing to model underlying drivers like price changes or
+marketing campaigns. Simple moving averages are most useful when demand is relatively stable, and
+recent sales provide a reasonable indication of near-term demand. They can support routine
+
+
+
+                                          BITS Pilani Digital | 12

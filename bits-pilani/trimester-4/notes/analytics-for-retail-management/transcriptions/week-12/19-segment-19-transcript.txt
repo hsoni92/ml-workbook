@@ -1,0 +1,66 @@
+Comparing these two perspectives reveals a striking value gap. Evaluating the customers solely on
+their initial visit shows Rs. 500, but aggregating their total purchases over eight periods reveals Rs.
+4,000 in total profit. Focusing exclusively on first purchase metrics causes businesses to severely
+undervalue repeat relationships, risking poor strategic choices in customer acquisition and growth.
+
+To capture this hidden value, commercial leaders must solve three critical questions. First, how much
+capital can be logically spent to acquire a customer? Second, which specific customer segments
+warrant premium resource allocation? And third, how much budget should be dedicated to customer
+retention?
+
+Customer lifetime value provides the quantitative framework required to answer all three questions.
+
+
+
+
+                                                                         L
+In its simplest form, customer lifetime value multiplies profit per period by total expected active
+
+
+
+
+                                                                     IA
+periods. However, assuming customers remain indefinitely with zero churn is unrealistic. Real world
+commercial relationships experience customer loss over time. Furthermore, future earnings carry less
+financial weight today than immediate cash. A complete model must incorporate both customer
+                                                 NT
+retention probabilities and financial discount rates to build a realistic model.
+
+We track four core variables: first, profit per period, representing net contribution; second, retention
+rate, measuring the proportion of customers returning each period; third, discount rate, adjusting
+                                   DE
+
+future income to present value; and fourth, expected lifetime, which naturally emerges from the
+customer retention rate.
+                     I
+
+
+Together, these variables form the quantitative engine of lifetime value. We can visualise this dynamic
+                  NF
+
+
+
+as a two stage filter operating across every time period. First, cash flows pass through a retention gate
+where a percentage of customers churn out of the system. Second, the surviving profits pass through a
+discount filter, shrinking future value due to financial opportunity costs.
+     CO
+
+
+
+
+Only the net remaining present value accumulates into total lifetime worth. Calculating every future
+period independently is time consuming. Fortunately, we can compress infinite series calculations
+into a single ratio called the customer value multiplier. Expressed mathematically, the multiplier
+equals one plus the discount rate, divided by one plus the discount rate minus the retention rate.
+Multiplying profit per period by this ratio gives instant present value lifetime calculations.
+
+Let us apply this model to a subscription software company. Suppose historical enterprise data reveals
+an annual profit margin of $300 per customer. Analytical records show an annual customer retention
+rate of 80%. Furthermore, the firm establishes a 10% annual discount rate to reflect its cost of capital.
+
+We begin by isolating these primary inputs. Step one calculates the customer value multiplier.
+
+
+
+
+                                          BITS Pilani Digital | 19

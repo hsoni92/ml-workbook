@@ -1,0 +1,66 @@
+Lesson 2 · Video 3 — Customer Churn Analysis
+Dashboards reveal hundreds of registered subscription drivers showing no activity traces across 90
+day windows without explicit cancellation notices. Distinguishing temporary breaks from permanent
+departures remains impossible at first glance. They must analyse recency and frequency patterns to
+isolate high risk accounts before permanent customer loss becomes inevitable.
+
+Maya isolates dormant profiles by extracting recency metrics (weeks elapsed without transaction)
+and frequency depth from historical purchase logs, then calculating probability weighted activity
+likelihoods. They model how recency decay predicts customer return probability across the full
+customer base.
+
+
+
+
+                                                                         L
+Let us uncover how churn analysis calculates customer activity probabilities to drive targeted
+retention decisions. In this session, we will investigate the analytical principles and commercial value
+
+
+
+
+                                                                     IA
+of customer churn analysis. First, we will examine what customer churn analysis involves and why it
+is critical for customer management.             NT
+Next, we will explore how recency and frequency metrics serve as reliable predictors of future
+customer activity. Then we will consider why estimating the continuous probability of activity
+provides greater insight than binary labelling. Finally, we will discuss how churn analysis informs
+                                   DE
+
+proactive retention initiatives and targeted marketing decisions in retail settings.
+
+Imagine observing a retail business with 1000 active buyers last year. Today, 400 have not made a
+single repeat purchase. Standard reporting flags this as customer loss, but are all 400 truly gone? Some
+                     I
+
+
+have permanently churned, while others are simply between normal buying cycles. Treating them
+                  NF
+
+
+
+identically leads to wasted marketing capital and distorted revenue projections.
+
+At the aggregate level, customer base health is measured by retention rate and churn rate. Retention
+     CO
+
+
+
+
+rate represents the proportion of customers remaining active, while churn rate measures those lost.
+Because these two states partition the customer base completely, churn rate equals one minus
+retention rate.
+
+A 60% retention rate strictly implies a 40% churn rate. Traditional business models force customers
+into rigid binary categories: active or inactive. If a cut-off rule marks anyone silent for 12 weeks as
+churned, a customer at 11 weeks is treated as active, while one at 12 weeks is abandoned. This artificial
+barrier masks genuine customer behaviour, creating sudden, arbitrary metric drops rather than
+reflecting realistic customer trends.
+
+Predictive churn analysis eliminates binary cut-offs by mapping customers onto a continuous activity
+probability spectrum. Every customer is assigned a calculated likelihood of remaining active from 0 to
+
+
+
+
+                                          BITS Pilani Digital | 24

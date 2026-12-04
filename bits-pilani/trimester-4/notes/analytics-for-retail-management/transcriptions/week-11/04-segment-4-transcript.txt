@@ -1,0 +1,65 @@
+This simple mathematical formulation converts qualitative business strategy into quantitative
+forecasting, providing a direct mathematical pipeline for evaluating revenue potential. Consider a
+specific linear demand model where Q equals 1000 minus 20 P. Plugging in alternative prices
+generates a clear lookup schedule. At Rs. 10, expected demand is 800 units. Raise the price to Rs. 20
+and demand falls to 600. At Rs. 30 volume drops to 400, and at Rs. 40 only 200 units sell. Each step
+highlights the price volume trade off, enabling precise scenario evaluation.
+
+Price elasticity quantifies how sensitive customer demand is to price changes. Mathematically, E sub d
+equals the percentage change in quantity demanded divided by the percentage change in price. When
+elasticity exceeds one, demand is elastic, meaning consumers are highly sensitive. Here, a price cut
+increases total revenue because volume gains outweigh the price discount. When elasticity is below
+
+
+
+
+                                                                        L
+one, demand is inelastic. In that region, raising prices boosts revenue because volume drop is minimal.
+
+
+
+
+                                                                    IA
+The simplest functional form is the linear demand curve expressed as Q equals a minus b P. The
+intercept a represents theoretical demand when price is zero, while the slope coefficient b measures
+how many units of demand disappear for every Rs. 1 price increase.
+                                                NT
+Linear curves are easy to estimate and interpret. However, a key limitation is that price elasticity
+changes along the straight line, making it a reliable local model near current prices, but risky for
+extreme price extrapolation. When price elasticity is expected to remain constant across a wide range
+                                   DE
+
+of prices, managers use a power demand curve expressed as Q equals A times P raised to the power of
+E, because the exponent represents constant elasticity.
+                     I
+
+
+A 2% price increase always causes a predictable percentage demand drop, regardless of price level.
+                  NF
+
+
+
+Graphically, the power curve forms a smooth downward arc that never hits zero, avoiding the
+unrealistic negative demand predictions of linear models. Comparing both forms side by side reveals
+critical operational trade offs.
+     CO
+
+
+
+
+Linear curves are straightforward to fit using simple regression or two data points, making them ideal
+for small price tweaks near current levels. However, elasticity changes along the straight line and
+extreme prices predict negative demand. Power curves maintain constant elasticity and remain
+realistic across broad price swings, but require logarithmic transformation or iterative solvers to
+estimate.
+
+Choose linear for localised tactical pricing and power for major price restructures.
+
+In practice, managers estimate linear demand curves using historical sales data or market
+observations. Given two price quantity observations say 800 units sold at Rs. 50 and 600 units at Rs.
+100. We can fit a linear line. Fitting these points yields the demand equation Q equals 1000 minus 4 P.
+In Excel, plotting scatter data and adding a linear trend line instantly displays this equation,
+
+
+
+                                          BITS Pilani Digital | 4

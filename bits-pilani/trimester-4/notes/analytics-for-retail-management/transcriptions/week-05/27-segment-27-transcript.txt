@@ -1,0 +1,63 @@
+spikes your holding costs, while ordering frequently reduces holding costs but causes ordering fees to
+skyrocket.
+
+Now that we understand the forces at play, let us translate them into mathematical formulas. The
+reorder point is the specific inventory level that triggers a new purchase order. To calculate it, we
+multiply our average daily sales velocity by the lead time in days and then add a safety stock buffer to
+protect against unexpected demand spikes.
+
+Let us compare two products with very different characteristics. Fresh bread, a fast moving item with
+a five day delivery window, and speciality flour, a slow moving item with a ten day delivery window.
+Once we know when to order, we must determine how much to order. This is where we optimise total
+
+
+
+
+                                                                        L
+cost.
+
+
+
+
+                                                                     IA
+Total cost is the sum of our annual holding costs and our annual ordering costs. If we plot these costs
+against our order quantity, we see two opposing curves. As our order quantity increases, holding costs
+rise because we store more inventory. At the same time, ordering cost drop because we place fewer
+orders.
+                                                 NT
+The sum of these two curves forms a U-shape. The order quantity at the minimum point of this curve
+is known as the economic order quantity. Let us apply this cost optimisation to a real world business
+                                  DE
+
+decision. An online retailer sells 50 units per day of a mid tier product under standard seven day
+shipping, which costs $40 per order to protect against demand during the longer replenishment
+period.
+                    I
+                 NF
+
+
+
+The retailer maintains an average inventory of 4050 units, resulting in an annual holding cost of
+$9,600. The supplier offers an expedited overnight delivery option for an extra $8 per shipment.
+Should the retailer switch to the faster, more expensive delivery? By moving to overnight shipping, the
+        CO
+
+
+
+
+lead time drops to one day, allowing us to slash our average inventory to 100 units.
+
+Let us calculate the net financial impact of this decision. Under Standard Shipping, the annual holding
+cost is $9,600 and the annual ordering cost is $6,000, giving a total annual cost of $95,000. With
+overnight shipping, the lower average inventory reduces annual holding cost to $2,800, while more
+frequent orders increase annual ordering cost to 8000 cost to 8000 2000.
+
+The resulting total annual cost is 2944 $0, giving an estimated annual saving of 657 $60. This example
+illustrates how faster and more responsive replenishment can reduce inventory costs, even when
+individual shipments are more expensive. Retailers can also use more responsive replenishment
+approaches through quick response delivery systems or QRDS.
+
+
+
+
+                                          BITS Pilani Digital | 27

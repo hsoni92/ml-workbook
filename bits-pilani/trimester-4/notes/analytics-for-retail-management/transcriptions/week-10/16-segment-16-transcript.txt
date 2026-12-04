@@ -1,0 +1,67 @@
+Seasonal spikes demand inventory surges while long term growth requires structural replenishment.
+Missing either triggers stock outs or overstock waste. Let us analyse how trend and seasonality
+components are combined to generate accurate multi period sales forecasts. In this session we will
+learn how trend and seasonality influence retail sales forecasting.
+
+First we will recognise these two important patterns in historical sales. Next we will examine how
+retailers identify them in time series data. Finally, we will understand at a conceptual level how
+forecasting methods account for these patterns when estimating future demand. Consider a retailer
+planning inventory for the months ahead.
+
+Sales are not always stable. They may gradually increase as the business grows, while also rising
+
+
+
+
+                                                                       L
+during certain recurring shopping periods. A forecast based only on the most recent sales may
+overlook one or both of these patterns. This is why the first step is to understand the structure of
+
+
+
+
+                                                                     IA
+historical demand before choosing how to forecast it.
+
+A trend is the broader, longer term direction of a sales series. A retailer may experience sustained
+                                                 NT
+growth, a sustained decline or relatively little overall movement. Short term rises and falls can occur
+within any of these patterns. Trend therefore describes the underlying direction rather than the
+change between two individual months.
+                                  DE
+
+It also need not be perfectly linear. Growth can slow, accelerate or change direction over time.
+Seasonality refers to movements that recur at a regular known interval, such as within a year, a
+quarter or a week. In retail, these patterns are often driven by weather, holidays or predictable
+                     I
+
+
+shopping routines.
+                  NF
+
+
+
+Back to school demand, summer promotions and festive shopping periods are typical examples.
+Unlike trend, which can continue upward or downward over several years, seasonality is cyclical and
+    CO
+
+
+
+
+repeats over a known fixed horizon. In many retail categories, trend and seasonality operate
+simultaneously.
+
+A business may be steadily growing each year while still experiencing pronounced demand peaks in
+certain months. When we examine historical sales data, what we observe is the combined effect of
+both patterns, along with occasional unpredictable events. To produce reliable forecasts, retailers
+need ways to disentangle these different influences, rather than treating sales as a single uniform
+number.
+
+Retailers typically begin by plotting historical sales on a time series chart. Looking at demand over
+multiple years helps distinguish a genuine trend from short term noise. If each December is higher
+than the surrounding months across several consecutive years, that points towards seasonality.
+
+
+
+
+                                          BITS Pilani Digital | 16

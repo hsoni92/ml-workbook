@@ -1,0 +1,66 @@
+High sales volume alone does not prove true product affinity. Mina cross checks the baseline purchase
+percentages against outward purchases to determine if the pairing is statistically meaningful. The
+observed dual purchase rate dramatically exceeds what random chance would predict, signalling a
+genuine customer preference pattern.
+
+Let us examine how market basket analysis and lift reveal authentic customer purchasing patterns.
+
+In this session, we will explore the foundational principles of market basket analysis and how it
+guides retail strategy. First, we will define market basket analysis and examine its practical purpose in
+commercial retail environments. Next, we will learn how to calculate and interpret the core
+association metrics of support, confidence and lift.
+
+
+
+
+                                                                         L
+Then we will examine a worked retail example to separate genuine associations from random
+
+
+
+
+                                                                      IA
+co-occurrence. Finally, we will discover how to apply lift thresholds to identify product pairings that
+merit targeted marketing focus. Imagine a grocery store stocking hundreds of products every day
+when a customer adds bread to their cart.
+                                                  NT
+Do they buy vegetables completely at random or are certain items systematically drawn together?
+Market basket analysis translates raw receipts into structured transaction grids by examining what
+items co-occur in single trips. Retailers transform chaotic shopping behaviour into actionable data
+                                   DE
+
+patterns.
+
+At its core, a market basket represents the collection of items bought during one visit. From this data,
+                     I
+
+
+we construct association rules written as A implies B. This directional relationship evaluates whether
+                  NF
+
+
+
+purchasing item A increases the likelihood of buying item B. These rules power personalised
+e-commerce widgets, optimise shelf layouts and strategic bundle promotions across physical and
+digital storefronts.
+     CO
+
+
+
+
+Market basket analysis operates across three distinct functional models. Descriptive analysis
+identifies past co-occurrences for store layout tuning. Predictive analysis projects future purchases to
+drive real time recommendation engines. Finally, differential analysis compares buying behaviour
+across customer segments or time frames, isolating seasonal shifts and changing consumer habits to
+ensure retail strategies stay responsive over time.
+
+Turning the insights into revenue follows a strict five stage pipeline. We begin by ingesting
+transaction logs, then extract frequent item combinations. Next, we generate candidate association
+rules and evaluate their mathematical strength using core statistical metrics. Finally, top performing
+rules transition into real world business decisions, directly updating store layouts, inventory targets
+and automated checkout recommendation algorithms.
+
+
+
+
+                                            BITS Pilani Digital | 3

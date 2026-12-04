@@ -1,0 +1,67 @@
+customers will travel from anywhere to visit them. In reality, geography acts as an invisible filter.
+
+A trading area is the precise geographical zone containing the customers and potential customers of a
+retailer. Its boundary is not determined by arbitrary circles, but by economic viability. The threshold.
+Where it remains profitable to sell and deliver goods. To systematically analyse this geographic reach,
+we divide the trading area into three distinct zones based on customer density and purchasing
+intensity.
+
+The primary trading area is the immediate core, containing 50 to 80% of the store's customers. It has
+the highest customer density, the highest per capita sales, and minimal competitive overlap moving
+outward. The secondary trading area captures an additional 15 to 25% of customers who are more
+
+
+
+
+                                                                          L
+widely dispersed.
+
+
+
+
+                                                                      IA
+Finally, the fringe trading area contains the remaining out shoppers who travel long distances only for
+highly specific, differentiated needs. While concentric circles are elegant on paper. Real world trading
+areas are highly irregular. They warp and bend in response to the physical and social environment.
+                                                  NT
+Natural barriers like rivers or manmade infrastructure like highways and toll bridges can suddenly
+cut a trading area in half by dramatically increasing travel time. Similarly, competitor locations create
+gravitational counter pulls, carving out massive chunks from what would otherwise be a symmetric
+                                   DE
+
+market.
+
+Crucially, two stores operating in the exact same shopping district can have completely different
+                       I
+
+
+trading areas. This depends entirely on store type. A destination store, like a highly specialised organic
+                    NF
+
+
+
+grocer or a major brand flagship, creates its own demand through unique assortments and heavy
+promotion, pulling in customers from miles away.
+
+Conversely, a parasite store such as a dry cleaner, a coffee kiosk or a small newsstand has no
+     CO
+
+
+
+
+independent trading area of its own. It does not generate traffic. Instead, it feeds entirely on the foot
+traffic created by the destination stores around it.
+
+To move from intuitive shapes to precise mathematical boundaries. Modern retail data scientists use
+geographic information systems or GIS. GIS does not just draw lines on a map. It overlays multiple
+rich, independent data streams by stacking a base road map with customer transaction points,
+competitor locations, traffic flow metrics, and demographic layers like household income.
+
+We build a multidimensional model. This mathematical framework defines the trading area as a
+function of customer density, distance decay, and competitive pressure. Let us walk through how this
+works in practice for a suburban grocery store. First, we plot all customer addresses using loyalty card
+
+
+
+
+                                           BITS Pilani Digital | 16

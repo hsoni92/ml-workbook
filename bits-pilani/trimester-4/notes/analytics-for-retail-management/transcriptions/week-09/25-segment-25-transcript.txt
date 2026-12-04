@@ -1,0 +1,64 @@
+cost. The optimal effort level for any single product occurs exactly where marginal profit declines to
+equal marginal cost.
+
+When distributing limited calls across multiple products, total profit is maximised when the marginal
+profit of the last call is equal across all active products. If product A has a higher marginal profit than
+product B, shifting calls from B to A increases overall profit, we keep shifting until marginal profits
+equalise.
+
+To operationalise optimal allocation, we structure our profit model into a formal optimisation
+framework. We define four components. First, the objective cell to maximise total net profit. Second,
+the decision variables representing call allocations for each product. Third, constraint equations
+
+
+
+
+                                                                          L
+ensuring non-negative calls and honouring our total capacity of 1000 calls.
+
+
+
+
+                                                                      IA
+Because sales response curves reflect diminishing returns, our profit model is nonlinear. In software
+like Excel Solver, we input our objective, changing cells and constraints, then select the GRG nonlinear
+solving method. This generalised reduced gradient algorithm evaluates surface slopes to
+                                                  NT
+systematically calculate the optimal call distribution.
+
+Running solver yields the true profit maximising allocation. Product A gets 150 calls. Product B
+receives 300, product C gets 350 and product D receives 200. Comparing this optimised distribution
+                                   DE
+
+against the naive equal split demonstrates a profit increase from $4,975 to $6,800 without spending an
+extra dollar.
+                     I
+
+
+Optimisation is not a one time calculation. Market conditions, competitor actions and unit margins
+                  NF
+
+
+
+shift over time. Organisations must maintain a continuous operational cycle, tracking sales data,
+updating response functions, running solver to adjust allocations quarterly and validating results in
+the field.
+     CO
+
+
+
+
+This converts static analysis into a sustainable competitive advantage.
+
+Let us summarise what we have learned so far. Equal effort distribution across products overlooks
+different conversion rates and margins. Mathematical allocation ensures limited sales capacity
+targets maximum profit. Diminishing returns decrease incremental gains as effort rises. Profits peak
+when the marginal profit matches across all products.
+
+Software algorithms calculate the optimal allocations under capacity constraints. Regular quarterly
+reviews adapt these models to changing market conditions.
+
+
+
+
+                                           BITS Pilani Digital | 25

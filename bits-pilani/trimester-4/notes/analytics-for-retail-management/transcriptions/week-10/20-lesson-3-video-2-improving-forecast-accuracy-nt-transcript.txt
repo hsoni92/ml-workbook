@@ -1,0 +1,63 @@
+Ultimately, the choice of forecasting metric should reflect both statistical accuracy and business
+implications. To evaluate forecasts effectively, execute a systematic four step framework. First,
+compute period by period signed errors to track directional bias. Second, calculate aggregate metrics:
+MAD for baseline accuracy, RMSE for outlier sensitivity and MAPE for cross category scaling. Third,
+inspect error residual plots across time to detect seasonal bias or structural shifts.
+
+Finally, select the model that minimises total operational impact. Structured evaluation transforms
+raw sales data into robust supply chain decisions. Let us summarise what we have learned so far.
+Positive and negative errors trigger different operational failures. Raw error totals cancel out and hide
+true inventory risks. Mean absolute deviation, MAD, measures average missed size. Root mean
+squared error, RMSE, penalises larger forecast errors. Residual plots uncover hidden seasonal
+
+
+
+
+                                                                          L
+patterns over time. Selecting models based on operational costs minimises business risk.
+
+
+
+
+                                                                      IA
+Lesson 3 · Video 2 — Improving Forecast Accuracy  NT
+Actual sales at Magneto Drones' flagship hub are shattering expectations after a neighbouring
+competitor unexpectedly shut down its store operations. Relying strictly on historical sales models is
+now causing massive stock outs, as past patterns no longer reflect present market conditions.
+                                   DE
+
+Comparing actual results against historical averages reveals the spike's magnitude. The error
+magnitude signals a systematic market displacement, not routine statistical noise. Let us learn how
+retailers evaluate error patterns, separate noise from structural shifts and continuously refine
+                     I
+
+
+forecasts when the environment changes.
+                  NF
+
+
+
+In this session, we will investigate advanced methods for evaluating and maintaining forecast quality
+over time. First, we will explore how to assess forecast quality beyond conventional statistical
+accuracy measures. Next, we will learn how to identify, categorise and diagnose the root causes of
+     CO
+
+
+
+
+systematic errors.
+
+Then we will examine criteria for deciding whether to adjust individual forecasts or update the
+underlying model. Finally, we will discuss how to establish continuous evaluation processes to ensure
+ongoing forecasting reliability. A retailer builds a forecast model that fits past sales almost perfectly,
+every past peak and valley reproduced with statistical precision. Yet, when deployed to forecast next
+quarter, the predictions diverge dramatically from actual demand. Why does historical accuracy fail
+in production? Fitting past data well only proves the model learned the past, not that it can anticipate
+the future.
+
+To evaluate true predictive power, we must separate historical data into two distinct horizons. The
+training set is used exclusively to estimate model parameters. The test set is held back, entirely hidden
+
+
+
+                                           BITS Pilani Digital | 20

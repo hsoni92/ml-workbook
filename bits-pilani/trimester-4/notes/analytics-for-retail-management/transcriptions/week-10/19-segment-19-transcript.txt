@@ -1,0 +1,66 @@
+in original physical units, while MAD treats all errors proportionally. Business risk often scales
+non-linearly with error size. Mean squared error, or MSE, squares each error before averaging.
+Squaring turns negative values positive while heavily penalising large misses.
+
+Squaring our four period errors gives 25, 100, 4 and 49. The resulting MSE is 44.5. Notice how the ten
+unit miss dominates the metric, though its squared units render direct intuition challenging. To make
+the error easier to interpret while retaining sensitivity to larger forecasting errors, we take the square
+root of MSE. This gives us root mean squared error, or RMSE. Taking the square root of 44.5 gives an
+RMSE of approximately 6.67 units. Notice that RMSE is higher than our MAD of six units. This is
+because RMSE gives greater weight to larger errors, making it particularly useful when large
+forecasting mistakes are a concern.
+
+
+
+
+                                                                          L
+However, both MAD and RMSE are expressed in the original units of demand. This makes
+
+
+
+
+                                                                      IA
+comparisons across products with different sales volumes difficult. A ten unit error on a high volume
+item differs vastly from a ten unit error on a niche item. Mean absolute percentage error, or MAPE,
+                                                  NT
+divides each absolute error by actual demand, expressing inaccuracy as a percentage. Averaging these
+relative errors yields a MAPE of 5.7%. MAPE allows retailers to compare forecasting accuracy across
+products with different sales volumes, although it becomes less reliable when actual demand is very
+low or zero.
+                                   DE
+
+Let us apply these metrics to evaluate two distinct forecasting algorithms over a 12 week validation
+horizon. Model A, a simple moving average, achieves a MAD of eight units, an RMSE of 11.2 units and a
+                     I
+
+
+MAPE of 6.5%. Model B, exponential smoothing, achieves a MAD of seven, an RMSE of 9.8 and a MAPE
+                  NF
+
+
+
+of 5.8%.
+
+Model B systematically outperforms model A across all metrics. Looking strictly at aggregate
+summary numbers is dangerous. Examining the time series residual plot reveals critical underlying
+     CO
+
+
+
+
+dynamics. Notice that model A exhibits a severe spike during summer peak weeks, consistently under
+forecasting actual demand by over 15 units.
+
+Model B maintains tightly bounded random residuals around zero. Aggregate metrics obscured model
+A's catastrophic seasonal bias. Always plot residual time series to ensure errors represent random
+noise rather than structural flaws. What happens when different accuracy metrics favour different
+forecasting models? Suppose model A has a lower MAD, while model B has a lower RMSE. The choice
+depends on the retailer's operational priorities. MAD measures the average magnitude of forecasting
+errors, while RMSE gives greater weight to larger errors. If large forecasting mistakes have serious
+financial consequences, RMSE may be particularly useful. However, when under forecasting and over
+forecasting have different costs, retailers must also consider the direction of forecast errors.
+
+
+
+
+                                           BITS Pilani Digital | 19

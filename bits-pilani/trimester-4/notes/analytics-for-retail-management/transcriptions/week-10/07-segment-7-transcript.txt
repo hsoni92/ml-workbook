@@ -1,0 +1,65 @@
+stage forecasting architecture. We begin by clearly defining the business problem, followed by
+examining data quality and completeness.
+
+Next, we run pattern recognition to uncover underlying signals. We then select an appropriate
+forecasting technique tailored to those patterns, generate the actual numerical estimate and finally
+execute the retail decision. Every single stage in the sequence acts as an essential filter, ensuring that
+analytical rigour directly supports operational performance.
+
+The process must always originate with a precise problem definition. A retailer cannot simply ask for
+a generic sales number. They must specify exact parameters: which product or stock keeping unit is
+involved, what store, location or channel? What is the specific time horizon, daily, weekly or monthly?
+
+
+
+
+                                                                          L
+And crucially, what decision does this support? Forecasting weekly inventory replenishment for an
+
+
+
+
+                                                                     IA
+established store requires a completely different analytical lens than projecting annual category
+growth for strategic corporate budgeting. Once the problem is framed, we examine historical sales
+data.
+                                                 NT
+Look at this 24 month sales record. Raw data can look noisy, but systematic visual analysis reveals
+distinct structural components. First, we identify the level, which represents the underlying baseline
+sales volume around which demand fluctuates. Next, we spot the upward trend slope over time.
+                                   DE
+
+Then we observe regular seasonal spikes recurring every 12 months, along with an isolated anomaly.
+Recognising these distinct structural patterns dictates which statistical models are mathematically
+                     I
+
+
+viable.
+                  NF
+
+
+
+To understand patterns in historical sales data, we can decompose a time series into four components.
+The first is the level representing the underlying baseline of sales. The second is the trend showing the
+long term direction of sales. The third is seasonality, representing patterns that repeat at regular
+     CO
+
+
+
+
+intervals.
+
+Finally, the irregular component captures unpredictable fluctuations. In the additive model shown
+here, these four components combine to explain the observed sales in each period. When sales exhibit
+clear trends and seasonal patterns, simple averaging methods may not capture these variations
+effectively.
+
+Time series decomposition helps us examine these components separately and use them to develop
+more informed forecasts. With patterns identified, we evaluate our primary methodologies, split into
+qualitative versus quantitative approaches. Quantitative methods rely entirely on rich numerical data
+and statistical algorithms, excelling when historical sales are abundant and stable.
+
+
+
+
+                                           BITS Pilani Digital | 7
