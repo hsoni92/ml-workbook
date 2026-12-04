@@ -1,0 +1,133 @@
+DEEP LEARNING
+
+
+RLHF (Reinforcement Learning through Human
+Feedback)
+Video Transcript
+
+
+
+This final lesson of the module takes the alignment pipeline apart stage by stage. It begins with the
+reason the pipeline exists at all: a pre-trained language model is optimised for next-token prediction,
+which is not the same thing as being helpful, safe, or honest, and the qualities we want cannot be
+written into a loss function. Three stages follow. Supervised fine-tuning establishes a behavioural
+
+
+
+
+                                                          AL
+baseline. A reward model turns human preference rankings into a continuous score. Proximal policy
+optimisation then improves the model against that score, with a penalty that keeps it from drifting
+away from the baseline. The philosophy underneath is worth holding on to: human values are not
+coded, they are modelled.
+
+                                                        TI
+Four outcomes are set for this lesson. First, to map out all three stages of the modern RLHF
+framework from end to end. Second, to explain why supervised learning alone cannot solve complex
+                                         EN
+alignment challenges. Third, to identify how the reward model encodes human values as a
+continuous signal. Fourth, to comprehend how proximal policy optimisation drives stable policy
+updates within this pipeline.
+                              ID
+
+Start with why any of this is necessary. Pre-trained language models are optimised for next-token
+prediction, and nothing in that objective mentions intent, safety or helpfulness, which is why base
+models are often unpredictable and potentially unsafe without further guidance. The natural
+       NF
+
+
+
+response would be to add the missing qualities to the loss function, and that is where the second
+obstacle appears: ethics, humour and safety cannot be explicitly written into a loss function. No one
+can state, in closed form, what makes an answer tactful. So RLHF adopts a different philosophy, and
+it is worth quoting: do not encode human values, model them through interaction. The three stages
+     CO
+
+
+
+
+at the bottom of the slide follow directly from that decision. Supervised fine-tuning establishes a
+behavioural baseline. A reward model encodes human preferences as a score. Proximal policy
+optimisation then fine-tunes the policy against that score. Each stage supplies exactly what the next
+one needs: behaviour first, then a measure of quality, then optimisation against it.
+
+Stage one is supervised fine-tuning. Starting from a pre-trained base model, the model is fine-tuned
+on curated, human-written instruction and response pairs. From these it learns to imitate the
+format, tone and style of desirable dialogue: to answer the question that was asked, to stay on topic,
+to refuse when refusal is appropriate. That establishes a strong behavioural baseline before
+reinforcement learning begins. Now the distinction that matters, and it is the reason stage one is not
+the end of the story. Supervised fine-tuning does not teach the model what is best, only what is
+acceptable, because every training example is treated as equally correct and there is no signal saying
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+that one good answer is better than another good answer. So the SFT model sets the behavioural
+floor: a structured, instruction-aware starting point for reward-based optimisation. Raising
+performance above that floor requires a notion of preference, which is stage two.
+
+Stage two turns human judgement into a number. Multiple outputs are generated for a single
+prompt, human raters compare and rank those outputs by quality and safety, and a separate reward
+model is then trained to replicate those preferences. The panel shows the flow: one prompt, several
+candidate outputs, a human ranking of them, and a reward model fitted to that ranking. Two details
+deserve attention. The mathematics comes from the Bradley-Terry model, which converts binary
+pairwise comparisons into a continuous scalar reward signal, so a set of this-is-better-than-that
+judgements becomes a smooth score. And the reason rankings are collected rather than scores is
+practical: ranking is easier for humans than absolute scoring, because it carries less cognitive load
+
+
+
+
+                                                          AL
+and produces more consistent data across raters. Once trained, the reward model can score any new
+output without a human in the loop, which is what makes the third stage affordable.
+
+Stage three is the reinforcement learning proper. The language model itself now acts as the policy,
+
+
+                                                        TI
+that is, as the agent: its actions are the token sequences it generates. Proximal policy optimisation,
+the algorithm from lesson six, updates the model to maximise the reward signal produced by the
+reward model. Left alone, that objective is dangerous, because the model can learn to exploit quirks
+                                         EN
+in the reward model and drift into strange, degenerate behaviour that scores well and reads badly. So
+a KL-divergence penalty is added, which measures how far the current policy has moved from the
+SFT baseline and charges the model for that distance. This prevents catastrophic drift and ensures
+stability and coherence throughout training. The table lists the four moving parts: the policy
+                              ID
+
+generates token sequences as actions, the reward model evaluates output quality and assigns a score,
+the KL penalty constrains drift from the SFT baseline, and the PPO update takes a gradient step
+maximising the clipped objective. Together they close the pipeline.
+      NF
+
+
+
+Five points close this lesson, and with it the module. Alignment is a pipeline: RLHF is a structured
+three-stage process, with supervised fine-tuning establishing a behavioural baseline, the reward
+model encoding human preferences, and proximal policy optimisation fine-tuning the policy. SFT is a
+    CO
+
+
+
+
+floor, not a ceiling: it defines acceptable behaviour but cannot distinguish what is truly best, so
+reinforcement learning is needed to go beyond it. Human preferences become scalable: a reward
+model trained on pairwise rankings applies complex human judgement across vast output spaces
+without a human in every iteration. Stability comes through constraint: the KL-divergence penalty
+prevents the model drifting too far from its SFT foundation, securing improvement and coherence
+together. And the guiding philosophy is that values are modelled, not coded, learnt through
+interaction and feedback rather than hard-coded into a loss function.
+
+That completes Module 11. Across eight lessons the module moved from the agent and environment
+loop, through Markov decision processes, value functions and the Bellman equation, to Q-learning,
+deep Q-networks, policy gradients, actor-critic methods, and finally to the RLHF pipeline that aligns
+large language models. The next module turns to fine-tuning large language models with parameter-
+efficient methods and agent orchestration.
+
+
+
+                                         BITS Pilani Digital | 2

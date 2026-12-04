@@ -1,0 +1,174 @@
+DEEP LEARNING
+
+
+Transformer Encoder Block
+Video Transcript
+
+
+
+Building deep neural networks has always been a high-wire act. As you stack layer upon layer to
+build deeper model intelligence, the critical learning signals often vanish, causing the architecture to
+collapse under its own weight. In the Transformer Encoder, this structural collapse is prevented by a
+highly optimized blueprint. By combining global self-attention with protective residual skip
+connections, layer normalization, and localized feed-forward networks, the encoder forms a highly
+stable training stack. It is this specific combination that allows modern architectures to scale safely
+
+
+
+
+                                                           AL
+to hundreds of layers. Let’s look under the hood to see how these building blocks work together to
+drive feature transformation.
+
+Welcome back to Advanced Deep Learning. Today, we focus on video 5, where we will assemble the
+
+                                                         TI
+complete Transformer Encoder Block. In this video, we will examine the overall architecture of the
+encoder and review the mechanics of multi-head self-attention. We will analyze the stabilizing
+                                          EN
+effects of residual skip connections and layer normalization, and break down how feed-forward
+sublayers drive feature transformation. Finally, we will explore the roles of positional encoding and
+dropout regularization in preventing overfitting, and see how stacking these blocks enables
+hierarchical abstraction in models like BERT and Vision Transformers. We will also see how the same
+                               ID
+
+encoder backbone reaches beyond language and vision into scientific domains, in protein models
+such as ESM-2.
+
+The primary objective of the Transformer Encoder is to take a raw input sequence and transform it
+       NF
+
+
+
+into a rich, contextually optimized representation. It achieves this by stacking N identical structural
+layers, with each layer mapping tokens into progressively deeper levels of semantic meaning. Unlike
+traditional recurrent architectures that introduce sequential bottlenecks, the encoder processes all
+     CO
+
+
+
+
+tokens in the sequence simultaneously in parallel. This design choice enables highly scalable training
+on massive datasets. Let’s look closely at the internal components that make up each repeating
+encoder block, starting with the primary engine we explored in earlier lessons: multi-head self-
+attention. The block diagram on screen traces that path: the inputs become embeddings, a positional
+encoding is added, and every repeat of the block runs a multi-head attention sublayer and a feed-
+forward sublayer, each followed by an Add and Norm step.
+
+The foundational layer inside every encoder block is the Multi-Head Self-Attention mechanism. As
+text enters a layer, each token's vector is projected into specialized Query, Key, and Value spaces. The
+network calculates scaled dot-product attention scores using the formula softmax of Q times K
+transpose, divided by the square root of d sub k, all multiplied by V. This calculation allows every
+token to evaluate its relevance to every other token across the entire sequence simultaneously. By
+running this operation across multiple attention heads in parallel, the encoder block can track
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+diverse semantic, syntactic, and positional relationships at the same time, producing a rich, globally
+aware contextual representation.
+
+Immediately following the attention sublayer, the Transformer introduces a vital architectural
+component: a Residual Connection. As networks grow deeper, gradients can shrink exponentially
+during backpropagation, leading to the vanishing gradient problem. The Transformer addresses this
+by adding the original input vector x directly to the output of the attention sublayer, expressed
+mathematically as Output equals Sublayer of x, plus x. This design creates a clean gradient highway,
+allowing learning signals to flow back to early layers during training. This identity mapping ensures
+that vital information is preserved throughout the network, enabling us to train deep models with
+dozens of stacked layers consistently.
+
+Combined with our residual connections is Layer Normalization, forming the "Add & Norm" block.
+
+
+
+
+                                                           AL
+Layer normalization stabilizes training by independently normalizing the activations across the
+hidden dimensions for each individual token, keeping values within a stable mathematical range. It
+is worth noting a key architectural distinction here: while the original Transformer used Post-Layer
+
+
+                                                         TI
+Normalization, applying normalization after adding the residual connection, modern deep
+architectures standardly shift to Pre-Layer Normalization. In Pre-LN, normalization is applied before
+the vector enters the sublayer, which provides more stable gradient flow and smoother training
+                                          EN
+dynamics in highly deep model variants. The formula on screen subtracts the token’s own mean
+from each activation and divides by its standard deviation, then applies a learnt scale, gamma, and a
+learnt shift, beta, so the layer keeps control of its own output range.
+                               ID
+
+After the global attention stage gathers context across the entire sequence, the tokens pass into the
+Position-Wise Feed-Forward Network, or FFN. This sublayer processes each token vector
+independently and identically in parallel, with no cross-token interaction. The FFN consists of two
+      NF
+
+
+
+linear transformations with a non-linear activation function, such as ReLU or GELU, in between.
+Typically, the inner hidden layer expands the vector dimensionality by four times, providing the
+model with the expressiveness needed to simulate intricate feature interactions. Think of this
+sublayer as a dedicated, per-token refinement step where the network processes the global context
+    CO
+
+
+
+
+gathered during the attention stage into a deeper representation.
+
+To prepare data for the encoder stack and protect the network from overfitting, the architecture
+incorporates positional encodings and strategic dropout regularization. Because the encoder
+processes sequences in parallel, sinusoidal positional encodings are added to the input embeddings
+to inject sequence order before the data enters the first layer. Additionally, Dropout Regularization is
+applied at three key points: after each attention output, after each feed-forward network
+transformation, and immediately after adding positional encodings to the base embeddings. Using a
+standard default rate of p = 0.1, attention dropout prevents over-reliance on specific token pairs, FFN
+dropout regularizes feature transformations, and embedding dropout reduces memorization of
+positional signals, enhancing overall model generalization. Because the gap between any two of these
+sinusoidal signatures stays consistent, the model can also learn to attend by relative position rather
+than by absolute index alone.
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+The full capabilities of the architecture emerge when we stack multiple identical encoder blocks on
+top of one another. As tokens pass up through the stack, each layer refines their representations,
+building a progressive, hierarchical understanding of the sequence. Early layers typically capture
+local syntactic patterns, while deeper layers extract complex semantic meanings and long-range
+relationships. This multi-layered structure enables compositional and multi-hop reasoning across
+distant tokens. Furthermore, deep encoders pre-trained on massive datasets learn generalizable
+representations that can be easily fine-tuned for a wide variety of downstream applications, forming
+the foundational engine behind powerful systems like BERT and Vision Transformers.
+
+Let’s summarize the key building blocks of the Transformer Encoder. The architecture balances self-
+attention to gather global context, residual connections to safeguard gradient flow, layer
+normalization to keep activations scaled, and position-wise feed-forward networks to drive non-
+
+
+
+
+                                                         AL
+linear feature transformations. Supported by positional encodings and strategic dropout
+regularization, this highly stable block structure can be stacked deeply to capture abstract
+relationships across language and vision domains. Those positional encodings are sinusoidal and are
+added before the stack begins, and the dropout sits at three stages: after attention, after the feed-
+
+
+                                                       TI
+forward network, and after the encodings are added. In the next video of this module, we will explore
+the counterpart to this architecture: the Transformer Decoder Block. Thank you for your time, and I
+will see you in the next video.
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 3

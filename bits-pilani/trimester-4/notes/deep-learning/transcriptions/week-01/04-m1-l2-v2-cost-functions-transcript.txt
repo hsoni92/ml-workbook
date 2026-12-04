@@ -1,0 +1,175 @@
+DEEP LEARNING
+
+Cost Functions
+● ● ● ● ●
+Video Transcript
+
+
+
+How does a neural network actually know when it makes a mistake? And more importantly, how does
+it know how severe that mistake was? It uses a mathematical compass called a cost function. But
+choosing the wrong cost function is like using a map of New York to navigate London. Your model will
+end up completely lost. If you're predicting home prices, you need mean squared error. If you're
+classifying images, you need cross-entropy. In this video, we're diving deep into cost functions,
+
+
+
+
+                                                                         L
+exploring the multi-dimensional landscapes where neural networks stream, and learning how to
+choose the perfect mathematical guide for your AI models.
+
+
+
+
+                                                                     IA
+By the end of this video, you will confidently distinguish between a loss function and a cost function.
+You will understand precisely when to map mean squared error to regression tasks and cross entropy
+                                                 NT
+to classification problems. We will visualise the high dimensional landscapes that gradient descent
+explores. See how. L1 and L2 regularisation penalties alter this terrain to prevent overfitting, and
+master the structural design choices required to select the ideal loss function for any data scenario.
+                                   DE
+
+Loss versus cost functions. Let's clarify a point that frequently confuses incoming engineers. The
+distinction between a loss function and a cost function. A loss function measures the error of a single
+individual data point.
+                      I
+
+
+It provides immediate localised feedback on a single prediction. In contrast, a cost function aggregates
+                   NF
+
+
+
+and averages these individual losses across the entire training data set. In real world engineering
+applications, the cost function is the actual grand quantity that our optimisers seek to minimise. Think
+of it like a rolling ball traversing a complex terrain. Our structural goal is to guide the entire system
+     CO
+
+
+
+
+down into the deepest valley, reducing the total cost as close to zero as possible. Mean squared error
+MSE for regression tasks where we are predicting continuous numeric values. The industry standard
+metric is mean squared error or MSE. As shown in the equation. MSE calculates the average of the
+squared differences between the model's predictions and the actual ground truth values.
+
+But why do we square this error term? Squaring serves two critical mathematical purposes. It ensures
+all calculated errors remain positive, and it penalises larger deviations much more severely than
+minor errors. This makes MSE highly effective for precision critical regression tasks like weather
+forecasting, house price estimation, and algorithmic function fitting. Cross entropy loss when our task
+shifts from predicting continuous numbers to classification, such as sorting images or predicting
+categories, we deploy cross-entropy loss. Conceptually, cross entropy measures the difference or the
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+amount of unexpected surprise between two distinct probability distributions the distribution
+predicted by our model and the true actual distribution. If our model predicts an incorrect category
+with a high degree of certainty, cross entropy penalises the system severely.
+
+When combined with the softmax function, it transforms raw neural network scores into highly
+accurate normalised probability distributions. As the curve on screen shows, the loss is simply the
+negative log of the probability given to the true class, so it climbs steeply as that probability falls
+towards zero loss. Landscape. During training, gradient descent actively navigates a complex
+multidimensional terrain known as the loss landscape. Let's analyse the critical features of this
+terrain. Global minima represent the absolute ideal optimisation state the true mathematical
+optimum. Local minima are deceptive pockets that can trap basic optimisers that lack momentum.
+
+
+
+
+                                                                        L
+Flat plateaus cause optimisation to stagnate because the gradients drop close to zero.
+
+
+
+
+                                                                      IA
+Crucially, deep learning research has revealed that in high dimensional spaces the primary obstacle is
+not local minima but saddle points. Regions where the slopes upward in one direction but downward
+                                                  NT
+in another. Beyond the gradient, curvature and stability, standard gradients point us in a direction,
+but they don't reveal how the surrounding terrain curves or how steep it is to navigate highly complex
+loss landscapes efficiently. Modern adaptive optimisers like Adam analyse curvature information by
+utilising properties analogous to the Hessian matrix. The system determines whether it is traversing a
+                                    DE
+
+narrow ridge, a broad valley or a complex saddle point. We incorporate momentum to accumulate
+velocity, pushing the optimisation process safely through flat plateaus and dampening destructive
+side to side oscillations inside steep ravines.
+                     I
+                  NF
+
+
+
+Adam builds on this with a separate adaptive learning rate for every parameter, which is why it is the
+default choice for most deep learning work. Regularisation. Taming the loss. A deceptively low
+training loss can mask a critical underlying flaw. Overfitting. If a model simply memorises training
+noise, it will fail on new data. To prevent this, we use regularisation to directly modify the loss
+     CO
+
+
+
+
+landscape. L2 regularisation or ridge regression adds the sum of squared weights as a penalty term,
+smoothing out the landscape and keeping weight values small and distributed. L1 regularisation, or
+lasso adds the sum of absolute weights as a penalty. This introduces sharp mathematical corners to the
+landscape, driving less important feature weights down to absolute zero to create highly efficient,
+sparse models.
+
+Choosing the right loss function. Selecting your loss function is a critical design decision that hard
+codes your baseline assumptions directly into the model. Choose badly and you invite poor
+convergence or a biased model. The process follows a strict engineering sequence. First, clearly define
+the fundamental task. Is it regression, classification or ranking? Second, analyse your data set for
+anomalies like severe class imbalances, high noise levels or extreme outliers. Third, select the exact
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+loss function tailored to those characteristics Shortlisting from MSE may cross entropy, focal loss, or
+Huber loss. Finally, continuously monitor your training curves to validate that the chosen loss
+function behaves predictably and stably. Choosing the right loss function.
+
+Let's look at the specialised loss options available for complex data scenarios. Mean absolute error or
+May calculates linear penalties, making it highly robust against extreme outliers, though it is non
+differentiable at zero. Huber loss combines the best traits of both MSE and May, acting quadratic for
+small errors and linear for large deviations to ensure smooth optimisation, near zero for severe class
+imbalances such as detecting rare medical anomalies. Focal loss dynamically down weights. Easy to
+classify examples to force the model to focus entirely on hard samples. Finally, KL divergence
+measures the divergence between entire continuous distributions, forming the foundation of modern
+
+
+
+
+                                                                        L
+generative architectures like variational autoencoders and in knowledge distillation.
+
+
+
+
+                                                                    IA
+Key takeaways. To summarise the core principles of this video, remember that loss functions
+transform model errors into a clear differentiable guide for learning. Always match your loss function
+                                                NT
+to the specific task. Using MSE for continuous regression and cross entropy for categorical
+classification maintains strong landscape awareness, recognising that navigating high dimensional
+spaces means overcoming saddle points using advanced optimisers. Apply L1 and L2 regularisation
+together with dropout to keep your models generalised, and treat loss selection as a core architectural
+                                  DE
+
+design choice. Thank you and I will see you in the next video.
+                    I
+                 NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3

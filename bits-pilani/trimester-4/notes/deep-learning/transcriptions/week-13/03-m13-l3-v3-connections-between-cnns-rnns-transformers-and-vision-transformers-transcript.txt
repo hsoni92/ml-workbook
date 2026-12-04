@@ -1,0 +1,237 @@
+DEEP LEARNING
+
+
+Connections between CNNs, RNNs, Transformers
+and Vision Transformers
+Video Transcript
+
+
+
+The first two lessons of this module recapped the course as it was taught. This lesson reads it as an
+argument. Four architectures, convolutional networks, recurrent networks, transformers and vision
+transformers, are examined as four successive answers to one question: how much structure should
+be built into a model, and how much should be learned from data. Convolutional networks hardcode
+
+
+
+
+                                                          AL
+locality and translation invariance. Recurrent networks hardcode sequential order. Transformers
+hardcode nothing and learn relationships from data, at a quadratic computational cost. And vision
+transformers close the circle by applying that same engine back to images. Along the way the lesson
+looks at inductive bias, at hardware utilisation, at tokenization as the thing that unifies text and
+
+                                                        TI
+images, and at the data thresholds that govern when each design wins.
+
+Five outcomes are set for this lesson. First, to trace the paradigm shifts, mapping the progression
+                                         EN
+from hand-engineered spatial and temporal constraints to data-driven global attention. Second, to
+deconstruct inductive biases, differentiating the operational impact of high-bias architectures,
+locality and translation invariance in convolutional networks and recurrence in recurrent networks,
+from bias-free architectures. Third, to evaluate computational bottlenecks, contrasting the step-by-
+                              ID
+
+step dependency of recurrent networks with the parallel processing of attention. Fourth, to
+synthesise cross-domain tokenization, explaining how text sequences and image patch grids map
+into a single unified vector space. Fifth, to assess architectural scaling limits, determining how data
+       NF
+
+
+
+dependency thresholds and quadratic attention complexity govern performance ceilings.
+
+Convolutional networks were designed for structured, fixed-grid multi-dimensional tensors, and they
+hardcode two human-engineered assumptions. Locality: pixels physically adjacent to each other
+     CO
+
+
+
+
+share high semantic relevance. Translation invariance: a learned feature such as an edge or a texture
+keeps its meaning regardless of where it appears on the canvas. The operational engine follows from
+those assumptions. Localised, parameter-sharing filter kernels slide across the input matrices and
+compute feature maps at progressively more abstract depths, which is what the diagram shows: a
+three by three kernel visiting each position with the same weights. The mathematical framework is
+the standard two-dimensional discrete convolution, written here as S of i and j equals the sum over
+m and n of the input at i minus m, j minus n, multiplied by the kernel at m and n.
+
+Three consequences follow from that design. Hierarchical progression: the network builds a bottom-
+up representation graph in which early layers extract high-frequency structural primitives, edges,
+corners and gradients, and deeper layers stack those outputs into low-frequency semantic concepts,
+shapes, object parts and complete classes. The structural constraint: receptive fields expand only
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+slowly and linearly with depth, so stitching together distant components of an image requires
+stacking many layers, as in the step from VGG-16 to VGG-19, which brings steep computational
+overhead and still fails to capture arbitrary long-range context naturally. And the data limits, which
+cut the other way: convolutional networks show high sample efficiency on small and medium
+datasets, precisely because their rigid architectural constraints prevent the model from learning
+invalid pixel combinations in the first place.
+
+The transition dynamic here is a change of data type: away from fixed two-dimensional spatial grids,
+toward elastic, variable-length one-dimensional temporal sequences such as natural language or
+time-series data. The operational engine abandons localised spatial patches and instead maintains a
+continuous, evolving internal hidden state vector that acts as a temporal working memory. At every
+discrete time step it blends the incoming token with the historical context of all previous steps,
+
+
+
+
+                                                          AL
+which is what the unrolled diagram shows. The mathematical framework is the core recurrence: h at
+time t equals the hyperbolic tangent of W h h times h at t minus one, plus W x h times x at t, plus a
+bias. Note that the same two weight matrices are reused at every step, which is the sequential
+analogue of weight sharing in a convolutional kernel.
+
+
+                                                        TI
+Two problems define the limits of recurrence. The first is gradient decay. Backpropagation through
+time introduces exponential gradient decay, or explosion, when unrolled over long sequences, and
+                                         EN
+that limitation is what led to the gated variants: long short-term memory networks and gated
+recurrent units, which implement dedicated internal cell states and multiplicative gating pathways
+so that historical information can flow across longer timelines. The second problem cannot be fixed
+by better gating. It is a hardware bottleneck. Time step t cannot be processed until time step t minus
+                              ID
+
+one has completed, and that strict sequential dependency prevents highly parallel multi-core GPU
+clusters from processing whole data arrays at once, which causes severe limits on training
+throughput. That second problem, not the first, is what the transformer was invented to solve.
+      NF
+
+
+
+The transformer eliminates both spatial convolutions and temporal recurrence completely,
+substituting human-engineered structural constraints with a single non-sequential engine: scaled
+dot-product self-attention. The operational consequence is the one drawn in the diagram. Every
+    CO
+
+
+
+
+token in a sequence is mapped to every other token simultaneously, across the entire array, which
+enables complete training parallelisation across GPU clusters and allows models to scale effectively to
+billions of parameters. The mathematical framework projects the input tokens into distinct query,
+key and value matrix spaces, and computes global attention distributions as the softmax of Q times K
+transpose, divided by the square root of d k, multiplied by V. The division by the square root of the
+key dimension is what keeps the softmax in a well-conditioned range as dimensionality grows.
+
+Three refinements complete the picture. Multi-head attention projects the inputs into multiple
+distinct operational subspaces, so the network can track different relationships at once, for example
+resolving a long-range pronoun reference while simultaneously tracking a direct subject-verb
+connection. Reconstructing structure is the second: because pure self-attention treats its input as an
+unordered bag of tokens, it has no native understanding of order or position, so positional encodings,
+either fixed sinusoidal vectors or learnable parameters, must be injected directly into the initial
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+token embeddings. The third is the bill. Eliminating recurrence unlocks massive parallelisation, but
+computing global all-to-all interactions scales quadratically with sequence length, so memory and
+compute overhead rise sharply as context windows expand. That quadratic term is the central
+engineering problem of modern long-context models.
+
+Vision transformers complete the architectural cycle by taking the highly scalable self-attention
+engine, designed for text, and applying it directly back to computer vision, challenging the
+dominance of convolutional networks in their own domain. The operational engine discards
+convolutional kernels entirely. To feed multi-dimensional visual data into a sequence-centric
+transformer encoder, the architecture slices a raw two-dimensional image into a structured grid of
+non-overlapping localised patches, as the diagram shows. The mathematical framework states the
+bookkeeping: an input image tensor is flattened into a sequence of patches, where P defines the
+
+
+
+
+                                                           AL
+spatial resolution of each patch and N, equal to H times W divided by P squared, determines the final
+sequence length. In other words, the patch size is the single knob that trades spatial detail against
+sequence length.
+
+
+
+                                                         TI
+Three points finish the account. Image patch processing: the patches are flattened, projected into
+linear vector spaces, given a learnable classification token, and supplied with one-dimensional
+positional encodings, so that the image is treated exactly like a sentence composed of words.
+                                          EN
+Abandoning native biases: vision transformers discard the built-in spatial assumptions of locality
+and translation invariance, so the architecture begins with no understanding of how patches relate
+to one another and must learn the spatial structure of vision entirely from data through global self-
+attention. And the scaling trade-off, which is the conclusion of the whole lesson: because they lack
+                               ID
+
+hardcoded visual assumptions, vision transformers perform poorly on small datasets, but when
+scaled across massive pretraining data they surpass convolutional ceilings and capture global spatial
+relationships that convolutional networks miss.
+       NF
+
+
+
+This matrix sets the four architectures against five attributes, and it is the single most useful slide to
+revise from. Operational engine: weight-sharing local kernels, hidden state feedback loops, scaled
+dot-product self-attention, and patch tokenization with self-attention. Native inductive bias: high for
+     CO
+
+
+
+
+convolutional networks, locality and translation invariance; high for recurrent networks, temporal
+recurrence and sequential order; none for transformers, which map tokens permutation-invariantly;
+and low for vision transformers, which learn spatial configurations from data. Compute profile:
+parallel across local image regions, strictly sequential loops, massively parallel global operations, and
+massively parallel patch operations. Context scaling: weak, moderate, excellent and excellent. Data
+requirements: highly efficient on small and medium datasets, efficient on short ordered sequences,
+requiring large pretraining sets, and extremely data-hungry.
+
+Stated as one sentence: the structural transition from convolutional networks, to recurrent networks,
+to transformers, to vision transformers highlights a clear trend in the history of deep learning. The
+field has moved away from rigid, human-engineered structural biases and toward generic, flexible,
+highly parallelisable attention mechanisms that scale effectively when supplied with large amounts
+of data. Two qualifications are worth keeping. The trend depends on data volume, so on small
+
+
+
+                                          BITS Pilani Digital | 3
+
+
+datasets the older, more constrained designs still win. And it depends on hardware, because the
+parallelism of attention is only an advantage on machines built to exploit it. Both qualifications are
+visible in the matrix on the previous slide.
+
+Five points close this lesson. The scaling triumph: rigid, domain-specific designs are consistently
+outperformed by flexible attention allocation frameworks that learn relationships from data volume
+and raw compute. Hardware-driven design: the primary evolutionary driver shifted from elegance of
+mathematical representation to compatibility with hardware acceleration, which forced the move
+from time-blocked recurrent networks to GPU-friendly transformers. The unified tokenization
+paradigm: the journey ends in cross-modal convergence, proving that visual patches can be flattened,
+projected and processed by the very same self-attention engine built for text. The bias versus data
+trade-off: removing native assumptions creates data-hungry models that struggle on small datasets
+
+
+
+
+                                                          AL
+but unlock superior representation at scale. And global context over local receptive fields: all-to-all
+attention captures long-range dependencies instantly, across documents and whole image canvases
+alike. That completes Lesson 3 of Module 13, the connections between the four architectures. Thank
+you.
+
+
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 4

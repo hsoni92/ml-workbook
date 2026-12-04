@@ -1,0 +1,102 @@
+DEEP LEARNING
+
+
+Forward Diffusion Process
+Video Transcript
+
+
+
+Here is where we want you to get to in this lesson. First, understand the forward diffusion process as
+a fixed, non-learned Markov chain that progressively destroys data structure. Second, understand the
+variance parameters beta t and how the noise schedule governs signal degradation across T
+timesteps. Third, master direct sampling using the closed-form shortcut via alpha bar t, so that you
+can skip costly sequential computation. And fourth, trace the full journey from structured data x zero
+to pure Gaussian noise x T as the signal progressively vanishes.
+
+
+
+
+                                                           AL
+In this lesson, we are diving deep into the exact mechanics of the forward diffusion process.
+Generative models have a core mathematical mandate: they must learn how to map a simple, well-
+understood probability distribution, like standard Gaussian noise, back onto highly complex,
+
+                                                         TI
+structured real-world data manifolds. The forward process is what defines that path in the first
+place. Look at the three parts on screen. The input is a real data point x zero drawn from an empirical
+                                          EN
+data distribution q of x zero. The process is a fixed, non-learned Markov chain that incrementally
+corrupts structure over T steps. And the output is a sequence x one, x two, up to x T, where x T
+approximates isotropic Gaussian noise with zero mean and identity covariance.
+
+Let us dissect the underlying architecture of this Markov chain. The transition from one noisy state
+                               ID
+
+to the next is strictly defined by a specific mathematical transition kernel, shown in the panel: q of x
+t given x t minus one is a Gaussian whose mean is the square root of one minus beta t times x t minus
+one, with variance beta t times the identity. In words, the mean shrinks the signal while the variance
+       NF
+
+
+
+beta t injects noise. The variance schedule keeps beta t small, from one ten-thousandth up to two
+hundredths, and increases it over one thousand steps, which ensures gradual, stable destruction of
+structure. And the Markov property means each state x t depends only on x t minus one, not on the
+     CO
+
+
+
+
+full history, which keeps the chain tractable and memory-efficient.
+
+Now, let us address a massive engineering bottleneck. If we wanted to train a network on the data at
+timestep t equals five hundred, a standard Markov approach would force us to sequentially compute
+steps one through four hundred and ninety-nine first. During deep learning training loops across
+millions of images, this would be catastrophically slow and completely unviable. The closed-form
+shortcut on screen solves it: x t equals the square root of alpha bar t times x zero, plus the square root
+of one minus alpha bar t times epsilon. That lets us sample any arbitrary timestep directly from x
+zero in a single operation. Here, epsilon is standard Gaussian noise, and alpha bar t is the product of
+the alphas, the cumulative signal retention factor.
+
+To build an intuitive grasp of how this unfolds, let us visualise the diffusion flow over time. As our
+timestep t advances towards its maximum value T, the coefficient driving our original signal, the
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+square root of alpha bar t, steadily decays towards zero. This means the contribution of our initial,
+clean data point x zero systematically vanishes. Meanwhile, the noise term, the square root of one
+minus alpha bar t, grows towards one, so the output distribution converges to a standard Gaussian
+regardless of the original data. You can see both movements in the panel: signal falling, noise rising,
+crossing in the middle. And this controlled destruction is not wasted work, because it creates
+supervised pairs of a noisy sample and the noise that produced it, and those pairs are exactly what
+train the reverse denoising network.
+
+Wrapping up this lesson, keep these four vital takeaways in mind. Forward diffusion is entirely a
+fixed Markov chain, there are absolutely no learned parameters or neural network weights involved
+here. Second, the rate of data degradation is precisely governed by our Gaussian noise schedule beta t
+across T total steps. Third, the reparameterisation trick enables efficient, direct sampling at any
+
+
+
+
+                                                          AL
+timestep during training, which is what keeps training affordable. And fourth, x T approximates a
+standard Gaussian, a known prior, and that known prior is exactly what the reverse process learns to
+invert in the next lesson. That is the forward process complete: a fixed chain, a controlled schedule,
+and a closed-form shortcut. In the next lesson we turn the chain around and learn to denoise.
+
+
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

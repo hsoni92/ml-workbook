@@ -1,0 +1,105 @@
+DEEP LEARNING
+
+
+Issues in Training GANs
+Video Transcript
+
+
+
+Today we break down the core failure modes of GAN training. By the end of this lesson, you will
+deeply understand the mathematical reasons why the Generator and Discriminator min-max game
+fails to reach its Nash equilibrium goal. You will be able to identify structural and optimisation
+failures with precision. Specifically, we will explain the mechanics of mode collapse and vanishing
+gradients. Finally, you will learn to apply proven stabilisation strategies, such as Wasserstein loss and
+unrolled GANs, to fix this inherent instability. Let us start with a quick structural recap.
+
+
+
+
+                                                           AL
+Remember, the core GAN architecture consists of two distinct neural networks locked in a non-
+cooperative adversarial game. Each network optimises its own parameters against the other until a
+theoretical Nash equilibrium is achieved. The Generator takes a random noise vector z as its input
+
+                                                         TI
+and produces synthetic samples G(z) designed specifically to fool the Discriminator into classifying
+them as real. The Discriminator receives a mixed stream of real samples x from the dataset and fake
+                                          EN
+samples G(z) from the Generator, outputting a probability score. This score is what drives the
+gradient updates for both networks. Because their objectives are completely opposed, any slight
+imbalance in their relative capabilities can break the learning dynamic entirely.
+
+The first severe failure mode we encounter is the vanishing gradient problem, which counter-
+                               ID
+
+intuitively stems from the Discriminator being too good. Early in training, the Generator's outputs
+are highly chaotic and look nothing like real data. This makes the Discriminator's job incredibly easy.
+When the Discriminator becomes highly accurate too quickly, it confidently labels all fake samples
+       NF
+
+
+
+with near-absolute certainty. Mathematically, when D(G(z)) approaches 0, the standard cross-
+entropy loss gradient saturates and flattens out, as the curve on the slide shows. This leaves the
+Generator with a near-zero gradient signal, completely stalling its learning path. To fix this,
+     CO
+
+
+
+
+researchers introduced alternative formulations such as Wasserstein loss, which replaces binary
+cross-entropy with a smooth, continuous metric that provides regular gradients even when the two
+distributions are completely distinct.
+
+The next major hurdle is a phenomenon known as mode collapse. In a healthy training cycle, the
+Generator should learn to cover the entire target distribution, generating a rich variety of images,
+such as every digit from 0 to 9. However, if the Generator discovers a single specific output that
+reliably fools the current Discriminator snapshot, it might stop exploring other options entirely. It
+falls into a trap, over-optimising for that narrow blind spot. The impact is a severe loss of output
+diversity, where empirical studies show models dropping up to 72 per cent of data modes. The
+generated samples become highly repetitive and lose real-world utility. Thankfully, techniques such
+as unrolled GANs and minibatch discrimination help fix this by forcing the Generator to look ahead
+and account for how its collective diversity affects the Discriminator's future states.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Beyond mode collapse and flat gradients, GANs suffer from general training instability and endless
+oscillations. Instead of converging smoothly to a stable equilibrium, the Generator and Discriminator
+often chase each other around the loss landscape indefinitely. This happens because simultaneous
+minimax optimisation is fundamentally difficult to solve using standard gradient descent heuristics.
+Neither network has a fixed, stable loss surface; an update to one network immediately destabilises
+the optimisation surface of the other. To counteract this chaos, we deploy specific stabilisation
+techniques. Input noise injection adds subtle noise to the Discriminator's inputs to smooth out the
+gradients. Spectral normalisation penalises extreme weight magnitudes to constrain the
+Discriminator's mathematical capacity. Finally, unrolled GANs prevent the Generator from exploiting
+short-sighted strategies.
+
+Let us summarise the critical insights from this lesson. First, realise that these core failures are
+
+
+
+
+                                                         AL
+inherent to the adversarial minimax objective function itself; they are not simple implementation
+bugs. Second, remember that Wasserstein loss elegantly addresses vanishing gradients by replacing
+the unstable, saturating binary cross-entropy loss formulation. Lastly, advanced training paradigms
+such as unrolled GANs combat mode collapse by forcing the Generator to anticipate the
+
+
+                                                       TI
+Discriminator's architectural evolution. Now that we understand these core vulnerabilities, we are
+ready to explore the mathematical solution that redefined modern GAN stability: the Wasserstein
+GAN. Let us examine that in the next lesson.
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 2

@@ -1,0 +1,101 @@
+DEEP LEARNING
+
+
+Introduction to Generative Modelling
+Video Transcript
+
+
+
+This first lesson of Module 8 introduces generative modelling. It contrasts discriminative models,
+which learn decision boundaries, with generative models, which learn the data distribution itself; it
+explains why compact latent spaces make high-dimensional synthesis tractable; and it sets out the
+two-stage pipeline on which modern generative systems are built.
+
+Four outcomes are targeted. First, distinguishing between the objectives of discriminative and
+
+
+
+
+                                                          AL
+generative models, and how each model type frames a learning problem. Second, understanding how
+generative models capture the underlying structure of data, not just labels. Third, explaining the role
+of compact latent representations in high-dimensional data synthesis. And fourth, visualising the
+shift from rigid decision boundaries to rich generative probability landscapes.
+
+                                                        TI
+Discriminative models draw lines. The objective is to learn the conditional probability of Y given X:
+given an input, what is the most likely class? Support Vector Machines, Logistic Regression, and most
+                                         EN
+modern classifiers fall into this category. The core limitation follows directly from that objective:
+such models cannot generate new data, they can only categorise inputs that already exist. The figure
+sets out what is actually learned: a single boundary that separates one class from another. Any input
+can be placed on one side of that line or the other, but nothing new can be drawn from it.
+                              ID
+
+
+Generative models learn distributions. The objective is to learn the joint distribution of X and Y, or
+the full data distribution of X. The capability that follows is the ability to model how data is
+       NF
+
+
+
+generated, enabling sampling of entirely new, realistic instances. And that makes such models
+versatile: they can perform both generation and discrimination, a strict superset of discriminative
+ability. Where the previous figure showed a single dividing line, the picture here is a probability
+landscape from which fresh instances can be drawn, with classification available as one operation
+     CO
+
+
+
+
+among several.
+
+A latent space is a lower-dimensional representation that eliminates redundancy while maintaining
+structure, in order to capture the most semantically significant aspects of high-dimensional data.
+Three properties follow from that definition. It is compact: thousands of pixels are compressed into
+tens of meaningful dimensions. It is structured: similar inputs cluster together, and smooth
+interpolation between concepts is possible. And it is generative: sampling a point in latent space and
+decoding it produces a brand-new, realistic output.
+
+Modern generative systems are built in two stages, and the pipeline reads from left to right. Raw,
+high-dimensional inputs enter at the left. In stage one, compression, an autoencoder learns to map
+those inputs into a compact and structured latent space, dramatically reducing computational load
+for downstream generation. In stage two, generation, a generative process such as a Diffusion Model
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+or an Autoregressive Model operates directly on the latent codes, enabling fast and high-quality
+synthesis of images, video, and speech.
+
+Five takeaways summarise this lesson. Discriminative versus generative: discriminative models learn
+P of Y given X to classify inputs, while generative models learn P of X, or P of X and Y, to understand
+and recreate the full data distribution. Generative models can do more: they are a strict superset,
+capable of both generating new data and performing classification, unlike discriminative models
+which can only categorise. Latent spaces are the key: by compressing high-dimensional data into
+compact, structured representations, models can interpolate between concepts and synthesise
+realistic new outputs. The two-stage pipeline: stage one compresses raw data into latent space using
+an autoencoder, and stage two generates new content by operating on those latent codes. And
+efficiency through compression: working in latent space dramatically reduces computational cost
+
+
+
+
+                                                          AL
+while preserving the semantic structure needed for high-quality synthesis.
+
+
+
+
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

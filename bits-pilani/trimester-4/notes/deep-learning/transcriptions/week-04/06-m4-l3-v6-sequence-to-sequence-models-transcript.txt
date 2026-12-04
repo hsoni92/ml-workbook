@@ -1,0 +1,125 @@
+DEEP LEARNING
+
+
+Sequence-to-Sequence Models
+Video Transcript
+
+
+
+How do you translate a sentence from English to French when the two languages use completely
+different sentence structures and word counts? For years, the gold standard was the Sequence-to-
+Sequence Encoder-Decoder model. But this framework hides a massive engineering flaw: it forces the
+network to compress the entire meaning of an entire book into a single, fixed-size mathematical
+vector. This structural bottleneck causes longer sentences to break down completely. Today, we will
+discover the architectural crisis that directly inspired the creation of the attention mechanism.
+
+
+
+
+                                                           AL
+Welcome back. In this video, we are exploring Sequence-to-Sequence architectures, commonly
+known as Seq2Seq. We will break down the foundational Encoder-Decoder framework used for
+variable-length translation, analyze the fixed-length vector bottleneck that hurts translation quality
+on long inputs, see how dynamic context vectors solve this issue, and trace the technical data flow
+
+                                                         TI
+through both encoder-decoder and attention-based systems that paved the way for modern
+Transformers.
+                                          EN
+Neural Machine Translation relies heavily on the Encoder-Decoder architecture, a framework
+specifically designed to map an input sequence of one length to a completely different output
+sequence length. The process is split into two main stages.
+                               ID
+
+First, the Encoder RNN takes the source sequence and processes each token one by one, updating its
+internal hidden state at every step. The final hidden state of the encoder is called the Context Vector,
+a compact numerical summary of the entire input sequence. Second, the Decoder RNN takes over.
+       NF
+
+
+
+The context vector is used to initialize the decoder's hidden state, and the model begins generating
+output tokens one by one in an autoregressive chain, where each predicted word is fed back in as the
+input for the next step until it hits an end-of-sequence token.
+     CO
+
+
+
+
+While this design sounds elegant, it suffers from a major architectural limitation known as the fixed-
+length compression bottleneck. The encoder is forced to pack all information, including complex
+syntax, subtle semantics, and long-range dependencies, into a single, fixed-size vector.
+
+Mathematically, this is like trying to approximate an incredibly complex, non-linear function using a
+single point. In standard vanilla Seq2Seq models, performance drops off a cliff for sentences longer
+than about twenty tokens. As the encoder hidden state steps through a long sentence, early tokens
+are progressively forgotten. The model simply cannot maintain complex syntax and nested clauses
+inside a single vector, causing long translations to lose accuracy. As the diagram shows, the entire
+long source sequence must squeeze through that one summary, and the decoder sees nothing else.
+
+The key insight is a simple question: why force the decoder to rely on a single compressed summary
+at all? To solve this bottleneck, researchers looked at how humans actually translate language. A
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+human translator doesn't memorize a whole page and then write the translation from memory.
+Instead, they look back at specific source words as they write each target word.
+
+This human insight is exactly what inspired the Attention Mechanism. Instead of forcing the decoder
+to rely on a single static context vector, the attention mechanism calculates a fresh, dynamic context
+vector at every single step of the decoding process. This breakthrough allows the model to selectively
+focus on the most relevant parts of the source text for the specific word it is currently generating,
+dramatically improving its ability to handle long, complex sentences.
+
+Let’s look at the underlying mechanics of how this works. The attention process follows a clear,
+three-step mathematical path. First, a small neural network calculates Alignment Scores, denoted as
+e t i. These scores evaluate how relevant each encoder hidden state h i is to the current state of the
+
+
+
+
+                                                          AL
+decoder s t.
+
+Second, these raw scores are passed through a Softmax function to generate normalized Attention
+Weights, denoted as alpha t i. These weights represent a clean probability distribution that sums to
+
+
+
+                                                        TI
+one. Third, we calculate a weighted sum of all encoder hidden states based on these attention weights
+to create our dynamic context vector c t. This vector gives the decoder a custom, highly focused
+snapshot of the input sequence for that specific decoding step.
+                                         EN
+Let’s summarize the core takeaways from Video 6. The standard Encoder-Decoder architecture maps
+variable sequences through a shared context vector, but forcing everything into a single, fixed-size
+vector creates a major bottleneck that hurts performance on long sentences. The attention
+                              ID
+
+mechanism solves this by creating dynamic, step-by-step context vectors that let the model focus on
+relevant source tokens. These learnable alignments are fully differentiable, allowing for end-to-end
+training via standard backpropagation. Ultimately, attention served as the critical stepping stone that
+      NF
+
+
+
+laid the foundation for modern Transformer architectures.
+
+To explore the math behind this breakthrough, I highly recommend reading the foundational 2015
+paper by Bahdanau, Cho, and Bengio, or reviewing the Carnegie Mellon deep learning materials
+    CO
+
+
+
+
+listed here. Next, we will see how these components are applied to solve real-world industry
+problems. See you there!
+
+
+
+
+                                         BITS Pilani Digital | 2

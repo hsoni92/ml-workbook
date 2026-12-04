@@ -1,0 +1,103 @@
+DEEP LEARNING
+
+
+Self-Attention for Images
+Video Transcript
+
+
+
+This third lesson of Module 7 examines self-attention for images: how the query, key, value system
+lets every patch communicate with every other patch, why global attention hits a quadratic
+bottleneck at high resolution, and how windowed, shifted, and neighbourhood attention capture
+spatial relationships efficiently.
+
+Three outcomes are targeted. First, understanding the self-attention mechanism and its role in visual
+
+
+
+
+                                                           AL
+learning tasks. Second, contrasting global attention patterns against local and window-based
+strategies. And third, understanding how spatial relationships are encoded through the query, key,
+value system.
+
+
+
+                                                         TI
+The core mechanism: how pixels communicate. Self-attention enables every image patch to
+dynamically interact with every other patch, treating pixels as tokens, much like words in a sentence.
+The query is what this patch is looking for in others; the key is what this patch offers to match
+                                          EN
+queries; and the value is the actual information extracted and aggregated. The attention flow runs
+from computing similarity through applying softmax and weighting values to the output context.
+
+The global attention bottleneck. Quadratic complexity: cost grows as order N squared, where N is the
+                               ID
+
+number of image tokens, doubling resolution quadruples the compute. The high-resolution problem:
+a five-twelve square image creates two hundred and sixty-two thousand one hundred and forty-four
+tokens, generating attention matrices too large for real-time inference. The practical impact: this
+       NF
+
+
+
+limits deployment in medical imaging, satellite analysis, and any domain requiring fine-grained
+detail.
+
+Capturing spatial relationships. Images have inherent local structure, nearby pixels share context,
+     CO
+
+
+
+
+and Transformers are designed to exploit this spatial regularity. Local pixel structure: adjacent pixels
+share texture, colour, and semantic content, locality is a powerful inductive bias. The foveal vision
+analogy: humans build scene understanding through directed glimpses, and transformers replicate
+this via windowed attention. By mimicking human foveal vision, attending to meaningful regions
+rather than the whole scene at once, transformers maintain spatial coherence without runaway
+compute cost.
+
+Window-based efficiency. By restricting self-attention to fixed local windows, quadratic complexity is
+reduced to linear, unlocking scalable vision transformers. Each window independently computes
+attention over its local patch set; merging outputs restores global spatial context while keeping
+memory and compute tractable for high-resolution inputs. The flow runs from partitioning the
+image through window self-attention and merging window outputs to preserving spatial context.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Advanced techniques: shifted windows and neighbourhood attention. Shifted windows, as in Swin:
+cyclic boundary shifts create cross-window connections every other layer, enabling global context
+without full attention. Neighbourhood attention, as in NAT: each token attends to a fixed
+neighbourhood, preserving spatial locality and maintaining constant receptive field size. The net
+result: long-range dependencies are maintained while computation stays efficient for deep visual
+architectures at scale.
+
+Three takeaways summarise this lesson. First, self-attention transforms static pixels into context-
+aware representations by modelling relationships across spatial neighbourhoods, the foundation of
+modern vision transformers. Second, what was covered: Q, K, V mechanics, the quadratic bottleneck,
+window partitioning, and shifted windows with neighbourhood attention. And third, the path
+forward: efficiency remains the critical frontier for scaling vision transformers to high-resolution,
+
+
+
+
+                                                         AL
+real-world imagery.
+
+
+
+
+                                                       TI
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 2

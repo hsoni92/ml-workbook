@@ -1,0 +1,101 @@
+DEEP LEARNING
+
+
+From CNNs to Vision Transformers
+Video Transcript
+
+
+
+This first lesson of Module 7 traces the path from convolutional networks to Vision Transformers:
+how convolutions extract local features with sliding kernels, why fixed receptive fields fall short for
+long-range dependencies, how ViTs tokenise images into sixteen-by-sixteen patches and attend
+globally, and how hybrid architectures now combine both worlds.
+
+Four outcomes are targeted. First, understanding how convolutional layers extract local spatial
+
+
+
+
+                                                          AL
+features using sliding kernels. Second, identifying why fixed-receptive-field convolutions fall short
+for long-range dependencies. Third, explaining how ViTs tokenise images into sixteen-by-sixteen
+patches and apply self-attention globally. And fourth, comparing inductive bias, scalability, and the
+emergence of hybrid architectures.
+
+                                                        TI
+The CNN era is defined by localised feature extraction, with three key properties. Sliding kernels:
+small filters scan the entire image, detecting local patterns like edges, textures, and gradients.
+                                         EN
+Inductive bias: strong spatial locality and translation invariance are baked into the architecture,
+making CNNs highly efficient on small datasets. And pooling: progressively downsampling spatial
+resolution reduces computation while preserving dominant activations. Convolutional layers apply
+learned kernels in a sliding-window fashion, progressively building up feature hierarchies from
+                              ID
+
+pixels to semantic concepts.
+
+The motivation for change came from three directions. The limited receptive field: CNN kernels are
+       NF
+
+
+
+spatially small and fixed, so capturing long-range dependencies requires stacking many layers,
+expensive and still imperfect. The NLP catalyst: Transformers in NLP demonstrated that global self-
+attention learns richer, more flexible relationships than local convolution, inspiring the vision
+community. And the scaling advantage: when trained on more than one hundred million images,
+     CO
+
+
+
+
+Vision Transformers consistently outperform CNNs, their lack of hard-coded spatial priors becomes
+a strength at scale.
+
+The patch-based revolution shows how patches become tokens, in four steps. Partition: divide the
+image into a grid of non-overlapping sixteen-by-sixteen pixel patches, one hundred and ninety-six
+patches for a two-twenty-four square image. Embed: flatten each patch into a one-dimensional
+vector and project it linearly into a fixed-dimension embedding space. Encode position: add
+learnable positional encodings so the model knows where each patch came from. And attend
+globally: self-attention computes relationships between all patch pairs simultaneously, with no
+distance limit.
+
+Comparison brings the hybrid era. Neither approach is universally superior. The Swin Transformer
+exemplifies the hybrid era, using local windowed attention and hierarchical feature maps to replicate
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+CNN efficiency, while retaining the flexible, global modelling power of Transformers. The field is
+moving toward architectures that adapt their receptive field dynamically, neither purely local nor
+globally uniform.
+
+Five takeaways summarise this lesson. First, CNN strengths and limits: CNNs excel with limited data
+due to strong spatial inductive bias, locality plus translation invariance, but struggle with long-range
+dependencies. Second, ViT global understanding: treating images as sequences of patches with global
+self-attention unlocks richer representations at scale, beyond one hundred million images. Third,
+NLP's influence: the Transformer revolution in NLP directly inspired ViTs, demonstrating that
+attention mechanisms generalise beyond language tasks. Fourth, hybrid architectures: models like
+the Swin Transformer combine local windowed attention with hierarchical feature maps. And fifth,
+adaptive receptive fields: the field is converging towards models that are neither purely local nor
+
+
+
+
+                                                           AL
+uniformly global.
+
+
+
+
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

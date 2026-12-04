@@ -1,0 +1,123 @@
+DEEP LEARNING
+
+
+LSTM Networks
+Video Transcript
+
+
+
+Imagine reading a complex mystery novel. By the time you reach page two hundred, you’ve
+encountered dozens of minor details, but you absolutely must remember a key clue dropped on page
+one. A standard Recurrent Neural Network can't do that, its memory gets overwritten so quickly that
+early context is completely lost within a few sentences. To fix this, researchers engineered a
+specialized architecture equipped with its own internal memory highway and regulatory gates.
+Welcome to the world of Long Short-Term Memory.
+
+
+
+
+                                                           AL
+Welcome back. In this video, we are analyzing one of the most famous and resilient architectures in
+deep learning: the Long Short-Term Memory network, or LSTM. We will unpack exactly why
+conventional RNNs drop context, explore the structure of the LSTM Cell State, break down how the
+forget, input, and output gates regulate information, and look at the additive mathematical updates
+
+                                                         TI
+that allow LSTMs to retain long-term dependencies. In short, we will see how those additive updates
+solve the vanishing gradient problem.
+                                          EN
+As we discovered in our last video, standard RNNs struggle to maintain context over long sequences.
+Because the hidden state is constantly compressed at every single step, early information gets diluted
+and lost.
+                               ID
+
+Think of it like reading fifty pages of filler text and then trying to remember the exact subject of the
+very first sentence. By the time the standard RNN reaches the end of a long sequence, the early
+context has dissolved into random noise. Gradients decay exponentially with each step, weights stop
+       NF
+
+
+
+learning from distant inputs, and the model effectively develops short-term amnesia.
+
+To solve this limitation, Hochreiter and Schmidhuber introduced a brilliant architectural innovation:
+the Cell State, denoted as C t.
+     CO
+
+
+
+
+Think of the cell state as a dedicated, protected memory highway that runs straight down the top of
+the sequence across all time steps. Unlike the standard hidden state, which is constantly modified by
+every single operation, the cell state interacts only with linear operations. This design allows key
+pieces of information to travel across hundreds of steps entirely intact, preventing early context from
+being overwritten or forgotten. On screen, that lane runs from C t minus one across to C t, and the
+forget, input and output gates touch it only at controlled junctions, so the information endures.
+
+How does the LSTM decide what information stays on this highway? It uses three learnable gating
+mechanisms. First, the Forget Gate uses a sigmoid activation function to look at the new input and
+the past hidden state, deciding what data to erase from the cell state. A value near 0 means
+"completely forget," while a value near 1 means "keep this intact."
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Second, the Input Gate decides what new information to add to our memory. It uses a tanh layer to
+create a vector of new candidate values, and a sigmoid layer to decide which of those values are
+important enough to write. Third, the Output Gate determines what our next hidden state, h t, should
+be. It takes the updated cell state, passes it through a tanh function to normalize the values, and
+filters it using a sigmoid gate to surface only the contextually relevant information for the next step
+and the final prediction. Working in concert, these three gates selectively update the cell state at
+every timestep.
+
+Let’s look at the core mathematical equation that drives this entire cycle: C t equals f t times C t
+minus one, plus i t times the candidate C t. This equation reveals the mathematical secret of the
+LSTM: additive updates. In a standard RNN, the past state is repeatedly multiplied by a weight
+matrix, which triggers vanishing gradients. But notice the addition operator here.
+
+
+
+
+                                                           AL
+The old cell state C t minus one is scaled by the forget gate f t, and then we literally add the new gated
+candidate information i t times the candidate C t. Because gradients can flow backward through this
+addition operation without being repeatedly multiplied, the learning signal can travel deep into the
+
+
+                                                         TI
+past without decaying exponentially. This simple change completely stabilizes gradient flow. Each
+gate on screen is a sigmoid between 0 and 1: the forget gate sets how much of the past to retain, the
+input gate how much new information to write, and the output gate how much of C t to expose.
+                                          EN
+To summarize Video 4: Standard RNNs drop context due to vanishing gradients, but LSTMs overcome
+this by introducing a dedicated cell state that serves as a protected memory highway. This highway is
+regulated by three distinct gates, forget, input, and output, which dynamically manage information
+                               ID
+
+flow. By relying on additive updates rather than repetitive multiplication, LSTMs maintain stable
+gradients across long sequences. The slide also recaps the training picture behind all of this:
+backpropagation through time unrolls the recurrent graph and sums the weight gradients across all
+       NF
+
+
+
+T steps, and the spectral radius of W decides whether gradients explode above one or vanish below
+one. Our two core fixes stay the same, gradient clipping for explosions and truncated BPTT for
+memory and speed, and LSTMs remain versatile enough to underpin natural language processing,
+time series prediction and speech recognition.
+     CO
+
+
+
+
+For the foundational theory, read the original 1997 seminal paper by Hochreiter and Schmidhuber, or
+check out Christopher Olah’s widely celebrated visual blog post on LSTM networks. Next, we will see
+how we can simplify this design to make it faster and even more efficient. See you there!
+
+
+
+
+                                          BITS Pilani Digital | 2

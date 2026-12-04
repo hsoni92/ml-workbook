@@ -1,0 +1,173 @@
+DEEP LEARNING
+
+
+Multi-Head Attention
+Video Transcript
+
+
+
+If you try to analyze a complex sentence using a single attention lens, you run into a major
+limitation. Language is layered with simultaneous relationships, grammar rules, pronoun references,
+and overarching semantic themes all exist at the exact same time. A single attention head acts like a
+single spotlight, focusing on one connection while leaving secondary relationships in the dark. To
+capture the full richness of text, the Transformer splits its focus into an ensemble of parallel readers.
+This is the power of Multi-Head Attention. Let’s dive into the mechanics of how this parallel
+
+
+
+
+                                                           AL
+processing engine captures complex language structures and blends them into a unified
+representation.
+
+Welcome back. In this video, we are diving deep into video 3: Multi-Head Attention. By the end of this
+
+                                                         TI
+video, you will understand why a single attention head is fundamentally insufficient for capturing
+the complex relationships embedded in human language. We will trace the complete architectural
+                                          EN
+structure of multi-head attention, tracking data from the initial linear projections through parallel
+attention heads, the concatenation stage, and the final W sub o projection.
+
+You will also recognise how each head independently captures its own distinct type of contextual
+relationship. We will break down the scaled dot-product formula to see why scaling by the square
+                               ID
+
+root of d sub k is critical for stable training, and examine how this mechanism underpins modern AI
+systems like BERT, GPT, Vision Transformers, and AlphaFold2. Multimodal models such as CLIP sit in
+that same lineage.
+       NF
+
+
+
+To appreciate multi-head attention, we must first look at the architectural bottleneck of using a
+single attention head. When a model runs a single attention function over a sequence, it can calculate
+only one set of token associations per forward pass. Because the Softmax function naturally pushes
+     CO
+
+
+
+
+values toward a probability distribution that sums to 1, it tends to focus sharply on the single most
+dominant connection. This creates highly peaked distributions, causing the model to miss secondary
+but vital relationships. It’s like reading a complex book while focusing entirely on a single word, you
+miss the surrounding sentence structure, pronoun linkages, and broader context. Single-head
+attention simply lacks the representational capacity needed to process complex language structures
+effectively.
+
+The Transformer elegantly bypasses this bottleneck by running h independent attention functions in
+parallel. Instead of forcing a single head to learn every linguistic pattern, the architecture divides the
+model's hidden dimensions into multiple lower-dimensional spaces, assigning each its own set of
+learned weight matrices. This allows the model to form an ensemble of specialized readers. For
+example, Head 1 can focus on syntax, tracking subject-verb agreement and structural boundaries.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Head 2 can act as a coreference specialist, linking pronouns to their corresponding nouns across long
+distances. Meanwhile, Head 3 can monitor broader semantic relationships, capturing thematic
+similarities between distant items. Together, they allow the network to evaluate text from multiple
+perspectives at the same time.
+
+Let’s trace this technical flow step-by-step using the landmark architectural diagram from the
+original paper. The process begins with our input matrix X . Instead of passing directly into a single
+attention function, the input is projected through h separate sets of linear weight matrices. For each
+individual head, denoted as Head sub i, we compute its specific Queries, Keys, and Values using the
+formula: Head sub i equals attention of X times W sub i superscript Q, X times W sub i superscript K,
+and X times W sub i superscript V. This step enables each head to work with distinct linear
+projections, allowing them to simultaneously capture short-range syntactic patterns and long-range
+
+
+
+
+                                                           AL
+semantic dependencies without interfering with one another. On the block diagram, V, K and Q each
+pass through their own linear layer, feed h scaled dot-product attention blocks running side by side,
+and then meet again at a concatenation step followed by one final linear layer.
+
+
+
+                                                         TI
+After all h attention heads complete their calculations in parallel, we are left with multiple
+independent output matrices. To recombine these diverse perspectives, the Transformer performs
+two key operations: Concatenation and Final Projection. First, the individual head outputs are
+                                          EN
+gathered and horizontally stacked to create a single, wide matrix with a dimension of h times d sub v.
+Next, to bring this combined representation back to our original model dimension, d sub model, we
+multiply it by a learned final weight matrix, denoted as W sub o. This final linear projection
+compresses the stacked head outputs and blends their diverse perspectives into a single, cohesive
+                               ID
+
+representation that encodes every contextual relationship learned across the parallel heads.
+
+Let's look closer at the exact mathematics happening inside each individual head. The core operation
+       NF
+
+
+
+relies on the scaled dot-product attention formula: attention of Q, K and V equals softmax of Q times
+K transpose divided by the square root of d sub k, all multiplied by V. As we established, dividing by
+the scaling factor, the square root of d sub k, is critical. Without it, high-dimensional dot products can
+grow excessively large, pushing the Softmax function into flat regions with near-zero gradients,
+     CO
+
+
+
+
+which stalls the learning process. The Softmax function acts as a smooth selector, converting scaled
+similarity scores into a clean probability distribution. Finally, we perform Value Aggregation,
+multiplying these weights by the Value vectors to generate a context-rich output tailored for the
+subsequent layers of the network.
+
+Multi-head attention has evolved far beyond basic text processing, becoming a foundational
+mechanism across modern AI applications. In Natural Language Processing, it forms the core engine
+of models like BERT and GPT, enabling them to track long-range context across extensive documents.
+T5 belongs to the same family, powering translation, summarisation and question answering. In
+Computer Vision, Vision Transformers apply multi-head self-attention directly to flattened image
+patches, achieving state-of-the-art results in classification and detection without relying on
+traditional convolutional layers.
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+In structural biology, AlphaFold2 uses this mechanism to model complex spatial relationships
+between amino acids, solving the long-standing protein folding challenge. Additionally, multimodal
+models like CLIP leverage cross-attention to bridge text and image tokens, allowing AI systems to
+reason seamlessly across different modalities. That protein work now feeds straight into drug
+discovery, and models such as Flamingo extend the same cross-attention idea across modalities.
+
+Let’s summarize the key insights from today's video. Multi-head attention provides a significant
+boost in expressiveness compared to traditional 2D convolutions, learning richer and more flexible
+representations. By enabling full parallel processing across all tokens, it removed the sequential
+bottlenecks that limited earlier recurrent architectures. Each head operates as a specialist within its
+own learned subspace, coming together to form a powerful ensemble of contextual readers. The
+mathematics behind it stays simple: scaling by the square root of d sub k holds gradients away from
+
+
+
+
+                                                          AL
+saturation, while softmax acts as a soft selector that blends the Value vectors into context-rich
+representations. Crucially, this elegant mathematical framework extends well beyond natural
+language processing, as demonstrated by successes like Vision Transformers and AlphaFold2, multi-
+head attention has become a universal mechanism for relationship modeling across the entire AI
+
+
+                                                        TI
+landscape. In our next video, we will explore how Transformers maintain an understanding of
+sequence sequence order using Positional Encoding. Thank you, and I will see you in the next video.
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

@@ -1,0 +1,125 @@
+DEEP LEARNING
+
+
+Introduction to AI Agents
+Video Transcript
+
+
+
+This lesson marks the second half of Module 12. Lessons 1 to 5 dealt with a single model and what it
+is given. From here the subject is systems of models that act. An agent is a program that perceives,
+decides and acts toward a goal, and the lesson starts with the classical definition of that idea, the
+PEAS framework, before tracing the shift from rule-based reflex agents to language-model-powered
+autonomous systems. Three capabilities separate the modern kind from the old kind: goal
+decomposition, planning, and tool use, with self-correction closing the loop. The lesson then looks at
+
+
+
+
+                                                          AL
+one concrete piece of engineering, the Google Agent Development Kit for Java, because it shows what
+agent orchestration looks like when it has to sit inside enterprise infrastructure rather than in a
+notebook.
+
+
+                                                        TI
+Four outcomes are set for this lesson. First, to describe core AI agent architecture using the PEAS
+framework, which gives a vocabulary that applies equally to a thermostat and to a language model
+                                         EN
+agent. Second, to understand the shift from rule-based reflex agents to language-model-powered
+autonomous systems, and what exactly changed. Third, to explain how modern agents decompose
+goals, plan, and call external tools. Fourth, to navigate the Google Agent Development Kit for Java-
+based agent orchestration, so that the ideas can be located in a real framework.
+                              ID
+
+Every AI agent is defined by four components that together describe its operational context and its
+decision-making boundaries. The acronym is PEAS. The performance measure states the objective
+criteria defining what success looks like for the agent; without it there is no way to say whether the
+       NF
+
+
+
+agent is working. The environment is the operational space the agent acts in, which may be the web,
+the physical world, or a software system. Actuators are its outputs: API calls, motor signals, code
+execution, or text responses. Sensors are its inputs: cameras, microphones, text prompts, or database
+     CO
+
+
+
+
+queries. The diagram shows the relationship. The agent sits inside its environment, takes
+information in through sensors on the left, acts back on the world through actuators on the right,
+and the performance measure sits underneath as the yardstick everything is judged against.
+Specifying these four before writing any code is what stops an agent project drifting.
+
+What changed with large language models is the reasoning engine. Traditional agents ran on hard-
+coded rules and fixed state machines, with no generalisation beyond the logic that had been
+programmed into them. In an LLM-powered agent, the language model serves as a flexible reasoning
+engine: dynamic, context-aware and adaptable, able to handle inputs its designer never enumerated.
+That flexibility is what enables the four behaviours listed here. Goal decomposition breaks complex
+objectives into manageable subtasks. Planning sequences those actions to achieve the goal efficiently.
+Tool use lets the agent call external APIs, run search queries, and execute code, which is what
+connects reasoning to the world. And self-correction closes the loop: the agent evaluates its own
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+outputs and retries when results fall short. Remove any one of the four and the system stops being an
+agent and becomes a pipeline.
+
+All of that behaviour can be compressed into one cycle, and this cycle is the thing to remember from
+the lesson. The agent observes, reading the state of the world through its sensors. It reasons, deciding
+what to do next. It acts, calling a tool or producing an output through its actuators. And it refines,
+evaluating what came back and trying again where the result fell short. Then the cycle repeats.
+Notice that the loop is what distinguishes an agent from a single model call: a model call ends when
+the text is produced, whereas an agent keeps going until its performance measure is satisfied or its
+budget runs out. Agent success depends on that continuous cycle far more than on the capability of
+any single step within it.
+
+Google's Agent Development Kit, or ADK, extends enterprise-grade Java workflows with agent
+
+
+
+
+                                                           AL
+orchestration capabilities, and it is worth knowing about for one reason above all: most enterprise
+systems are not written in Python. Four features matter. It is Java-native, which moves agent
+development beyond Python-only workflows and into enterprise Java ecosystems. It supports multi-
+
+
+                                                         TI
+agent patterns: sequential, parallel, and loop-based task flows, shown in the panel, which are the
+three shapes almost every orchestration reduces to. It provides memory and guardrails, meaning
+built-in persistence, safety controls, and event flow management, none of which anyone wants to
+                                          EN
+implement twice. And it offers MCP integration, connecting to Model Context Protocol servers so that
+tools can be extended without changing the agent itself. Together these turn a prototype loop into
+something that can be deployed and supervised.
+                               ID
+
+Four points close this lesson. First, a paradigm shift: AI agents represent the evolution from static,
+rule-bound software to dynamic, goal-oriented autonomous systems. Second, the core loop: agent
+success depends on a continuous cycle of observe, reason, act and refine. Third, enterprise readiness
+      NF
+
+
+
+with ADK: the Google Agent Development Kit bridges the gap between established Java infrastructure
+and advanced AI orchestration. Fourth, and most practically, tools unlock real utility: pairing a
+language model with specialised external tools and knowledge is what makes an agent genuinely
+powerful in production, rather than merely articulate. The next lesson applies all of this to retrieval,
+    CO
+
+
+
+
+producing agentic RAG. That completes Lesson 6 of Module 12. The PEAS framework, the modern
+agent loop and the ADK framework are now in place. Thank you.
+
+
+
+
+                                          BITS Pilani Digital | 2

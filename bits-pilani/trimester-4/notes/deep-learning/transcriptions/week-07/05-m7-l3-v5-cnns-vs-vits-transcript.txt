@@ -1,0 +1,96 @@
+DEEP LEARNING
+
+
+CNNs vs ViTs
+Video Transcript
+
+
+
+This fifth lesson of Module 7 compares CNNs and Vision Transformers: the architectural
+assumptions baked into CNNs versus the minimal-bias approach of ViTs, how dataset scale decides
+which architecture wins, and how hybrid models capture both local textures and global context.
+
+Three outcomes are targeted. First, understanding the core architectural assumptions baked into
+CNNs versus the minimal-bias approach of ViTs. Second, analysing how dataset scale and training
+
+
+
+
+                                                          AL
+efficiency determine which architecture wins. And third, exploring how modern hybrid architectures
+capture both local textures and global context.
+
+The CNN era shows the power of inductive bias. Spatial locality and translation equivariance are two
+
+
+                                                        TI
+strong presumptions that convolutional neural networks explicitly incorporate into their
+architecture. Because of these priors, the network does not need to learn from scratch that a cat's ear
+appears the same whether it is in the image's centre or top-left. Geographical locality: filters learn
+                                         EN
+edges, textures, and patterns in a hierarchical manner by working on small receptive fields.
+Equivariance in translation: for tiny datasets, shared kernel weights guarantee that features are
+discovered regardless of position.
+                              ID
+
+The ViT paradigm is global vision. Vision Transformers completely eliminate CNN's manually
+constructed spatial priors. Rather, they allow multi-head self-attention to learn all spatial
+correlations from data, by slicing an image into fixed-size patch tokens. Low inductive bias: every
+       NF
+
+
+
+patch can attend to every other patch globally; there is no locality assumption. Scalability: with more
+data and compute, performance scales almost linearly.
+
+Performance comparison: scale is the key variable. In the small data regime, CNNs predominate,
+     CO
+
+
+
+
+strong inductive priors make up for the small number of training examples. In the regime of large
+data, pre-trained on datasets such as ImageNet-21K or JFT-300M, ViTs outperform CNNs. And on
+robustness, ViTs show better generalisation against noise, distribution shifts, and picture
+corruptions.
+
+Comparing CNNs and ViTs side by side. On small data, CNNs win due to strong priors; on large data,
+ViTs scale better and surpass CNNs. On data efficiency, CNNs win due to strong priors, while ViTs
+require massive pre-training. On robustness to noise and perturbations, CNNs rely on strong priors,
+while ViTs are more robust. The overall takeaway: CNNs win with strong priors on limited data,
+while ViTs scale better with data and are more sample-efficient and robust.
+
+Hybrid models bring the best of both worlds. Why use a hybrid? On smaller datasets, ViTs have
+trouble with data efficiency. Before applying global attention, hybrid models give the model a solid
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+spatial base by introducing convolutional locality into the early stages of a transformer. Hybrid
+architectures like CvT, CoAtNet, and EfficientViT represent the current state of the art on many
+benchmarks. CNN layers provide rich local feature maps; transformer blocks then reason globally
+over those representations.
+
+Three takeaways summarise this lesson. First, match the architecture to the data regime: CNNs for
+edge and small-data tasks, ViTs for large-scale or foundation-model use cases. Second, inductive bias
+is a trade-off: strong priors help with scarce data, while minimal bias enables scalable learning at
+scale. And third, hybrids lead the field: combining CNN locality with transformer globality eliminates
+performance gaps across regimes.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

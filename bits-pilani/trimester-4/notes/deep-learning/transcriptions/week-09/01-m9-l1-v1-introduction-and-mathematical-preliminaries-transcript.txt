@@ -1,0 +1,110 @@
+DEEP LEARNING
+
+
+Introduction and Mathematical Preliminaries
+Video Transcript
+
+
+
+By the end of this session, you will be able to define and identify the mathematical structure of two-
+player zero-sum games. You will understand how adversarial logic drives worst-case and best-case
+strategies. Furthermore, we will explore von Neumann's foundational result and its historical
+significance, and ultimately recognise how minimax strategies connect directly to stable equilibrium
+states. Let us begin by defining what a game actually means in a mathematical context.
+
+
+
+
+                                                          AL
+In everyday language, a game is a pastime. But in mathematics, a game is a rigorous framework
+modelling strategic interaction. Crucially, your outcome does not depend solely on your choices, but
+also on what your opponent chooses simultaneously. To analyse this interaction, we use what is
+called a normal-form representation. This is essentially a game matrix that maps out every possible
+
+                                                        TI
+combination of strategies alongside the corresponding payoff for each player. Look at the matrix on
+the right: player A picks a row, player B picks a column, and where they meet you read off the payoff
+                                         EN
+pair, A first and then B. The defining characteristic of the environments we are interested in is the
+zero-sum property. Simply put, gain plus loss equals zero. Whatever one player wins, the other player
+must lose. You can see that in the matrix: add up the two numbers in any cell and you always get
+zero. This makes the conflict purely adversarial, creating a setting where cooperation is impossible
+                              ID
+
+and competition is absolute.
+
+Operating in a zero-sum environment requires a shift to an adversarial mindset. Rational players
+must assume they are facing an opponent who will play optimally against them at every turn. This
+       NF
+
+
+
+gives rise to two fundamental strategies. First, we have the maximin strategy. Here, your objective is
+to maximise your worst-case guaranteed utility. You look across all your choices, identify the
+minimum possible gain your opponent could force you into for each choice, which is the highlighted
+     CO
+
+
+
+
+cell in each row on the left, and choose the strategy that makes that minimum value as high as
+possible. On the flip side, we have the minimax strategy. This strategy is about minimising your
+opponent's best-case utility. For each column you find the opponent's strongest outcome, which is
+what the highlighted cells on the right show. By playing this way, you force your opponent into the
+least favourable upper bound on their gain. You are essentially keeping their potential victories as
+small as possible.
+
+This duality brings us to one of the most celebrated pillars of game theory: the Minimax Theorem,
+proved by John von Neumann. The theorem states that in every finite, two-player zero-sum game, the
+maximin value is exactly equal to the minimax value. This shared, converging value is formally called
+the Value of the Game. To solve a game under this theorem, we follow a precise sequence, shown
+along the track. First, we construct the game matrix, enumerating all strategy combinations and
+their payoffs. Next, we perform strategy evaluation, computing the maximin and minimax values
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+completely independently, one from the rows and one from the columns. Finally, we find the
+equivalence point where both values converge. This convergence point is known as the saddle point,
+which you can see as the two curves crossing. When a game does not have a clear saddle point in
+pure strategies, it can always be solved via mixed or randomised strategies, ensuring that an
+equilibrium value always exists.
+
+Building upon von Neumann's foundation, John Nash generalised this stability into what we now
+call the Nash equilibrium. A Nash equilibrium is a specific strategy profile where no player can
+increase their payoff by unilaterally deviating, assuming the opponent's strategy remains completely
+fixed. In other words, if you look at the outcome, neither player has any regret about their choice. The
+fascinating connection here is that in two-player zero-sum games, the pair of minimax strategies
+always constitutes a Nash equilibrium. This means that minimax optimality directly implies Nash
+
+
+
+
+                                                           AL
+stability. The cycle on the right shows how we get there: players choose strategies, we run a mutual
+best-response check, rational anticipation follows as each player revises in the light of what the other
+is expected to do, and equilibrium is reached when no revision helps anyone. When both players act
+defensively to minimise their worst-case loss, they naturally arrive at a state where the system locks
+into a perfectly stable, self-enforcing equilibrium.
+                                                         TI
+Let us summarise the core pillars of today's lesson. First, always anticipate rationality. Game theory
+                                          EN
+shows us that deep learning architectures cannot just optimise in isolation; they must actively model
+a rational opponent. Second, remember that minimax equals safety. Von Neumann's theorem
+guarantees that an optimal strategy exists even under the most brutal adversarial conditions. Finally,
+Nash equals stability. The Nash equilibrium identifies those unique, self-enforcing outcomes where
+                               ID
+
+the competitive loop balances out perfectly, and no player regrets their choice. Keep these
+mathematical principles close in mind, because in the next lesson we will see exactly how we turn
+this abstract mathematical game into working deep learning algorithms. See you there.
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

@@ -1,0 +1,157 @@
+DEEP LEARNING
+
+
+Value Functions and Bellman Equation
+Video Transcript
+
+
+
+The previous lesson wrote the problem down as a Markov decision process. This lesson answers the
+question that formulation invites: how good is a situation? Two functions are introduced for that
+purpose. The state-value function says how much return can be expected from a state, and the
+action-value function says how much can be expected from taking a particular action in that state.
+The Bellman equation then links them recursively, expressing the value of today in terms of the value
+of tomorrow, and that recursion is what makes the whole framework computable. The lesson closes
+
+
+
+
+                                                           AL
+with the two classical algorithms built directly on it, value iteration and policy iteration.
+
+Three outcomes are set for this lesson. First, the state-value and action-value functions, what each
+one measures and how they differ. Second, recursive evaluation of expected returns, which is the
+
+                                                         TI
+Bellman equation and the reason dynamic programming applies here at all. Third, long-term reward
+maximisation strategies, meaning optimal policies and the iterative methods that compute them.
+                                          EN
+Reinforcement learning agents must evaluate not just immediate rewards, but the long-term
+consequence of every decision, and value functions are the instrument for doing that. The state-value
+function, written V of s, represents the expected cumulative return an agent can achieve starting
+from state s and following a given policy pi thereafter. It answers the question, how good is it to be
+                               ID
+
+here? The action-value function, written Q of s and a, measures the expected return from taking
+action a in state s and then following pi, which gives a per-action quality score. It answers a more
+useful question for control, namely, how good is it to do this here? Notice the difference in the two
+       NF
+
+
+
+panels: V assigns one number to a state, while Q assigns one number to every action available in that
+state, which is why Q can be acted on directly. Shifting from short-term greed to long-term strategy in
+this way is the core insight of value-based reinforcement learning.
+     CO
+
+
+
+
+The Bellman equation is the centre of gravity of this whole subject, and its core insight can be said in
+one sentence: the value of a state today equals the immediate reward plus the discounted value of the
+next state. Written formally, V of s is the expected value of R plus gamma times V of s prime. Gamma
+is the discount factor from the previous lesson, lying between zero and one, and it balances how
+much the agent cares about future rewards against immediate ones. Look at the chain in the panel.
+Value now decomposes into a reward collected on this step, plus the discounted value of wherever the
+agent lands. The elegant part is that the same rule applies again at s prime, and at the state after that,
+so a single local relationship pins down values across the entire state space. That is what unlocks the
+framework of dynamic programming, and it is why value estimates can be improved by sweeping
+over states rather than by simulating whole futures.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+An optimal policy, pi star, is the strategy that maximises expected cumulative returns from every
+possible state simultaneously. That word simultaneously matters: it is not a policy that is good on
+average over some starting distribution, it is one that cannot be improved upon anywhere. Paired
+with it is the optimal value function, V star of s, which is the maximum achievable return from state
+s across all possible actions. Then comes the key insight, illustrated in the panel: knowing V star is
+sufficient to derive the perfect greedy action at every step. The agent looks one step ahead, sees which
+successor state is worth most, and takes the action that leads there. No search, no simulation, just a
+one-step comparison. So the hard work is not in acting, it is in computing V star in the first place.
+And the reason that is hard is the fundamental tension of the subject: balancing immediate gain
+against future potential is exactly what makes reinforcement learning problems non-trivial.
+
+The backup diagram is the canonical picture of this subject, and it is worth being able to draw it from
+
+
+
+
+                                                           AL
+memory. Read it downwards first. At the top is the current state s, shown as the filled purple circle.
+From it hang the actions available, drawn as small solid dots. From each action hang the successor
+states s prime that the environment might produce, since transitions are stochastic. Now read it
+upwards, which is where the name comes from. Each Bellman backup iteration propagates value
+
+
+                                                         TI
+estimates from those future states back to the current state, following the red arrow on the right. One
+backup improves the estimate at s using the estimates at s prime. Repeated sweeps over the whole
+state space gradually build an accurate map of the environment's true worth. Nothing in the diagram
+                                          EN
+is simulated forwards; value is carried backwards through the structure of the problem, which is
+exactly why dynamic programming is efficient here.
+
+Three closely related algorithms turn the Bellman equation into something a computer can run.
+                               ID
+
+Dynamic programming is the general family: it leverages the Bellman recursion to iteratively update
+value estimates across all states until they converge, and it requires a complete model of the
+environment, meaning the transition and reward functions must be known. Value iteration
+      NF
+
+
+
+repeatedly applies the Bellman optimality update to every state until V star stabilises, converging to
+the true optimal value function. Policy iteration takes a different route, alternating between full
+policy evaluation, which computes V for the current policy, and policy improvement, which acts
+greedily on the updated values, until the policy itself stops changing. The chart shows the behaviour
+    CO
+
+
+
+
+all three share: each sweep moves the estimate closer to the dashed optimal line, with large gains
+early and progressively smaller corrections later, and the rule in practice is to stop when the values
+stop changing. The shape is illustrative rather than measured. The limitation to notice is the model
+requirement, and lifting it is what the next lesson is about.
+
+Five points close this lesson. First, value functions quantify long-term value: V of s and Q of s and a
+assess cumulative expected returns, moving the agent beyond immediate rewards towards strategic
+long-term gains. Second, Bellman's recursive insight breaks value down elegantly, with present value
+equal to immediate reward plus the discounted future value of subsequent states. Third, optimal path
+discovery: optimal policies emerge by always choosing the actions that maximise value, guided by the
+optimal value function. Fourth, iterative solution methods, namely value iteration and policy
+iteration, provide systematic ways to solve the Bellman equations through repeated approximation
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+until convergence. Fifth, the discount factor governs the agent's time preference, striking the balance
+between instant gratification and sustained future benefit.
+
+That completes the third lesson of Module 11. Value functions and the Bellman equation are now in
+place, along with the classical methods that solve them when the environment is fully known. The
+next lesson removes that assumption and learns values from experience, which brings us to Q-
+learning and deep Q-networks.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

@@ -1,0 +1,160 @@
+DEEP LEARNING
+
+Alexnet
+● ● ● ● ●
+Video Transcript
+
+
+
+In 2012, the field of artificial intelligence changed overnight for years. Computer vision relied on
+tedious, hand-crafted human engineering. Then came AlexNet. It didn't just win the world's premier
+vision competition, it absolutely crushed the runner up by a historic 10.8% margin. Let's look inside
+the architecture that rewrote the history of AI learning outcomes. Welcome. Today we are deep diving
+into the historic architecture of AlexNet. We will break down its layer by layer structure from input to
+
+
+
+
+                                                                          L
+softmax output. Explore why the Rectified Linear unit, or ReLU, drastically accelerated training over
+traditional activations, and examine exactly how dropout regularised dense layers. We will also
+
+
+
+
+                                                                      IA
+summarise why the 2012 result was a turning point for deep learning.
+
+We will also analyse the role of data augmentation and local response normalisation in preventing
+                                                  NT
+overfitting, and trace how AlexNet structural triumphs directly influenced VGG net, GoogLeNet and
+ResNet and laid the foundation for modern deep transfer learning. The setup why 2012 was different.
+Prior to 2012, training, deep convolutional neural networks on large scale real world datasets was
+                                   DE
+
+considered nearly impossible due to representation limitations and severe optimisation bottlenecks.
+Hand-crafted features dominated computer vision. The game changed entirely with ImageNet, a
+massive database containing over 15 million labelled images. The Elise RC challenge used a carefully
+                      I
+
+
+curated subset of 1.2 million training images spread across 1000 distinct categories, creating a rigorous
+                   NF
+
+
+
+big data stress test that finally allowed deep architectures to prove their true power.
+
+Convolutional stack to dense heads. Let's map out the layer by layer anatomy of AlexNet. The network
+utilises eight learned layers in total. The first five layers are convolutional, designed for hierarchical
+     CO
+
+
+
+
+feature extraction. Crucial convolutional stages are followed by max pooling layers to drive spatial
+downsampling. As we move deeper into the network, the feature depth increases, progressively
+funnelling these rich spatial representations into two massive 4096 unit dense layers before
+terminating in a final 1000 ways. Softmax classifier. ReLU. The nonlinearity that made training
+practical. One of Alex. Net's most critical breakthroughs was replacing traditional saturating non-
+linearities like tanh, age, and sigmoid with the Rectified Linear unit or ReLU.
+
+Defined mathematically as f of x equals max. Zero x. Why did this matter? In published trials, ReLU
+trained six times faster than tanh because it does not saturate. In the positive regime. Gradients flow
+cleanly through the network, accelerating the optimisation pipeline and eliminating the need for
+complex input normalisation just to prevent saturation issues. Dropout beating. Overfitting in the
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+dense layers with 60 million parameters. Overfitting was a massive threat to AlexNet. To shield the
+model, the creators introduced to highly complementary defensive tactics first data augmentation to
+artificially expand the training data. Second, they implemented dropout regularisation with a rate of P
+equals 0.5, applied directly inside the first two fully connected layers.
+
+Dropout independently zeroed out the activation of half the hidden units during each training
+iteration. This forced the network to learn redundant, highly robust features instead of relying on
+fragile adaptations, data augmentation and local response normalisation. To further combat
+overfitting and boost generalisation across ImageNet, AlexNet utilised brilliant data engineering
+tactics. They used random horizontal reflections and random 224 by 224 crops, extracted from 256 by
+256 base images, effectively multiplying their training patches by a factor of 2048. They also added PCA
+
+
+
+
+                                                                            L
+based colour jittering to introduce RGB channel variance. At test time, predictions were averaged over
+
+
+
+
+                                                                      IA
+ten distinct crops to maximise stability, while local response normalisation was applied to encourage
+lateral inhibition between channels.
+                                                  NT
+AlexNet is legacy shaping modern deep learning. AlexNet did not just win a challenge, it
+fundamentally rewrote the deep learning playbook. It ignited the modern era by proving that deep
+CNNs combined with hardware acceleration, could solve massive visual problems. Its layout directly
+seeded the depth explosion of VGG net. The parallel efficiency of GoogLeNet and the residual skipped
+                                   DE
+
+connections of ResNet. Furthermore, it normalised the paradigm of taking large pre-trained models
+and fine tuning them via transfer learning across diverse vision tasks, and it normalised GPU training
+itself, making high performance computation accessible across the field. The engineering wins that
+                     I
+
+
+built a competitor. The sheer scale of AlexNet was an absolute engineering marvel for its time.
+                  NF
+
+
+
+We are talking about managing 60 million parameters, 650,000 neurones and approximately 630
+million connections running. This required stochastic gradient descent with momentum Optimised
+across two Nvidia GPUs, running in parallel for roughly one solid week of continuous training. At
+     CO
+
+
+
+
+inference, predictions were also averaged over multiple 224 by 224 crops and their horizontal
+reflections, reducing variance and boosting accuracy at test time. This execution laid the foundation
+for modern distributed GPU clusters. AlexNet wins ImageNet. The result of this engineering
+masterpiece was historic. AlexNet won the ILS VRC 2012 competition with a top five test error of 15.3%,
+outperforming the second best entry by an unbelievable margin. This decisive victory made
+handcrafted feature engineering completely redundant overnight.
+
+For the first time, a model learned complex visual characteristics directly from raw pixel data.
+Launching the modern AI revolution. Key takeaways. To wrap up, remember that architecture
+matters. AlexNet proved deep stacking works. ReLU acts as the vital speed catalyst, cutting down
+training time dramatically. Dropout serves as your shield against overfitting, allowing
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+hyperparameter networks to generalise effectively. The 2012 ImageNet results AlexNet is roughly
+10.8%. Top five error margin over the roughly 26% runner up. Launched a modern deep learning era
+showing that meticulous data augmentation and local response normalisation, which together cut top
+one error by roughly 2.4% and engineering wins are just as vital as the network architecture itself.
+And finally, remember the legacy AlexNet blueprint directly seeded VGG net, GoogLeNet and ResNet,
+and normalised GPU training and transfer learning as universal deep learning practices.
+
+
+
+
+                                                                      L
+                                                                   IA
+                                               NT
+                    I            DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

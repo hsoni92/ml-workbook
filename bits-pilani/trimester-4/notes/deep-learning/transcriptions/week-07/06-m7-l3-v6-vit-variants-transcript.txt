@@ -1,0 +1,93 @@
+DEEP LEARNING
+
+
+ViT Variants
+Video Transcript
+
+
+
+This sixth lesson of Module 7 surveys the ViT variants: the original Vision Transformer and its
+constraints, DeiT's data-efficient distillation from a CNN teacher, and the Swin Transformer's
+hierarchical feature maps and shifted windows that reduce attention complexity from quadratic to
+linear.
+
+Four outcomes are targeted. First, understanding the patch-based tokenisation and global self-
+
+
+
+
+                                                          AL
+attention mechanics of the original Vision Transformer. Second, explaining how knowledge
+distillation from a CNN teacher enables competitive training on limited datasets. Third, analysing
+hierarchical feature maps and shifted windows that reduce complexity from order N squared to
+order N. And fourth, identifying the optimal architecture for tasks ranging from image classification
+to dense prediction.
+                                                        TI
+The original breakthrough: the Vision Transformer. The core idea: ViT views a picture as a series of
+                                         EN
+sixteen-by-sixteen pixel patches, each of which is put into a conventional Transformer encoder after
+being flattened into a token, much like words in a phrase. Global self-attention: every patch attends
+to every other patch across the full image. The key constraint: it requires massive pre-training
+datasets, such as JFT-300M, to generalise well. And quadratic complexity: the order N squared
+                              ID
+
+attention cost makes high-resolution inputs computationally prohibitive.
+
+DeiT is the data-efficient revolution. Why DeiT matters: ViT's data appetite is the main obstacle.
+       NF
+
+
+
+Without the need for a JFT-scale dataset, DeiT offers a distillation token that allows the transformer
+student to absorb inductive biases from a pretrained CNN instructor. The problem: ViT needs
+millions of labelled images to generalise. The solution: a CNN teacher guides the transformer via soft
+label distillation. The outcome: state of the art on ImageNet-1k trained from scratch, no massive pre-
+     CO
+
+
+
+
+training.
+
+The Swin Transformer brings the hierarchical shift. Unlike ViT's single-scale global view, Swin builds
+a feature pyramid, processing visual information at progressively coarser resolutions, just like a CNN
+backbone. Hierarchical feature maps: four stages produce multi-scale representations, essential for
+dense prediction tasks like detection and segmentation. Patch merging: adjacent patches are
+concatenated and projected at each stage, doubling semantic richness while halving spatial
+resolution. Local window attention: self-attention is confined to non-overlapping local windows,
+breaking the quadratic bottleneck of global ViT attention.
+
+Solving complexity: the shifted window mechanism, from order N squared to order N. Standard
+global attention scales quadratically with image resolution, a crippling cost for dense tasks; Swin's
+windowed approach solves this elegantly. Local self-attention: each token only attends to others
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+within its fixed-size window, reducing computation to linear scale. Shifted windows: alternating
+layers shift the window partition by half a stride, enabling cross-window context at zero extra cost.
+Global receptive field: after multiple layers, every token indirectly attends to the entire image, global
+context without global expense.
+
+Three takeaways summarise this lesson, as guidance on when to use each variant. Use ViT when
+there is access to very large-scale datasets and strong global feature learning is needed for
+classification. Use DeiT when data is limited, knowledge distillation from a CNN teacher makes
+transformers practical without JFT-scale pre-training. And use Swin when tasks involve high-
+resolution inputs, object detection, or semantic segmentation requiring hierarchical feature maps.
+
+
+
+
+                                                           AL
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

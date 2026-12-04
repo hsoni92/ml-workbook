@@ -1,0 +1,118 @@
+DEEP LEARNING
+
+Linear Layers & Parameter Counting
+● ● ● ● ●
+Video Transcript
+
+
+
+Every deep learning model you build from basic computer vision networks to the largest transformers
+relies on a fundamental building block, the linear layer. But behind the clean code lies a massive
+network of weights and biases. If you don't know how to calculate these parameters, your models can
+easily balloon out of control, exhausting your GPU memory and crashing your system. In this video,
+we're pulling back the curtain on fully connected layers. We'll master the linear algebra of weight
+
+
+
+
+                                                                            L
+matrices. Learn how to count every single parameter manually and see exactly how GPU's optimise
+these massive matrix operations.
+
+
+
+
+                                                                       IA
+By the end of this video, you will be able to explain the exact internal function of a linear layer. You will
+master the linear algebra required to compute weight matrix shapes, and you will learn how to
+                                                   NT
+manually count every learnable parameter, both weights and biases, across any linear network
+configuration. Fully connected layer in a fully connected layer. Every single incoming input neurone
+connects directly to every single outgoing output. Neurone. The structural purpose of this layer is to
+                                    DE
+
+compress or project the incoming input vector into an entirely new representation. Mathematically,
+this is achieved by executing a clean matrix multiplication. We multiply the input vector x by the
+weight matrix w.
+                      I
+
+
+The output vector y therefore carries n new values. We then add a structural bias vector b to shift the
+                   NF
+
+
+
+results independently, and then pass the output through an activation function f to introduce
+necessary non-linearity. Weight matrices. The entire architectural design and capacity of a linear
+layer is defined by the shape of its weight matrix W. Within this matrix structure, the columns mapped
+     CO
+
+
+
+
+directly to the incoming input signals, while the rows correspond to the outgoing output signals.
+Therefore, if a linear layer is designed to generate M output signals from n inputs, the weight matrix
+will have dimensions of exactly m times n in shape terms. An n times one input column vector times an
+m times n weight matrix gives an n times one output vector.
+
+Every single row within that matrix contains the individual connection weights for one specific
+output. Neurone. Parameter counting lets master parameter counting. Every learnable value within a
+linear layer is either a weight or a bias. To calculate the parameters of any linear layer. We use a simple
+three step process. First, multiply the number of input connections n by the number of output
+connections. M to get the total weight parameters. Second, count the biases. Since each individual
+output neurone requires exactly one independent bias shift, we have exactly m bias parameters.
+
+
+
+
+                                             BITS Pilani Digital | 1
+
+
+Summing these together gives us our final master formula. N times n plus m. Always identify your
+input and output dimensions before starting this calculation.
+
+Forward pass and back propagation. During the forward pass of a model, this calculation executes as a
+single unified matrix multiplication. Modern deep learning frameworks are highly optimised to run
+these operations concurrently, automatically broadcasting the bias vector across entire batches. When
+the network shifts into backpropagation, the gradients flow backward through the exact same matrix
+architecture By utilising the mathematical transpose of our weight matrix, the system efficiently
+distributes error responsibilities in reverse without needing to recompute the underlying geometry.
+Performance. Intuition. Why gems matter. This brings us to a crucial piece of hardware intuition. Why
+linear layers map so perfectly to modern hardware. In computer architecture, these operations are
+
+
+
+
+                                                                       L
+executed as general matrix multiplications or gems.
+
+
+
+
+                                                                    IA
+Gems are the single most intensely optimised operations on modern GPUs. By designing wider layers,
+you improve parallel processing efficiency and maximise memory throughput. Adjusting your batch
+                                                 NT
+sizes directly alters how data is tiled across hardware cores, while maintaining contiguous layouts in
+memory ensures rapid, coalesced reads during intensive training runs. Key takeaways to review our
+key takeaways for this video. Remember that a linear layer maps every input to every output, using a
+weight matrix of shape m times n and a bias vector of length m. The total parameter count can always
+                                  DE
+
+be found using the formula m times n plus m. The forward computation is a keen matrix
+multiplication y equals w x plus b, and during backpropagation gradients reuse this exact geometric
+structure in reverse via the matrix transpose.
+                    I
+                 NF
+
+
+
+Because these layers execute as highly optimised gems on GPUs, proper structural design is essential
+and keep the four step loop in view. Forward pass error, backpropagation and update. Thank you and I
+will see you in our next video on neural network efficiency.
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

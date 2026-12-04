@@ -1,0 +1,127 @@
+DEEP LEARNING
+
+
+Inference and Decoding Strategies
+Video Transcript
+
+
+
+When an LLM finishes processing your prompt, it doesn't give you a final answer. Instead, it
+generates a raw list of probabilities for every single word in its dictionary. The critical question is:
+how do we select the next token from that list? If you simply choose the single highest probability
+token every single time, your model quickly gets stuck in boring, repetitive loops. To make an AI
+sound natural, creative, and coherent, we have to employ advanced decoding strategies. Let's master
+the mechanics of Greedy Search, Beam Search, and Nucleus Sampling.
+
+
+
+
+                                                           AL
+Welcome to Video 7. Today, we are focusing on the final stage of the generative pipeline: Inference
+and Decoding Strategies. Once a Large Language Model is fully trained, the decoding algorithm is
+what actually transforms its raw probability scores into coherent text. Along the way you will see
+
+                                                         TI
+how an LLM generates tokens one step at a time, and how each strategy balances speed, coherence
+and output diversity. We will begin by defining the search space problem and exploring why finding
+                                          EN
+the perfect text path is computationally challenging. We will contrast deterministic approaches like
+Greedy Search and Beam Search against stochastic sampling methods. We will look at the mechanics
+of Temperature scaling, top k filtering, and top p Nucleus sampling. Finally, you will learn exactly
+how to align your decoding parameters to match specific tasks, from factual coding to creative
+                               ID
+
+writing.
+
+To understand decoding, we must look at the mathematical challenge under the hood. The
+fundamental goal of decoding is to find a complete sequence of generated words y that maximizes
+       NF
+
+
+
+the conditional probability P(y|x) relative to the input prompt x . In a perfect world, we would
+calculate every single possible combination of words to find the absolute highest score. However,
+because the search space scales exponentially with the length of the sequence, calculating an exact
+     CO
+
+
+
+
+global solution is mathematically impossible. This forces us to rely on approximate search strategies.
+These strategies fall into two primary categories: local optimization methods that make fast,
+structured choices at each step, and dynamic sampling methods that introduce controlled
+randomness to discover creative paths. The branching tree on the right makes the scale of the
+problem visible: from the prompt x, the branches multiply at every step, so exact search is simply
+unfeasible.
+
+Let’s evaluate the two classic deterministic decoding methods. First is Greedy Search. This is the
+simplest approach: at every single step, the model looks at the probability list and selects the single
+token with the absolute highest score. While greedy search is incredibly fast, it is highly myopic, a
+token that looks perfect right now might lead to repetitive or incoherent text down the line. To fix
+this, we can deploy Beam Search. Instead of tracking only one option, Beam Search maintains k
+parallel hypotheses, called the beam width, evaluating the top cumulative scores at each step. While
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+beam search significantly improves structure, both deterministic methods share a common flaw:
+they often produce highly repetitive, dull, or atypically safe text loops. The two path diagrams
+contrast them directly: greedy follows one path, taking the best token at each step, which need not
+give the globally optimal sequence, while beam search carries k parallel hypotheses forward and
+prunes the weaker ones.
+
+To break out of repetitive loops and unlock natural, creative language, we must introduce controlled
+randomness, known as stochastic sampling. The first tool we use to manage this is Temperature
+Scaling. By dividing the raw model outputs by a temperature factor T before running the softmax
+step, we can reshape the entire probability distribution. If we set T > 1, we flatten the curve, raising
+the odds for unusual words and unlocking creative diversity. If we lower T < 1, we sharpen the
+distribution, forcing the model to stick strictly to confident choices. To prevent the model from
+
+
+
+
+                                                            AL
+picking completely nonsensical words when temperature is high, we apply top k Filtering. This clips
+the options by restricting our sampling pool strictly to the top k most probable tokens, pruning the
+chaotic long tail of the vocabulary. The bar charts on screen show this at a glance: a flat, diverse
+distribution when T is above one, a sharp, focused one when T is below one, and a red line marking
+the tail that top k filtering prunes away.
+                                                          TI
+While top k filtering works well, its static pool size is a major limitation. In a high-confidence state, a
+                                           EN
+static k value might include chaotic, low-probability tokens. In a low-confidence state, it might cut
+off valid creative options. To solve this, Holtzman et al. introduced Nucleus Sampling, also known as
+top p. Instead of picking a fixed number of tokens, top p dynamically adjusts the pool size based on
+the model's confidence. The algorithm sums the probabilities from highest to lowest and cuts off the
+                                ID
+
+moment the cumulative mass hits your target percentage p, typically around ninety percent. As a
+result, when the model is highly confident, the distribution is sharp, and the nucleus shrinks to a
+small, focused set of tokens. When the model is uncertain, the distribution flattens, and the nucleus
+       NF
+
+
+
+dynamically expands to preserve diversity, making it the preferred default strategy for modern
+generative AI. The two panels on screen show that adaptiveness directly: a small nucleus when the
+model is confident, an expanded one when it is uncertain.
+     CO
+
+
+
+
+Let’s summarize our generation decoding strategies. Your choice of decoding strategy must always be
+driven by the nature of the task. Deterministic methods like Greedy and Beam Search excel at logical
+reasoning, multi-step math, and factual programming tasks where predictability is key. Conversely,
+stochastic sampling methods like Temperature, top k, and top p Nucleus sampling are essential for
+unlocking natural dialogue, creative text synthesis, and open-ended storytelling. Review the
+landmark Holtzman paper cited on the right to master the underlying mechanics of text
+degeneration, and I will see you in our final video.
+
+
+
+
+                                           BITS Pilani Digital | 2

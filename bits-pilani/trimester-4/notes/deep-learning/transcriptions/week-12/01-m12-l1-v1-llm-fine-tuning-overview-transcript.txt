@@ -1,0 +1,192 @@
+DEEP LEARNING
+
+
+LLM Fine-Tuning Overview
+Video Transcript
+
+
+
+Welcome to Module 12 of Deep Learning. The subject of this module is what happens after a large
+language model has been pre-trained: how it is adapted to a specific task, and how that adaptation is
+made affordable. This first lesson sets up the central choice. One route updates every weight in the
+network, and is called full parameter fine-tuning. The other route freezes almost all of the network
+and trains a very small number of new parameters, and is called parameter-efficient fine-tuning, or
+PEFT. Across this lesson both routes are examined in architecture and in philosophy, the compute
+
+
+
+
+                                                           AL
+and memory trade-offs of each are quantified, the technical flow of full fine-tuning and of LoRA are
+read as diagrams, and a rule for choosing between them is established. Lesson 1 therefore provides
+the vocabulary that the rest of Module 12 depends on: frozen weights, trainable parameters, low-rank
+
+
+                                                         TI
+updates, adapters, and the practice of merging an adaptation back into the base model at inference
+time.
+                                          EN
+Four outcomes are set for this lesson. First, to clearly differentiate full parameter fine-tuning from
+parameter-efficient fine-tuning, both in architecture, meaning which parameters actually change,
+and in philosophy, meaning what each approach assumes about pre-trained knowledge. Second, to
+understand the computational and memory trade-offs involved: GPU cost, training time, and the risk
+                               ID
+
+of overfitting. Third, to interpret flow diagrams for LoRA and for adapter-based modifications inside
+transformer layers, because these diagrams are how the method is communicated in the literature.
+Fourth, to identify the right strategy for a given situation, which means knowing when efficiency
+       NF
+
+
+
+outweighs raw capacity, and when the opposite is true. The lesson follows these outcomes in order, so
+by the closing slide each one should be something that can be explained without notes.
+
+Full fine-tuning is the direct approach, and it is worth understanding precisely because everything
+     CO
+
+
+
+
+else is defined against it. What it does is this: every weight and bias across the entire model is
+updated during backpropagation. No layers are frozen, so the full gradient flows end to end,
+reshaping the learned representations of the model for the target task. The consequence is that
+compute and memory costs mirror those of pre-training, often requiring hundreds of gigabytes of
+GPU memory, because optimiser states and gradients must be held for every parameter. Three
+properties follow from that. Maximum adaptability is the upside: this route offers the best in class
+performance ceiling for highly specialised domains, provided there is sufficient data. Catastrophic
+forgetting is the first risk: over-training distorts the foundational features that the model learned
+during pre-training. A high resource bar is the second: the approach is practically infeasible on
+consumer or mid-tier hardware without model parallelism strategies.
+
+This is the technical flow of full fine-tuning, and the diagram should be read from left to right. Task-
+specific labeled examples enter as the input data. A pretrained foundation model is loaded. All of its
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+layers are then unfrozen, which means every parameter becomes trainable. Backpropagation follows,
+and gradients update every weight. In other words, gradients propagate through every transformer
+layer, from the embeddings all the way to the output head. Each parameter receives a gradient signal,
+and the result is a completely re-specialized model. The important consequence is the one written in
+the band beneath: the cost scales linearly with model size, which makes this approach prohibitive for
+models exceeding seven billion parameters without specialized infrastructure. That single line of
+reasoning is what motivates every parameter-efficient method examined in the remainder of this
+lesson.
+
+Parameter-efficient fine-tuning takes the opposite stance, and the core principle is the whole idea in
+two sentences. The vast majority of original model weights are frozen. Only a small subset of
+parameters, either newly added modules or a few select layers, are trained. This preserves pre-
+
+
+
+
+                                                          AL
+trained knowledge while adapting behaviour efficiently. The diagram on the right shows the shape of
+it: the wide grey bars are the frozen pre-trained layers, which receive no gradient updates at all, and
+the small purple blocks are the only parameters that are trained. Three numbers make the case.
+Roughly nought point one to one per cent of parameters are trained, compared with the full model.
+
+
+                                                        TI
+Training becomes feasible on a consumer GPU, even on sixteen gigabytes of memory. And accuracy is
+comparable to full fine-tuning on most benchmarks. The last figure is the surprising one, and it is
+why parameter-efficient methods became standard practice rather than a compromise.
+                                         EN
+Three families of parameter-efficient method are in common use, and each one adds its trainable
+parameters in a different place. LoRA uses low-rank decomposition matrices, injected into the
+attention layers; the pictogram shows the large frozen weight matrix on the left and the two much
+                              ID
+
+smaller matrices, A and B, that are added alongside it. Adapter modules are small bottleneck layers
+inserted between transformer sub-layers; the wide representation is projected down to a narrow
+bottleneck, transformed, and projected back up, so only the narrow middle is trained. Prompt tuning
+      NF
+
+
+
+and prefix tuning take a different route again: learnable tokens are prepended to the input sequence,
+shown in red in front of the grey input tokens, and the weights of the model are never touched at all.
+LoRA is the method examined in detail on the next two slides, because it is the one most widely
+deployed in practice, and because its flow diagram is the one most often met in the literature.
+    CO
+
+
+
+
+This is how LoRA works. Instead of modifying the weight matrix W directly, LoRA injects two small
+matrices, A and B, in parallel with it. Read the diagram from the left. The input x is sent along two
+paths at once. The upper path passes through the frozen weight matrix W, which receives zero
+gradient updates. The lower path passes through A, which projects the input down to a small rank r,
+and then through B, which projects it back up. The two paths are then summed, and that sum is the
+output h. The product of B and A represents the task-specific weight delta, with rank r far smaller
+than the original dimensions of W. Because the delta is expressed as a product of two thin matrices
+rather than as a full matrix, the number of trainable parameters falls by orders of magnitude, while
+the expressive change it can make to the behaviour of the layer remains useful.
+
+Three properties of LoRA follow from that architecture, and together they explain its popularity.
+First, the frozen W preserves all pre-trained general knowledge, because it receives zero gradient
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+updates; nothing that the base model learned can be overwritten. Second, the trainable pair A times
+B learns only the task-specific shifts, with the rank typically set between four and sixteen, which is
+why the trainable parameter count is so small. Third, and this is the practical point, the adaptation
+merges at inference: the product of A and B is simply added into W, so the deployed model has
+exactly the same shape and the same number of matrix multiplications as the original. There is
+therefore zero extra latency at deployment, as the diagram on the right shows. One frozen base model
+can be kept in memory and different task-specific deltas swapped in and out, which is precisely what
+makes multiple task-specific variants cheap to serve.
+
+The choice between the two routes can be reduced to a short table. Full fine-tuning is the right
+answer when maximum precision is required, when there are large proprietary datasets to learn
+from, and when high-resource infrastructure is available. PEFT, and LoRA in particular, is the right
+
+
+
+
+                                                           AL
+answer when rapid domain adaptation is the goal, when hardware is limited, and when multiple
+task-specific variants are needed, since each variant is only a small set of extra matrices rather than
+a whole model. For most real-world applications, PEFT is the pragmatic default, delivering more than
+ninety-five per cent of the performance at a fraction of the cost. Note the phrasing carefully: this is a
+
+
+                                                         TI
+default, not a law. Where the last few points of accuracy carry real value, and the infrastructure
+exists, full fine-tuning still wins.
+                                          EN
+Five points close this lesson. Full fine-tuning updates every weight and bias, which buys the highest
+performance ceiling at pre-training scale cost. Its two real risks are catastrophic forgetting and a
+high resource bar, which together rule it out on most hardware. PEFT inverts the arrangement by
+freezing the backbone and training only nought point one to one per cent of parameters, preserving
+                               ID
+
+pre-trained knowledge. LoRA is the leading example: two low-rank matrices in parallel with the
+frozen weight matrix, merged into it at inference for zero extra latency. And the practical conclusion
+is that PEFT is the pragmatic default for most applications, with full fine-tuning reserved for
+      NF
+
+
+
+maximum precision on large proprietary datasets where the infrastructure exists. The next lesson
+builds directly on this by examining LoRA and its variants in far greater depth. That completes
+Lesson 1 of Module 12. The central distinction, full fine-tuning against parameter-efficient fine-
+tuning, and the LoRA architecture in particular, are the foundations for the lessons that follow.
+    CO
+
+
+
+
+Thank you.
+
+
+
+
+                                          BITS Pilani Digital | 3

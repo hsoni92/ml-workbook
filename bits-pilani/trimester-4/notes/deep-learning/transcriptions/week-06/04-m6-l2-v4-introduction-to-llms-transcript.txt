@@ -1,0 +1,126 @@
+DEEP LEARNING
+
+
+Introduction to LLMs
+Video Transcript
+
+
+
+What happens when you take a simple next-token predictor and scale it up to a massive size? For a
+long time, cynics thought you just got a larger, more expensive parrot. But the mathematics of deep
+learning proved them completely wrong. By tracing predictable blueprints called Scaling Laws,
+researchers discovered that at a certain size, models undergo a massive transformation. They unlock
+emergent abilities, capabilities like advanced reasoning and code synthesis that smaller models
+simply cannot do. Let's look at the science behind modern Large Language Models.
+
+
+
+
+                                                          AL
+Welcome to Video 4. Today, we are exploring the core mechanics and scaling principles behind Large
+Language Models. We will unpack how simple next-token prediction serves as the ultimate engine
+for learning syntax, facts, and logic. We will study the power-law formulas that allow teams to
+
+                                                        TI
+accurately forecast a model's final performance before spending millions on compute. We will
+analyze the phenomenon of emergent abilities, distinguishing between gradual scaling
+                                         EN
+improvements and sudden capability jumps. Finally, you will learn how to balance parameter count,
+training data volume, and hardware budgets to train compute-optimal models.
+
+At its core, every advanced LLM relies on a deceptively simple foundation: predicting the next token
+over massive amounts of data. During pre-training, base models like Llama 3 are fed trillions of
+                              ID
+
+tokens sourced from expansive libraries, websites, and open-source codebases. The model analyzes
+the context window, calculates a vocabulary-wide probability distribution, makes a prediction, and
+updates its weights using backpropagation based on its errors. By repeating this simple cycle billions
+       NF
+
+
+
+of times across massive datasets, the network naturally learns human syntax, adapts to complex
+semantic rules, and builds an internal repository of world facts and logical reasoning patterns. The
+worked example on the slide makes this concrete: feed in the words the cat sat on the, and the model
+     CO
+
+
+
+
+returns a probability distribution across the vocabulary, with mat ranked well above rug or roof.
+
+Before investing massive amounts of capital into full-scale training runs, AI labs rely on precise
+mathematical scaling laws. Research shows that as you increase parameters ( N ), data volume ( D ),
+or raw compute ( C ), the model's test loss drops linearly on a log-log scale. This power-law
+relationship is incredibly dependable. However, DeepMind's landmark Chinchilla study revealed a
+critical constraint: scaling parameter size alone leads to highly inefficient models. To remain
+compute-optimal, your training data volume must scale in exact proportion to your parameter count.
+By utilizing the formula C is roughly six times N times D, engineers can run affordable tests on tiny
+models and accurately extrapolate the performance of massive systems. The panel on the left draws
+that power law out for you: the test-loss line slides steadily downwards in a straight line as scale
+grows.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+While scaling laws let us forecast raw loss reduction, they don't prepare us for the surprising
+phenomenon of Emergent Abilities. An emergent ability is a capability that is completely absent in
+smaller models, but appears suddenly once the architecture crosses a critical scale threshold. Think
+of it as a qualitative phase shift, where more parameter scale creates a fundamentally different
+model. Suddenly, without any direct code changes, the model unlocks the ability to perform multi-
+step arithmetic, solve advanced calculus, and execute in-context learning, meaning it can master
+entirely new tasks directly from a few examples provided in the prompt, without updating any
+network weights. The plot on the left captures the shape of this: capability creeps along almost flat,
+then jumps sharply once the scale threshold is crossed. It is worth flagging the open argument on the
+right of the slide too, since some researchers suspect emergence is an artefact of rigid accuracy
+measures that conceal slow, steady gains.
+
+
+
+
+                                                          AL
+As the AI landscape matures, we are realizing that raw scale isn't the only path forward, data quality
+is becoming the ultimate differentiator. Overtraining a smaller model on highly curated, high-quality
+datasets consistently yields better results than training a massive model on noisy web text.
+Furthermore, raw pre-training only produces a base model designed to autocomplete text, not a
+
+
+                                                        TI
+helpful assistant. To bridge this gap, we use an alignment pipeline. By applying Supervised Fine-
+Tuning (SFT) and Reinforcement Learning from Human Feedback (RLHF), we shape the chaotic base
+model into a helpful, safe, and conversationally aligned assistant. The third card marks the wider
+                                         EN
+change in efficiency: the field is moving from bigger is better to efficient is better, optimising for
+inference cost, latency and deployment limits rather than benchmark scores alone.
+
+Let’s summarize the foundational mechanics of LLMs. First, next-token prediction over massive text
+                              ID
+
+datasets is the ultimate engine behind all modern generative AI. Second, power-law scaling models
+give us a clear blueprint to predict final performance before launching expensive training runs. The
+third point on this slide is the Chinchilla finding: undertrained large models waste compute, so data
+      NF
+
+
+
+volume matters as much as parameter count.
+
+Third, scaling up parameters triggers emergent capabilities that unlock entirely new reasoning
+features. Finally, high-quality data curation and human alignment fine-tuning are critical to turning
+    CO
+
+
+
+
+raw base models into practical tools. The sixth point names the new frontier: efficiency, judged on
+inference cost, latency and deployment constraints rather than size alone. Explore the foundational
+research papers listed on the right to master these scaling principles, and I will see you in the next
+video.
+
+
+
+
+                                         BITS Pilani Digital | 2

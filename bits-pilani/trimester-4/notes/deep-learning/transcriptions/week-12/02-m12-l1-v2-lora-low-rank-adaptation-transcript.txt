@@ -1,0 +1,171 @@
+DEEP LEARNING
+
+
+LoRA (Low-Rank Adaptation)
+Video Transcript
+
+
+
+Lesson 1 established the choice between full fine-tuning and parameter-efficient fine-tuning, and it
+identified LoRA as the leading parameter-efficient method. This lesson opens LoRA up properly. Four
+questions are answered in order. What does LoRA actually modify inside a transformer layer? How
+does low-rank matrix decomposition make a compact adaptation possible at all? Why are adapter
+layers used, and where exactly do they hook in? And where does the dramatic reduction in memory
+footprint come from? Along the way the key formula is derived, the initialisation strategy that keeps
+
+
+
+
+                                                           AL
+training stable is explained, and the reason LoRA adds no inference latency, unlike classic adapter
+layers, is made precise. By the end of the lesson the method should be understood well enough to
+reason about rank choices and memory budgets, rather than simply being used as a library setting.
+
+
+                                                         TI
+Four outcomes are set for this lesson. First, to know what LoRA actually modifies inside a
+transformer layer, which is a more precise question than it first appears. Second, to understand how
+                                          EN
+low-rank matrix decomposition enables compact adaptation, and why that decomposition is a
+reasonable thing to do. Third, to know why adapter layers are used and where they hook in, in
+particular which projection matrices inside self-attention are targeted in practice. Fourth, to see
+where the dramatic reduction in memory footprint actually comes from, since it is not only the
+                               ID
+
+trainable parameter count that falls.
+
+Start with the problem that LoRA was invented to solve. Consider fine-tuning a model like GPT-3,
+with one hundred and seventy five billion parameters. Updating every weight requires storing full
+       NF
+
+
+
+gradients and optimiser states for all of those parameters, which consumes hundreds of gigabytes of
+GPU memory. That is simply impractical for most research and production use cases. Put the three
+positions side by side. Full fine-tuning updates all parameters, and therefore carries enormous
+     CO
+
+
+
+
+memory, compute and storage cost. The answer LoRA gives is to freeze the pretrained weights
+entirely and train only small, task-specific additions. And the goal that answer is measured against is
+explicit: match full fine-tuning quality at a fraction of the cost. Everything else in this lesson is an
+elaboration of that single sentence.
+
+This is the core trick, and it rests on an empirical observation. Weight updates during fine-tuning
+tend to lie in a low-dimensional subspace. A rank R factorisation captures that intrinsic structure
+without wasting capacity on directions that do not matter for the task. So instead of learning a full N
+by M weight update matrix, LoRA learns two smaller matrices: A, of shape R by M, and B, of shape N
+by R, where the rank R is very much smaller than both N and M. The adapted weight is therefore W
+prime equals W nought plus delta W, which equals W nought plus B A, where W nought is frozen and
+only B and A are learned. Count the parameters. Trainable parameters drop from N times M to R
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+times N plus M, which in practice is often a hundredfold to a thousandfold reduction. The diagram
+shows the shapes: one large square replaced by one tall thin matrix and one wide flat matrix.
+
+Where does LoRA actually attach? LoRA injects trainable rank-decomposition matrices as a parallel
+branch alongside the frozen pretrained weights. Most commonly this is done in the query and value
+projection matrices of the self-attention layers, and optionally in the MLP layers as well. Note what it
+does not do: it does not extend model depth, and it does not add new sequential layers. Three
+properties follow. The frozen backbone means the original pretrained weights W nought remain
+completely unchanged throughout training. The parallel low-rank path means the input passes
+through both W nought and the A to B adapter simultaneously, not one after the other. And
+summation at the output means the two results are simply added: h equals W nought x plus B A x. In
+the diagram, Q and V carry the trainable branch while K and O remain frozen, which is the standard
+
+
+
+
+                                                           AL
+configuration in practice.
+
+A detail that is easy to overlook, and that matters a great deal in practice, is how A and B are
+initialised. At the start of training, matrix B is initialised to all zeros, so the product B A is exactly
+
+
+                                                         TI
+zero. This means the adapted model starts identical to the pretrained model: no disruption, no
+instability. Matrix A, by contrast, is initialised with random Gaussian values, so that gradients have a
+direction to flow in. As training proceeds, only A and B are updated by gradient descent, learning the
+                                          EN
+minimal low-rank correction that the task requires. Three consequences are worth stating. Because
+the initial update delta W equals B A equals zero, the model starts from the pretrained baseline
+exactly. Because gradients flow only through A and B, the frozen W nought requires no gradient
+storage, which is immediate memory relief. And because the starting point is near-identity, training
+                               ID
+
+avoids the instability typical of randomly initialised adapters.
+
+Now the payoff, in three numbers. First, a ten thousandfold parameter reduction: trainable
+       NF
+
+
+
+parameters for GPT-3 at one hundred and seventy five billion drop to roughly thirty seven million.
+Second, three times less GPU memory than full fine-tuning, which is what enables training on
+consumer-grade hardware. Third, zero milliseconds of added latency, because W equals W nought
+plus B A is merged before inference, so no extra compute graph depth is introduced. That last point
+     CO
+
+
+
+
+deserves the explanation given in the box. Once training is complete, the low-rank matrices A and B
+can be merged back into W nought by computing W nought plus B A offline. The resulting model is
+structurally identical to the original: no adapter branches remain at inference time at all. This is why
+LoRA is deployable in production without a latency conversation.
+
+It is worth contrasting LoRA with the classic adapter layers that preceded it, because the difference is
+structural rather than cosmetic. Traditional adapter layers insert new sequential modules into the
+network. That adds tokens and depth to the forward pass, and every inference request pays for it.
+LoRA, by contrast, uses a parallel design together with a weight merging strategy, and that
+combination completely avoids the overhead. The upper row of the diagram shows the classic
+arrangement: layer, then adapter, then layer, each one waiting for the previous. The lower row shows
+LoRA: the layers run as before, and the adaptation has already been folded into the weight matrix as
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+W nought plus B A. For production deployment this is a critical practical advantage, and it is the
+main reason LoRA displaced classic adapters as the default.
+
+Five points close this lesson. LoRA is a frozen pretrained backbone plus two learned low-rank
+matrices, A and B, whose product expresses the task-specific weight update. The factorisation works
+because fine-tuning updates lie in a low-dimensional subspace, so rank R captures what matters. In a
+transformer it attaches as a parallel branch on the query and value projections, without adding
+depth. The initialisation, B at zero and A Gaussian, means training begins exactly at the pretrained
+model and stays stable. And the results: trainable parameters reduced by orders of magnitude, GPU
+memory cut by roughly three times, quality that matches or beats full fine-tuning, and zero inference
+latency once the weights are merged. The next lesson pushes this further with quantisation, in the
+form of QLoRA, and compares it with prompt and prefix tuning. That completes Lesson 2 of Module
+
+
+
+
+                                                          AL
+12. LoRA, its low-rank factorisation, its attachment points inside the transformer, its initialisation
+and its memory profile are now in place. Thank you.
+
+
+
+
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

@@ -1,0 +1,125 @@
+DEEP LEARNING
+
+
+RNN Architecture
+Video Transcript
+
+
+
+How do you build a digital brain that remembers? If you create a unique neural network layer for
+every second of video or every word in a book, your model size will explode out of control. But what if
+you could reuse the exact same small network over and over, looping it through time while building
+an internal memory step-by-step? This is not science fiction, this is the underlying mechanical
+genius of the Recurrent Neural Network. Let's unroll the architecture of the hidden state and look
+under the hood.
+
+
+
+
+                                                             AL
+Welcome back. In this video, we are breaking down the concrete mechanics of Recurrent Neural
+Network architecture. We will explore how these networks are specifically built to process sequential
+data, map out the inner workings of hidden states as an internal operating memory, visualize how
+abstract recursive loops roll out into deep computational graphs, and analyze the mathematical
+
+                                                           TI
+efficiency of sharing weight matrices across variable sequence lengths.
+
+Before we look at the raw network diagrams, let's remind ourselves why sequential thinking is
+                                          EN
+mandatory. In text applications, meaning flows forward; you cannot interpret a word until you know
+the words that preceded it. In acoustic and speech streams, sounds only form recognizable phonemes
+when processed along a precise timeline. In time-series analysis, like stock forecasting or grid energy
+usage, the future state is directly bound to past trajectories. To capture these dynamics, our model
+                               ID
+
+architecture must natively understand the flow of time.
+
+Take a close look at this structural blueprint. At first glance, it looks quite similar to a standard
+       NF
+
+
+
+multi-layer feedforward network. You have your input layer on the left, feeding features forward into
+the first hidden layer, which in turn feeds a second hidden layer before converging on a single output
+node.
+     CO
+
+
+
+
+However, notice those crucial red curved arrows looping from the hidden layers right back into
+themselves. This loop indicates that the activations computed for the current step are structurally
+preserved and fed back into the hidden units alongside the next external input. This loop creates a
+structural dependency across steps, establishing the network's recurrent backbone.
+
+This feedback loop is maintained by an internal vector known as the Hidden State. Think of the
+hidden state as the running operating memory of the network, a dense numerical summary of
+everything the model has seen since the sequence started.
+
+Mathematically, this memory is updated at every single step using the recurrent update rule:
+
+h t equals f of W times h t minus one, plus U times x t.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Here, x t represents our fresh incoming input vector at step t. h t minus one is the stored hidden state
+vector from the previous step. The matrix U encodes the new input, while the matrix W transforms
+the past memory. They are added together and passed through an activation function f, like a tanh or
+ReLU. This elegant blend continuously propagates context forward across the entire sequence. In
+practice that means carrying meaning from one word to the next, one video frame to the next, or one
+clock tick to the next.
+
+To easily train and understand these networks, we perform an operation called "Unrolling Through
+Time." We take that abstract recursive loop and expand it into a step-by-step computational graph.
+
+As you can see, unrolling maps out the sequence horizontally. If a sequence has T steps, we unfold the
+cell into T matching layers. This structural expansion makes the precise flow of information between
+
+
+
+
+                                                           AL
+time steps crystal clear. More importantly, it turns the model into a deep feedforward-style
+computation graph, which allows us to calculate gradients across time using backpropagation. It
+visually demonstrates exactly how an input at the very beginning of a sequence can travel through
+the network to affect the final prediction.
+
+
+                                                         TI
+Now, you might wonder: if we unroll a sequence over hundreds of steps, doesn't the number of model
+parameters skyrocket? The answer is no, thanks to a core constraint called Weight Sharing.
+                                          EN
+No matter how long your sequence is, the RNN uses the exact same three weight matrices at every
+single step: U to map inputs to the hidden state, W to manage state-to-state transitions, and V to
+project the hidden state to the final output. By reusing these identical parameters across the entire
+                               ID
+
+sequence, the model's size remains completely fixed, regardless of input length. This design keeps the
+network parameter-efficient and enables it to generalize patterns across different positions in a
+sequence.
+      NF
+
+
+
+To recap our architectural deep dive: Hidden states act as the network's internal memory vector,
+updating at each step to carry context forward. Unrolling transforms recursive loops into clean,
+trainable computational graphs. Weight sharing keeps our parameter count fixed and efficient,
+    CO
+
+
+
+
+enabling the model to handle sequences of any length. For further reading, check out Chapter 9 of
+Jurafsky & Martin’s Speech and Language Processing, or review the Stanford CS224N lecture slides
+on recurrent frameworks. Next, we will explore how we actually train these unrolled structures. See
+you then!
+
+
+
+
+                                          BITS Pilani Digital | 2

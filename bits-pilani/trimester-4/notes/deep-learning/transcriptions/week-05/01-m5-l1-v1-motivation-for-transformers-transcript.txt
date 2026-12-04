@@ -1,0 +1,182 @@
+DEEP LEARNING
+
+
+Motivation for Transformers
+Video Transcript
+
+
+
+Before ChatGPT, Claude, or modern generative AI could read a single sentence, the entire field of deep
+learning hit a brick wall. For years, we relied on Recurrent Neural Networks to process language,
+treating text like a human reader, one word at a time. But as the internet grew, this step-by-step
+approach became AI’s fatal flaw, leaving state-of-the-art GPUs sitting idle while models choked on
+long sentences. How did we break through this compute bottleneck to unleash the era of web-scale
+intelligence? It all started by discarding the concept of recurrence entirely. Let’s explore the
+
+
+
+
+                                                          AL
+structural crisis that forced the birth of the Transformer architecture.
+
+Welcome back to Advanced Deep Learning. In this module, we dive into the architecture that
+completely revolutionized the field of Artificial Intelligence: the Transformer. Today, in Lesson 1, we
+
+                                                        TI
+focus on the foundational motivations that led to its creation. By the end of this session, you will be
+able to identify the fundamental architectural constraints of Recurrent Neural Networks, specifically
+                                         EN
+sequential processing, vanishing gradients, and long-range dependency failure. We will analyze why
+these limitations created a training bottleneck on large datasets, explain how the global self-
+attention mechanism completely replaces recurrence to achieve constant-path-length connections,
+and look at the real-world breakthroughs like BERT, GPT, and multimodal models that this shift
+                              ID
+
+made possible. You will also see how the Query, Key and Value matrices work together inside scaled
+dot-product attention to score how relevant each token is to every other, and how that same lineage
+runs on through models such as T5. Let's begin by looking back at the paradigm that dominated
+       NF
+
+
+
+before 2017: the RNN era.
+
+To understand the brilliance of the Transformer, we must first look at the inherent limitations of the
+architecture it replaced. In the pre-Transformer era, sequential data was processed by Recurrent
+     CO
+
+
+
+
+Neural Networks, or RNNs, and their variants like LSTMs and GRUs. These models operate much like
+a human reading a book, processing text linearly, one single word or token at a time. The networks
+maintain an internal hidden state that acts as a memory, updated at each step. However, this forms a
+delicate chain of sequential dependence. Each step requires the computational results of the previous
+step. Consequently, early information deteriorates rapidly as the sequence lengthens. If a word at the
+very start of a lengthy sentence needs to influence a word at the very end, it must pass through every
+single intermediate hidden state. This step-by-step journey reduces signal fidelity, making it
+incredibly unpredictable and difficult to link distant words together effectively.
+
+As the deep learning community began scaling up datasets to web-size corpora, the core mechanics
+of the RNN shifted from an elegant solution to a fatal bottleneck. This brought about what we call
+the Crisis of Scale. Modern computing hardware, particularly GPUs and TPUs, are built for massive
+parallel computations, performing millions of operations simultaneously. But because an RNN
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+requires the calculation of time step t-1 before it can even begin computing time step t, it forces the
+hardware to process data rigidly in series. This leaves the vast majority of our computational power
+completely idle. Furthermore, training deep RNNs on long sequences is notoriously unreliable due to
+the vanishing gradient problem. As error signals propagate backward through hundreds of time
+steps during backpropagation through time, the gradients shrink exponentially, crippling the model's
+ability to learn long-range context.
+
+This computing bottleneck brings us to the breakthrough of 2017. In their landmark paper, Attention
+Is All You Need, Vaswani and his co-authors introduced a paradigm shift: discard recurrence entirely
+and replace it with a mechanism that processes everything at once. This is the Transformer
+architecture. Instead of stepping through a sequence word by word, the Transformer uses global self-
+attention, allowing every single token in a sequence to attend to every other token simultaneously in
+
+
+
+
+                                                          AL
+a single mathematical operation. This architectural choice achieves a constant path length of order
+one between any two tokens, regardless of how far apart they are in a document. A word on page one
+can directly connect with a word on page ten without passing through thousands of intermediate
+states. This single choice unlocked true parallelism and laid the groundwork for the massive
+
+
+                                                        TI
+language models we use today. The block diagram on screen shows where attention sits: input
+embeddings feed a multi-head attention layer, then an add-and-normalise step and a feed-forward
+layer, and that whole block is simply repeated.
+                                         EN
+So how does the Transformer manage to evaluate the entire sequence at the same time without
+losing track of relationships? It does this using three distinct vectors generated for each token: the
+Query, the Key, and the Value. Think of the Query vector as a token's active "question", it asks which
+                              ID
+
+other words in the sequence are relevant to its current context. The Key vector acts as a descriptive
+"label," broadcasting the kind of information that the token holds. By taking the dot product of a
+token's Query with the Keys of all other tokens, the model computes an attention score showing their
+      NF
+
+
+
+mutual relevance. Finally, the Value vector contains the actual "content" or semantic meaning of the
+token. Once the attention scores are normalized via a softmax function, they are multiplied by these
+Value vectors to create a contextually weighted sum. This elegant trio allows the network to
+dynamically decide exactly where to focus its attention.
+    CO
+
+
+
+
+To maximize representational capacity, the Transformer expands this concept into a highly scalable
+architecture built on three pillars. First is Multi-Head Attention. Rather than running a single
+attention operation, the architecture splits the vectors into multiple "heads" that run concurrently.
+Each head can focus on a completely different type of relationship, one tracking grammar, another
+identifying pronouns, and another capturing long-range thematic meaning. Second is Positional
+Encoding. Because self-attention evaluates all tokens simultaneously, it is inherently order-agnostic.
+To fix this, sinusoidal positional encodings are added directly to the input embeddings, providing a
+unique numerical fingerprint for each token's position without breaking parallel processing. The
+third pillar is massive scalability. This combination of full parallelization and stable gradient flow
+allows training to scale efficiently across billions of parameters and web-scale datasets.
+
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+What began as a research paper for machine translation quickly sparked a full-scale AI revolution
+across multiple industries. In 2018, Google introduced BERT, utilizing a bidirectional encoder that set
+new state-of-the-art marks across 11 natural language processing benchmarks almost overnight.
+BERT also established the pre-train then fine-tune workflow that the field still builds on today. Soon
+after, OpenAI's GPT-2 and GPT-3 demonstrated that scaling up Transformer decoders with massive
+amounts of data yields emergent few-shot learning capabilities. By 2020, the Vision Transformer, or
+ViT, proved that self-attention could be applied directly to image patches, challenging long-standing
+CNN dominance in computer vision. In 2021, DeepMind's AlphaFold 2 leveraged Transformer
+mechanics to solve the 50-year-old protein folding problem, demonstrating its power in structural
+biology. Today, unified multimodal architectures process text, images, audio, and code
+simultaneously, serving as the foundational engine of modern AI.
+
+
+
+
+                                                          AL
+As we wrap up our first lesson, let’s review the key takeaways. The core limitation of the RNN era
+was its fundamentally sequential architecture, which created a compute bottleneck by blocking
+hardware parallelization. This limitation, compounded by vanishing gradients, severely restricted the
+model's capacity to process long-range dependencies. The Transformer bypassed these barriers by
+
+
+                                                        TI
+replacing recurrence with global self-attention, establishing a constant path length where any two
+tokens remain a single operation apart.
+                                         EN
+Through the math of Query, Key, and Value matrices, it unlocked massive parallel scale, transforming
+the architecture into a universal backbone for language, vision, biology, and beyond. Full parallelism
+is what made web-scale training practical, giving rise to GPT and BERT, and the attention step itself
+costs time that grows with the square of the sequence length. Beyond language, the same backbone
+                              ID
+
+now drives protein folding in AlphaFold 2, image recognition in Vision Transformers, and code
+generation in Codex. In our next lesson, we will lift the hood and look closely at the underlying
+mathematics of the self-attention mechanism. Thank you for joining, and I will see you in the next
+      NF
+
+
+
+session.
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

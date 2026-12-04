@@ -1,0 +1,126 @@
+DEEP LEARNING
+
+
+Agent Orchestration
+Video Transcript
+
+
+
+One agent, however capable, runs into three hard limits: its prompt fills up with unrelated concerns,
+it is a generalist asked to do specialist work, and it can only do one thing at a time. This lesson is
+about the response to those limits, which is to build teams of agents and to coordinate them
+deliberately. It sets out the single-agent bottleneck precisely, shows how a multi-agent system
+partitions the problem space so that each agent owns a focused role, and then names the four
+coordination patterns that almost all production systems are built from: prompt chaining, routing,
+
+
+
+
+                                                          AL
+parallelization, and orchestrator with workers. It closes with the technical layer underneath, state
+management, the Model Context Protocol for tools, and the agent-to-agent protocol for peer
+coordination, because orchestration in production is as much an infrastructure question as a
+modelling one.
+
+                                                        TI
+Four outcomes are set for this lesson. First, to understand the fundamental shift from single-agent to
+                                         EN
+coordinated multi-agent systems, and what forces that shift. Second, to explore intentionality,
+forethought, self-reactiveness and self-reflectiveness as the foundational principles of agency that
+the technical patterns are trying to realise. Third, to identify chaining, routing, parallelization and
+the orchestrator-worker model in practice, so that an unfamiliar architecture can be recognised for
+                              ID
+
+what it is. Fourth, to visualise the technical architecture that powers production-grade AI
+orchestration, including the protocols that are now standardising it.
+
+Three failure modes define the single-agent bottleneck, and they compound each other. Context
+       NF
+
+
+
+pollution comes first: overloaded prompts mix unrelated tasks, and reasoning quality degrades
+across the board, not only on the task that was added last. Expertise mismatch comes second: a
+generalist model handles specialised tasks, coding, retrieval, analysis, with no domain depth, so each
+     CO
+
+
+
+
+is done adequately and none is done well. Sequential latency is third: tasks are forced into linear
+paths, with no parallelism and no concurrency, which makes the system both slow and brittle, since
+a failure anywhere stalls everything behind it. These three are worth stating carefully, because each
+one maps to a specific orchestration pattern later in the lesson. Partitioning context answers the
+first, specialisation answers the second, and parallelization answers the third.
+
+Multi-agent systems, abbreviated MAS, partition the problem space so that each agent owns a
+focused role, with its own system prompt, its own tools, and its own specialised context window. The
+diagram shows the arrangement that appears again and again in practice. The orchestrator receives
+the task, accepting the user request and splitting the work. A coder agent implements code and
+solutions. A researcher agent gathers evidence and context. A reviewer agent validates quality and
+correctness. And an aggregation step combines the outputs into the final deliverable. Because each
+agent maintains its own context, the orchestrator can synthesise results without context pollution,
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+which was the first bottleneck. The trade-off is honest and worth stating to anyone planning such a
+system: higher coordination complexity, offset by dramatically increased reliability and parallelism.
+
+Four patterns cover almost everything built in production. Prompt chaining is a fixed sequence with
+quality gates between each step, which makes it predictable and auditable, and it is where every
+design should start. Routing puts a classifier in front: input is dispatched to the best-fit specialist
+agent based on intent, so only one specialist runs per request. Parallelization fans out to multiple
+agents simultaneously, which buys both multi-perspective analysis and speed. And the orchestrator-
+workers pattern is the most flexible and the most expensive: a central language model dynamically
+plans, delegates subtasks, and synthesises the final result, with the plan itself decided at runtime.
+Read the pictograms as shapes: a line, a switch, a fan, and a hub. The guidance that follows from this,
+and it appears again in the takeaways, is to prefer the simplest shape that solves the problem.
+
+
+
+
+                                                          AL
+Underneath the patterns sits infrastructure, and three pieces of it matter. State management
+provides persistent memory across steps, through frameworks such as LangGraph and LangChain;
+without it every step starts blind. The Model Context Protocol, MCP, standardises how agents
+
+
+                                                        TI
+discover and invoke external tools, which is the upper row of the diagram: the agent talks to MCP,
+and MCP talks to whatever tools are registered, so adding a tool does not mean changing the agent.
+The agent-to-agent protocol, A2A, handles peer coordination, enabling direct communication and
+                                         EN
+task handoff between agents, which is the lower row. The distinction is worth holding onto: MCP is
+how an agent reaches a tool, and A2A is how an agent reaches another agent. Together with state
+management they are what turn a collection of prompts into a system that can be operated.
+                              ID
+
+Four points close this lesson. Orchestration is the enterprise control plane: it manages flow,
+observability and policy enforcement, and that is what makes autonomous AI production-ready
+rather than merely impressive. Modular beats monolithic: specialised agent teams outperform
+      NF
+
+
+
+single-prompt systems on complex, multi-domain tasks. Start simple and escalate deliberately:
+always prefer prompt chaining before adopting orchestrator-worker patterns, and minimise
+complexity first, because every added agent is another thing to observe and debug. And protocols are
+the new frontier: MCP and A2A are standardising interoperability, and that standardisation is the
+    CO
+
+
+
+
+foundation for scalable, composable AI systems. The final lesson of the module puts all of this to
+work in production applications. That completes Lesson 8 of Module 12. The single-agent bottleneck,
+multi-agent partitioning, the four orchestration patterns and the protocol layer are now in place.
+Thank you.
+
+
+
+
+                                         BITS Pilani Digital | 2

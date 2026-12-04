@@ -1,0 +1,127 @@
+DEEP LEARNING
+
+
+Applications: Domain-Specific Chatbots, RAG and
+Production Deployment
+Video Transcript
+
+
+
+This final lesson of Module 12 is about what it takes to put these ideas into production. The running
+example is the domain-specific chatbot, because it is the application most organisations attempt first
+and the one where the gap between a prototype and a deployable system is widest. The lesson
+explains why generic chatbots fail, walks the indexing pipeline that builds the knowledge base, walks
+
+
+
+
+                                                           AL
+the query-time path that grounds each response, and then opens up the production pipeline in full,
+thirteen layers of it, of which data governance, retrieval quality and security are examined closely.
+The message throughout is a simple one: retrieval-augmented generation is an architecture rather
+than a prompt, and its success depends on document quality, chunking strategy, embedding choice
+and retrieval discipline.
+                                                         TI
+Four outcomes are set for this lesson. First, RAG architecture: to understand the full retrieval,
+                                          EN
+augmentation and generation loop, and how each stage contributes to a grounded response. Second,
+production requirements: to master the pipeline from data ingestion and embedding through to
+security, monitoring and access control. Third, hallucination reduction: to identify the strategies that
+ground model outputs in enterprise data, and so eliminate confident but incorrect responses. Fourth,
+                               ID
+
+enterprise best practices: to implement architectural patterns that scale, from chunking strategy
+through to hybrid retrieval and reranking.
+       NF
+
+
+
+Four observations explain why a generic chatbot disappoints in an enterprise setting. It has no
+domain context: the model guesses instead of knowing product-specific policies, internal workflows,
+or the tribal knowledge that never got written down. There is a hallucination gap: when under-
+specified, models generate confident but factually incorrect prose, which is a critical risk wherever
+     CO
+
+
+
+
+answers carry consequences. There are cost and scale limits: a model cannot hold vast, ever-changing
+proprietary documents in context memory, because token limits are real and paying for a long
+context on every request is expensive. And the RAG solution addresses all three at once by connecting
+a fluent language model to a governed, updatable, domain-specific source of truth at query time. Note
+the word governed. It is what distinguishes an enterprise deployment from a demo, and it is the
+thread running through the rest of this lesson.
+
+Indexing is the offline half, and three concepts carry it. Chunking strategy comes first: overlapping
+passages preserve sentence context across chunk boundaries, which improves retrieval accuracy. The
+diagram shows why, with the gold band marking the overlap shared by two neighbouring chunks, so
+a sentence that straddles the boundary still appears whole in at least one of them. Embeddings come
+next: neural models convert the cleaned text into dense numerical vectors that capture semantic
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+meaning rather than surface wording. And the vector database stores and indexes those vectors, with
+Pinecone, Weaviate and pgvector as common choices, enabling similarity search in milliseconds. Get
+these three right and the retrieval half of the system is largely solved; get the chunking wrong and no
+amount of prompt engineering afterwards will repair it.
+
+Query execution is the online half, and it has four steps. Embed the query: the question of the user is
+converted using the same embedding model that was used during indexing, which is essential,
+because two different models produce incompatible vector spaces and retrieval silently degrades to
+noise. Top-k retrieval: a cosine similarity search returns the most semantically relevant document
+passages, and note that these are semantic matches rather than keyword matches. Augmented
+prompt: the retrieved context is injected into the prompt alongside the original query, which
+constrains the model to known facts only. Grounded generation: the model synthesises a response
+
+
+
+
+                                                           AL
+solely from the provided snippets, and because those snippets are known, citation and audit trails
+become possible. That last property, auditability, is usually what makes the difference between an
+approved deployment and a rejected one.
+
+
+
+                                                         TI
+This is the engineering beyond the prototype. A production retrieval system is conventionally
+described as thirteen layers, and each layer addresses a distinct failure mode, so skipping any one of
+them introduces risk at enterprise scale. Three of those layers are worth examining here. Data
+                                          EN
+governance: load only from authorised, versioned sources, with role-based access control enforced at
+retrieval time rather than at display time, so a user never retrieves a passage they are not entitled to
+see. Retrieval quality: hybrid search combining dense and sparse methods, metadata filtering, and
+cross-encoder reranking, which together improve precision dramatically over a plain vector search.
+                               ID
+
+And security: personally identifiable information redaction, prompt injection defences, and
+immutable audit logs, all of which are non-negotiable in production. The stack on the right marks
+these three among the thirteen.
+      NF
+
+
+
+Three points close this lesson and the module. First, RAG is architecture, not a prompt: success
+depends on document quality, chunking strategy, embedding model choice and retrieval discipline,
+not on a clever system prompt. Second, trust through auditability: grounding responses in private
+    CO
+
+
+
+
+enterprise data enables citation trails, policy enforcement and compliance, which is what makes
+deployment possible in regulated industries at all. Third, production is a living system: active
+monitoring, human-in-the-loop review, RAGAS evaluation and continuous regression testing are
+what keep the system reliable over time, because the documents, the users and the models all keep
+changing. That closes Module 12, which has moved from fine-tuning a single model to orchestrating
+and deploying whole systems of them. That completes Lesson 9, and with it Module 12 on LLM fine-
+tuning, LoRA and agent orchestration. Thank you.
+
+
+
+
+                                          BITS Pilani Digital | 2

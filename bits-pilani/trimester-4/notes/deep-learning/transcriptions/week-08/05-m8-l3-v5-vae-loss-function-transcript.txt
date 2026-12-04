@@ -1,0 +1,101 @@
+DEEP LEARNING
+
+
+VAE Loss Function
+Video Transcript
+
+
+
+This fifth lesson of Module 8 derives the VAE loss function. It moves from deterministic autoencoders
+to probabilistic VAEs, shows why the marginal likelihood cannot be optimised directly, introduces the
+Evidence Lower Bound as the surrogate objective, deconstructs its reconstruction and KL terms, and
+revisits the reparameterisation trick that makes training possible.
+
+Three outcomes are targeted. First, understanding the transition from deterministic autoencoders to
+
+
+
+
+                                                           AL
+probabilistic VAEs, and why it matters for generation. Second, identifying and interpreting each
+component of the Evidence Lower Bound and how it drives model training. And third, visualising the
+reparameterisation trick and explaining how it enables end-to-end backpropagation through
+sampling.
+
+                                                         TI
+The shift from autoencoders to VAEs is a shift in what the encoder produces. Under deterministic
+mapping, inputs are encoded to fixed latent points, creating isolated clusters with undefined gaps in
+                                          EN
+between. Interpolating through these gaps produces meaningless outputs: the space is not
+generative. Under probabilistic mapping, inputs map to probability distributions, a mean mu and a
+variance sigma squared, yielding a continuous, structured latent space. Sampling anywhere in this
+space produces coherent, realistic outputs.
+                               ID
+
+
+Direct optimisation fails for a specific reason. The true objective is to maximise the marginal
+likelihood p of x over all possible latent variables. As the expression shows, this requires integrating
+       NF
+
+
+
+over the entire latent space, a computation that is mathematically intractable for complex, high-
+dimensional distributions. The true posterior p of z given x is similarly inaccessible, as its
+denominator involves the same intractable integral.
+     CO
+
+
+
+
+Since log p of x cannot be maximised directly, a surrogate is maximised instead: the Evidence Lower
+Bound, or ELBO. Maximising the ELBO tightens the gap between the approximation and the true data
+likelihood. The route has three steps. First, the intractable likelihood: log p of x cannot be computed
+directly. Second, derive the ELBO: apply Jensen's inequality to bound log p of x from below. Third,
+maximise the ELBO: train the encoder and decoder jointly via gradient ascent. The expression on the
+right shows the resulting objective, made up of a reconstruction term and a KL divergence term.
+
+The ELBO has two terms, and they pull in different directions. The reconstruction loss measures how
+faithfully the decoder recreates the original input from a sampled latent vector z. It is implemented
+as binary cross-entropy for images, or mean squared error, and it forces the model to retain essential
+data features across the encoding and decoding cycle. The KL divergence regulariser measures the
+distance between the learned posterior q of z given x and the standard Gaussian prior p of z, which is
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+N of zero and the identity. It prevents over-fitting to specific points, ensuring a smooth, organised
+latent space suitable for generation.
+
+The reparameterisation trick resolves a training problem in three steps. The problem: sampling z
+from q of z given x is a stochastic node, so gradients cannot flow through a random operation during
+backpropagation. The solution: rewrite the sample as a deterministic function, z equals mu plus
+sigma times epsilon, where epsilon is drawn from N of zero and the identity and acts as fixed
+external noise. The result: gradients now flow through mu and sigma cleanly, enabling full end-to-
+end training of the encoder via standard backpropagation.
+
+Three takeaways summarise this lesson. VAEs use distributions, not points: this creates a continuous,
+generative latent space. The ELBO balances two competing forces: reconstruction fidelity against
+distributional regularity, measured by the KL term. And reparameterisation enables learning: it
+
+
+
+
+                                                         AL
+moves randomness outside the computational graph.
+
+
+
+
+                                                       TI
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 2

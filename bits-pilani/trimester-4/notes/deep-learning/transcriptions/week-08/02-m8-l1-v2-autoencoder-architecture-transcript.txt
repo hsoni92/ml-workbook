@@ -1,0 +1,104 @@
+DEEP LEARNING
+
+
+Autoencoder Architecture
+Video Transcript
+
+
+
+This second lesson of Module 8 opens the autoencoder itself. It walks through the encoder that
+compresses the input, the bottleneck that filters what survives, the decoder that reconstructs the
+original, and the reconstruction loss that supervises the whole system without a single label.
+
+Three outcomes are targeted. First, identifying and explaining the encoder, the bottleneck, and the
+decoder, and their roles in the autoencoder pipeline. Second, understanding how reconstruction loss
+
+
+
+
+                                                          AL
+drives unsupervised learning and forces the network to retain critical information. And third,
+grasping how the bottleneck layer encodes essential data features as a compact, meaningful
+representation.
+
+
+
+                                                        TI
+An autoencoder is a neural network trained to reconstruct its own input: it learns what matters by
+compressing and then recovering data. The pipeline reads left to right. The input x passes through
+the encoder, is compressed into the latent code z, and the decoder expands that code back out into
+                                         EN
+the reconstruction x-hat. The model is never given explicit labels. Instead, the difference between
+input and output, shown by the return path beneath the pipeline, serves as the training signal: a self-
+supervised feedback loop that forces the network to extract only the most essential structure from
+the data.
+                              ID
+
+
+The encoder compresses reality. A lower-dimensional latent vector z equals f of x is created by the
+encoder from a high-dimensional input x. It uses convolutional or dense layers with non-linear
+       NF
+
+
+
+activations to behave as a learnt compression function. Two properties follow. Dimensionality
+reduction strips away redundancy while retaining salient structure. And feature extraction, through
+non-linear activations such as ReLU and sigmoid, captures complex, abstract patterns. The figure
+shows the shape of that operation: a wide input narrowing layer by layer into the compact latent
+     CO
+
+
+
+
+vector z.
+
+The bottleneck is the narrowest layer in the network: a deliberate constraint that forces efficient,
+compressed representation. Without it, the model would simply memorise the identity mapping and
+learn nothing useful. The figure shows the layer widths across the network, with the narrowest point
+marked. The bottleneck is where the network's understanding lives: it is the most information-dense
+layer in the entire architecture.
+
+The decoder is the reconstruction artist. It performs decompression by mapping the compressed
+latent code z back into the original input space: x-hat equals g of z. It expands from narrow to wide,
+mirroring the encoder's construction in reverse, as the figure shows. Three properties follow.
+Symmetric design: decoder layers typically mirror encoder layers in reverse order. Noise filtering: the
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+decoder reconstructs the core signal while discarding irrelevant noise from the original input. And
+output fidelity: the closer x-hat is to x, the better the latent representation has captured the data.
+
+The autoencoder learns by minimising a reconstruction loss: the quantified discrepancy between the
+original input and its reconstruction. The most common loss function for continuous inputs is Mean
+Squared Error, shown here as the average squared difference between x and x-hat across all n
+components. Three consequences follow. The loss penalises discrepancy: every deviation between x
+and x-hat increases the loss signal. It drives compression: the encoder is forced to preserve only the
+most vital information. And it is self-supervised: no labels are required, since the input itself defines
+the learning target.
+
+Three takeaways summarise this lesson. Unified architecture: the encoder compresses, the
+bottleneck filters, and the decoder reconstructs, together forming a complete representation learning
+
+
+
+
+                                                           AL
+system. Applications: feature extraction, image denoising, dimensionality reduction, and
+unsupervised anomaly detection. And loss as teacher: reconstruction loss is the only supervision
+signal, so the network learns entirely from its own reconstruction errors.
+
+
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

@@ -1,0 +1,136 @@
+DEEP LEARNING
+
+
+Q-Learning and Deep Q-Networks
+Video Transcript
+
+
+
+The previous lesson solved Markov decision processes by sweeping over every state, which requires a
+complete model of the environment. This lesson drops both requirements. Q-learning estimates
+action values directly from experience, without ever being told the transition probabilities, and it
+stores those estimates in a table. The table is then replaced by a neural network, which is what
+makes reinforcement learning work on raw pixels, and two engineering ideas are introduced that
+make that combination stable in practice: experience replay and target networks. Together these
+
+
+
+
+                                                           AL
+three pieces are the deep Q-network, the architecture that first matched human performance on
+Atari games.
+
+Four outcomes are set for this lesson. First, how state and action pairs map to expected future
+
+                                                         TI
+rewards, which is the Q-function. Second, the Bellman optimality equation and the temporal-
+difference updates built from it. Third, neural networks used as Q-function approximators, replacing
+                                          EN
+the lookup table. Fourth, the two mechanisms that make that training actually converge, experience
+replay and target networks.
+
+Q-learning starts from a very concrete data structure. The agent maintains a Q-table: a lookup grid in
+which every state and action pair holds an estimated value representing the discounted future
+                               ID
+
+reward available from taking that action in that state. The table on the right is exactly that, one row
+per state and one column per action. Learning proceeds by acting in the world and correcting entries.
+Action selection uses an epsilon-greedy policy, which balances exploration of new actions against
+       NF
+
+
+
+exploitation of the ones already known to be good: most of the time take the best known action, and
+occasionally take a random one. The correction itself is driven by the temporal-difference error, the
+difference between the value currently predicted and the bootstrapped target formed from the
+     CO
+
+
+
+
+reward just received plus the best value available at the next state. That is the whole algorithm, and it
+works without any model of the environment. Its limitation, though, is structural: a table is only
+feasible for small discrete state spaces, because a thousand-state world already needs a very large
+table, and a world described by pixels needs one that could never be stored.
+
+Tables break down as soon as the state is high-dimensional or continuous. Consider raw Atari pixel
+frames: the number of distinct screens is astronomically large, so storing a Q-value for every possible
+state is computationally intractable, and almost every state would be visited at most once anyway.
+The solution is to replace the table with a deep neural network that takes a state as input and
+outputs Q-values for all actions simultaneously. The table on the left sets out the three parts. The
+input layer receives raw pixel frames or a state vector. The hidden layers, convolutional followed by
+fully connected, extract features, so that similar screens produce similar internal representations and
+experience generalises across states. The output layer gives one Q-value estimate for each discrete
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+action, which is why a single forward pass scores every action at once, as shown in the panel.
+Training is ordinary supervised learning in form: the weights are updated by gradient descent,
+minimising the mean squared error between the predicted Q-values and the target Q-values.
+
+Experience replay solves a problem that comes from the data rather than the network. Sequential
+experiences are heavily correlated: the frames of a single second of play are almost identical, so
+training on transitions in the order they occur causes the network to oscillate or even diverge,
+because each update biases the weights towards the most recent trajectory. The fix is to store
+experience and sample it out of order. A replay buffer holds the last N transitions, each one the tuple
+state, action, reward and next state, in a fixed-size circular queue, so old experience is overwritten as
+new experience arrives. Each training step then draws a random mini-batch from that buffer, as the
+panel shows, with samples coming from quite different points in time. This breaks the temporal
+
+
+
+
+                                                           AL
+correlations between consecutive transitions and, in effect, turns the reinforcement learning
+problem into the stable supervised learning setup that gradient descent was designed for. It also
+means each transition can be learnt from more than once, which makes better use of expensive
+experience.
+
+
+                                                         TI
+Target networks fix the second source of instability, and the nickname says it well: the network
+chases its own tail. When both the predicted Q-value and the target Q-value are computed by the
+                                          EN
+same network, every gradient update also moves the target, so the objective itself keeps shifting and
+the optimisation never settles. The remedy is almost embarrassingly simple. Keep a second copy of
+the network, called the target network, and update it only occasionally: its weights are copied from
+the Q-network every C steps, for example every one thousand updates, rather than every step.
+                               ID
+
+Between copies it is frozen. As the panel shows, the online Q-network produces the prediction, the
+frozen target network produces the target, r plus gamma times the best next value, and the mean
+squared error between them drives the gradient step. Because the target stays still for a thousand
+      NF
+
+
+
+updates at a time, the problem locally looks like ordinary regression against a fixed label, which
+decouples the updates and dramatically improves training stability.
+
+Five points close this lesson. Q-learning uses the Bellman equation to iteratively estimate the optimal
+    CO
+
+
+
+
+action-value function, Q of s and a, learning directly from experience rather than from a model.
+Tabular Q-learning is practical only for environments with small discrete state and action spaces.
+Deep Q-networks employ a neural network to approximate the Q-function, which enables scalability
+to high-dimensional inputs such as raw pixel data. Experience replay stabilises training by storing
+past transitions and sampling random mini-batches, breaking temporal correlations. And target
+networks introduce a frozen copy of the Q-network to provide stable regression targets, preventing
+divergence. All three ideas together are what made human-level Atari play possible.
+
+That completes the fourth lesson of Module 11. Q-learning and deep Q-networks learn what every
+action is worth and then act greedily on those values. The next lesson takes the opposite route,
+optimising the policy directly rather than through values, which is the family of policy gradient
+methods.
+
+
+
+
+                                          BITS Pilani Digital | 2

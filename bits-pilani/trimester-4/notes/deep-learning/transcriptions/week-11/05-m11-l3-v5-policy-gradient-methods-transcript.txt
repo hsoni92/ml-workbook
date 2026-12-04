@@ -1,0 +1,160 @@
+DEEP LEARNING
+
+
+Policy Gradient Methods
+Video Transcript
+
+
+
+So far every method in this module has learnt values first and derived behaviour from them
+afterwards. This lesson takes the direct route: the policy itself is parameterised and improved by
+gradient ascent on expected return. The simplest algorithm of this kind, REINFORCE, is developed
+first, along with the reason its gradient estimates are correct on average but extremely noisy. Two
+standard remedies follow, restricting each action to the rewards it could actually have caused, and
+subtracting a baseline to obtain the advantage function. The lesson ends at the actor-critic
+
+
+
+
+                                                            AL
+architecture, which combines a learnt policy with a learnt value function.
+
+Four outcomes are set for this lesson. First, to understand why policies are optimised directly rather
+than by learning value functions and acting greedily. Second, to master the mechanics of the Monte
+
+                                                          TI
+Carlo policy gradient and its core update rule. Third, to identify why the resulting gradient estimates
+are noisy, and how causality constraints reduce that noise. Fourth, to learn how baselines and the
+                                           EN
+advantage function stabilise training and speed up convergence.
+
+Policy gradient methods change the target of learning. Rather than computing value functions and
+deriving a policy from them indirectly, the policy is parameterised directly: a parameter vector theta
+defines a probability distribution over actions given states, and that distribution is what gets
+                                ID
+
+adjusted. The objective is to maximise the expected cumulative return, written J of theta, by following
+the gradient uphill, exactly as in supervised learning except that the quantity being climbed is return
+rather than accuracy. The chart shows the picture to keep in mind: the current policy sits somewhere
+       NF
+
+
+
+on a surface of expected return, and each update nudges theta in the direction that raises it. The
+surface shape is illustrative. Underneath the mathematics the rule is very simple, and it is worth
+memorising in these words: reinforce good actions, suppress bad ones. Increase the probability of
+     CO
+
+
+
+
+actions that yield higher returns, and decrease the probability of those that do not.
+
+REINFORCE is the original policy gradient algorithm and the easiest to reason about. It is a Monte
+Carlo method: it samples complete episodes and uses the total return of each episode to estimate the
+gradient. Three properties follow from that design. The estimates are unbiased, because they come
+from full trajectories with nothing approximated. It requires an entire episode before any parameter
+update, so learning is slow in wall-clock terms and impossible in tasks that never terminate. And
+there is no bootstrapping at all: returns are computed end to end rather than from a value estimate.
+The update rule itself is the line at the bottom of the slide. The change in theta equals the learning
+rate alpha, times the gradient of the log probability of the action taken, times the return from that
+time step. Read it in three pieces: alpha sets the step size, the log-probability gradient is the direction
+in parameter space that makes this action more likely, and the return decides whether that direction
+should be followed or reversed. Good episode, push the actions up. Poor episode, push them down.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+This slide puts the algorithm in motion. One pass of the loop looks like this. First, sample an episode
+by running the current policy until the end. Second, compute the returns, that is the return from
+every time step within that episode. Third, weight each action by the return that followed it. Fourth,
+update theta so that the log-probability of the well-rewarded actions rises. Then repeat with the
+improved policy, which is what the arrow underneath the chain indicates. The consequence is exactly
+as stated: at each update step, actions that preceded high returns receive a stronger gradient signal,
+which increases their log-probability, while actions followed by poor returns are pushed down. The
+cycle repeats until the policy converges to a locally optimal behaviour. That word locally deserves
+emphasis. Gradient ascent on a non-convex surface finds a local optimum, not a global one, so
+initialisation and exploration continue to matter.
+
+REINFORCE is unbiased, but unbiasedness alone is not enough. Because each estimate comes from a
+
+
+
+
+                                                            AL
+single sampled episode, and episodes differ enormously from one another, the return varies wildly
+from run to run, and that episode-to-episode variation creates an unstable gradient signal which
+slows learning or derails it altogether. One source of that noise can be removed immediately. The raw
+return used in the update includes rewards collected before action t was taken, and those rewards
+
+
+                                                          TI
+cannot possibly have been caused by it, so they contribute nothing but noise. That is the causality
+violation. The fix, illustrated in the panel, is to weight each action only by the rewards that came
+after it, replacing the full return with the sum of rewards from t onwards. The three cards summarise
+                                           EN
+where this leaves us: the gradient expectation is correct on average, single-episode estimates still
+swing drastically and therefore need many samples, and applying causality tightens the estimate by
+weighting each action only by the rewards it could have caused. Further variance reduction requires
+                                ID
+
+a baseline, which is the next slide.
+
+The advantage function is the sharper question. Instead of asking how much return followed this
+action, it asks how much better this action was compared with what would typically be done in this
+       NF
+
+
+
+state. Formally, the advantage of an action is its action value minus the state value, A equals Q minus
+V. The state value acts as a baseline: subtracting it centres the signal, so a positive advantage means
+reinforce this action and a negative advantage means suppress it, even in states where every return
+happens to be large. That single change removes a great deal of variance without introducing bias.
+     CO
+
+
+
+
+The actor-critic architecture is what you get when both halves are learnt. The actor is the policy, pi of
+a given s and theta, and it selects actions. The critic is a value function, V of s and w, and it estimates
+the baseline needed to compute the advantage. The critic's feedback flows back to the actor as the
+advantage signal, as the panel shows. The result is lower variance, faster convergence and more
+stable updates, which is why almost every modern policy gradient method is an actor-critic method.
+
+Five points close this lesson. Policy gradient methods optimise the policy directly, with no value
+function detour: theta parameterises the policy and the gradient of expected return is climbed.
+REINFORCE is unbiased but slow, because Monte Carlo returns are correct on average yet so variable
+that many episodes are needed. Applying causality reduces noise, by replacing the full return with
+the rewards from the current step onwards. Baselines and advantage functions stabilise training,
+since the advantage centres the gradient signal and judges each action against what is normal in that
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+state. And actor-critic combines both halves, the actor learning the policy while the critic estimates
+the baseline, giving lower variance and faster, more stable convergence.
+
+That completes the fifth lesson of Module 11. Policies can now be improved directly by gradient
+ascent, with causality and baselines keeping the estimates usable. The next lesson develops the actor-
+critic idea into the algorithms used in practice, A2C and proximal policy optimisation.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

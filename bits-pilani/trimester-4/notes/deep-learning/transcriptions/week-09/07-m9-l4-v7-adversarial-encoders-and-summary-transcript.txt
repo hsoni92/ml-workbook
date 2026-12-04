@@ -1,0 +1,119 @@
+DEEP LEARNING
+
+
+Adversarial Encoders and Summary
+Video Transcript
+
+
+
+By the end of this lesson, you will understand exactly why standard GAN architectures lack an
+inverse mapping mechanism. You will see how BiGANs introduce bidirectional mapping between
+data space and latent space. Finally, you will learn to identify key use cases in unsupervised feature
+representation learning, image synthesis and anomaly detection. Let us pinpoint the missing piece in
+vanilla GANs.
+
+
+
+
+                                                          AL
+A classic GAN is fundamentally a one-way street. The Generator takes a random latent vector z and
+maps it to a realistic data sample x, while the Discriminator acts as a critic to evaluate realness.
+While this setup is great for synthesis, it completely lacks an inverse mapping mechanism. There is
+no functional way to travel backward from a real image x to its corresponding latent vector z. This
+
+                                                        TI
+creates a massive gap for downstream tasks. Because no Encoder exists in a standard GAN, we cannot
+extract meaningful, low-dimensional latent features from real input data. This makes standard GANs
+                                         EN
+unusable for tasks such as classification, feature retrieval or structural encoding.
+
+Bidirectional GANs, or BiGANs, solve this limitation by adding a third network to the framework: the
+Encoder, denoted as E. This design creates a complete, simultaneous bidirectional bridge between
+data space and latent space. The key innovation lies in how the Discriminator operates. In a standard
+                              ID
+
+GAN, the Discriminator evaluates data samples alone. In a BiGAN framework, the Discriminator
+evaluates joint pairs, specifically data and latent tuples. It receives pairs from two sources: the
+Encoder path, which pairs real images x with their extracted latent codes E(x), and the Generator
+       NF
+
+
+
+path, which pairs synthetic images G(z) with their original random seeds z. This forces the Generator
+and Encoder to align their data distributions in both directions at once.
+
+So how does this framework actually learn? The Encoder E and the Generator G do not compete with
+     CO
+
+
+
+
+each other. They compete together, as a team, against the Discriminator D in a single minimax game.
+As training proceeds, the Discriminator becomes progressively better at spotting which joint pair
+came from which path, and the Encoder and Generator are pushed to make their two pairings
+statistically indistinguishable. At the optimal Nash equilibrium, something remarkable happens: the
+Encoder becomes the functional inverse of the Generator, E is approximately G inverse, almost
+everywhere. In other words, encoding a generated image recovers the latent code that produced it,
+and decoding an encoded real image recovers that image. And note what is absent from all of this:
+labels. No annotation is used at any point. Rich feature representations emerge from the adversarial
+objective alone, which makes the whole procedure fully unsupervised.
+
+What is all this bidirectional machinery good for? The first and most important answer is
+unsupervised feature learning. Because BiGANs make no assumptions whatsoever about the
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+structure of the data, no assumption of grid locality, no assumption of sequence, the latent features
+they produce are broadly transferable across very different domains. Those learned latent codes then
+function as free labels: they can be fed straight into auxiliary classification and retrieval tasks
+without a single human annotation. The latent space also captures genuine semantics in high-
+dimensional images, which is what allows meaningful interpolation between samples and controlled
+editing of specific attributes. And this is not merely elegant in theory. BiGAN representations have
+been shown to be competitive with state-of-the-art self-supervised learning methods on standard
+image classification benchmarks.
+
+The second major application is anomaly detection, and it follows directly from the bidirectional
+design. By pairing the learned Encoder with the Generator, we can push an input through both
+networks, encode it and then decode it, and measure how faithfully the network reconstructs what it
+
+
+
+
+                                                         AL
+was given. Now consider what that measurement means. A normal sample, one that resembles the
+training distribution, reconstructs with low error, because the model has learned that region of the
+data space well. An anomalous input, something the model has never seen, produces a high
+reconstruction error, because neither the Encoder nor the Generator has a good account of it. That
+
+
+                                                       TI
+error becomes the detection score, which gives a powerful unsupervised detector requiring no
+labelled anomalies at all. The approach, published as Efficient GAN-Based Anomaly Detection, has
+been validated successfully on MRI medical imaging and on network intrusion datasets.
+                                        EN
+Let us wrap up this final lesson and summarise our entire journey through Module 9. BiGANs
+effectively solve the core one-way limitation of standard GANs by learning both the Generator and
+Encoder simultaneously via joint adversarial training. This delivers massive unsupervised power,
+                              ID
+
+producing rich, transferable representations with zero labelled data. Looking back at the entire
+module, we started with mathematical game theory and Nash equilibria, mapped out standard
+training loops, confronted training failures such as mode collapse, and solved them using
+      NF
+
+
+
+Wasserstein distance. We then added structural control via DCGANs and conditional GANs, extended
+translation to unpaired sets with CycleGAN, and ultimately built a bidirectional feature bridge with
+BiGAN. Extending these architectures towards higher-resolution generation and multi-modal
+synthesis remains an active research frontier. Thank you for joining, and keep innovating.
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 2

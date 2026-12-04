@@ -1,0 +1,158 @@
+DEEP LEARNING
+
+
+GRU and Bidirectional RNNs
+Video Transcript
+
+
+
+LSTMs completely revolutionized sequence modeling, but their power comes with a cost: complexity.
+With four separate gates and equations to calculate at every single step, training can be
+computationally expensive. What if we could simplify that architecture, cutting the parameter count
+down significantly while keeping the same memory performance? And what if, instead of just
+looking at the past, our network could look into the future? Let’s explore Gated Recurrent Units and
+Bidirectional Networks.
+
+
+
+
+                                                          AL
+Welcome back. In Video 5, we are exploring optimization and contextual expansions for recurrent
+models. We will start by revisiting why standard RNNs fail on long-range dependencies as their
+gradients decay over time. Today, we will master the Gated Recurrent Unit, or GRU, and see how its
+simplified two-gate architecture matches LSTM capabilities with fewer parameters. We will also
+
+                                                        TI
+explore Bidirectional RNNs to visualize how processing data in both temporal directions creates
+much richer representations, and discuss exactly where to deploy these models in real-world
+                                         EN
+production.
+
+Let’s quickly recap the fundamental problem: standard vanilla RNNs lose their effectiveness after
+about ten time steps. Backpropagation Through Time causes gradients to decay exponentially,
+making it impossible to capture long-range patterns out of the box. While LSTMs completely solve
+                              ID
+
+this issue, their architecture requires training four distinct internal gating matrices, which can
+bottleneck performance on large-scale datasets. The curve on screen makes it plain: gradient
+magnitude collapses as we travel backward through time, and past the ten-step marker the signal is
+       NF
+
+
+
+essentially gone, so the network can no longer represent language, audio or time-series data reliably.
+
+To make sequence modeling more efficient, Cho et al. introduced the Gated Recurrent Unit, or GRU,
+in 2014. The GRU condenses the LSTM design by eliminating the separate cell state entirely, running
+     CO
+
+
+
+
+everything directly through the hidden state h t. It achieves this using just two learnable gates.
+
+The Update Gate, denoted as z, decides exactly how much of the past hidden state to carry forward
+into the future. When z is close to 1, the past memory is preserved; when it’s near 0, it allows new
+data to overwrite it. The Reset Gate, denoted as r, controls how much of the past context to expose
+when calculating the new candidate state, letting the model actively forget irrelevant history. The
+third component on screen is the Candidate State, h tilde: a proposed new hidden state that blends
+the current input with selectively gated past information. This streamlined setup delivers
+comparable power to an LSTM but uses far fewer parameters, making it much faster to train.
+
+Let’s look at the visual data flow inside a GRU cell. Notice how clean this architecture is compared to
+an LSTM. The incoming token X t and the previous hidden state enter from the bottom.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+They split into two parallel channels: the reset gate on the left and the update gate in the middle. The
+reset gate applies a sigmoid filter to the past memory before it interacts with the current input inside
+the tanh node to generate our proposed candidate state. Then, the update gate determines the final
+blend, using linear interpolation to combine the old hidden state with the new candidate state. On
+screen, the update gate feeds one multiply node directly and a second through a one-minus node, and
+the two branches are summed to produce the new hidden state h t leaving at the top right. This
+design provides built-in gradient stability without needing a separate cell state highway.
+
+Now, let's look at another limitation of standard recurrent models: they only process sequences from
+left to right. This means that when the model makes a prediction at step t, it can only access past
+context. But in many real-world tasks, future context is just as important.
+
+
+
+
+                                                           AL
+For example, in the sentence "The bank was muddy," you don't know what "bank" means until you
+read the word "muddy" at the very end. Bidirectional RNNs solve this by running two completely
+separate hidden layers concurrently. The Forward Pass processes tokens from position 1 to T to
+capture historical context, while the Backward Pass processes tokens from position T down to 1 to
+
+
+                                                         TI
+capture future context. The model then combines these two hidden states to get a complete, all-
+encompassing view of the data. Keep in mind, though, because you need the entire sequence before
+processing can begin, bidirectional architectures are not suitable for real-time, streaming workloads.
+                                          EN
+What happens when you combine these two innovations? You get the Bidirectional GRU, or BiGRU, a
+highly efficient architecture that provides complete sequence awareness with a compact parameter
+footprint. Stacking GRU units into a bidirectional layer this way is what drives state-of-the-art
+                               ID
+
+performance across speech and NLP tasks.
+
+This combination is widely used across the industry. In Machine Translation, encoders use a BiGRU
+      NF
+
+
+
+to completely understand a source sentence before translation begins. In Named Entity Recognition,
+or NER, looking at both left and right context ensures the model accurately catches entity
+boundaries. Similarly, in Speech Recognition, analyzing the audio signals immediately before and
+after a specific sound phoneme drastically improves transcription accuracy.
+    CO
+
+
+
+
+Look at this unrolled structural network diagram to see how it all comes together. Notice how each
+individual input token, like x t, is fed simultaneously into both the forward GRU cell and the
+backward GRU cell.
+
+The forward cell passes its context to the right, while the backward cell passes its context to the left.
+Both rows sit inside a single bidirectional layer. The output layer at that position, y t, simply
+combines the states from both directions. This setup ensures that every single prediction point in the
+sequence is built on a rich understanding of both past history and future context.
+
+Let’s summarize the core insights from Video 5. Standard RNNs lose context quickly, but GRUs
+provide a streamlined solution using just two gates, Reset and Update, delivering gradient stability
+with a much smaller parameter footprint than an LSTM. Meanwhile, Bidirectional architectures
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+process sequences in both directions to capture complete context. Combining them into a BiGRU
+gives us a fast, parameter-efficient framework for complex language and audio tasks.
+
+To explore the empirical benchmarks comparing these models, check out the original papers by Cho
+and Chung listed on your screen. In our next video, we will see how these architectures scale up to
+handle full Sequence-to-Sequence mapping tasks. See you then!
+
+
+
+
+                                                        AL
+                                                      TI
+                                        EN
+                             ID
+      NF
+    CO
+
+
+
+
+                                       BITS Pilani Digital | 3

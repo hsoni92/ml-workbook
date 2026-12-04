@@ -1,0 +1,177 @@
+DEEP LEARNING
+
+
+Positional Encoding
+Video Transcript
+
+
+
+If you give an AI the sentence "The dog chased the cat" and "The cat chased the dog," a human
+instantly spots the difference. But to a pure self-attention mechanism, these two sentences look
+mathematically identical. Because self-attention evaluates all words simultaneously in parallel, it is
+entirely blind to word order. Without a way to track position, a state-of-the-art Transformer would
+treat a well-structured essay as an unordered bag of words. How do we inject a precise sense of order
+into a parallel network without reintroducing the slow, step-by-step bottlenecks of an RNN? The
+
+
+
+
+                                                          AL
+answer lies in an elegant mathematical approach: carving unique sinusoidal fingerprints directly
+into the data. Let's look at the mechanics of Positional Encoding.
+
+Welcome back to Advanced Deep Learning. In this video, we will focus on Positional Encoding. Today,
+
+                                                        TI
+we will explore why the global self-attention mechanism is inherently insensitive to token order and
+sequence position. We will examine the underlying mechanics of sinusoidal positional encodings,
+                                         EN
+analyzing how sine and cosine functions of varying frequencies construct unique positional
+signatures. We will also look at why a fixed, deterministic encoding function carries advantages that
+a learned embedding table does not.
+
+We will compare the architectural trade-offs between fixed, deterministic encodings and trainable
+                              ID
+
+positional embeddings, and survey modern innovations like Rotary Position Embeddings (RoPE) and
+ALiBi that enable modern Large Language Models to handle massive context windows. We will also
+see when each option is preferred, and how methods such as YaRN stretch the Transformer into
+       NF
+
+
+
+genuinely long-context territory.
+
+As we discussed in our opening hook, the core strength of the Transformer, its ability to process all
+tokens in parallel, also introduces a major architectural challenge: it has no inherent sense of word
+     CO
+
+
+
+
+order. Unlike Recurrent Neural Networks, which naturally read text from left to right, self-attention
+calculations are entirely order-agnostic. The mathematical relationship computed between two
+words remains identical whether they sit right next to each other or are separated by hundreds of
+pages. This symmetry blindness means that sentences with entirely different meanings, like "The
+dog chased the cat" and "The cat chased the dog," produce the exact same attention distributions.
+Because attention weights are calculated based solely on content matching, we must introduce an
+explicit mechanism to inject sequence order and directionality into the model.
+
+The solution to this order problem is both elegant and computationally efficient: we inject distinct
+position vectors directly into our data. For every single index position in an input sequence, we
+generate a unique, handcrafted numerical signature vector, denoted as P E sub pos . This vector has
+the exact same structural dimensions as our token embeddings, d sub model, allowing us to add the
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+two vectors together element-wise. This addition introduces no extra computational layers or
+structural overhead. Instead, it acts as a precise numerical nudge. Once added, identical words sitting
+at different positions in a sentence now carry distinct combined representations, breaking the
+model's symmetry blindness while preserving full parallel processing.
+
+To generate these unique positional vectors, the original Transformer architecture uses an elegant
+combination of sine and cosine functions across different frequencies. Mathematically, for a given
+position pos and a vector dimension index 2i, the formulas are defined as P E at pos and two i equals
+sine of pos divided by ten thousand to the power two i over d sub model for even dimensions, and P E
+at pos and two i plus one equals cosine of pos divided by ten thousand to the power two i over d sub
+model for odd dimensions. This design can be visualized as a series of waves. In the lower dimensions
+of the vector, the frequencies oscillate rapidly, capturing fine-grained local relationships between
+
+
+
+
+                                                          AL
+neighboring words. In the higher dimensions, the frequencies fluctuate slowly, capturing long-range
+positions and broad structural context across the entire sequence.
+
+Why did the authors choose these specific sinusoidal functions instead of simply numbering the
+
+
+                                                        TI
+tokens from 1 to N ? This choice provides several key mathematical advantages. First, it is entirely
+deterministic, meaning these positional values are generated algorithmically, adding zero extra
+learnable parameters to the model. Second, it offers excellent length generalization. Because sine and
+                                         EN
+cosine functions repeat smoothly, the model can infer and extrapolate to sequence lengths far beyond
+those seen during training. Third, their continuous, differentiable nature provides a gradient-
+friendly space that ensures smooth transitions during backpropagation. Finally, it provides an
+elegant encoding of relative distance. Because any offset position pos plus k can be expressed as a
+                              ID
+
+linear function of pos, the model can easily learn to attend to relative distances between tokens.
+
+While sinusoidal encoding is a popular choice, it is helpful to compare it against Trainable or
+      NF
+
+
+
+Learned Positional Embeddings. As shown in this analysis, fixed sinusoidal encoding relies on a
+deterministic mathematical function, adding zero parameter overhead and enabling infinite
+sequence generalization. Trainable embeddings, on the other hand, assign a unique, randomly
+initialized vector to each position index, optimizing it directly during model training to capture
+    CO
+
+
+
+
+nuanced data distributions. However, learned embeddings are strictly constrained by length,
+typically capped at the maximum sequence length observed during training, such as BERT's classic
+512-token cap. While the original Transformer favored fixed sinusoids for simplicity and
+generalization, early models like BERT and GPT popularised learned variants for their empirical
+performance on fixed-length benchmarks. The comparison runs across four dimensions: parameters,
+sequence length, positional signal, and where each method is used. On the positional signal itself, the
+sinusoidal scheme is the more principled of the two, because the difference between any two
+positions stays consistent right across the sequence.
+
+As deep learning has progressed into massive frontier models, researchers have introduced advanced
+positional encoding techniques designed to handle extremely long context windows. Chief among
+these is Rotary Position Embedding, or RoPE. Used in models like LLaMA and GPT-NeoX, RoPE
+incorporates position information by rotating Query and Key vectors in a complex vector space,
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+delivering strong relative position awareness. Another notable method is ALiBi, which injects a linear
+position bias directly into attention scores rather than modifying the embeddings. For massive
+contexts spanning over 100,000 tokens, advanced techniques like YaRN and xPos employ intelligent
+interpolation strategies, allowing models like Mistral to scale efficiently without sacrificing long-
+range coherence. ALiBi was pioneered in models such as BLOOM and MPT. A related line of work, the
+relative position encoding of Shaw and colleagues, feeds token-separation distances straight into the
+attention mechanism rather than adding positional vectors to the embeddings.
+
+Let’s summarize what we’ve learned today. Positional encoding is essential for transforming static,
+order-blind word embeddings into rich, position-aware signals that Transformers can reason over. By
+layering sinusoidal waves of varying frequencies, the architecture provides the model with
+immediate access to both relative and absolute structural context without adding parameter
+
+
+
+
+                                                          AL
+overhead. That makes sinusoidal encoding parameter-free, generalisable and mathematically
+principled: a foundational design choice of the original Transformer.
+
+While fixed and learned embeddings offer distinct trade-offs, modern innovations like RoPE and
+
+
+                                                        TI
+ALiBi have pushed boundaries further, enabling modern LLMs to scale to massive 100,000-plus token
+context windows. In practice the two families benchmark comparably, and frontier models such as
+LLaMA 3, Gemma and Mistral now rely on the newer schemes. In our next video, we will examine the
+                                         EN
+full structural assembly of the Transformer Encoder Block. Thank you for joining, and I will see you
+in the next video.
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

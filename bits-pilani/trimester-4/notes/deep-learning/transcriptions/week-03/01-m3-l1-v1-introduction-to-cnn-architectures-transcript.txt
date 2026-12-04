@@ -1,0 +1,157 @@
+DEEP LEARNING
+
+Introduction to CNN Architectures
+● ● ● ● ●
+Video Transcript
+
+
+
+In less than two decades, computer vision went from barely recognising handwritten checks to
+outperforming human vision entirely. But this wasn't just a triumph for faster computers. It was an
+architectural revolution. How did we get here and what hidden engineering breakthroughs powered
+this massive evolutionary leap? Learning outcomes. Welcome back. In this lesson, we are tracing the
+epic evolution of deep convolutional neural network architectures. By the end of this session, you will
+
+
+
+
+                                                                        L
+understand the foundational role of LeNet five analyse how AlexNet sparked the modern deep
+learning boom and compare the design paradigms of VGG, GoogLeNet and ResNet. You will also
+
+
+
+
+                                                                    IA
+recognise the broader shift toward deeper, more efficient network architectures that motivates the
+rest of this module.
+                                                NT
+Furthermore, we'll explore the modern architectural shifts toward maximum parameter efficiency
+through dense nets, feature reuse and efficient nets. Compound scaling principles. Let's dive in. LeNet
+five. To understand the future, we must look at the past. Created by Yann LeCun and his team for
+                                  DE
+
+handwritten digit and document recognition, LeNet five said the definitive gold standard for all
+contemporary CNNs. Look at the layout. It features two convolutional layers for spatial feature
+extraction, interleaved with two pooling layers for spatial downsampling, and concludes with a fully
+                      I
+
+
+connected layer for classification. Every modern vision network you built today still honours this
+                   NF
+
+
+
+elegant blueprint. AlexNet. For over a decade, progress stalled until 2012, when AlexNet shattered
+benchmarks at the ILS svc competition.
+
+AlexNet didn't just tweak the formula, it scaled it massively by utilising GPU computing at scale. It
+     CO
+
+
+
+
+introduced three game changing innovations the ReLU activation function, which replaced sigmoid
+and tan activations to substantially mitigate the vanishing gradient problem in deeper layers. Dropout
+regularisation. To prevent overfitting, and an eight layer deep architecture boasting a massive 60
+million parameters. This single network ignited the modern AI era VGG net, as the field realised that
+deeper networks yield better representations. VGG net arrived in 2014 with a brilliant structural
+proposition. Get rid of large, diverse filters entirely instead. VGG enhanced network depth by strictly
+stacking uniform three by three convolutions by replacing big filters with smaller ones.
+
+VGG simulated large receptive fields while introducing greater non-linearity and dramatically
+reducing overall parameter counts. Establishing a new industry standard for depth GoogLeNet while
+VGG went deeper. GoogLeNet focussed on structural Intelligence. It introduced the inception module
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+operating on a key philosophy. Approximate sparse connectivity using dense parallel filter banks by
+executing one by one, three by three, and five by five convolutions concurrently and concatenating the
+results. GoogLeNet managed to build a massive 22 layer deep network. Remarkably, it used only 5
+million parameters, 12 times fewer than AlexNet, proving that computational efficiency is just as
+crucial as depth ResNet. But as networks grew even deeper, they hit a hard wall.
+
+Paradoxically, once models crossed 20 layers, accuracy began to rapidly deteriorate due to degradation
+issues. ResNet solve this with the skip connection by allowing gradients to flow straight backward,
+bypassing layers entirely. Skip connections prevented gradients from vanishing. Armed with an
+unparalleled depth of 152 layers, ResNet swept the 2015 Elise RC challenge with a top five error rate of
+just 3.57%. Dense connectivity. Dense net. Building on residual principles developed by Huang and
+
+
+
+
+                                                                         L
+colleagues. Dense net revolutionises connectivity by linking every layer to every other layer in a
+
+
+
+
+                                                                    IA
+feedforward fashion within a dense block. In this setup, each layer receives feature maps from all
+preceding layers and passes its own onward.
+                                                NT
+This maximises feature reuse, strengthens gradient flow, and significantly alleviates the vanishing
+gradient problem. The result superior feature propagation and incredible performance achieved with
+significantly fewer parameters than traditional architectures inside dense net. Inside the architecture,
+dense connectivity is organised into repeating units. The network consists of multiple dense blocks
+                                   DE
+
+where the dense connectivity occurs, separated by transition layers for downsampling. Each
+transition layer applies batch normalisation, then a one by one convolution, then two by two average
+pooling. The growth rate K is a hyperparameter determining the number of new feature maps each
+                    I
+
+
+layer contributes. Common variants include dense net 121, dense Net 169, dense net 201, and dense net
+                 NF
+
+
+
+264.
+
+All achieving state of the art results on datasets like CFR and ImageNet with remarkable parameter
+efficiency. Compound scaling. Efficient net. Finally, Tan and Lei at Google Brain introduced efficient
+       CO
+
+
+
+
+net, changing how we scale networks for production. Historically, engineers naively scaled one
+dimension, adding more layers for depth or wider filters for width. Efficient net proved. This is highly
+suboptimal by introducing compound scaling. It scales network width, depth, and image resolution
+simultaneously using a fixed set of optimal coefficients derived from neural architecture search. It
+achieves state of the art accuracy with unprecedented efficiency. Key takeaways. Let's summarise our
+architectural journey. CNNs evolved from simple digit recognisers to superhuman classifiers by
+systematically solving challenges like scale vanishing gradients and training efficiency.
+
+Innovations shifted from raw depth to elegant structural connections like inception modules, skip
+layers and dense blocks enabled by GPU parallelism and large datasets like ImageNet. These
+foundational models remain the absolute backbone of modern computer vision and transfer learning
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+today. Recall that dense nets dense connectivity yields L times L plus one over two connections per
+dense block, and that efficient nets compound scaling builds on a neural architecture search derived
+baseline governed by the compound coefficient phi.
+
+
+
+
+                                                                      L
+                                                                   IA
+                                               NT
+                    I            DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

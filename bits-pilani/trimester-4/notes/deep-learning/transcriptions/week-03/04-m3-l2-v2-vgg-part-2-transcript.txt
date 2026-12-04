@@ -1,0 +1,157 @@
+DEEP LEARNING
+
+VGG (Part 2)
+● ● ● ● ●
+Video Transcript
+
+
+
+More layers mean more power, right? Well not always. When the Oxford team created VGG 16 and VGG
+19, they discovered a crucial law of diminishing returns in deep learning. How do you choose the
+perfect balance between raw accuracy, memory consumption, and processing speed in production?
+Let's analyse the heavyweight showdown between VGG 16 and VGG 19. Welcome back! In this session,
+we are analysing the deep structural and computational trade offs of the VGG architecture.
+
+
+
+
+                                                                        L
+By the end of this lesson, you will be able to evaluate the exact structural differences between VGG 16
+
+
+
+
+                                                                    IA
+and VGG 19, analyse their computational and memory trade offs, and master the deployment of pre-
+trained VGG models for specialised transfer learning tasks. You will also understand VGS
+regularisation techniques including dropout, weight decay and SGD momentum. We will also position
+                                                NT
+VG within the broader historical timeline of CNN architectures. The Oxford breakthrough. To recap
+the historical context, VGG was proposed by Karin Simonyan and Andrew Zimmerman at Oxford's
+Visual Geometry Group during the 2014 ImageNet challenge. The ILS, VRC, the core philosophy that
+                                  DE
+
+shattered previous benchmarks, was simple yet revolutionary completely eliminate massive kernels
+such as AlexNet 11 by 11 filters and replace them entirely with deep stacks of uniform, tiny three by
+three filters.
+                      I
+
+
+This permanently proved to the AI community that network depth, rather than large filter sizes, is the
+                   NF
+
+
+
+primary driver of representation accuracy. VGG 16 versus VGG 19. The anatomy. Let's look closely at the
+exact architectural anatomy. Both models share the identical core foundation, five distinct
+convolutional stages, followed by three fully connected layers, and a final softmax classifier. The
+     CO
+
+
+
+
+divergence lies purely in the depth of the stages. VGG 16 contains 13 convolutional layers, yielding a
+total parameter weight of 138 million. VGG 19 extends this by adding three additional convolutional
+layers across the deeper blocks, bringing its count to 16 convolutional layers and 144 million
+parameters. Computational cost.
+
+This structural difference brings us to the critical engineering Trade-off computational cost. VGG 19
+deeper feature representation does yield a minor marginal improvement in raw accuracy. However,
+this gain comes at a steep price. The additional layers cause a direct spike in memory usage and slower
+training and inference times. Because of this law of diminishing returns. VGG 16 remains the heavily
+favoured choice for practical production deployments. Offering an ideal sweet spot between
+computational efficiency and accuracy. How VGG was trained. Achieving stable convergence with
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+networks. This deep required an incredibly disciplined training regime. The VGG team utilised mini
+batch to cast a gradient descent, with a batch size of 256 and a momentum of 0.9, along with an initial
+learning rate of 0.01.
+
+That was halved whenever validation accuracy plateaued. They applied an L to weight decay
+coefficient of five times ten to the power of minus four to all learnable parameters to prevent
+overfitting. To further safeguard the massive 4096 unit dense layers, a 0.5 dropout rate was enforced,
+while multi-scale training, including random horizontal flips, RGB colour shifts, and scales drawn
+between 256 and 512 forced the convolutional layers to capture robust, scale invariant features. VGG.
+In the CNN timeline VGG lasting Legacy, let's place VGG in its proper context within CNN. History. In
+2012, AlexNet proved deep learning worked at scale, with 11 by 11 filters and five conv layers and 60
+
+
+
+
+                                                                        L
+million parameters, winning ILS VRC 2012 with a 15.3% top five error.
+
+
+
+
+                                                                    IA
+By 2014, VGG proved that pushing depth to 16 and 19 layers dramatically cut errors down to 7.3%,
+finishing as ILS VRC 2014 runner up. Simultaneously, GoogLeNet won ILS VRC 2014 outright, proving
+                                                 NT
+that architectural efficiency mattered alongside depth. By using only 6.8 million parameters across its
+22 layer inception module design. This rapid evolution culminated in 2015 with ResNet, which solved
+vanishing gradients using residual skip connections to unlock an incredible 152 layers, achieving a
+3.57% top five error. Despite the arrival of these newer networks, VGS legacy remains rock solid. Why?
+                                  DE
+
+First, it serves as the ultimate benchmark standard for comparing new architectural innovations and
+transfer learning frameworks.
+                     I
+
+
+Second, it's perfectly uniform and modular design makes it an ideal educational model for mastering
+                  NF
+
+
+
+CNN mechanics. Finally, it's highly robust. Convolutional layers continue to serve as the default
+feature extraction backbone for complex pipelines like faster R-cnn transfer learning. This brings us
+to transfer learning. Because VGG was trained extensively on the massive ImageNet dataset, 1.2 million
+photos across 1000 categories, it's early layers have learned to encode rich, generic visual properties
+     CO
+
+
+
+
+like edges, shapes, and textures. When applying VGG to a custom task. You have two core strategies
+feature extraction, where you freeze the convolutional base and train a new custom classifier ideal for
+small data sets or fine tuning, where you unfreeze the later blocks and retrain them at a very low
+learning rate to adapt to specialised domains.
+
+In practice, this approach is used across domains such as medical imaging, art generation, and
+industrial quality assurance. Key takeaways. Let's summarise our deep dive into VGG part two.
+Remember depth over filter size drives accuracy. VGG 16 represents the absolute production sweet
+spot, providing near-identical performance to VGG 19 with lower computational overhead. Stacking
+small three by three filters maximises non-linearity, efficiently achieving the same receptive field as
+one five by five filter, but with fewer parameters, and pre-trained VGG weights offer an outstanding
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+foundation for transfer learning across diverse industrial applications. VGS Uniform Modular three by
+three design also became a foundational blueprint for modern CNN architectures. Meticulous training
+discipline, SGD with momentum, L2 weight decay, and 0.5 dropout remains just as vital as network
+design. And finally, VGG stands as a bridge in CNN history, connecting AlexNet. Early success to
+ResNet. Residual revolution.
+
+
+
+
+                                                                      L
+                                                                   IA
+                                               NT
+                    I             DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

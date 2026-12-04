@@ -1,0 +1,117 @@
+DEEP LEARNING
+
+
+Denoising Diffusion Probabilistic Models (DDPM)
+Video Transcript
+
+
+
+Here is where we want you to get to. First, understand the forward and reverse process design of
+diffusion models. Second, master how data is degraded through a fixed Gaussian noise Markov chain.
+Third, analyse the noise-prediction loss that drives the model to learn. And fourth, explain how
+iterative denoising reconstructs high-fidelity data from noise.
+
+Welcome to our deep dive into denoising diffusion probabilistic models, or DDPMs. To appreciate the
+
+
+
+
+                                                          AL
+genius of this architecture, we have to look at its core physical intuition. DDPMs are heavily inspired
+by non-equilibrium thermodynamics, the scientific study of how physical systems naturally move
+away from structure and diffuse towards a state of complete thermal equilibrium over time. The
+forward process is a fixed Markov chain that gradually corrupts structured data by adding small
+
+                                                        TI
+amounts of Gaussian noise at each timestep, until the original signal is completely destroyed and
+only pure noise is left. The core goal is then to train a neural network to reverse that corruption,
+                                         EN
+learning to recover structured, coherent data from pure Gaussian noise through a sequence of
+learned denoising steps. The key insight is simple: if we can learn the reverse of a destruction
+process, we gain a powerful generative model.
+
+Let us trace the visual flow of this forward process. At each discrete interval along our timeline, our
+                              ID
+
+system takes the image from the previous step and applies a small, localised Gaussian
+transformation. After T steps, the original data x zero has been transformed into pure Gaussian noise
+x T, as the strip on screen shows. Because each individual transition q of x t given x t minus one is a
+       NF
+
+
+
+simple, analytically tractable Gaussian calculation, the mathematical framework remains
+remarkably clean. And crucially, x t can be sampled directly from x zero in closed form using the
+reparameterisation trick, which avoids sequential computation during training.
+     CO
+
+
+
+
+This brings us directly to the mathematical core of the DDPM framework: the simplified training
+objective introduced in the landmark 2020 paper by Ho and colleagues. Rather than modelling full
+probability distributions directly, DDPM trains a neural network epsilon theta to predict the exact
+noise epsilon that was added to x zero to produce x t, and that simplification dramatically stabilises
+training. The model minimises the mean squared error between the ground-truth noise and the
+predicted noise, as the loss on screen shows. Let us break the terms down. Epsilon is the ground-
+truth Gaussian noise sampled at training time. Epsilon theta of x t and t is the network prediction,
+given the noisy image and the timestep. And alpha bar t is the cumulative product of the noise
+schedule, which controls the corruption level at step t.
+
+Let us look at how this functions inside an active training pipeline. In every training iteration, our
+data loader pulls a clean image x zero. We then sample a completely random timestep t between one
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+and one thousand, along with a fresh vector of standard normal noise epsilon. We blend them using
+our alpha coefficients to generate our noisy input x t. The model then receives that noisy image and
+the timestep, and learns to predict the noise that was injected, guided entirely by the simplified mean
+squared error loss. The U-Net architecture is the standard backbone, because its encoder-decoder
+structure with skip connections lets the model capture both coarse structure and fine-grained
+texture at multiple scales. The timestep t is injected via sinusoidal embeddings, conditioning the
+network on the noise level.
+
+Once our model is fully trained, we enter inference mode, also known as sampling. This is where we
+watch the model create something entirely new out of nothing. We start at the top of our timeline at
+step T, initialising our input as pure, unguided Gaussian noise drawn straight from a standard
+normal distribution. There is absolutely no image structure present yet. Then, at each step t, the U-
+
+
+
+
+                                                          AL
+Net predicts epsilon theta of x t and t, and we use that prediction to estimate x t minus one via the
+reverse posterior formula. Langevin dynamics is the idea behind it: the predicted noise guides each
+step towards the high-probability data manifold, with optional stochasticity added for diversity. After
+T reverse steps, a high-fidelity image has been synthesised from noise.
+
+
+                                                        TI
+Let us recap the foundational principles of DDPMs. First, the architecture uses a two-phase setup: a
+fixed forward process that corrupts data, and a learned reverse process that cleans it. Second, the
+                                         EN
+forward process is entirely tractable, allowing us to sample any noisy state instantly using the
+reparameterisation trick. Third, training is simplified: the U-Net epsilon theta learns to predict the
+added noise via a mean squared error loss, not the data distribution directly. Fourth, sampling starts
+from pure Gaussian noise and iteratively reconstructs a high-fidelity image over T steps. Fifth, the U-
+                              ID
+
+Net backbone, with sinusoidal timestep embeddings, captures the multi-scale structure that effective
+denoising needs. And finally, DDPM laid the groundwork for the models you already know: Stable
+Diffusion, DALL-E and Imagen. That is DDPM end to end: a fixed corruption, a learned denoiser, and
+      NF
+
+
+
+a sampling loop that turns noise into images. In the next lesson we make the whole thing affordable
+by moving it into latent space.
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

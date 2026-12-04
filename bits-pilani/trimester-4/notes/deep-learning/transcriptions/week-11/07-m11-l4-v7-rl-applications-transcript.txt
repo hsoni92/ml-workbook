@@ -1,0 +1,125 @@
+DEEP LEARNING
+
+
+RL Applications
+Video Transcript
+
+
+
+Six lessons have built the machinery of reinforcement learning. This lesson asks what it is used for.
+Three settings are compared: game playing, where the score is the reward and the environment can
+be simulated endlessly; robotics, where the reward has to be engineered to describe physical success;
+and large language models, where reinforcement learning has become the main tool for turning a
+next-token predictor into a system that reasons and behaves acceptably. The same loop underlies all
+three, but the reward signal looks completely different in each, and that difference is the theme of
+
+
+
+
+                                                           AL
+the lesson.
+
+Four outcomes are set for this lesson. First, to hold the core cycle of agent, environment, state, action
+and reward clearly in mind, since every application is a special case of it. Second, to differentiate how
+
+                                                         TI
+reward structures differ between gaming and physical control tasks. Third, to explain how human
+feedback is used to align language models with human values and preferences. Fourth, to identify the
+                                          EN
+current shift away from human feedback towards automated verifiers and reasoning chains.
+
+Before looking at applications it is worth restating the cycle, because every system in this lesson is an
+instance of it. At its core, every reinforcement learning system follows the same fundamental cycle:
+an agent observes its world, acts, and updates based on feedback. Four components carry the whole
+                               ID
+
+thing. The agent is the decision maker, and in this lesson it will be a game bot, a robot arm, or a large
+language model. The environment is the world the agent interacts with and receives observations
+from, whether that is an Atari emulator, a laboratory floor, or a conversation. The reward is the scalar
+       NF
+
+
+
+feedback signal, and its form varies enormously: a score, a success flag, or a human preference rating.
+The policy is the mapping from states to actions, continuously refined to maximise cumulative
+reward. Keep the diagram in mind as the applications go by, and notice each time which box has
+     CO
+
+
+
+
+become difficult to define.
+
+Games and robotics are the two classical application areas, and comparing them shows how much
+the reward signal shapes the engineering. In gaming, systems like AlphaGo and the Atari agents learn
+through pure trial and error, maximising an explicit scalar score that the game already provides. The
+environment is fully simulated, which means billions of training steps can be taken at low cost, and a
+failure costs nothing. In robotics, agents learn physical control policies by navigating real or
+simulated space. Here the reward has to be designed: reward functions are complex, environment-
+centric objective functions, often penalising energy consumption, instability and positional error
+simultaneously. The table states the key difference plainly. Gaming rewards are explicit and discrete,
+a score plus one. Robotics rewards are dense, continuous and engineered to reflect physical
+constraints. That is why reward design, rather than algorithm choice, is often the hardest part of a
+robotics project.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+The newest application area is the one that has changed the field's public profile. Post-training of
+large language models has evolved beyond supervised imitation, because reinforcement learning
+enables these models to develop genuine reasoning capabilities by optimising for verifiable outcomes
+rather than for resemblance to a reference answer. The paradigm shift is worth stating carefully.
+Supervised fine-tuning teaches imitation: the model learns to reproduce the style and content of the
+responses it is shown. Reinforcement learning teaches capability: because the objective rewards
+outcomes, the model can discover strategies that do not appear anywhere in its training data.
+Reasoning models are the clearest evidence. Systems such as DeepSeek-R1 use reinforcement
+learning as the primary engine for chain-of-thought reasoning, reaching frontier performance
+through policy optimisation rather than through scale alone. The catch, of course, is that the reward
+must be something a machine can check, which is exactly the problem the next slide addresses.
+
+
+
+
+                                                         AL
+Reinforcement learning from human feedback exists because of a simple obstacle. Concepts like safe,
+funny or ethical cannot be encoded as simple functions, so there is nothing to put in the reward slot
+of the loop. RLHF solves this indirectly. Humans are asked to compare model responses and rank
+them, a reward model is trained on those preference pairs, and that learnt model then serves as a
+
+
+                                                       TI
+proxy objective for policy optimisation. Follow the chain in the panel. Human rankings of model
+responses come in at the top. They train a reward model, which turns preference comparisons into a
+score any output can be given. Policy optimisation then improves the language model against that
+                                        EN
+score. What comes out is a model aligned to human expectations rather than to raw data patterns.
+The input is human judgement, the output is behaviour, and the reward model is the bridge between
+them. Lesson eight takes this pipeline apart stage by stage.
+                              ID
+
+Three points close this lesson. Reinforcement learning is the primary driver of frontier reasoning
+model capabilities today, which is a striking change from a few years ago when it was associated
+mainly with games. RLHF bridges the gap between raw capability and human-aligned behaviour, by
+      NF
+
+
+
+turning human judgement into a differentiable objective. And the field is shifting rapidly towards
+automated verifiers, such as GRPO and GSPO, in order to reduce dependence on costly human
+annotation. The next lesson examines the RLHF pipeline in full detail.
+    CO
+
+
+
+
+That completes the seventh lesson of Module 11. The same loop covers game playing, physical control
+and language model alignment, with the reward signal as the part that changes. The final lesson of
+the module takes the RLHF pipeline apart in detail, stage by stage.
+
+
+
+
+                                        BITS Pilani Digital | 2

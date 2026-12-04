@@ -1,0 +1,123 @@
+DEEP LEARNING
+
+
+Tokenization and Vocabulary
+Video Transcript
+
+
+
+Computers don't read words, and they don't understand text. Neural networks process numbers. So
+how do we translate raw human language into numeric vectors? If you map every single word to a
+unique number, your vocabulary explodes and breaks down the second it hits a typo. If you map only
+individual letters, your sequences become massive and lose all meaning. The solution is Subword
+Tokenization, the algorithmic art of breaking language down into optimal building blocks. Let's
+master the mechanics of BPE, WordPiece, and SentencePiece.
+
+
+
+
+                                                          AL
+Welcome to Video 6. Today, we are focusing on the critical entry point of all natural language
+processing systems: Tokenization and Vocabulary Construction. We will begin by exploring the
+mathematical pipelines used to map raw text into discrete integer sequences that neural networks
+
+                                                        TI
+can process. We will examine why rigid, word-level vocabularies fail when encountering out-of-
+vocabulary words, typos, and shifting word variations. Next, we will analyze the distinct algorithmic
+                                         EN
+logic driving the three modern subword standards: Byte Pair Encoding, WordPiece, and
+SentencePiece. Finally, we will balance the trade-offs between vocabulary scale, sequence lengths,
+and memory efficiency. We will also walk the vocabulary construction pipeline end to end, from bare
+characters through to the final subword tokens.
+                              ID
+
+To understand why modern tokenizers are built the way they are, we must first look at the core
+problem of processing language. Neural networks require discrete numbers as inputs. Old-school
+NLP attempted to map every unique word to a unique number. But this created a vocabulary crisis:
+       NF
+
+
+
+human language has millions of words, and if a model encounters a rare word, a technical term, or a
+simple typo during deployment, it hits an out-of-vocabulary exception and fails. Flipping to pure
+character-level tokenization eliminates unknown words, but it forces sequence lengths to explode,
+     CO
+
+
+
+
+diluting the structural meaning across long chains of individual letters. This led to the subword
+objective: building a compact, fixed vocabulary capable of representing any possible text string
+without ever using unknown tokens. The strip at the top right of the slide shows the end product: a
+short phrase goes into the tokeniser and comes back out as a sequence of integer IDs.
+
+Let’s break down our first major subword algorithm: Byte Pair Encoding, or BPE. Originally a data
+compression trick, BPE constructs its vocabulary from the bottom up. It starts by treating every
+individual character as a base vocabulary item. The algorithm then scans the training dataset,
+identifies the most frequently co-occurring adjacent pair of tokens, and merges them into a brand-
+new subword token. This merge loop repeats continuously until the developer's target vocabulary
+size is reached. Popularized by the GPT family, BPE is highly effective because it captures meaningful
+morphological structures. For instance, it cleanly breaks a rare word like 'unhappiness' into the
+common subwords un, happi, and ness, keeping sequence lengths short while fully preserving
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+semantic intent. Follow the merge ladder on the right to watch it happen, as loose characters
+combine step by step into the final subword tokens.
+
+When Google engineers were building BERT, they designed an alternative approach called WordPiece.
+While BPE runs on raw frequency counts, WordPiece uses a statistical selection method. Before
+merging a candidate pair, it calculates a Pointwise Mutual Information score to evaluate if the merge
+maximizes the overall language model likelihood on the training data. This ensures the tokenizer
+prioritizes combinations that carry the most informational value rather than just raw repetition.
+Additionally, WordPiece introduces a unique notation: any subword that appears in the middle or
+end of a word is prefixed with dual hash symbols (##). For example, the word 'playing' is cleanly
+tokenized into the base root play followed by the suffix token ##ing.
+
+Both BPE and WordPiece share a common limitation: they rely on spaces to identify word boundaries
+
+
+
+
+                                                          AL
+before they even begin tokenizing. This works well for English, but completely fails for languages like
+Chinese, Japanese, or Thai that do not use spaces. To solve this, researchers developed SentencePiece.
+SentencePiece treats the entire document as a raw, unbroken Unicode stream. It treats spaces just
+
+
+                                                        TI
+like any other character, replacing them with a dedicated meta-character symbol, an underscore.
+This completely eliminates the need for language-specific pre-tokenization. It is fully reversible,
+meaning you can easily reconstruct the exact original string from the token IDs, and it can run either
+                                         EN
+BPE or Unigram optimization strategies as its internal engine, making it the preferred standard for
+modern multilingual models. That is exactly why it is the default choice for multilingual models such
+as T5 and mBERT.
+                              ID
+
+Let’s summarize our tokenization principles. First, BPE uses frequency-based merges to build a
+language-agnostic vocabulary, forming the backbone of the GPT family. Second, WordPiece relies on
+likelihood-maximizing merges and uses the ## prefix to map out BERT's internal inputs. Third,
+      NF
+
+
+
+SentencePiece treats text as a raw Unicode stream, replacing spaces with meta-characters to provide
+a truly universal, multilingual framework. Finally, remember the core engineering trade-off: larger
+vocabularies shorten your effective sequence lengths but require significantly more hardware
+memory. Explore the classic Sennrich paper listed on the right to master the underlying math, and I
+    CO
+
+
+
+
+will see you in the next video.
+
+
+
+
+                                         BITS Pilani Digital | 2

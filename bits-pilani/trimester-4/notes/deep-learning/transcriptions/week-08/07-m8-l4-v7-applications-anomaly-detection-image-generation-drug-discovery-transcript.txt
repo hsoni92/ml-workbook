@@ -1,0 +1,100 @@
+DEEP LEARNING
+
+
+Applications: Anomaly Detection, Image
+Generation, Drug Discovery
+Video Transcript
+
+
+
+This final lesson of Module 8 turns to applications. It revisits the probabilistic shift that defines the
+VAE, then works through image generation, drug discovery, and anomaly detection, showing how a
+structured latent space is put to work in each.
+
+
+
+
+                                                           AL
+Three outcomes are targeted. First, understanding how Variational Autoencoders differ from
+standard autoencoders and why the probabilistic framing matters. Second, mastering the technique
+that makes VAE training stable and differentiable end-to-end. And third, exploring how VAEs are
+applied in image generation, drug discovery, and anomaly detection.
+
+
+                                                         TI
+Unlike standard autoencoders that map inputs to a fixed vector, VAEs encode inputs as a probability
+distribution, enabling controlled sampling and smoother latent spaces. The pipeline reads left to
+                                          EN
+right: the input is encoded to a mean and a standard deviation, a latent code is formed, and the
+decoder produces the output. The reparameterisation trick, z equals mu plus sigma times epsilon, is
+what makes this pipeline differentiable and trainable via backpropagation: a foundational insight
+from Kingma and Welling, two thousand and thirteen.
+                               ID
+
+VAEs learn a structured latent space where nearby points produce visually similar outputs, so
+sampling from this space generates novel, realistic images. Three uses follow. Latent arithmetic:
+       NF
+
+
+
+shifting latent vectors smoothly manipulates features, for example adding a smile, changing lighting,
+or blending identities, as the figure shows. Data augmentation: synthetic images augment training
+datasets, improving model robustness in low-data regimes. And generative art: artists and
+researchers use VAE-sampled outputs for creative exploration and high-quality image synthesis.
+     CO
+
+
+
+
+In drug discovery, molecules are encoded into a continuous latent space, and three moves follow.
+Explore neighbourhoods: sample around known active molecules to discover structurally similar but
+chemically novel candidates. Property optimisation: navigate the latent space toward regions
+satisfying desired properties like solubility or binding affinity. And accelerated screening: generate
+thousands of candidate molecules in silico, dramatically reducing wet-lab screening costs and time.
+The map on the right shows those three moves in sequence.
+
+VAEs are trained exclusively on normal data. At inference, anomalies reveal themselves through high
+reconstruction loss: the model cannot accurately reconstruct what it has never learned, as the chart
+shows. Three settings put this to work. Fraud detection: flag unusual financial transactions that
+deviate from established patterns of normal user behaviour. Quality control: identify defective
+products on manufacturing lines by detecting reconstructions with abnormally high error. And
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+medical diagnosis: detect rare pathologies in medical imaging where labelled anomalous examples
+are scarce or unavailable.
+
+Six takeaways summarise this lesson. Probabilistic encoding: unlike standard autoencoders, VAEs
+encode inputs as probability distributions, mu and sigma, enabling controlled sampling and
+smoother latent spaces. Reparameterisation trick: the formula z equals mu plus sigma epsilon makes
+the pipeline fully differentiable and trainable via backpropagation, the core insight from Kingma and
+Welling, two thousand and thirteen. Image generation: VAEs learn structured latent spaces where
+nearby points produce similar outputs, enabling latent arithmetic, such as blending faces and
+adjusting features, and data augmentation. Drug discovery: molecules encoded as continuous latent
+vectors turn the vast chemical space into a navigable landscape, accelerating candidate discovery and
+property optimisation. Anomaly detection: trained only on normal data, VAEs flag anomalies via high
+
+
+
+
+                                                         AL
+reconstruction loss, useful for fraud detection, manufacturing quality control, and rare medical
+pathology detection. And foundational impact: VAEs remain a cornerstone of generative modelling,
+bridging probabilistic inference and deep learning in a practical, scalable framework.
+
+
+
+                                                       TI
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 2

@@ -1,0 +1,250 @@
+DEEP LEARNING
+
+
+Autoencoders, VAEs, GANs and Diffusion Models
+Video Transcript
+
+
+
+This is the final lesson of the course, and it reads the generative half of the syllabus as one connected
+argument. Four families are examined in order. Classical autoencoders compress deterministically,
+and fail as generators for a reason worth understanding precisely. Variational autoencoders repair
+that failure by regularising the latent space into a continuous distribution, at the cost of blurry
+samples. Generative adversarial networks recover sharpness by replacing the reconstruction
+objective with a competitive game, at the cost of training stability. And diffusion models recover
+
+
+
+
+                                                           AL
+stability by treating generation as the reversal of a noise process, at the cost of slow, iterative
+inference. Each family solves the previous family main defect and introduces one of its own, which is
+what makes the sequence worth studying as a whole rather than as four separate topics.
+
+
+                                                         TI
+Five outcomes are set for this lesson. First, to deconstruct latent topologies, contrasting the discrete,
+un-regularised coordinates of deterministic compression networks with the continuous, Gaussian-
+                                          EN
+regularised distributions obtained by variational inference. Second, to evaluate loss paradigms,
+comparing pixel-wise reconstruction loss, evidence lower bound optimisation, adversarial minimax
+objectives and iterative noise prediction. Third, to differentiate training stability, isolating the
+bounded convergence of autoencoding and diffusion workflows from the volatile Nash equilibrium
+                               ID
+
+optimisation of adversarial networks. Fourth, to assess quality against diversity, explaining why
+distribution averaging causes blurry samples, why mode collapse restricts variety, and how multi-
+step architectures resolve both. Fifth, to analyse computational scaling, weighing fast single-pass
+       NF
+
+
+
+inference against the heavy multi-pass sampling of diffusion.
+
+A classical autoencoder is a deterministic, self-supervised dimensionality reduction network built
+from two sub-networks. An encoder compresses raw high-dimensional input into a lower-
+     CO
+
+
+
+
+dimensional vector, and a decoder maps that representation back in an attempt to reconstruct the
+original input. The latent bottleneck is the mechanism: data is forced through a restricted middle
+layer, which strips away high-frequency noise and retains only the most significant underlying
+statistical features. The mathematical framework updates both sets of parameters simultaneously by
+minimising a deterministic reconstruction loss, mean squared error for continuous variables or
+binary cross-entropy for normalised vectors, written here as the average over the dataset of the
+squared norm of the difference between the input and its reconstruction. Everything about this
+objective is stable and well behaved, which is exactly why the model is not a generator.
+
+Two points finish the autoencoder. First, the structural regularisation variants. Denoising
+autoencoders are trained to reconstruct clean data from synthetically corrupted inputs. Sparse
+autoencoders enforce an activation penalty on the latent neurons. Contractive autoencoders inject a
+Jacobian regularisation term to preserve invariant features. Second, and more important, the
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+generative bottleneck. Classical autoencoders fail as true generative models because their latent
+space is unconstrained and un-regularised. The encoder maps each training example to an isolated
+coordinate, which leaves vast empty regions where the data distribution is simply undefined, as the
+left panel shows. Sampling from those unmapped gaps yields erratic, meaningless output from the
+decoder. The variational autoencoder, on the right, is the direct answer to that specific defect.
+
+The variational autoencoder makes three changes. The probabilistic shift transforms the
+deterministic bottleneck into a continuous, regularised probabilistic distribution, which allows
+uniform sampling anywhere in the latent space. Distribution parameterization is how: the encoder
+no longer outputs a fixed latent vector, but the statistical parameters of a conditional distribution, its
+mean and its log-variance. And the reparameterization trick solves the resulting technical problem.
+Random sampling from an internal distribution introduces a non-differentiable step that blocks
+
+
+
+
+                                                           AL
+backpropagation, so the stochasticity is isolated into an external noise vector epsilon, and the latent
+sample is computed as z equals mu plus sigma multiplied elementwise by epsilon. The randomness is
+still there, but it now enters from outside the computational graph, so gradients flow through mu
+and sigma as normal.
+
+
+                                                         TI
+Three points complete the variational autoencoder. The mathematical framework maximises the
+evidence lower bound, which balances raw reconstruction accuracy against a Kullback-Leibler
+                                          EN
+divergence penalty that pulls the latent space toward a standard Gaussian prior; the formula states
+exactly that balance. Latent space dynamics: because the space is regularised, smooth continuous
+interpolation between vectors becomes possible, along with disentangled representation learning,
+which is useful in applications such as industrial anomaly detection and molecular design. And the
+                               ID
+
+functional failure mode: because the pixel-wise reconstruction loss averages out all the possible
+variations in order to find a mathematical midpoint, variational autoencoders tend to produce blurry
+outputs that lack sharp, high-frequency detail. That blur is the defect the adversarial approach was
+       NF
+
+
+
+built to remove.
+
+Generative adversarial networks abandon encoder pipelines and explicit probability densities
+entirely, framing generation as a non-cooperative, zero-sum minimax game between two competing
+     CO
+
+
+
+
+networks. The sub-network mechanics are drawn in the panel. The generator takes random noise
+vectors from a simple prior distribution and maps them into complex synthetic data, attempting to
+mimic the true distribution. The discriminator operates as a binary classifier, evaluating real training
+data against synthetic samples to decide whether an input is real or generated, and its judgement is
+the gradient signal that trains the generator, which is the red return path. The mathematical
+framework is the minimax objective: the generator minimises, while the discriminator maximises,
+the expected log-probability of correctly classifying real data plus the expected log-probability of
+correctly rejecting generated data.
+
+Three points finish the adversarial family. Training instabilities: classic loops fail frequently, through
+vanishing gradients when the discriminator becomes too strong too quickly, and through mode
+collapse, where the generator produces a narrow set of near-identical outputs and ignores the
+diversity of the distribution. Architectural innovations respond to those failures. Wasserstein GANs
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+replace the standard divergence metric with the Earth Mover distance combined with gradient
+penalties, which stabilises training. Deep convolutional GANs introduce spatial convolutions for
+visual fidelity, while conditional GANs add explicit class labels to guide synthesis. And the functional
+trade-off: GANs generate highly detailed, crisp, high-fidelity images, but their unstable training
+mechanics and the absence of an explicit latent density mapping make them difficult to scale
+reliably. That is the problem diffusion solves.
+
+Diffusion models replace both the adversarial game and the direct bottleneck map with a stable, two-
+stage process that creates data by learning to invert noise. The forward diffusion process is a non-
+learned Markov chain that destroys structure across a series of steps by progressively injecting small
+increments of Gaussian noise according to a predefined schedule, eventually turning the input into
+pure white noise; the formula states one such step, in which x at t is drawn from a Gaussian centred
+
+
+
+
+                                                           AL
+on the square root of one minus beta t times x at t minus one, with variance beta t. The reverse
+denoising process is where the learning happens: a deep network, typically a heavily regularised U-
+Net, is trained to predict the precise noise increment injected at each forward step, and works
+backward to clean the array step by step. The two strips in the panel show both directions.
+
+
+                                                         TI
+Three points finish diffusion and the generative sequence. The mathematical framework minimises
+the mean squared error between the true injected noise and the noise predicted by the network,
+                                          EN
+taken in expectation over time steps, data and noise; that single simple objective is the whole
+training loss. Latent diffusion models address the cost problem: standard diffusion scales poorly
+because running hundreds or thousands of denoising passes in high-resolution pixel space is
+expensive, so latent diffusion uses a pretrained autoencoder to compress images into a lower-
+                               ID
+
+dimensional space and runs the iterative process there. And the functional trade-off: diffusion
+models produce state of the art sample quality and training stability, outperforming adversarial
+networks across most vision benchmarks, but their iterative sampling requires hundreds of
+      NF
+
+
+
+sequential evaluations, which makes inference slow compared with single-pass networks.
+
+This is the first half of the comparison matrix, covering paradigm, latent space and stability.
+Operational paradigm: deterministic bottleneck compression for autoencoders, probabilistic explicit
+    CO
+
+
+
+
+density mapping for variational autoencoders, an implicit adversarial zero-sum game for generative
+adversarial networks, and iterative thermodynamic denoising for diffusion. Latent space
+optimisation: un-regularised discrete mapping prone to wide coordinate gaps; smooth continuous
+Gaussian regularisation through the KL loss; no encoder mapping at all, with the sample space
+driven by the prior noise distribution; and, for diffusion, either raw pixel space or a compressed
+latent space. Training loop stability: highly stable with standard regression targets; highly stable,
+bounded by the evidence lower bound; highly unstable, prone to mode collapse and gradient failure;
+and massively stable, scaling reliably with predictive noise losses.
+
+The second half of the matrix covers output quality and inference efficiency, and it is where the
+trade-off becomes explicit. Output sample quality: poor for plain autoencoders, whose outputs are
+often heavily blurred or distorted; low to moderate for variational autoencoders, which tend to
+oversmooth detail; high fidelity for generative adversarial networks, which produce sharp images but
+
+
+
+                                          BITS Pilani Digital | 3
+
+
+lack variety; and excellent for diffusion models, with state of the art detail, realism and diversity.
+Inference efficiency runs in almost the opposite direction: autoencoders, variational autoencoders
+and adversarial networks all need only a single forward pass through a decoder or generator, and are
+therefore fast, whereas diffusion is slow, requiring multiple sequential denoising passes. Stability and
+quality on one side, sampling speed on the other.
+
+As one sentence: the development of the generative landscape moves from deterministic
+compression, to regularising the latent space for continuous sampling, to introducing adversarial
+competition for sharp detail, and finally to stable multi-step noise reversal that combines high
+quality with training reliability. Read the rail from left to right and note that each step is a response
+to a specific, named defect in the step before it. That is what makes this a landscape rather than a
+list, and it is also the most useful thing to carry forward, because the next generation of models will
+
+
+
+
+                                                           AL
+be responses to the defects of diffusion, chiefly its sampling cost.
+
+Five points close this lesson, this module and the course. The evolution of structural regularisation:
+the landscape shifts from simple deterministic compression toward regularised, continuous,
+
+
+                                                         TI
+sampleable probability spaces designed to eliminate coordinate gaps. Resolving the sharpness
+bottleneck: adversarial frameworks bypassed the blurry synthesis caused by pixel-wise mean error
+minimisation by forcing networks into zero-sum games that reward high-frequency detail.
+                                          EN
+Stabilising generation through thermodynamic noise: modern architectures eliminate the
+instabilities and mode collapse of adversarial setups by treating synthesis as the predictable
+inversion of a noise-inducing Markov chain. The computational realignment to latent spaces: heavy
+optimisation passes move out of high-resolution pixel grids into efficient latent representations. And
+                               ID
+
+the execution inversion profile: earlier models train volatilely but sample instantly, while diffusion
+trains stably but samples slowly. That completes Lesson 4 of Module 13, the generative model
+landscape, and with it the Advanced Deep Learning course. Thank you.
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 4

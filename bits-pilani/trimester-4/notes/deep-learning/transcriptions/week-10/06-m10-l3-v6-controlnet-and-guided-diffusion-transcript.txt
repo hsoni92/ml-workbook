@@ -1,0 +1,104 @@
+DEEP LEARNING
+
+
+ControlNet and Guided Diffusion
+Video Transcript
+
+
+
+Here is what we want you to take from this lesson. First, understand the core mechanics of how
+guidance steers the denoising process towards a target output. Second, compare classifier guidance
+against classifier-free guidance, their mathematics, trade-offs and use cases. Third, explain how
+ControlNet adds spatial, structural control to pre-trained diffusion models. And fourth, analyse how
+conditional generation has evolved from external classifiers to zero-convolution adapters.
+
+
+
+
+                                                           AL
+Welcome back. Today, we are exploring one of the most exciting frontiers in deep generative learning:
+ControlNet and guided diffusion. To understand their impact, we must first address the core
+challenge of unconstrained generation. When you run an unconditional diffusion model, it generates
+data completely at random. While the resulting images may look plausible, the model has no target
+
+                                                         TI
+anchor, making its outputs entirely unpredictable. Conditional generation, by contrast, anchors the
+output to a specific class, prompt or structural input. That leaves one question, the guidance
+                                          EN
+problem: how do you steer the denoising process towards a target without retraining the entire
+model from scratch? This single question drove the development of classifier guidance, classifier-free
+guidance, and ultimately ControlNet.
+
+The earliest practical method for achieving this control was a technique known as classifier
+                               ID
+
+guidance. This approach relies on an elegant mathematical factorisation using Bayes rule. By taking
+the gradient of our conditional distribution, we can split it into two distinct parts, as the formula
+shows: the gradient of the unconditional score, plus the gradient of the classifier likelihood. At each
+       NF
+
+
+
+denoising step, the classifier computes a gradient signal that pushes the output towards the target
+class. There are costs. A noise-aware classifier must be trained separately, one per target class, which
+significantly increases overhead. And the method is tightly coupled to a fixed label set, so it cannot
+     CO
+
+
+
+
+generalise to open-ended text prompts.
+
+To break past the limitations of external classifiers, researchers unlocked a phenomenal
+architectural breakthrough: classifier-free guidance, or CFG. Instead of using an entirely separate
+network, we train our single diffusion model to simultaneously handle both conditioned and
+unconditioned inputs. We accomplish this during training by randomly replacing our text prompt
+with an empty null token. At inference, predictions are blended, as the formula shows: one plus w
+times the conditioned prediction, minus w times the unconditioned prediction. The scalar w, the
+guidance scale, controls the strength of conditioning, and higher values sharpen adherence to the
+prompt. The benefits are large. There is no external classifier, so it works for any text prompt out of
+the box with no per-class retraining, and it extends naturally to language-conditioned models like
+Stable Diffusion. The trade-off is compute: two forward passes per denoising step, double the cost of
+unconditional inference.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+While text prompts provide incredible semantic control, language alone is fundamentally incapable
+of specifying precise spatial grounding, like tracking the exact placement of an edge, a depth map, or
+a skeletal human pose. This is where ControlNet completely transforms the landscape. Text prompts
+alone cannot reliably specify where things appear, and ControlNet solves spatial grounding through a
+clever architectural extension: it clones the encoder of the pre-trained model into a trainable branch,
+and connects that branch back through zero convolutions. Zero convolutions are initialised with zero
+weights and biases, so the trainable branch contributes nothing at the start of training, which
+preserves base model quality. As training progresses, the branch learns to inject precise spatial
+constraints without corrupting the original capabilities.
+
+Let us summarise our core findings on conditional guidance. First, guidance steers: classifier and
+classifier-free guidance shape what the model generates by weighting the denoising direction, and
+
+
+
+
+                                                          AL
+classifier-free guidance achieves open-vocabulary text control by cleanly blending conditioned and
+unconditioned passes without any external network overhead. Second, ControlNet structures: it adds
+where and how, giving fine-grained spatial control via a trainable copy with zero-convolution
+connections. And third, the weights stay intact: ControlNet preserves original model quality while
+layering new structural capabilities on top.
+                                                        TI
+That is guidance and control: a steering wheel for what the model makes, and a spatial anchor for
+                                         EN
+where it puts it. In our final lesson we compare the three great families of generative models and see
+where each is being used.
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

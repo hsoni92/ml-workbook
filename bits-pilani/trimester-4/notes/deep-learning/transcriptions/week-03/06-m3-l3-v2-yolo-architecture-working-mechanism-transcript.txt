@@ -1,0 +1,166 @@
+DEEP LEARNING
+
+YOLO Architecture & Working Mechanism
+● ● ● ● ●
+Video Transcript
+
+
+
+How does a neural network look at a complex scene and instantly output both the coordinates and the
+labels of dozens of objects in a fraction of a millisecond? The secret lies in a master class of spatial
+geometry and tensor design. Let's look inside the unified working mechanism that powers the
+architecture of YOLO.
+
+By the end of this lesson, you will be able to understand how YOLO reframes detection as a single
+
+
+
+
+                                                                           L
+regression problem, predicting boxes and class probabilities simultaneously from full images. Decode
+
+
+
+
+                                                                      IA
+the spatial division strategy of grid cells. Unpack how bounding box coordinates and confidence scores
+are formulated. Trace the progression from Yolo v1 through YOLO v3, including anchor boxes,
+multiscale prediction and batch normalisation, and understand the optimisation of YOLO multi-part
+                                                  NT
+loss function decomposed into localisation confidence and classification components. We will also
+examine non maximum suppression post-processing and how it filters overlapping predictions to
+produce clean final detections and evaluate the real world challenges of small object detection,
+                                    DE
+
+crowded scenes, aspect ratio generalisation and localisation errors from the MSE loss.
+
+The YOLO philosophy. Let's ground ourselves in the core. YOLO philosophy before YOLO. State of the
+art detectors like R-cnn relied on a two stage proposal and classify pipeline that was highly accurate,
+                      I
+
+
+but computationally expensive and too slow for real time applications. YOLO score innovation was
+                   NF
+
+
+
+consolidating the entire pipeline into a single regression task. A unified convolutional neural network
+processes the entire image in one forward pass, generating predictions directly from raw pixel values
+and achieving a blazing fast 45 plus frames per second. Anatomy of an image. Grid cells. The primary
+     CO
+
+
+
+
+structural mechanism begins by dividing the input image into an S times S spatial grid, typically a
+seven by seven grid.
+
+In the baseline Yolo v1 model. This elegant approach completely replaces expensive region proposals
+with a clean, position aware spatial responsibility rule. If the centre of an object falls within a specific
+grid cell, that cell owns the detection localising the target within its boundaries, with each cell's
+predictions naturally encoding its own position in the image, predicting objects, bounding boxes, and
+confidence within that grid set up, each individual cell predicts B bounding boxes simultaneously.
+Every single bounding box is strictly defined by five core values x and y, which mark the centre
+coordinates relative to the cell. W and H, which define the width and height relative to the full image
+and a comprehensive confidence score.
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+This score mathematically multiplies the absolute probability that an object exists by the intersection
+over union between the predicted box and the ground truth. A high score means the model is highly
+certain an object is present and perfectly aligned. A confidence of zero means the model has detected
+nothing at all. End to end architecture. This entire mathematical pipeline maps directly into an elegant
+end to end architecture. In the original Yolo v1 setup, an input image passes through the convolutional
+network to output a single cohesive seven by seven by 30 tensor. This structural tensor packs all box
+coordinates, confidence values, and 20 distinct conditional class probabilities into one unified block,
+allowing the model to decode the entire scene in a single forward pass.
+
+Training. YOLO. The loss function. Training this network requires a weighted multi-part loss function
+that balances localisation errors. A mean squared error on the x, y, w, and h predictions. Assigning a
+
+
+
+
+                                                                           L
+higher weight of lambda underscore code equals five to box accuracy, while penalising empty cells
+
+
+
+
+                                                                      IA
+with a lower lambda underscore equals 0.5 weight. To minimise false alarms alongside a lambda
+underscore, opt equals one weight. For cells that do contain an object, and a classification loss over the
+conditional class. Probabilities for cells responsible for detecting an object after inference. Non
+                                                  NT
+maximum suppression. After inference, the model naturally produces multiple overlapping boxes. To
+clean this up, we apply non maximum suppression or NMS.
+
+NMS discards low confidence predictions below a set threshold, then sorts the remaining boxes from
+                                    DE
+
+highest to lowest confidence and filters overlapping boxes with an IOU greater than 0.5, ensuring a
+clean final output. YOLO is limitations and real world challenges. Operating at these extreme speeds
+requires navigating four core structural limitations. First, small object detection. Early YOLO models
+                     I
+
+
+use a coarse spatial grid resolution, meaning objects smaller than a single cell, like distant targets, are
+                  NF
+
+
+
+often missed because progressive downsampling destroys fine spatial detail before it ever reaches the
+detection head. Second, crowded scenes. Because each cell is constrained to predicting a fixed number
+of boxes and only one class, overlapping targets can cause systematic misses.
+     CO
+
+
+
+
+Third aspect ratio generalisation. Because Yolo v1 struggles with unusual bounding box shapes not
+seen during training. Elongated objects or extreme aspect ratios lead to poor localisation, a problem
+later partially addressed by anchor boxes in YOLO v2. Finally, standard mean squared error loss treats
+small and large box deviations equally, leading to localisation errors on tiny targets, especially for
+objects sitting at the boundary of a grid cell. Yolo v1 to v2 to v3. These exact challenges drove the
+architectural evolution from Yolo v1 to V3. Launched in 2016, Yolo v1 proved the unified regression
+framework could deliver 45 frames per second through its innovative seven by seven grid single pass
+regression.
+
+In 2017, Yolo v2 introduced anchor boxes for better shape modelling, batch normalisation for training
+stability and multi-scale training variations. By 2018, Yolo v3 made a massive leap forward by
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+predicting across three distinct resolutions using a feature pyramid backbone, vastly improving small
+object detection and switch to binary cross entropy for multi-label classification. Key takeaways. Let's
+summarise. YOLO reframes object detection as a single unified regression problem with no separate
+region proposal network. By utilising a clear spatial grid layout, each cell responsible for objects whose
+centre falls within its boundaries, it maps boxes and classes simultaneously in one pass, with each box
+defined by five values x, y, w, h, and confidence.
+
+Every prediction relies on a comprehensive confidence score rooted in IOU overlap, backed by a multi-
+part loss function and cleaned via NMS post-processing. Its continuous architectural evolution from
+V1 speed and simple grid to V2 anchor boxes and batch normalisation to V3 multi-scale predictions,
+has successfully minimised early limitations while preserving its foundational real time code.
+
+
+
+
+                                                                          L
+                                                                     IA
+                                                 NT
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 3

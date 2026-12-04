@@ -1,0 +1,122 @@
+DEEP LEARNING
+
+
+Actor-Critic Methods
+Video Transcript
+
+
+
+The previous lesson ended at the actor-critic idea. This lesson turns it into the algorithms used in
+practice. It begins with the three weaknesses that make vanilla policy gradients unusable on hard
+tasks, then shows how a learnt critic addresses them. A2C, advantage actor-critic, adds bootstrapped
+advantage estimates and synchronous parallel updates. Proximal policy optimisation then adds the
+clipping trick that keeps each update small enough to be safe, which is the reason it has become the
+default choice across robotics, games and language model alignment.
+
+
+
+
+                                                           AL
+Three outcomes are set for this lesson. First, to understand how actor-critic methods split
+responsibilities, with the actor learning the policy and the critic estimating value. Second, to explain
+how critics stabilise training by reducing gradient variance through bootstrapped value estimates.
+
+                                                         TI
+Third, to identify why proximal policy optimisation has become the industry standard for reliable,
+stable policy updates in complex environments.
+                                          EN
+Three weaknesses compound in vanilla policy gradients. The first is high variance: Monte Carlo
+sampling estimates returns from full episodes, which injects enormous noise into every gradient
+update, as the left-hand chart suggests. The second is data inefficiency: these are on-policy methods,
+so trajectories are discarded after each update and fresh experience must be collected, which is
+                               ID
+
+expensive and slow to converge. The third is not a separate defect but the remedy, and it points the
+way forward: replace the raw reward-to-go with a learned value function that anchors the gradient
+estimates. The right-hand chart shows the intended effect, with the signal held in a much narrower
+       NF
+
+
+
+band. Both charts are illustrative rather than measured. Taken together, these compounding issues
+make vanilla REINFORCE impractical for complex tasks, and that is precisely what motivates the
+shift to actor-critic methods.
+     CO
+
+
+
+
+The actor-critic architecture divides the work. The actor is the policy, pi of a given s, and it selects
+actions to maximise expected return. The critic is a value function, V of s, and its job is to score how
+good a state is. Out of the two comes the advantage, A of s and a, a signal that tells the actor how
+much better this particular action was than average for that state. Follow the panel from left to right.
+The actor takes an action, the environment responds with a new state and a reward, and the critic
+uses that information to update its estimate of state value. The advantage computed from those
+estimates then flows back to the actor as its learning signal. The two are trained jointly: the actor
+optimises the policy using advantage signals, while the critic learns to predict state value,
+continuously sharpening its own estimates through bootstrapping. Neither half is much use alone,
+which is why they are always presented as a pair.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+A2C, advantage actor-critic, is the first practical algorithm of this family. Two changes matter. The
+first is the advantage itself: instead of raw returns, A2C asks how much better this action was
+compared with the average action from this state, which centres the learning signal. The second is
+bootstrapping: the critic's estimate of the next state's value, V of s prime, is used in place of waiting
+for a full episode return, so updates arrive sooner and carry less variance. The name also carries an
+engineering decision. A2C runs several workers in parallel, each collecting transitions from its own
+copy of the environment, and it waits for all of them to finish before updating, as the panel shows.
+That synchronisation barrier is what the first A in the name refers to, and it ensures stable,
+consistent gradients rather than a mixture of updates computed from slightly different policies. The
+result is significantly lower gradient variance than vanilla policy gradients, and with it more reliable
+convergence.
+
+
+
+
+                                                           AL
+Proximal policy optimisation is the algorithm most teams reach for first, and its central device is easy
+to picture. Each update computes a policy ratio, r of theta, which measures how much more or less
+likely the new policy makes the action than the old policy did. PPO limits that ratio to stay within
+one minus epsilon and one plus epsilon, the purple band in the diagram. If an update would push the
+
+
+                                                         TI
+ratio outside the band, the objective is clipped back to the edge, so a single step can never move the
+policy far, no matter how tempting the advantage estimate looks. The second benefit follows from the
+first: because the policy is kept close to the one that gathered the data, the same batch can be reused
+                                          EN
+for several gradient updates, which makes PPO far more sample efficient than A2C. That
+combination, the clipping mechanism constraining drift while allowing data reuse, is why PPO is the
+industry standard, used in OpenAI Five, in ChatGPT-style alignment with human feedback, and
+                               ID
+
+across robotics.
+
+Four points close this lesson. Plain policy gradients suffer from high variance and poor data
+efficiency. Actor-critic separates policy learning from value estimation, which stabilises training. A2C
+      NF
+
+
+
+reduces variance further through advantage bootstrapping and synchronous parallel updates. And
+PPO adds clipped updates, which make learning safe enough and sample-efficient enough for
+production use. The next lesson steps back from algorithms and looks at where all of this is actually
+applied.
+    CO
+
+
+
+
+That completes the sixth lesson of Module 11. Actor-critic methods, A2C and PPO are the tools that
+make policy optimisation stable in practice. The next lesson looks at what has been built with them,
+from game playing and robotics to the alignment of large language models.
+
+
+
+
+                                          BITS Pilani Digital | 2

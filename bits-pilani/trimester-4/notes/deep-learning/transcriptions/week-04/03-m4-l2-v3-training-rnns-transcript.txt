@@ -1,0 +1,135 @@
+DEEP LEARNING
+
+
+Training RNNs
+Video Transcript
+
+
+
+Unrolling a neural network through time gives it a memory, but training it can be an absolute
+nightmare. When you try to pass an error signal backwards through hundreds of steps, basic
+arithmetic can work against you. Gradients can explode like a runaway reaction, or vanish into
+absolute nothingness, leaving your network completely incapable of learning. How do we stabilize a
+brain that is constantly fighting mathematical instability? Let’s crack open the mechanics of
+Backpropagation Through Time.
+
+
+
+
+                                                          AL
+Welcome back. Today, we are focusing on the mechanics and challenges of training Recurrent Neural
+Networks. We will dissect the inner workings of Backpropagation Through Time, analyze the root
+causes of the notorious vanishing and exploding gradient phenomena, and introduce two critical
+optimization strategies: gradient clipping and truncated BPTT. You will also see why this gradient
+
+                                                        TI
+instability is exactly what makes long-term patterns so hard for an RNN to learn.
+
+To train an RNN, we use an extension of standard backpropagation called Backpropagation Through
+                                         EN
+Time, or BPTT. Once the forward pass unrolls the network across T steps and calculates the total loss,
+BPTT reverses the journey, stepping backward through the computational graph.
+
+Because the weight matrix W is shared across all steps, the gradient of the loss with respect to W is
+                              ID
+
+not calculated from just one position. Instead, we compute the partial derivatives at every individual
+step and sum them up across the entire timeline. However, because each hidden state h t structurally
+depends on the previous state h t minus one, BPTT must calculate a long chain of derivatives. This
+       NF
+
+
+
+makes full BPTT highly memory-intensive: memory expands linearly with the sequence length T,
+since we have to store all intermediate states across long sequences for the backward pass.
+
+This long chain of derivatives introduces a massive mathematical vulnerability: numerical
+     CO
+
+
+
+
+instability. Think about what happens when you repeatedly multiply a number by itself over and
+over.
+
+If the spectral radius of your transition matrix W is greater than 1, the gradients will grow
+exponentially with every backward step. This leads to Exploding Gradients, causing weight updates to
+diverge wildly and ruining model convergence. Conversely, if the spectral radius of W is less than 1,
+the gradients will shrink exponentially. This results in Vanishing Gradients, where the learning
+signal from later steps completely drops to zero before reaching the early steps. This mathematical
+reality makes it incredibly difficult for standard RNNs to learn long-term dependencies. In the stable
+zone, where the spectral radius sits near 1, gradients neither blow up nor disappear, and reaching
+that zone in practice takes careful initialisation or architectural fixes such as LSTMs.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+Let’s look at the underlying mathematics to see why this happens. The total gradient of the loss
+relative to an early hidden state is calculated using a product of Jacobian matrices across every single
+time step. On screen, the gradient reaching step one equals the gradient at the final step multiplied
+by one Jacobian per time step, repeated T minus one times.
+
+Each individual Jacobian term, the derivative of h at step t with respect to h at step t minus one,
+directly contains the shared weight matrix W combined with the derivative of the activation
+function, like tanh. With tanh activations, the spectral radius of W bounds the norm of that Jacobian.
+When you string these terms together across a long sequence, you are computing a repeated matrix
+product. If your sequence is 100 tokens long, you are multiplying terms 100 times. Even a tiny
+deviation above or below 1 compounds dramatically, causing the gradient signal to either skyrocket
+out of control or vanish entirely.
+
+
+
+
+                                                           AL
+Fortunately, we have reliable engineering fixes for these issues. To tame exploding gradients, we use a
+simple technique called Gradient Clipping.
+
+
+
+                                                         TI
+When the norm of the gradient vector, written as the norm of g, crosses a safe maximum threshold
+tau, we automatically rescale the entire vector down using the rule shown on screen. The clipping
+rule reads: g becomes tau divided by the norm of g, times g, whenever the norm of g exceeds tau.
+                                          EN
+Crucially, this operation preserves the exact direction of the gradient vector; it simply caps its
+magnitude. Typically, tau is set between 1 and 5. A smaller tau clips more aggressively, so the value is
+tuned per problem. Because this requires only one quick norm calculation per training step, it adds
+almost no computational overhead, making it a standard tool for stabilizing model training.
+                               ID
+
+While gradient clipping fixes explosions, how do we handle the massive memory footprint of
+backpropagating across long sequences? If a text contains thousands of tokens, full BPTT becomes
+      NF
+
+
+
+completely unviable. The solution is Truncated BPTT.
+
+With this approach, we still run the forward pass across the entire sequence to preserve long-range
+context in the hidden states. However, during the backward pass, we only step back a fixed number of
+    CO
+
+
+
+
+steps, denoted as k, before cutting off the gradient flow. Usually, k ranges from 20 to 200. While this
+means the model cannot learn dependencies longer than k steps, it drastically reduces memory usage
+and speeds up training, providing an excellent engineering trade-off. In reality, this approximation is
+effective for the majority of tasks.
+
+To wrap up Video 3: BPTT unrolls our recurrent graphs to calculate gradients, but repeated matrix
+multiplications leave them highly unstable. The spectral radius of our weight matrix determines
+whether gradients explode or vanish. We manage these challenges using gradient clipping to
+eliminate explosions and truncated BPTT to control our memory footprint.
+
+To explore these optimization mechanics further, review the lecture materials from the University of
+Toronto or IIT Madras listed here. In our next video, we will look at structural architectural changes
+designed to solve the vanishing gradient problem once and for all: the LSTM. See you there!
+
+
+
+
+                                          BITS Pilani Digital | 2

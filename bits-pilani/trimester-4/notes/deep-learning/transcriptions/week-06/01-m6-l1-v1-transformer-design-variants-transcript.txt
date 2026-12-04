@@ -1,0 +1,154 @@
+DEEP LEARNING
+
+
+Transformer Design Variants
+Video Transcript
+
+
+
+Every groundbreaking AI application you use today, from ChatGPT's human-like writing to Google's
+hyper-accurate search results, runs on the exact same structural foundation: the Transformer. But
+behind the scenes, architectural mutations have split this engine into three distinct superpowers. If
+you choose the wrong variant, your model crashes and burns. Choose the right one, and you unlock
+frontier performance. Let's unpack the core DNA of Transformer Design Variants.
+
+
+
+
+                                                          AL
+Welcome back to Advanced Deep Learning. Today, we are stepping into Module 6, Video 1, where we
+break down the architectural forks in the road that have shaped modern artificial intelligence. By the
+end of this video, you will fully grasp the structural building blocks of the core Transformer
+architecture. You will be able to confidently distinguish between the three primary model families:
+
+                                                        TI
+Encoder-only, Decoder-only, and Encoder-Decoder systems. We will visually map out the difference
+between bidirectional context lookups and autoregressive generation loops, and finally, you will learn
+                                         EN
+how to analyze any NLP problem to identify exactly which architectural variant is optimal for the
+job.
+
+To understand the design variations, we must first look back at the classic blueprint introduced in
+the seminal 2017 paper Attention Is All You Need. The original Transformer completely disrupted
+                              ID
+
+natural language processing by introducing three non-negotiable innovations. First is Self-Attention,
+which completely threw out the slow, sequential processing of Recurrent Neural Networks, allowing
+every single token in a sequence to analyze its relationship with every other token simultaneously.
+       NF
+
+
+
+Second is Cross-Attention, a dynamic mechanism active during generation where the decoder pauses
+to 'look back' across the encoder's complete output to maintain context. Finally, because this parallel
+system has no natural sense of time or order, the architecture introduces Positional Encoding,
+     CO
+
+
+
+
+injecting structural sequence coordinates right into the embeddings without using slow recurrent
+loops or rigid convolutions. The schematic on the right, and the flow strip beneath it, trace that same
+path: input tokens into the encoder’s self-attention, the encoder output crossing into the decoder,
+and position information added at the base.
+
+Let’s isolate our first major mutation: the Encoder-Only model. The defining hallmark of this
+architecture is how it operates. It utilizes unmasked, fully bidirectional self-attention. This means
+when the model processes a sequence, every single token looks at every other token simultaneously,
+both to its left and to its right. Imagine reading a sentence where the entire paragraph is completely
+visible at the exact same millisecond. This makes Encoder-only frameworks absolute powerhouses
+for text comprehension. They excel at extraction, semantic mapping, and classification. If you need to
+perform high-accuracy sentiment analysis, named entity recognition, or build dense semantic vector
+spaces for advanced search engines, this is the exact architecture you build upon. The diagram on the
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+left makes this visible: arrows fan out from one token to its left context and its right context at the
+same moment.
+
+Now let’s flip the paradigm to the engine behind modern Large Language Models: the Decoder-Only
+framework. If the encoder’s strength is perfect hindsight, the decoder’s strength is structured
+prediction. Its core constraint is the causal mask. When training or generating, a token is strictly
+blocked from 'peeking' at future tokens. It can only attend to itself and the tokens that came before
+it. This constraint enforces a left-to-right, step-by-step autoregressive generation pattern: the token
+generated at step T immediately becomes part of the input context for step T+1 . By stripping away
+the encoder stack and focusing purely on this causal constraint, developers unlocked open-ended
+text generation, automated code synthesis, and the conversational intelligence driving modern AI
+systems. The grid on the left is that mask drawn out: every row is a token, and the filled cells are the
+
+
+
+
+                                                           AL
+only positions it is allowed to read. In everyday terms, this is what powers chat, code generation and
+creative writing.
+
+What happens when you need the absolute best of both worlds? You deploy an Encoder-Decoder
+
+
+                                                         TI
+architecture. Think of this variant as the ultimate translation team. The encoder takes the raw source
+sequence and builds a rich, fully bidirectional contextual map, completely capturing the deep intent
+and nuances of the input text. Once that map is locked down, the decoder steps in to generate the
+                                          EN
+target sequence. Guided by cross-attention layers, the decoder continuously queries the encoder’s
+map while maintaining strict causal rules for its own output generation. This coordinated dual-stack
+approach makes it the undisputed gold standard for sequence-to-sequence translation pipelines,
+generating concise abstracts from long-form documents, and extracting pinpoint answers from
+                               ID
+
+dense reference text. The diagram in the centre follows that route from source, through the encoder,
+across the cross-attention link, and out of the decoder as the target sequence.
+      NF
+
+
+
+Let’s line these three paradigms up side-by-side to cement the structural differences. Look closely at
+how the data flows. Encoder-Only systems, like BERT, feature unrestricted bidirectional attention, do
+not perform open-ended sequence generation, and are heavily optimized for classification and
+embedding generation. In the center, Decoder-Only architectures, like the GPT family, enforce strict
+    CO
+
+
+
+
+causal masking, run on pure autoregressive generation loops, and are built specifically for
+conversational text synthesis. On the right, Encoder-Decoder frameworks, like T5 or BART, combine
+full bidirectional attention in the encoder stack with cross-attention in the decoder stack, executing
+highly managed autoregressive generation for complex transformations like language translation
+and deep text summarization.
+
+Let’s lock in the foundational truths from this video. First, the modern Transformer universe is
+divided into three design variants: Encoder-only, Decoder-only, and Encoder-decoder systems.
+Second, your architectural choice must always be driven by the task: use bidirectional layouts for
+semantic understanding, and causal layouts for raw generation. Third, despite these forks, every
+variant shares the exact same underlying fundamentals of self-attention and feed-forward layers.
+Finally, while decoder-only models scale exceptionally well for modern frontier LLMs, encoder-only
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+setups remain highly efficient for standard classification jobs. Leverage the provided research papers
+to dive deeper into the original engineering implementations, and I will see you in the next video.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

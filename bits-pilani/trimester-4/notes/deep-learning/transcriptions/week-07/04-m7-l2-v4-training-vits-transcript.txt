@@ -1,0 +1,105 @@
+DEEP LEARNING
+
+
+Training ViTs
+Video Transcript
+
+
+
+This fourth lesson of Module 7 covers training Vision Transformers: why ViTs are data-hungry
+without convolutional priors, the pretraining strategies, masked autoencoding, distillation, and
+resolution curricula, that make training efficient, the augmentation policies that push the model
+towards shape over colour, and the regularisation that stabilises very deep architectures.
+
+Four outcomes are targeted. First, how ViTs treat images as sequences of patches. Second, the
+
+
+
+
+                                                           AL
+necessity of large-scale pretraining datasets. Third, masked autoencoding and distillation. And
+fourth, forcing ViTs to focus on shape over colour.
+
+The architecture: from pixels to tokens. Unlike CNNs, ViTs discard convolutional inductive biases
+
+
+                                                         TI
+entirely, every image is decomposed into a flat sequence of patch embeddings fed directly to a
+Transformer encoder. Positional encodings are injected after projection, to preserve spatial
+relationships that the Transformer otherwise cannot infer from the sequence alone. The training
+                                          EN
+pipeline runs from image input through patch partitioning and linear projection to the Transformer
+encoder and classification head.
+
+Data requirements: why bigger is better. The data-hungry reality: ViTs have to start from scratch
+                               ID
+
+when learning spatial structure in the absence of convolutional priors. Building generic, transferable
+visual representations requires extensive pretraining on datasets such as ImageNet-21K, with
+fourteen million pictures, or JFT-300M. The scaling law: as model parameters and data volume
+       NF
+
+
+
+increase simultaneously, performance improves predictably. Supervised pretraining with large labels,
+ImageNet-21K, JFT-300M, brings high accuracy at high cost; self-supervised pretraining with scarce
+labels uses masked autoencoding to reconstruct missing patches and learn robust features without
+annotations.
+     CO
+
+
+
+
+Pretraining strategies for efficiency, why each strategy matters. Masked autoencoding: the model is
+forced to learn whole visual structure rather than merely texture shortcuts when up to seventy-five
+per cent of patches are randomly masked. Knowledge distillation preserves accuracy at lower
+compute by compressing high-capacity instructor models, like DeiT-III, into effective pupils like
+TinyViT. And the resolution curriculum: pretraining at one-ninety-two squared before fine-tuning at
+two-twenty-four squared meaningfully cuts memory usage and accelerates convergence.
+
+Augmentation shapes the model's focus. ViTs are inherently less sensitive to fine-grained edges than
+CNNs; strategic augmentation corrects this, pushing the model toward global shape reasoning over
+superficial colour or texture cues. Colour jittering: blurring, grayscaling, and solarisation break local
+colour correlations, preventing shortcut learning on hue alone. Random cropping: carefully
+calibrated crop offsets retain subject integrity while exposing the model to diverse viewpoints.
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+RandAugment and MixUp: on large datasets light augmentation suffices, while heavier policies like
+MixUp benefit smaller regimes to prevent overfitting.
+
+Regularisation and the training flow stabilise deep architectures. Stochastic depth skips whole
+Transformer layers at random during training, requiring separate contributions from each layer and
+serving as a potent regulariser. LayerScale applies learnable per-channel scaling weights that
+stabilise gradient flow in very deep ViTs, for example ViT-H with thirty-two or more layers. The full
+training flow steps from dataset through augmentation and tokenisation to the Transformer and
+pretraining.
+
+Five takeaways summarise this lesson. First, patch tokenisation: ViTs treat images as sequences of
+patch tokens, moving beyond convolutional priors. Second, large-scale pretraining: extensive
+pretraining on datasets like ImageNet-21K is vital to overcome the lack of inherent spatial bias.
+
+
+
+
+                                                          AL
+Third, self-supervised learning: strategies such as masked autoencoding enable efficient learning
+without exhaustive labelling. Fourth, strategic augmentation: careful augmentation techniques guide
+the model to focus on global shape rather than superficial textures. And fifth, robust regularisation:
+
+
+                                                        TI
+effective regularisation and a well-defined training flow are critical for stable and high-performing
+ViTs.
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

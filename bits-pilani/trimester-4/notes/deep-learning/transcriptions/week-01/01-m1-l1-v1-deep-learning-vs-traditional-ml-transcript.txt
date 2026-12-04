@@ -1,0 +1,202 @@
+DEEP LEARNING
+
+Deep Learning vs Traditional ML
+● ● ● ● ●
+Video Transcript
+
+
+
+Imagine trying to write a manual rule book for every single variation of a human face, every shadow,
+every angle, every expression. It's impossible. Yet traditional machine learning spend decades trying
+to build exactly that human crafted features for algorithms to follow. But deep learning flipped the
+script. Instead of telling the computer the rules, we built massive mathematical functions that learn
+the rules by themselves. Welcome to advanced deep learning. Today we break down why neural
+
+
+
+
+                                                                         L
+networks are just giant functions and how representation learning changed artificial intelligence
+forever.
+
+
+
+
+                                                                     IA
+Learning objectives. By the end of this video, you will confidently know the core differences between
+deep learning and standard machine learning and exactly when to deploy each approach. We will
+                                                 NT
+demystify neural networks, looking past the hype to understand them as large, highly flexible
+mathematical functions. We will examine how automatic representation learning has completely
+replaced traditional manual feature engineering. And finally, we will review real world applications
+                                   DE
+
+where deep learning shines today. Traditional way of following the rule book. Let's begin with how
+traditional machine learning operates. Think of it like giving a student a comprehensive, absolute
+rulebook right before an examination. In conventional machine learning features, which are the
+                      I
+
+
+measurable characteristics or attributes used by the algorithm to make decisions, must be explicitly
+                   NF
+
+
+
+discovered, isolated, and coded by human experts.
+
+The algorithm does not discover what makes a house expensive or an image a cat. Humans define
+those parameters. The machine's job is simply to optimise its decisions by fine tuning weights within
+     CO
+
+
+
+
+that rigid, human defined boundary code problem. This traditional pipeline exposes a fundamental
+flaw. Humans over specify the rules. A rule that accurately classifies an object in one controlled
+scenario completely breaks down when lighting shifts, background noise increases, or real world
+messiness interferes. You can see this contrast on screen on clean lab data. The rule works exactly as
+intended, yet on real world data. That very same rule fails raw data like pixel matrices, high frequency
+audio waves, or complex natural language documents become incredibly difficult to handle under
+simple deterministic rules.
+
+Furthermore, relying on human experts to engineer features creates a massive bottleneck. It is highly
+expensive, domain dependent, and incredibly slow to scale. Rise of neural networks. To overcome
+these limitations, we engineered neural networks operating in complex hierarchies that draw
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+inspiration from biological neurones. These networks analyse data adaptively, gradually building
+understanding stage by stage. The system independently extracts its own degrees of abstraction based
+directly on the raw data, without adhering to any human set rules. You feed raw on manipulated data
+into the input layer. That data is progressively transformed as it passes through multiple hidden
+layers, and the correct classification or vector emerges from the output layer.
+
+No human engineer ever needs to intervene to tell the system with specific lines, textures, or
+frequencies to look for. A neural network is a function stripping away the marketing hype? What
+actually is a neural network? At its core, it is a giant, highly flexible mathematical function. The
+graphic on screen reduces it to its simplest form and input goes in the network applies its function and
+an output comes out. Input function. Output. That is the entire object we are working with layers,
+
+
+
+
+                                                                          L
+parameters and depth. So where does that function get its power? It comes from layers, parameters
+
+
+
+
+                                                                     IA
+and depth. Every single layer we add introduces parameters like weights, biases, and activation
+functions.
+                                                 NT
+These act as knobs and levers that manipulate incoming data tensors to extract meaningful structures
+out of plain text or raw image matrices. Given a deep enough architecture meaning a sufficiently large
+number of hidden layers, this network becomes a universal approximator fully capable of mapping
+virtually any complex non-linear relationship. Magic of representation. Learning. The real magic here
+                                   DE
+
+is a concept known as representation learning. Deep neural networks go far beyond merely sorting
+data into buckets. They construct an internal representation of the environment around them
+through hierarchical processing. Look at the comparison on screen. On the left is the default
+                     I
+
+
+representation, where the raw examples sit jumbled together with no usable structure, and no simple
+                  NF
+
+
+
+boundary can separate one group from another.
+
+Representation learning reshapes that into the semantic representation on the right, where similar
+examples cluster together and clean decision boundaries can now divide each category. Nobody told
+     CO
+
+
+
+
+the network what each category looks like. It learned a more useful way of representing the data a
+hierarchy of learned features. That representation is assembled as a hierarchy built from the bottom
+of the network upwards. The early layers learn to identify basic features like raw edges, sharp corners,
+and simple textures. The intermediate layers combine these into components, curves, and specific
+sheets. Finally, the deepest layers combine those shapes to recognise complicated objects like cars,
+human faces, or entire natural scenes.
+
+Each level is built out of the level below it, and none of these stages were designed by hand. Traditional
+ML versus deep learning. Let's look at how these paradigms stack up side by side. Traditional machine
+learning excels on structured tabular data, works well with limited data sets, and is faster and cheaper
+to train because it carries far less computational overhead. However, it demands intensive manual
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+feature engineering, though in exchange it remains highly transparent and interpretable. Deep
+learning, on the other hand, thrives on unstructured data like images, audio, and text. While it
+requires massive amounts of training data and an expensive training process, and acts more like a
+black box with far less interpretability, it completely automates the feature engineering process.
+
+Deep learning in real world applications. This automated representation learning is what powers the
+modern world. In computer vision, it enables self-driving cars to navigate. Radiologists to detect
+microscopic tumours and manufacturers to automate quality control. Alongside everyday facial
+recognition in natural language processing, it forms the foundation of large language models like
+ChatGPT, real time translation tools, sentiment analysis, and document summarisation. In audio and
+speech, it drives voice assistants such as Siri and Alexa. Real time transcription, and even music
+
+
+
+
+                                                                        L
+generation tools. In healthcare, it supports drug discovery. Protein folding through alpha fold,
+
+
+
+
+                                                                      IA
+radiology diagnosis and personalised treatment plans. Reinforcement learning gives us systems such
+as AlphaGo. Other game playing agents.
+                                                  NT
+Robotic control and dynamic recommendation engines. And in science and research, deep learning
+now underpins climate modelling, particle physics, simulations, materials science discovery and
+genomics analysis. Across every one of these domains, deep learning is actively solving humanity's
+most complex computational challenges the future scaling intelligence as we look to the future, deep
+                                    DE
+
+learning functions as a universal framework capable of mapping any arbitrary input to any desired
+output. We have fundamentally shifted from a paradigm of writing explicit programs to a paradigm of
+curating high quality data and designing objectives, allowing the model to optimise the rest. The next
+                     I
+
+
+frontier pushes this even further, unlocking massive models, highly efficient hardware training, and
+                  NF
+
+
+
+the pursuit of generalisable artificial intelligence.
+
+Key takeaways. To summarise our first lesson, remember that traditional machine learning depends
+heavily on human experts to painstakingly engineer data features. Deep learning shatters this
+     CO
+
+
+
+
+bottleneck through automatic representation learning discovering features directly from raw data,
+layer by layer at their core. Neural networks are immensely powerful universal mathematical
+functions. By combining massive data sets with modern GPU compute and architectural advances, we
+unlock their true potential. And finally, deep learning is already applied right across the sectors we
+have seen, from vision and language through to healthcare and scientific research. Thank you for
+joining me, and I will see you in the next video where we break down the neural network training
+pipeline.
+
+
+
+
+                                            BITS Pilani Digital | 3

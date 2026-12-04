@@ -1,0 +1,156 @@
+DEEP LEARNING
+
+Introduction to CNNs
+● ● ● ● ●
+Video Transcript
+
+
+
+To your brain. This is a cat. If I move it ten pixels to the left, it's still a cat, but to a traditional fully
+connected neural network, those ten pixels completely rewrite reality. The network sees an entirely
+new, unrecognisable alien world. Why are basic neural networks so blind to context? While advanced
+AI models can spot objects effortlessly? Today we are cracking open the architecture that changed
+computer vision forever the convolutional neural network. Let's see how we teach machines to
+
+
+
+
+                                                                              L
+actually see learning outcomes before we look under the hood. Let's define our roadmap for the
+session. By the time you finish watching this video, you will confidently master four key learning
+
+
+
+
+                                                                        IA
+pillars.
+
+First, you will understand exactly why traditional, fully connected deep networks catastrophically
+                                                    NT
+struggle and break down when handling high dimensional image data. Second, we will look at how
+CNNs systematically scan images using elegant sliding filters to isolate and detect local spatial
+patterns. Third, we'll trace the structural pipeline of an image, observing how a network builds
+                                     DE
+
+complex objects starting from basic edges and textures. And finally, you will learn how CNNs achieve
+translation invariance, meaning they can accurately recognise an object no matter where it appears
+inside a frame. Why computers are blind. To understand why we need scenes, we first have to
+                      I
+
+
+understand why standard neural networks are essentially blind when it comes to images.
+                   NF
+
+
+
+When you and I look at a picture, We instantly see shapes, structures and context. But a computer
+doesn't. It sees a flat matrix of intensity numbers. If we feed a modest 256 by 256 pixel colour image
+into a standard fully connected network, the first thing we must do is flatten it. That means a single
+     CO
+
+
+
+
+picture is condensed down into 65,536 raw numbers in a single line, completely destroying all spatial
+relations. The pixel at the top left corner is now separated by thousands of indices from the pixel right
+below it. This leads directly to problem number two parameter explosion. Because every single pixel
+must connect to every single neurone in the next layer.
+
+A few hidden layers will balloon into millions or billions of parameters. This causes massive
+overfitting. The model simply memorises the training images instead of learning features. Finally, we
+face the location problem. If your model learns what a cat looks like in the centre of an image, it will
+have absolutely no idea what it is looking at. If that same cat is shifted to the bottom right corner
+because the input vectors look entirely different to the network, the magnifying glass. The
+breakthrough solution to this entire problem can be summarised with a simple analogy the
+
+
+
+
+                                              BITS Pilani Digital | 1
+
+
+magnifying glass. Instead of forcing a network to stare at an entire image all at once, globally, the
+convolutional filter acts exactly like a search party, using a small magnifying glass to study a massive
+map section by section, instead of millions of connections, the entire image context is processed by a
+compact, learnable weight matrix, for example, a tiny three by three grid.
+
+This small filter moves across the image systematically. Every single filter is an independent pattern
+recogniser. One filter might be tuned exclusively to search for vertical edges, another for bright colour
+gradients, and another for circular textures. But here is where the true mathematical elegance lies.
+Weight sharing. Because we slide this exact same three by three filter across every single location of
+the image, the total number of parameters stays incredibly small. We don't care if a pattern is at the
+top left or the bottom right. The exact same weights look for it everywhere, making the model
+
+
+
+
+                                                                         L
+incredibly compact and efficient. Spatial hierarchy of vision. By stacking these convolutional filters
+
+
+
+
+                                                                     IA
+sequentially, we build what is known as a spatial hierarchy of vision.
+
+This perfectly mimics the biological visual cortex of humans. When light hits your eyes, your brain
+                                                 NT
+doesn't immediately recognise a face. Instead, the early layers of neurones detect basic edges, contrast
+and draw orientations. The middle layers take those edges and assemble them into textures, shapes,
+and motifs. Finally, the deepest layers combine those motifs to recognise highly complex abstract
+objects like a face, a car or an animal. CNNs do the exact same thing. They build comprehension layer
+                                   DE
+
+by layer. Translation invariance. This architectural journey brings us to our final crucial concept
+translation invariance. In the world of computer vision, we call this the I don't care where it is layer,
+which is structurally achieved through max pooling.
+                     I
+                  NF
+
+
+
+What does it actually do? It systematically scans a localised region and retains only the strongest
+mathematical signal by picking the maximum value. Why does this matter so much? It means if the
+network finds the signature features of a dog, like a nose or ears, it passes that signal forward.
+Regardless of whether the dog rotates, moves to the left, or scales down in size. The exact coordinate
+     CO
+
+
+
+
+position is stripped away, leaving behind pure semantic meaning. To put that whole journey together,
+the image first passes through convolution to extract local features, then through max pooling to
+retain only the strongest signals, and finally arrives at recognition where the network confidently
+identifies the object.
+
+The end result. We build vision systems that are incredibly robust, stable, and ready to handle the
+unpredictable variation of real life situations. Key takeaways. Let's summarise the major takeaways
+from today's lesson. First, standard networks fail because they treat multidimensional images as flat
+lists of numbers leading to parameter explosion. Second, convolutional filters at as localised sliding
+magnifying glasses to extract features with massive parameter efficiency. Third, CNNs build a spatial
+hierarchy, assembling complex understanding layer by layer. And fourth, translation invariance
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+ensures our models remain robust to shifts, positions and movements in the real world. Together,
+these core principles form the absolute foundational backbone of modern computer vision. Thank you
+for joining me in this first lesson. In our next session, we will look directly into the math of
+convolutional layers, exploring stride padding and feature map generation. See you there.
+
+
+
+
+                                                                      L
+                                                                   IA
+                                               NT
+                    I            DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

@@ -1,0 +1,88 @@
+DEEP LEARNING
+
+
+Applications of ViTs
+Video Transcript
+
+
+
+This seventh lesson of Module 7 explores applications of Vision Transformers: the core architecture
+borrowed from NLP, precision diagnostics in medical imaging, Earth observation at scale in remote
+sensing, and the temporal dimension of video understanding.
+
+Four outcomes are targeted. First, understanding treating images as sequences of sixteen-by-sixteen
+pixel tokens. Second, analysing how attention mechanisms replace local convolutional filters. Third,
+
+
+
+
+                                                          AL
+exploring ViTs in medicine, remote sensing, and video understanding. And fourth, evaluating
+compute costs versus the benefit of global contextual reasoning.
+
+The core architecture: from language to vision. By transforming image pixels into flat token
+
+
+                                                        TI
+sequences, ViTs modify the transformer encoder, which they directly borrow from NLP, to handle
+two-dimensional spatial data. The multi-head self-attention technique enables each patch to attend
+to every other patch concurrently, capturing long-range structure from the very first layer, in
+                                         EN
+contrast to CNNs that process local neighbourhoods. The flow runs from the input image, raw pixels
+divided into a grid, through patch embedding, where each sixteen-by-sixteen patch is projected into a
+token, and positional encoding, which adds position so transformer layers can relate patches, to the
+classification head, where the aggregated output predicts the label.
+                              ID
+
+
+Medical imaging: precision diagnostics, covering tumour segmentation and anomaly detection. CNNs
+excel locally, but subtle pathologies often span distant tissue regions; ViTs capture these long-range
+       NF
+
+
+
+dependencies that convolution misses. Patch-level mapping: each image patch becomes a diagnostic
+token for pixel-level segmentation. Global context: self-attention links anatomically related regions
+across the full scan. Improved accuracy: ViTs outperform localised CNNs in organ boundary
+delineation tasks.
+     CO
+
+
+
+
+Remote sensing: Earth observation at scale. Satellite imagery presents a unique challenge, enormous
+spatial extent, multiple spectral bands, and the need for consistent reasoning across heterogeneous
+terrain. Land cover classification distinguishes forest, urban, water, and agricultural zones at scale.
+Disaster assessment rapidly maps flood damage or wildfire extent after an event. And high
+consistency: global attention ensures uniform classification across a vast geographic span.
+
+Video understanding adds the temporal dimension. Standard ViTs process single frames; ViViT
+extends this by introducing temporal attention, treating a video as a sequence of spatiotemporal
+tokens. Three-dimensional tubelets encode space and time simultaneously. Temporal blocks model
+how actions evolve across frames. And this enables activity recognition beyond static snapshots.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+Three takeaways summarise this lesson. First, ViTs convert pixels into tokens, enabling global context
+that convolution structurally cannot achieve. Second, domain-specific adaptations, medical,
+geospatial, and video, show transformers are architecture-agnostic powerhouses. And third, hybrid
+models and efficient scaling, as in Swin and DeiT, represent the next frontier.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

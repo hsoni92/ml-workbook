@@ -1,0 +1,163 @@
+DEEP LEARNING
+
+
+Markov Decision Processes
+Video Transcript
+
+
+
+The first lesson built the vocabulary of reinforcement learning. This lesson gives that vocabulary a
+formal home, the Markov decision process. Almost every algorithm in the module assumes the
+problem has been written in this form, so it is worth being precise about it. Four things are defined:
+the set of states, the set of actions, the transition function that says where an action is likely to lead,
+and the reward function that says how good each step was. On top of those four, two further ideas are
+introduced: the Markov property, which says the present state is all the agent needs to remember,
+
+
+
+
+                                                            AL
+and the discount factor gamma, which controls how far into the future the agent looks. The lesson
+closes on policies, the object the agent is actually trying to learn.
+
+Four outcomes are set for this lesson. First, to identify state, action, transition and reward inside the
+
+                                                          TI
+Markov decision process framework, and to say what each one contributes. Second, to explain what a
+memoryless system is, and why only the present state matters once the state has been defined well.
+                                           EN
+Third, to analyse how gamma shapes behaviour, turning the same agent from far-sighted into
+myopic. Fourth, to distinguish a plain sequence of decisions from genuinely optimal decision making,
+which is the notion of an optimal policy.
+
+A Markov decision process is defined formally as a mathematical tuple, S, A, T and R. Those four
+                                ID
+
+letters are the minimal vocabulary needed to describe any sequential decision problem, whether it is
+a robot crossing a room, a trading system, or a game of chess. S is the set of states, the descriptions of
+the world the agent can find itself in. A is the set of actions available to the agent. T is the transition
+       NF
+
+
+
+function, which encodes where an action is likely to lead, and it is the part that carries the
+randomness of the world. R is the reward function, which provides the feedback signal. Each
+component plays a distinct role, and together they form the complete loop of agent and environment
+     CO
+
+
+
+
+interaction that was drawn in the previous lesson. When a problem is written in this form it is said to
+be formulated as an MDP, and that formulation is the entry ticket for every algorithm that follows.
+
+The Markov property is the assumption that makes all of this tractable. It states that the future
+depends only on the present, and not on the entire history of past states. Written out, as in the panel,
+the probability of the next state given the current state is identical to the probability of the next state
+given the whole trajectory that led here. This elegant property means the agent never needs to
+remember how it arrived at a state, because the current state already encodes everything relevant.
+Three consequences follow. It dramatically simplifies computation, since no history needs to be
+tracked. It enables tractable planning in large and complex environments, because each state can be
+reasoned about on its own. And it carries a design implication: the state representation must be rich
+enough to capture all relevant context. If something that matters has been left out of the state, the
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+Markov property is violated in practice, and that is usually a bug in the state design rather than in
+the algorithm.
+
+In classical planning an action has one effect: push the door and the door opens. Markov decision
+processes drop that assumption. Transitions are stochastic, which means the same action taken from
+the same state may lead to different outcomes on different occasions. The transition function,
+written T of s, a and s prime, is exactly the probability of landing in state s prime after taking action a
+in state s. The panel shows the shape of it: a single state and action at the left, and several possible
+successor states at the right, each reached with its own probability. This nondeterminism is not
+mathematical decoration. It models real-world uncertainty. A robot's wheels may slip on a smooth
+floor, a stock trade may only partially fill, and a game opponent may simply be unpredictable.
+Because outcomes are probabilistic, the agent cannot plan a fixed sequence of moves and expect it to
+
+
+
+
+                                                            AL
+hold. It has to plan a rule that responds to whichever state actually arrives, which is precisely why
+policies matter.
+
+The return an agent cares about is the cumulative reward from this moment onwards, and the
+
+
+                                                          TI
+formula at the top of the slide states it precisely. The return at time t is the next reward, plus gamma
+times the reward after that, plus gamma squared times the one after that, and so on, which can be
+written compactly as the sum over k of gamma to the power k times the reward at time t plus k plus
+                                           EN
+one. Gamma lies between zero and one, and it controls how much the agent values future rewards
+relative to immediate ones. The two charts show what that single number does to behaviour. When
+gamma tends towards zero the weights collapse almost immediately, so the agent prioritises
+immediate reward and behaves greedily and short-sightedly. When gamma tends towards one the
+                                ID
+
+weights stay nearly flat, so distant rewards count almost as much as the next one and the agent plans
+deeply into the future. The weights in both charts are illustrative, computed for gamma of nought
+point two five and nought point nine five. In practice gamma is a modelling choice, and it is one of
+       NF
+
+
+
+the most consequential numbers in any reinforcement learning system.
+
+A policy, written with the Greek letter pi, is the agent's complete strategy. It is a mapping from every
+possible state to the action to be taken there, which is a far stronger object than a plan, because it has
+     CO
+
+
+
+
+an answer ready for every situation rather than for one expected sequence. Policies come in three
+flavours worth naming. A deterministic policy specifies one fixed action per state. A stochastic policy
+specifies a probability distribution over actions, which is useful both for exploration and for games
+where being predictable is a weakness. An optimal policy, written pi star, is the one that maximises
+total expected discounted reward across all states simultaneously. The panel at the bottom draws out
+a nice consequence. A reflex agent reacts purely on the basis of the current state, with no lookahead
+at all. A planning agent computes pi star offline and then simply executes it, which combines the
+speed of a reflex agent with the intelligence of deliberate planning. That is the practical prize of
+solving an MDP: all the thinking happens once, and what remains at run time is a lookup.
+
+Four points to carry forward from this lesson. Markov decision processes are the mathematical
+foundation of reinforcement learning, and every method in this module assumes a problem written
+in that form. The Markov property keeps state representations tractable and history free, provided
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+the state has been designed to hold everything that matters. The discount factor gamma is the
+critical knob that balances short-term against long-term utility, and changing it changes behaviour,
+not just numbers. And the object being sought is an optimal policy, pi star, which acts optimally in
+every state. The next lesson puts a value on states and actions, so that optimality can be computed
+rather than merely defined.
+
+That completes the second lesson of Module 11. The problem is now stated formally: states, actions,
+transitions and rewards, with the Markov property holding and gamma fixed. The next lesson asks
+how good each state and each action actually is, which brings us to value functions and the Bellman
+equation.
+
+
+
+
+                                                         AL
+                                                       TI
+                                        EN
+                             ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 3

@@ -1,0 +1,121 @@
+DEEP LEARNING
+
+
+Full Transformer Architecture
+Video Transcript
+
+
+
+We have analyzed the individual components: self-attention, multi-head tracking, positional
+encoding, and stabilizing sub-layers. Now, it's time to assemble the complete machine. How do these
+blocks synchronize to build the complete Transformer architecture, and what scaling laws govern its
+massive performance? Let's bring it all together.
+
+Welcome to the final video of Module 5. Today, we assemble everything we've learned to examine the
+
+
+
+
+                                                          AL
+complete, end-to-end Transformer Architecture. In this video, we will synthesize exactly why
+attention replaces recurrence for modern language modeling. We will visualize how the stacked
+encoder and decoder blocks interconnect, trace the simultaneous movement of sequences through
+the network layers, and break down the training objectives, including cross-entropy loss, causal
+masking, and modern scaling behaviors.
+                                                        TI
+Let's conclude our journey by reviewing why the industry experienced a massive paradigm shift
+                                         EN
+away from recurrent networks. RNNs suffered from two structural flaws: long-term error
+propagation due to deteriorating gradient signals, and an absence of parallelization that forced a
+slow, step-by-step training pipeline. The Transformer completely broke this bottleneck. By replacing
+recurrence with global self-attention, it tracks relationships across the entire sequence in a single
+                              ID
+
+step, eliminating information bottlenecks. This complete parallelization unlocked immense
+computational speedups, allowing models to scale effectively to billions of parameters.
+       NF
+
+
+
+The complete Transformer anatomy is a masterclass in composable, modular design. The system
+relies on four core pillars working in harmony. First, Sinusoidal Positional Encoding injects essential
+sequence order directly into the input embeddings. Second, Multi-Head Attention blocks run parallel
+heads to independently capture diverse syntactic and semantic patterns. Third, Residual Connections
+     CO
+
+
+
+
+and Layer Normalization stabilize activations, acting as structural anchors that enable deep stacking.
+Fourth, Position-Wise Feed-Forward Networks execute critical non-linear transformations for every
+token. Together, these building blocks form an incredibly robust framework.
+
+Let's observe the interaction within the complete encoder-decoder assembly. The architecture
+functions as a unified sequence-to-sequence machine. The Encoder's job is to read the entire source
+sequence and construct a deep, contextualized representation of the text. This representation is then
+passed to the Decoder stack. The decoder generates the target sequence token by token. Inside each
+decoder layer, the data passes through masked self-attention to capture past target context, and then
+cross-attention queries the encoder's memory to align the source and target representations. The two
+panels also show the stack repeating: N identical encoder levels, each pairing self-attention with a
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+feed-forward sub-layer, and N identical decoder levels, every sub-layer followed by an add-and-
+normalise step, with the encoder's keys and values handed across as memory.
+
+Self-attention takes its query, key and value from the same input; masked attention blocks future
+positions before the softmax; and cross-attention draws its query from the decoder while reading its
+keys and values from the encoder's hidden states. That last routing is the crucial link, letting each
+decoder step selectively pull the source information it needs. This elegant design uses the exact same
+Q-K-V attention mechanism across the entire network, simply routing the inputs differently
+depending on the task.
+
+To train this complete assembly, the model uses clear, highly scalable objectives. During training, we
+apply a causal mask to the decoder, forcing it to predict each token based solely on prior context. At
+each position, the model projects its hidden states to output a probability distribution across the
+
+
+
+
+                                                           AL
+vocabulary. We then use Cross-Entropy Loss to measure the divergence between this distribution and
+the actual ground-truth token. This error signal drives the weight updates across the entire
+architecture. Because this loss can be calculated for all tokens in parallel during training, the
+
+
+                                                         TI
+network scales incredibly reliably with increases in data, parameters, and compute. Those
+dependable scaling gains are why the Transformer has become the default architecture not only in
+language, but in vision and well beyond.
+                                          EN
+Let's review the core pillars of the complete Transformer architecture. First, attention completely
+replaces recurrence, enabling total parallelization and faster training cycles. Second, the architecture
+is built from modular, composable blocks, including positional encodings, multi-head attention, and
+                               ID
+
+stabilizing residuals. Third, the encoder-decoder synergy enables effective sequence-to-sequence
+translation and generation. Layer normalisation and the position-wise feed-forward networks
+complete that set of composable blocks.
+      NF
+
+
+
+Fourth, the versatile Query-Key-Value primitive powers self-attention, masked attention, and cross-
+attention through simple input routing. Finally, predictable scaling laws ensure that the architecture
+consistently improves with more data and compute. Cross-entropy loss and causal masking are what
+    CO
+
+
+
+
+make that training predictable and repeatable at scale. Thank you for completing Module 5, and keep
+exploring the depths of deep learning.
+
+
+
+
+                                          BITS Pilani Digital | 2

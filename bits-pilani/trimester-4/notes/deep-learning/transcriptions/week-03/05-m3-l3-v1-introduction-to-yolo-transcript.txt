@@ -1,0 +1,164 @@
+DEEP LEARNING
+
+Introduction to YOLO
+● ● ● ● ●
+Video Transcript
+
+
+
+Traditional AI object detection used to be a slow, multi-step jigsaw puzzle. Proposing regions, then
+analysing them one by one. It was incredibly accurate, but far too slow for self-driving cars or real time
+robotics. Then a radical shift occurred. What if a neural network looked at an entire image only once?
+Welcome to YOLO, the single shot architecture that transformed real time object detection forever. In
+this lesson, we will dissect the core computational bottlenecks of slow, fragmented two stage pipelines
+
+
+
+
+                                                                            L
+like R-cnn. We will explore how YOLO reframes object detection as a single unified regression problem
+across the entire image. We'll examine grid piece predictions, bounding boxes, confidence scores, and
+
+
+
+
+                                                                       IA
+how a multi-component loss function combining localisation, confidence, and classification Losses
+with weighted terms such as lambda underscore, Cody, and lambda underscore.
+                                                   NT
+Noob J drives end to end training performance trade offs like resolution versus speed, and trace the
+rapid evolution from YOLO v1 all the way through to modern Yolo V8 traditional detection complex
+slow pipelines. To appreciate YOLO innovation, we must look at traditional two stage detectors like R-
+                                    DE
+
+cnn. These networks divided object detection into two completely separate sequential stages. First, a
+dedicated proposal algorithm analyses the image to suggest thousands of potential object locations.
+Second, a heavy CNN classifier independently runs over every single proposal. This fragmented
+                      I
+
+
+approach created a severe computational bottleneck, resulting in incredibly slow inference speeds and
+                   NF
+
+
+
+a pipeline that was difficult to optimise end to end.
+
+That made real time deployment impossible. See it all at once. One network, one pass. YOLO completely
+eliminates this fragmented two stage pipeline. The acronym stands for You Only Look Once by
+     CO
+
+
+
+
+reframing object detection as a single unified regression problem. A single convolutional neural
+network processes the entire image in one forward pass. It maps straight from raw pixel values to
+exact bounding boxes and class probabilities simultaneously. This eliminates redundant, independent
+classifiers, leading to unprecedented real time processing speeds. As the diagram shows, the image
+passes through a stack of convolutional layers beginning with an initial seven by seven stride two
+convolution before two fully connected layers convert those features into a detection output of
+bounding boxes and class probabilities in a single pass inside the grid.
+
+How YOLO predicts. How does this magic happen under the hood? YOLO divides the input image into
+an s times s grid. Spatial responsibility is absolute if the centre of an object falls within a specific grid
+cell, that individual cell is solely responsible for detecting it. Each grid cell predicts a fixed number of
+
+
+
+
+                                             BITS Pilani Digital | 1
+
+
+bounding boxes, each described by its centre coordinates and width and height normalised to the size
+of the cell, along with an individual confidence score for each box, calculated as the probability that an
+object is present multiplied by how closely the predicted box overlaps the true object. Each cell also
+predicts class probabilities for every category it might contain, enabling high performance, position
+aware multi object detection across a single unified tensor performance.
+
+This streamlined regression architecture unlocked jaw dropping performance metrics. Base YOLO
+operates at a blazing fast 45 frames per second on standard hardware, enabling true real time object
+detection. Even more remarkable. A lightweight variant known as fast YOLO achieves a staggering 155
+frames per second for the first time. AI could track complex environments at and beyond the frame
+rates of standard video feeds. When deploying YOLO in the real world, you must carefully navigate
+
+
+
+
+                                                                          L
+three critical architectural trade offs. First resolution versus speed. Higher input resolutions capture
+
+
+
+
+                                                                     IA
+smaller objects better, but lower your FPS. Second, localisation limitations. Because of its grid based
+structure, early YOLO versions can struggle with precision errors when small objects are tightly
+grouped together.
+                                                 NT
+However, a major deployment advantage is its background accuracy. YOLO looks at the global context,
+drastically reducing false positives on background noise. The loss function. Teaching YOLO what
+matters. Training a single shot detector requires an incredibly smart loss function. YOLO. Multi-
+                                     DE
+
+component loss combines three distinct errors into one optimisation loop. First, localisation loss
+penalises errors in box coordinates, utilising square roots of width and height to balance small and
+large objects. Second, confidence loss measures the object ness score heavily, penalising empty cells
+                     I
+
+
+using a lambda underscore. No J weight of 0.5 to prevent background cells from dominating. Finally,
+                  NF
+
+
+
+classification loss ensures precise category mapping. While it involves trade offs.
+
+In small object localisation, it's multi-component loss weighting localisation error with lambda
+underscore chord equal to five and suppressing empty cell confidence error with lambda underscore
+     CO
+
+
+
+
+noob J equal to 0.5 enables seamless end to end optimisation. YOLO through the years a rapid
+evolution. Since its launch, YOLO has undergone a rapid evolution. Yolo v1 pioneered the core single
+shot grid regression concept in 2016, achieving 45 frames per second with a seven by seven grid trained
+on the 20 classes of the Pascal VOC data set. In 2017, Yolo v2, also known as YOLO 9000, introduced
+anchor boxes, multi-scale training and batch normalisation for better shape handling, extending
+detection to over 9000 categories.
+
+Yolo v3 added feature pyramids on a darknet 53 backbone to dramatically improve small object
+detection. In 2020, Yolo v4 introduced a CSP net backbone, a net neck and mosaic augmentation to set
+new benchmarks for speed and accuracy. While Yolo v5 and Ultra LaTeX implementation built in
+PyTorch was widely adopted for its ease of use today. Modern next generation variants like Yolo V8
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+utilise anchor free detection heads to support instant segmentation and pose estimation. Key
+takeaways. Let's summarise. YOLO revolutionised computer vision by reframing detection as a single
+regression pass, eliminating region proposals entirely. Its grid based architecture delivers unrivalled
+speed, running between 45 and 155 frames per second to unlock true real time processing.
+
+While it involves trade offs in small object localisation, it's multi-component loss weighting
+localisation error with lambda underscore coord equal to five and suppressing empty cell confidence
+error with lambda underscore no obj equal to 0.5 enables seamless end to end optimisation from its
+early grid origins to its modern anchor free iterations. YOLO remains the premier standard for real
+world deployment.
+
+
+
+
+                                                                        L
+                                                                    IA
+                                                NT
+                    I             DE
+                 NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3

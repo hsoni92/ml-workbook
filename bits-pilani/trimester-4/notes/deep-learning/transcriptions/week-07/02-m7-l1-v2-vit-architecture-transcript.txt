@@ -1,0 +1,100 @@
+DEEP LEARNING
+
+
+ViT Architecture
+Video Transcript
+
+
+
+This second lesson of Module 7 examines the ViT architecture in detail: how patch embedding turns
+a two-dimensional image into a one-dimensional token sequence, how the learnable CLS token
+aggregates a global image-level representation, why position embeddings must inject spatial
+structure into a permutation-invariant model, and the complete technical pipeline from pixels to
+class prediction.
+
+
+
+
+                                                          AL
+Four outcomes are targeted. First, understanding how two-dimensional images are broken into one-
+dimensional sequences of fixed-size patches for Transformer input. Second, recognising how the
+learnable CLS token aggregates a global image-level representation. Third, explaining why spatial
+structure must be explicitly injected into a permutation-invariant attention model. And fourth,
+
+                                                        TI
+visualising the full pipeline from pixel input through Transformer encoder blocks to final class
+prediction.
+                                         EN
+From pixels to patches: patch embedding. The core challenge is that standard Transformers operate
+on one-dimensional sequences, but images are two-dimensional grids, patch embedding bridges this
+gap. The flow runs from the input image through patchify and flatten to the linear projection. A two-
+twenty-four square image with patch size sixteen produces N equals one hundred and ninety-six
+                              ID
+
+patches; each patch vector is linearly projected to embedding dimension D, for example seven
+hundred and sixty-eight, creating the input token sequence for the Transformer encoder.
+       NF
+
+
+
+The global representative: standard Transformers lack a built-in mechanism to produce an image-
+level summary. ViT solves this with a single learnable vector, the CLS token. It is prepended to the
+sequence, before the patch embeddings, making the total sequence length N plus one. Through self-
+attention, the CLS token learns to attend across all patch tokens, absorbing global context. Its final
+     CO
+
+
+
+
+hidden state is fed into the classification head, making it the image's learned summary.
+
+Preserving space with position embeddings. Why it's needed: self-attention is permutation-invariant,
+it treats all tokens as an unordered set. Without positional information, the model cannot distinguish
+between patch one at the top-left and patch one-ninety-six at the bottom-right. Learnable one-
+dimensional position embeddings are added element-wise to each token in the sequence, patches
+plus the CLS token, injecting spatial structure before the encoder processes them. Position
+embeddings are learned during training, not hand-crafted: the model discovers which spatial
+relationships matter most for the task.
+
+The complete ViT technical pipeline. The image is split into patches; the flattened patches pass
+through the linear projection; patch-plus-position embeddings, with the extra learnable class
+embedding, form the token sequence; the Transformer encoder processes all tokens; and the MLP
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+head maps the CLS output to class probabilities such as bird, ball, or car. Inside each encoder block,
+embedded patches flow through normalisation, multi-head attention, and an MLP, with residual
+connections joining each stage.
+
+Five takeaways summarise this lesson. First, patch embedding: images are split into fixed-size
+patches, flattened, and linearly projected into a one-dimensional sequence of token embeddings,
+bridging the gap to Transformer input. Second, the class token: a learnable token prepended to the
+sequence that aggregates global image context through self-attention and serves as the final
+representation for classification. Third, position embeddings: learnable one-dimensional embeddings
+added to each token explicitly inject crucial spatial structure, overcoming the permutation-
+invariance of self-attention. Fourth, the Transformer encoder: standard multi-head self-attention,
+LayerNorm, and MLP blocks process the complete token sequence, enabling rich global feature
+
+
+
+
+                                                          AL
+learning. And fifth, end-to-end simplicity: ViT replaces convolutions entirely with a clean, scalable
+architecture, demonstrating impressive performance in large-scale image recognition tasks.
+
+
+
+
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

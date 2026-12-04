@@ -1,0 +1,117 @@
+DEEP LEARNING
+
+
+Transfer Learning using Transformers
+Video Transcript
+
+
+
+For decades, building a high-performance language model felt like starting from scratch every single
+time. If you wanted a model to analyze medical records, you had to train it on medical records from
+day one. If you wanted it to read legal briefs, you built a separate system. This was slow, expensive,
+and inefficient. But then, the Transformer unlocked an engineering breakthrough known as Transfer
+Learning. What if you could train a single, massive neural network on the entire internet just once,
+and then adapt it to solve specific, highly complex tasks in minutes? Let's unpack the mechanics of
+
+
+
+
+                                                          AL
+Transfer Learning.
+
+Welcome to Video 8. Today, we are bringing everything together by exploring the ultimate strategy
+that drove the modern AI explosion: Transfer Learning. W e will begin by tracing the evolution of
+
+                                                        TI
+NLP, examining how modern parallel Transformers overcame the limitations of static word
+embeddings and sequential RNN bottlenecks. We will mathematically analyze the core mechanics of
+                                         EN
+multi-head self-attention. We will also visualise how self-attention, positional encoding and multi-
+head attention fit together inside a single layer. Finally, you will master the exact engineering
+workflow required to take a massive general-purpose pre-trained model and fine-tune it with
+minimal data and compute to deliver state-of-the-art results on specific downstream tasks.
+                              ID
+
+To truly appreciate the power of modern transfer learning, we must first look at the massive hurdles
+that held back early natural language processing. The first major limitation was Static Embeddings,
+popularized by tools like Word2Vec. These models assigned a single, rigid vector to each word. As a
+       NF
+
+
+
+result, the word 'bank' shared the exact same mathematical coordinates whether it appeared in a
+financial report or a river description. The second major limitation was the RNN Bottleneck. Because
+Recurrent Neural Networks were forced to process text sequentially, one token at a time, they were
+     CO
+
+
+
+
+impossible to parallelize across modern hardware. This caused them to lose critical contextual
+information over long sequences, making large-scale general language training unfeasible. The three
+panels on screen trace that journey, and the third one names the shift that followed: massive pre-
+training on unlabelled data replaced narrow, task-specific model training.
+
+The Transformer broke through these historical bottlenecks by introducing the Multi-Head Self-
+Attention mechanism. The core flow runs in four stages: raw text is split into discrete tokens, the
+token vectors are combined with positional encodings, parallel Q, K and V projections compute
+attention, and a residual add-and-norm step feeds the result into the feed-forward output.
+
+This is Scaled Dot-Product Attention, the formula shown on screen: attention of Q, K and V equals
+softmax of Q times K transpose divided by the square root of d sub k, all multiplied by V. Instead of
+using slow sequential loops, the architecture maps input embeddings into three distinct learned
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+linear projections: Queries ( Q ), Keys ( K ), and Values ( V ). The dot product of the Query and Key
+matrices scores exactly how much attention every word should pay to every other word in the
+sequence. We divide this score by a scaling factor, the square root of d sub k, to stabilize our gradients
+during backpropagation, apply a softmax layer, and multiply the result by the Value matrix. By
+running this exact process across multiple independent attention heads in parallel, the network
+simultaneously captures syntax, tracks word references, and extracts deep semantic context at every
+single layer.
+
+This architecture successfully unlocked what the AI community calls the 'NLP ImageNet Moment',
+the realization of true Transfer Learning. The process is divided into two distinct engineering phases.
+Phase 1 is Pre-Training. Here, a model like BERT or GPT is exposed to billions of unlabeled tokens at a
+massive computational cost, learning the foundational structure of human language. Once that
+
+
+
+
+                                                           AL
+general pre-training run is complete, we move to Phase 2: Fine-Tuning. Instead of starting from
+scratch for a new project, we take those pre-trained weights, hook up a small task-specific layer on
+top, and train it on a targeted, labeled dataset. Because the model already understands human
+language, this phase requires only a fraction of the data and compute. In fact, fine-tuning a pre-
+
+
+                                                         TI
+trained base model for a task like sentiment analysis can achieve near-state-of-the-art results in just
+a few minutes on a single GPU. The slide names T5 alongside BERT and GPT, and lists the
+downstream tasks this efficiency gain unlocks: classification, translation and question answering.
+                                          EN
+Let’s summarize the foundational pillars of Transformer-driven Transfer Learning. First, by
+processing all tokens simultaneously, the Transformer successfully overcame the core sequential
+bottlenecks of RNNs, unlocking hardware parallelization. Second, the dynamic Query-Key-Value self-
+                               ID
+
+attention mechanism produces rich, context-aware token representations at every single layer of the
+network. Finally, the pre-train once, fine-tune anywhere paradigm enables cross-domain
+generalization at an incredibly low cost, making world-class AI highly accessible. Review the
+       NF
+
+
+
+landmark research papers listed on the right to master the underlying mathematical proofs, and
+thank you for completing this comprehensive masterclass series.
+     CO
+
+
+
+
+                                          BITS Pilani Digital | 2

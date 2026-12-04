@@ -1,0 +1,136 @@
+DEEP LEARNING
+
+Regularisation
+● ● ● ● ●
+Video Transcript
+
+
+
+Give a deep neural network enough capacity, and it won't just learn your data, it will memorise it word
+for word, including every single piece of useless background noise and random artefact. When you
+deploy it to production, it fails completely. How do we stop our AI from cheating? Today we are
+cracking open regularisation. We'll master dropout, batch normalisation and data augmentation to
+force real learning and build models ready for the real world.
+
+
+
+
+                                                                            L
+Let's optimise learning objectives. Let's map out our core learning pillars for this final session. First,
+
+
+
+
+                                                                       IA
+you will understand exactly why high capacity deep networks naturally memorise training noise
+rather than learning generalisable patterns. Second, you will master the implementation of dropout to
+enforce robust, redundant feature learning. Third, you will learn how to implement batch
+                                                   NT
+normalisation to stabilise internal dynamics and accelerate training convergence. And fourth, you will
+leverage strategic data augmentation to expand your effective data set size without gathering new
+data. This also improves your model's invariance to real world variations in the input overfitting trap.
+                                    DE
+
+Let's address the core engineering problem the overfitting trap. Modern deep neural networks are
+incredibly powerful, featuring millions of learnable parameters.
+
+This high capacity gives them the ability to model complex relationships, but it also allows them to
+                      I
+
+
+take a dangerous shortcut memorising noise rather than learning actual patterns. When a model over
+                   NF
+
+
+
+fits, it learns the specific quirks, lighting variations, and background artefacts of your training data set.
+The signature of overfitting is unmistakeable. Your model achieves flawless training accuracy, but the
+moment it faces unfamiliar real world data, its performance crumbles. Our goal is to apply
+     CO
+
+
+
+
+regularisation. Regularisation isn't about making the model less capable. It's about introducing
+structural constraints that bias the model towards simpler, more elegant and highly transferrable
+solutions. Let's look at our first major tool dropout.
+
+Our first key difference is dropout. In standard networks, adjacent neurones often develop a reliance
+on one another during training. A flaw known as co adaptation. This leads to fragile, brittle parts,
+where a feature is only recognised if a specific pair of neurones fires together. Dropout completely
+breaks this core adaptation by introducing stochastic neurone deactivation. During each training pass,
+we apply a Bernoulli mask, typically with a probability p equals 0.5 to randomly silence half of the
+hidden neurones completely. Think about the intuition here. If a neurone knows its neighbours might
+
+
+
+
+                                             BITS Pilani Digital | 1
+
+
+disappear at any random millisecond, it can no longer rely on them as a crutch. It is forced to become a
+robust, independent feature detector.
+
+The remaining active neurones carry the complete gradient signal, which naturally creates highly
+redundant distributed feature representations across the network. During test time, every neurone is
+re-activated and we scale the weights by P to ensure the predicted activations match training. This
+effectively acts as if we are averaging over an exponential ensemble of subnetworks, creating a highly
+stable model. Batch normalisation stabilising the flow. Our next architectural stabiliser is batch
+normalisation. As data travels through deep networks, the distribution of inputs to each layer shifts
+continuously with every single weight update, a problem known as internal covariate shift. This forces
+deeper layers to chase a moving target, slowing down training.
+
+
+
+
+                                                                         L
+BatchNorm resolves this by normalising the inputs of each layer to a stable zero mean and unit
+
+
+
+
+                                                                      IA
+variance across every mini batch. To ensure this normalisation doesn't limit what the layer can
+represent. BatchNorm introduces two learnable parameters scale or gamma and shift or beta. The
+                                                  NT
+pipeline runs in four steps. The mini batch inputs arrive. Their mean and variance are computed. The
+values are normalised and finally scaled and shifted to produce a stabilised output. This simple
+addition transforms your training dynamics. It allows you to use significantly faster learning rates
+without the risk of divergence accelerating convergence times. Furthermore, because each batch
+                                    DE
+
+introduces slight statistical noise from its unique batch statistics.
+
+BatchNorm acts as a mild regularizer, often reducing or completely eliminating the need for old school
+                     I
+
+
+dropout. Data augmentation. Our final regularizer focuses on data data augmentation. The absolute
+                  NF
+
+
+
+best way to eliminate overfitting is to feed your model more data. But gathering new real world data is
+slow and expensive. Data augmentation solves this by taking your existing training samples and
+applying random mathematical transformations to create new versions for free. We deploy three
+primary transformation types first, geometric transforms random cropping, rotation, and scaling.
+     CO
+
+
+
+
+Teach the model spatial invariance. Second pixel level changes. Shifting brightness, contrast, and
+colour jittering. Build photometric robustness against unpredictable lighting, but pay close attention
+to your domain tailored strategy.
+
+Your augmentations must preserve label integrity. If you are building a self-driving car AI, flipping an
+image horizontally is perfectly fine. But if you are building a handwritten digit recogniser, flipping a
+digit six horizontally can transform it into a digit nine, completely corrupting your label integrity.
+Augment smartly. Key takeaways. Let's review our key takeaways. Overfitting occurs when models
+memorise noise. Dropout forces robust, redundant feature learning via random deactivation. Batch
+normalisation stabilises training distributions. Accelerating convergence. Data augmentation
+multiplies your effective dataset size for free. Combine these strategically to build real world models.
+
+
+
+                                            BITS Pilani Digital | 2

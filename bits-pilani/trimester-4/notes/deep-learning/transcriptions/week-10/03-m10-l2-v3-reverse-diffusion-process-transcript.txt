@@ -1,0 +1,104 @@
+DEEP LEARNING
+
+
+Reverse Diffusion Process
+Video Transcript
+
+
+
+Here is what we want you to take from this lesson. First, understand the fundamental contrast
+between forward noise injection and reverse denoising, the two sides of the diffusion framework.
+Second, trace the transformation through a Markov chain, from pure isotropic Gaussian noise back to
+coherent, structured data. And third, master how neural networks are trained to predict and subtract
+noise iteratively, recovering the original signal step by step.
+
+
+
+
+                                                           AL
+Welcome back. In our previous lesson, we analysed how the forward process systematically strips
+away structure to create entropy. Before we can master the reverse journey, let us quickly pin down
+its core properties. Remember, the forward process is a fixed, non-learned Markov chain defined
+purely by our chosen noise schedule. It is also tractable to sample: x t at any step can be drawn
+
+                                                         TI
+directly from x zero in closed form using the cumulative product alpha bar t. And it has a known end
+state, because after T steps all data structure is destroyed and the distribution of x T is approximately
+                                          EN
+a standard Gaussian. Those three properties are what the reverse process gets to lean on.
+
+Reversing this process presents a massive theoretical hurdle. To mathematically calculate the true
+reverse step, q of x t minus one given x t, exactly, you would need to know the distribution of the
+entire underlying dataset. For real-world images, that is completely intractable. But here is the
+                               ID
+
+monumental mathematical breakthrough that makes diffusion models work: if our noise updates at
+each individual step are chosen to be sufficiently small, then the true reverse transition can be
+approximated as a simple Gaussian distribution. That Gaussian approximation is what makes neural
+       NF
+
+
+
+network parameterisation possible, and it is the mathematical heart of diffusion models.
+
+How do we optimise our neural network to handle this task? Early generative frameworks attempted
+to force networks to predict the entirely clean image x zero directly from a noisy input.
+     CO
+
+
+
+
+Unsurprisingly, this led to highly unstable training and blurry, low-quality results. The elegant
+modern solution is to reparameterise the objective. Instead of predicting x zero directly, the network
+predicts the noise epsilon that was added, which is a simpler and more stable objective. The training
+objective on screen is the mean squared error between the actual and the predicted noise across all
+timesteps. And by subtracting that predicted noise at each step, the model progressively uncovers the
+underlying data structure from apparent randomness.
+
+Let us look at how this operates at runtime through the denoising update step. At each step of
+generation, our model takes its current noisy tensor x t and passes it through a U-Net architecture.
+The update rule is on screen: x t minus one equals one over the square root of alpha t, times x t
+minus the scaled predicted noise, plus sigma t times z, where z is standard Gaussian noise that adds
+controlled stochasticity. Crucially, the U-Net does not just process the image; it is also conditioned on
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+the specific timestep t via a sinusoidal positional embedding. This tells the network exactly where it
+is in the denoising timeline, allowing it to adapt its predictions for high-frequency noise at early
+steps versus fine structural details at later steps. The five stations along the track show one full pass:
+noisy input, timestep embedding, predicted noise field, the update with stochasticity re-injected, and
+after T steps, the clean sample.
+
+Let us wrap up by reviewing the core mechanisms of reverse diffusion. First, understand the elegant
+duality: the forward process builds entropy via fixed mathematical equations, while the reverse
+process actively restores signal via learned neural network weights. Second, by keeping our timesteps
+tiny, we can safely leverage a Gaussian approximation for our reverse steps, and that is what makes
+the whole learning process computationally feasible. Third, instead of directly predicting the data,
+the network learns to predict the noise itself, which is a more stable and effective training signal.
+
+
+
+
+                                                           AL
+Fourth, the U-Net iteratively refines noisy data by subtracting predicted noise, gradually revealing
+the clean signal over many steps. And finally, by leveraging a series of simple, learnable Markov
+steps, diffusion models can transform pure, unstructured noise into complex, coherent data samples.
+That is reverse diffusion: a Gaussian approximation, a noise-prediction objective, and a time-
+
+
+                                                         TI
+conditioned U-Net doing the work. In the next lesson we assemble all of it into the DDPM
+framework.
+                                          EN
+                               ID
+       NF
+     CO
+
+
+
+
+                                          BITS Pilani Digital | 2

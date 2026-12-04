@@ -1,0 +1,102 @@
+DEEP LEARNING
+
+
+Comparison and Applications
+Video Transcript
+
+
+
+Here is what we want you to take from this final lesson. First, articulate the core design of VAEs,
+GANs and diffusion models: encoder-decoder, adversarial, and noise-reversal paradigms. Second,
+identify key differences in training stability, output fidelity and computational cost across all three
+model families. Third, link each model to real-world use cases in image synthesis, molecular drug
+design and protein structure engineering. And fourth, critically evaluate the relationship between
+inference speed, memory demands, and visual or structural fidelity.
+
+
+
+
+                                                          AL
+Welcome to our final lesson in this module. Today, we are conducting a rigorous comparative
+evaluation of the three core pillars of deep generative modelling: VAEs, GANs and diffusion models.
+Let us begin by breaking down our first family: variational autoencoders. VAEs operate on an
+
+                                                        TI
+encoder-decoder paradigm. Their underlying objective function focuses on maximising the evidence
+lower bound, or ELBO, balancing reconstruction loss against KL divergence in order to regularise the
+                                         EN
+latent space. Their key strength is a smooth, structured latent space, which is ideal for controlled
+interpolation and disentangled representation learning. Their core limitation is blurriness: Gaussian
+assumptions make the decoder average over modes, sacrificing sharpness for distributional coverage.
+
+Next, let us analyse generative adversarial networks. GANs completely discard explicit density
+                              ID
+
+modelling, opting instead for a highly competitive minimax objective function. This setup organises a
+fierce, two-player zero-sum game where a generator actively tries to manufacture realistic data to
+trick a discriminator, while the discriminator works to distinguish real training samples from
+       NF
+
+
+
+synthetic fakes. In the minimax objective, the generator minimises while the discriminator
+maximises a log-likelihood adversarial loss. Their key strength is photorealism with fast inference, a
+single forward pass through the generator at runtime. Their core limitation is that mode collapse
+     CO
+
+
+
+
+causes the generator to produce limited variety, and training instability makes convergence
+notoriously difficult to achieve.
+
+This brings us directly to our third family: diffusion models, including DDPMs and latent diffusion
+frameworks. Instead of attempting single-step synthesis, diffusion models achieve state-of-the-art
+sample diversity and visual quality by methodically learning the score function of a data distribution
+over hundreds of iterative steps. Their superior coverage avoids mode collapse entirely, capturing the
+full data distribution. On quality they outperform GANs on FID scores for image benchmarks. The
+cost is speed: they require around one thousand denoising steps against a GAN single forward pass.
+The table compares all three paradigms side by side, so you can see the trade-offs at a glance.
+
+The real beauty of these generative frameworks extends far beyond generating digital artwork; their
+unique mathematical properties are actively transforming deep scientific fields. In the realm of
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+imagery, GANs and diffusion power essential creative tools, driving high-speed style transfer,
+intelligent super-resolution scaling and semantic inpainting, and enabling systems like Stable
+Diffusion and DALL-E. In drug design, diffusion models generate novel small molecules with desired
+binding affinity, accelerating ligand-based drug discovery pipelines. And in protein engineering,
+RFDiffusion designs novel protein backbones, while AlphaFold 3 integrates diffusion for structure
+prediction, shifting the field from discriminative prediction to de novo generation.
+
+Let us lock in our final module summary. Variational autoencoders deliver excellent latent control
+and smooth interpolation, but suffer from blurry outputs. Generative adversarial networks unlock
+high-fidelity photorealism and lightning-fast, single-step inference, but are held back by severe
+training instability and mode collapse risks. Diffusion models deliver state-of-the-art quality and full
+distribution coverage, at the price of slow, iterative sampling. And all three are now working well
+
+
+
+
+                                                           AL
+beyond imagery, in drug design and protein engineering, which is where the next wave of this field is
+being written. That completes Module 10 and our tour of generative modelling: encoder-decoder,
+adversarial and noise-reversal, each with its own trade-offs and its own frontier. Thank you for
+joining, and keep innovating.
+
+
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

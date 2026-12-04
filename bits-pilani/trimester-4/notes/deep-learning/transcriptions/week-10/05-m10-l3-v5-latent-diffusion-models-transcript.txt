@@ -1,0 +1,102 @@
+DEEP LEARNING
+
+
+Latent Diffusion Models
+Video Transcript
+
+
+
+Here is what we want you to take from this lesson. First, understand why pixel-space diffusion is
+prohibitively expensive at high resolutions. Second, master the latent diffusion pipeline: stage one,
+compression via a variational autoencoder, and stage two, latent diffusion. Third, identify how
+operating in latent space enables high-resolution image synthesis. And fourth, examine how cross-
+attention mechanisms inject text or other conditioning signals.
+
+
+
+
+                                                          AL
+Welcome back. Today, we are breaking down the monumental shift from standard pixel-space
+diffusion to latent diffusion models, or LDMs. To understand why this shift was necessary, we have to
+look at the massive bottleneck of pixel-space diffusion. Standard models perform all of their
+hundreds of sequential denoising calculations directly on the raw pixel grid, between one hundred
+
+                                                        TI
+and one thousand steps at full resolution. A one thousand by one thousand pixel image contains over
+three million values, and the model spends compute on imperceptible high-frequency detail the
+                                         EN
+human eye never notices. The cost shows up in both places. Training can take up to one thousand
+GPU days for a single high-resolution run, and inference requires thousands of sequential forward
+passes on massive tensors for every sample.
+
+The landmark solution to this problem came from researchers who proposed a brilliant divide and
+                              ID
+
+conquer strategy: latent diffusion models. Instead of forcing a single neural network to learn both
+the complex semantic meaning of an image and its high-frequency pixel details at the same time, the
+LDM architecture cleanly uncouples these tasks into two independent, efficient stages. In stage one,
+       NF
+
+
+
+compression, a pre-trained variational autoencoder encodes high-resolution images into a compact,
+perceptually rich latent representation. In stage two, generation, the diffusion model denoises
+entirely in latent space, which is orders of magnitude smaller than pixel space. The key result is a
+     CO
+
+
+
+
+dramatic reduction in GPU compute while maintaining state-of-the-art image fidelity.
+
+Let us dive deep into stage one: the autoencoder bottleneck. The primary goal here is to construct a
+latent space that is completely perceptually equivalent to our original pixel data. This means we want
+to discard redundant, imperceptible data clutter while flawlessly preserving core semantic layout
+and structural meaning. Three design choices matter. A variational autoencoder gives a continuous
+latent space with smooth interpolation. A vector-quantised variant, VQGAN, gives discrete tokens
+instead, and is used in masked generation. And the decoder stays frozen: during diffusion training
+only the latent space is learned, so the decoder acts as a lightweight reconstructor.
+
+With our compressed space established, we enter stage two: conditioning and generation. Our
+diffusion model now operates entirely within this efficient latent environment, guided by
+conditioning signals injected via cross-attention. Over the years, this denoising core has evolved
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+significantly, transitioning from traditional convolutional U-Nets to state-of-the-art diffusion
+transformers, or DiTs, which offer vastly superior mathematical scalability. Cross-attention is how
+the guidance enters: text embeddings, for example from CLIP, are injected at each resolution level,
+steering the latent trajectory. And the efficiency gain is dramatic: fifty thousand samples generated
+in minutes, with Stable Diffusion and FLUX running on consumer-grade GPUs.
+
+Let us lock in the core concepts of latent diffusion models. First, they completely eliminate the pixel-
+space bottleneck by cleanly separating image compression from image generation. Second, stage one
+uses a pre-trained, frozen VAE or VQGAN to compress massive pixel grids into highly dense, compact
+latent tensors, so the expensive diffusion process is moved into a much smaller space, enabling high-
+resolution synthesis at a fraction of the original compute cost. And third, this architectural shift is
+the foundation of the modern systems you use, including Stable Diffusion and FLUX. That is latent
+
+
+
+
+                                                           AL
+diffusion: compress once, then generate cheaply in the compact space. In the next lesson we take
+control of what comes out, with guidance and ControlNet.
+
+
+
+
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

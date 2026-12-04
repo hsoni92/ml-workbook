@@ -1,0 +1,194 @@
+DEEP LEARNING
+
+Neural Network Training Pipeline
+● ● ● ● ●
+Video Transcript
+
+
+
+A neural network starts its life completely blind. Its initial weights are completely random, meaning
+its first predictions are pure guesses. So how does it evolve into an intelligence that can outperform
+humans? The answer lies in a beautiful four step feedback loop forward pass error calculation, back
+propagation, and weight update. But this process isn't always smooth sailing. If your gradients vanish,
+your network stops learning completely. In this video, we are stepping inside the neural network
+
+
+
+
+                                                                        L
+training pipeline to see exactly how models learn, how back propagation traces errors, and how to fix
+the dreaded vanishing gradient problem.
+
+
+
+
+                                                                    IA
+Learning objectives. In this video, we will dissect the four structural steps of the neural network
+pipeline the forward pass error calculation, backpropagation, and update. We will pull back the
+                                                NT
+curtain on back propagation to see how errors travel in reverse, to optimise each individual layer and
+to understand the logic behind back propagation. We will also confront training obstacles like the
+vanishing gradient problem, analyse how different activation functions, shape network behaviour and
+                                  DE
+
+explore regularisation techniques designed to stop overfitting. Core concept. Every neural network
+learns through a rigorous repeated feedback process. It measures responsibility, calculates errors,
+makes adjustments, and iteratively improves. On screen you can see the four stages of that loop the
+                      I
+
+
+forward pass error calculation, backpropagation, and the weight update repeating until the network
+                   NF
+
+
+
+becomes useful.
+
+How the network learns. When data enters the network, it travels forward through layers of
+mathematical operations to generate a prediction. The network then evaluates this prediction using a
+     CO
+
+
+
+
+loss function, which quantifies the exact difference between the model's guess and the true ground
+truth target. This error calculation gives us a precise mathematical understanding of the model's
+current shortcomings. Backpropagation then sends that error backwards to find which parameters
+contributed most to it, and the optimiser updates the weights so the next prediction is more accurate.
+Back propagation. Once the error is computed, the back propagation algorithm takes over. Back
+propagation is the process of informing every single node in the network exactly how much it
+contributed to the final error.
+
+The model systematically traces the source of the error from the output layer all the way back to the
+initial input layer, calculating necessary adjustments along the way. At each step, it computes the
+gradient of the error with respect to every weight. Crucially, backpropagation utilises the exact same
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+network architecture as the forward pass. This makes it incredibly efficient as it reuses the
+computational work performed during the forward pass in reverse, eliminating the need to evaluate
+individual weights one by one. Gradient descent the loss landscape with the error traced. How do we
+actually adjust the weights? We use an optimisation technique called gradient descent. Imagine the
+model's errors as a vast high dimensional geographic terrain known as a loss landscape.
+
+Regions of high error form steep, dangerous peaks, while low error regions form deep, optimal valleys.
+Training A model is essentially a search for these low elevation valleys. The graph on screen plots cost
+against a single weight. We begin at some initial weight, high on the curve, and step down towards the
+minimum cost gradient descent moving downhill by calculating the mathematical gradient. We
+determine the direction of steepest ascent by moving in the exact opposite direction of that gradient.
+
+
+
+
+                                                                         L
+We take incremental steps down the slope, steadily reducing the overall cost. Put simply, moving along
+
+
+
+
+                                                                     IA
+the gradient increases loss while moving against it reduces loss step by step until we settle at a
+minimum.
+                                                 NT
+Vanishing gradients. However, deep architectures introduce a severe mathematical challenge the
+vanishing gradient problem, as the error signal travels backward through dozens of layers. The chain
+rule requires us to continuously multiply local derivatives. If these derivatives are even slightly less
+than one, their repeated multiplication causes the overall gradient to shrink exponentially. By the
+                                   DE
+
+time the signal reaches the earliest layers, it has decayed down close to absolute zero. This leaves the
+initial layers with virtually no signal to learn from, completely stalling the network's training. This
+issue becomes exceptionally severe when using classical activation functions like the sigmoid
+                     I
+
+
+function. The sigmoid function flattens out completely at its outer extremes near zero and one.
+                  NF
+
+
+
+In these saturated zones, the mathematical derivative becomes incredibly small when
+backpropagation passes through multiple sigmoid layers in a row. The gradients vanish almost
+instantly, rendering the deep network incapable of learning complex representations. Stability
+     CO
+
+
+
+
+solutions. To solve this, modern deep learning relies on three elegant architectural upgrades. First, we
+swapped sigmoid functions for the Rectified Linear Unit or ReLU. ReLU outputs the input directly if
+it's positive, maintaining a constant derivative of one and ensuring gradients flow smoothly without
+saturating. Second, we use batch normalisation to stabilise layer activations across many batches,
+smoothing out the optimisation landscape. Finally, we implement skip connections, which create
+alternative computational pathways around layers, allowing gradients to bypass roadblocks and flow
+directly through the network.
+
+Activation functions giving networks their power. Let's look closer at these activation functions,
+because they are what give neural networks their non-linear processing power. Without them, no
+matter how many layers you stack. The entire network collapses mathematically into a single flat
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+linear equation while sigmoid squashes values between 0 and 1. Tan centres them between -1 and 1,
+which helps balance optimisation but still suffers from saturation. ReLU remains the industry
+workhorse due to its speed and simplicity, though it can occasionally cause dead neurones if inputs
+drop below zero. To fix that, we use variants like leaky ReLU and ELU, which allow a small constant
+gradient to pass even for negative inputs.
+
+Overfitting when networks memorise the ultimate goal of training is generalisation, Ensuring the
+model performs well on completely unseen real world data, rather than just memorising the training
+set a network that scores perfectly on training data but fails in production has overfit. The warning
+signs are on screen. Training accuracy stays high while validation accuracy drops, the training and
+validation loss curves diverge, and the model performs poorly on unseen real world data. Methods to
+
+
+
+
+                                                                        L
+reduce overfitting. To prevent this, we employ regularisation techniques. Dropout randomly
+
+
+
+
+                                                                       IA
+deactivates a percentage of neurones during each training step, forcing the network to build robust,
+redundant representations. L1 and L2 regularisation add structural mathematical penalties to the loss
+function to keep weights small and simple while early stopping halts.
+                                                   NT
+Training. The exact moment validation loss stops improving. Data augmentation adds a fourth option,
+artificially expanding the training data so the model sees more variation. Key takeaways. To review
+our main takeaways for this video, remember that neural networks adapt through iterative feedback
+                                  DE
+
+loops. Adjusting internal weights rather than following static rules. The core cycle consists of four
+distinct steps the forward pass error calculation, backpropagation, and weight updates.
+Backpropagation leverages the chain rule to distribute error responsibility backwards through each
+                    I
+
+
+layer. Gradient descent optimises those parameters by walking downhill on the loss landscape. By
+                 NF
+
+
+
+leveraging tools like ReLU, batch normalisation, and proper activation functions, we keep our training
+stable and highly effective. Residual or skip connections keep that gradient flow healthy to and the
+activation you choose shapes learning and helps you avoid dead neurones. Thank you and I will see
+    CO
+
+
+
+
+you in the next video.
+
+
+
+
+                                             BITS Pilani Digital | 3

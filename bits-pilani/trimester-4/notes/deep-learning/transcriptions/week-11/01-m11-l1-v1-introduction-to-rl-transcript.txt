@@ -1,0 +1,169 @@
+DEEP LEARNING
+
+
+Introduction to RL
+Video Transcript
+
+
+
+Welcome to Module 11 of Deep Learning, where the subject turns from prediction to decision making.
+In the last three modules a model was handed a dataset and asked to describe it, generate from it, or
+label it. Reinforcement learning asks a different question: how does an agent learn to act well in a
+world that answers back? In this first lesson the vocabulary of the field is established. The agent and
+environment interaction loop is introduced, the boundary between what the agent controls and what
+it does not is drawn, state is separated from observation, discrete action spaces are separated from
+
+
+
+
+                                                          AL
+continuous ones, the policy is defined as the decision rule the agent learns, and immediate reward is
+separated from long-run return. Everything that follows in this module, value functions, Bellman
+equations, Q-learning and deep reinforcement learning, is built on these five words: agent,
+environment, state, action, reward.
+
+                                                        TI
+Three outcomes are set for this lesson. First, to describe the agent and environment interaction loop
+                                         EN
+confidently, and to explain how feedback drives learning inside it. Second, to distinguish state from
+observation and reward from return, and to understand how a policy maps what the agent sees to
+what the agent does. Third, to sketch a complete reinforcement learning flow diagram and label
+every component correctly: agent, environment, state, action and reward. The lesson follows these
+                              ID
+
+outcomes in order, so by the closing slide each one should be something that can be drawn on a
+blank sheet of paper from memory.
+
+Reinforcement learning is, at heart, learning by trial and error. Behaviour that leads to reward
+       NF
+
+
+
+becomes more likely; behaviour that leads to punishment becomes less likely. That single principle is
+enough to produce remarkably complex intelligence, and the whole of this module sits inside the
+loop drawn on the right. Read it clockwise. The agent, the learner, selects an action, a t. The
+     CO
+
+
+
+
+environment, which is everything else, receives that action and answers with two things: a scalar
+reward, r t, saying how good that step was, and the next state, s t plus one, describing the situation
+the agent now finds itself in. The agent uses that answer to revise how it behaves, and the loop turns
+again. Notice that no supervisor ever says what the correct action was. The only teaching signal is the
+consequence. This cycle repeats continuously, and at every step the agent gains slightly more
+information about what works, and what does not, in its environment.
+
+The boundary between agent and environment matters, and it is a modelling decision rather than a
+physical fact. The environment is the world the agent inhabits. It evolves in response to the agent's
+actions, and it sometimes changes on its own, without the agent doing anything at all. The agent is
+the part that perceives state information, which may well be partial, selects an action, and receives a
+scalar reward signal in return. The rule for drawing the line is simple: everything outside the agent's
+direct control belongs to the environment. That includes the physics of the world, the rules of the
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+task, and any other actors present, such as an opponent in a game or other vehicles on a road. In the
+diagram the agent sits inside the environment, with exactly two channels crossing the boundary:
+actions going out, and state together with reward coming back. Whenever a reinforcement learning
+system is designed, drawing this boundary is the first step, because it fixes what the agent can decide
+and what it must simply cope with.
+
+Not every agent sees the full picture, and this distinction is critical both for designing reinforcement
+learning systems and for reading the literature. The state, written with a lower case s, is the complete
+and true description of the world at a given moment, with nothing hidden. A chess board is the
+classic example: the position of every piece is available to both players, so the state is fully
+observable. An observation, written with a lower case o, is a partial description of that state. The
+agent sees only a filtered view, as a robot does through a camera feed, where objects fall outside the
+
+
+
+
+                                                           AL
+frame, lighting hides detail, and nothing behind the lens exists as far as the robot is concerned.
+Compare the two boards on the slide. On the left every square is visible. On the right only the squares
+inside the camera cone reach the agent, and the rest of the board is greyed out even though it is still
+there. When the agent receives observations rather than states, it must infer the missing information,
+
+
+                                                         TI
+often by remembering what it has seen before, and that makes the learning problem considerably
+harder.
+                                          EN
+An action is whatever the agent can do, and the set of everything it can do is called the action space.
+Action spaces come in two broad flavours. A discrete action space is a finite set of named moves, such
+as left, right, jump and fire. Games and navigation tasks usually look like this, and the agent simply
+has to pick one item from a menu. A continuous action space is made of real-valued vectors, for
+                               ID
+
+example the joint torques sent to a robotic arm. There the number of possibilities is infinite, although
+the values stay inside a bounded range, and the agent has to output a quantity rather than a choice.
+The distinction matters, because the algorithms that work well on a menu of four buttons are not the
+       NF
+
+
+
+algorithms that work well on a vector of torques. Both cases share the same decision maker: the
+policy, written with the Greek letter pi. The policy is the agent's decision rule. It takes an observation
+and returns a probability distribution over the available actions, as shown in the panel, where right
+is currently the most likely choice and fire the least. The probabilities in that chart are illustrative.
+     CO
+
+
+
+
+Remember this: the policy is what the agent learns. Everything else in reinforcement learning exists
+to improve it.
+
+Reward and return sound like the same word, but confusing them is one of the most common
+mistakes in reinforcement learning. The reward, r t, is a scalar signal handed back by the
+environment at a single time step, saying how good or bad that one outcome was. The return, G t, is
+the cumulative, discounted sum of all future rewards from this point onwards, and that is what the
+agent truly optimises. The panel shows why. At every step a reward arrives; each of those rewards is
+weighted, with rewards further into the future counting for less, and the whole stream is summed
+into the return. Chess makes the difference concrete. A strong agent may sacrifice a piece now, taking
+a negative reward on that move, in order to win the game later and collect a large positive return. An
+agent that maximises only the immediate reward would never give the piece away, and would lose.
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+This is the reason why reinforcement learning needs to look ahead, and it is exactly what value
+functions, the subject of the next lesson, are built to estimate.
+
+Five points to carry forward. First, reinforcement learning is a loop: the agent observes, acts, receives
+a reward, and updates, then repeats. Second, the agent is the learner and the environment is
+everything else, so the boundary is drawn around what the agent can decide. Third, state is the full
+truth about the world, while an observation is only what the agent actually sees. Fourth, action
+spaces define the agent's degrees of freedom, and they are either discrete, a finite menu, or
+continuous, a bounded vector of real values. Fifth, reward is immediate feedback for one step,
+whereas return, the discounted sum over the future, is what the agent truly optimises. With this
+vocabulary in place, the next lesson can put numbers on how good a state is, through value functions
+and the Bellman equations.
+
+
+
+
+                                                           AL
+That completes the first lesson of Module 11. The vocabulary of reinforcement learning is now in
+place: agent, environment, state, observation, action, policy, reward and return. The next lesson uses
+it to define value functions and the Bellman equations, the tools that let an agent judge how good a
+situation is before the game has ended.
+
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3

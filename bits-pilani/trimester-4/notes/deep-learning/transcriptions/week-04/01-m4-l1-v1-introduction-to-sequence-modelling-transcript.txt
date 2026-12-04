@@ -1,0 +1,128 @@
+DEEP LEARNING
+
+
+Introduction to Sequence Modelling
+Video Transcript
+
+
+
+If I say the word "bank," what asset comes to your mind? Cash? A riverbank? Or turning a corner?
+Without what comes before and after, a single data point is completely blind. The real world doesn’t
+happen all at once; it unfolds over time. Yet, the foundational neural networks we rely on are
+fundamentally frozen in time. In this video, we will break open the static constraints of standard
+deep learning and discover how sequence modeling gives artificial intelligence its most powerful
+asset: a sense of time, order, and memory.
+
+
+
+
+                                                          AL
+Welcome back to Advanced Deep Learning. Today, we kick off Module 4 by diving deep into
+Recurrent Neural Networks, starting with Video 1: Introduction to Sequence Modelling. By the end of
+this session, you will understand exactly why sequential data serves as the bedrock for modern
+generative AI systems. We will dissect the architectural walls that standard multilayer perceptrons
+
+                                                        TI
+run into when facing real-world sequences, map out how recurrent layers pass an internal memory
+through a hidden state, and visually bridge the massive paradigm shift from static inputs to time-
+                                         EN
+aware, dynamic continuous processing. Let’s get started.
+
+To build truly intelligent systems, we must acknowledge a fundamental truth: the world around us is
+inherently sequential. Static models operate under the false assumption that items can be assessed
+without context. But let’s look at reality. In text and language, the strict ordering of words dictates
+                              ID
+
+their actual meaning. A word like "bank" depends completely on whether you're discussing financial
+deposits or sitting near a body of water.
+       NF
+
+
+
+In speech and audio, an isolated physical sound wave holds zero semantic weight; phonemes and
+inflections only register meaning when played out over an exact temporal sequence. Consider time-
+series data: weather trends, manufacturing sensor metrics, and fluctuating financial markets are
+strictly defined by how their states shift relative to yesterday. Finally, look at motion and video,
+     CO
+
+
+
+
+meaningful narratives emerge solely from the sequential arrangement of static images. If you
+scramble the frames, you destroy the data.
+
+Why can’t we just throw our traditional Multilayer Perceptrons, or MLPs, at these sequential
+challenges? Standard feedforward networks suffer from three catastrophic limitations. First, they
+require strictly set input dimensions. An MLP demands a fixed feature vector size determined before
+training. If your sentence has five words, but your network expects ten, it fails. You can try padding
+or cropping, but you end up with wasted computation or lost information.
+
+Second, feedforward nets suffer from a complete absence of memory. Every input sample is processed
+completely independently. The network treats step two as if step one never existed, erasing all
+contextual history. Third, there is no sharing of parameters. A pattern or feature learned at position
+one in a sequence cannot be automatically transferred or applied to recognize the same pattern if it
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+appears at position five. This absolute inability to generalize across temporal positions makes
+feedforward architectures fundamentally unviable for sequential complexity.
+
+Let's visually close the gap between these two methodologies. The defining structural breakthrough
+that separates a recurrent network from a standard feedforward model is a single, elegant concept:
+the feedback loop.
+
+As you can see on the left, the feedforward pipeline keeps no structural history; data travels strictly
+downstream in one direction, from input directly to output, leaving the internal neurons cleared out
+for the next calculation. Now look at the recurrent model on the right. The output generated at any
+explicit step is directly sensitive to the entire history of inputs encountered up to that moment. It
+achieves this because the hidden state, denoted as H t, functions as an active information highway,
+
+
+
+
+                                                           AL
+packing up past context and passing it forward through time to meet the next incoming token.
+
+Because recurrent networks share a unified weight matrix across every single tick of the clock, they
+gain the incredible power to handle sequences of completely arbitrary lengths. This flexibility gives
+rise to three main architectural paradigms.
+
+                                                         TI
+First, we have Sequence-to-Vector, or Seq2Vec. Here, the model ingests a complete sequence, like a
+long customer review, and condenses it into a single, fixed-size vector to perform classification or
+                                          EN
+sentiment analysis. Second is Vector-to-Sequence, or Vec2Seq. This takes a single static vector, such as
+an image embedding, and uses it to generate an ongoing sequence of descriptive text, which is the
+exact engine behind image captioning. Finally, we have Sequence-to-Sequence, or Seq2Seq. This
+                               ID
+
+framework converts an incoming sequence of one length into an outgoing sequence of another
+length, serving as the mathematical foundation for modern document summarization and machine
+translation.
+      NF
+
+
+
+Let’s summarize the foundational pillars we’ve established. Sequence modeling breaks through the
+static walls of traditional feedforward networks by introducing recurrent memory, allowing deep
+architectures to process time, ordering, and context.
+    CO
+
+
+
+
+While simple RNNs successfully brought temporal awareness to AI, they possess training
+vulnerabilities like vanishing gradients, an issue that directly drove the engineering of LSTMs, and
+eventually, the Transformers that dominate our AI systems today. Understanding this path from MLP
+to RNN, and onward to LSTMs and Transformers, is the central narrative arc of sequence processing.
+For those looking to dig deeper into the formal mathematics, I highly encourage exploring the classic
+sequence lectures by Nicholas Smith, Andrew Ng, and Gaurav Saurabh listed on your screen. Thank
+you for joining, and I will see you in the next video.
+
+
+
+
+                                          BITS Pilani Digital | 2

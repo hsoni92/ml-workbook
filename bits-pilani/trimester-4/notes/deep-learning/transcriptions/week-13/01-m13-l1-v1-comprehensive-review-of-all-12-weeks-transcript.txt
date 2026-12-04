@@ -1,0 +1,297 @@
+DEEP LEARNING
+
+
+Comprehensive Review of All 12 Weeks
+Video Transcript
+
+
+
+This is the first lesson of the final module, and its purpose is to put the whole course back together.
+Twelve weeks have been covered, from the mechanics of training a single neural network to the
+orchestration of multi-agent systems, and each week was taught as a self-contained unit. Seen from
+the end, however, the syllabus has a clear shape: hand-engineered spatial and temporal structure
+gives way to general attention, and discriminative modelling gives way to generation and then to
+action. This lesson walks all twelve weeks in order, restating the objective of each one, the concepts it
+
+
+
+
+                                                           AL
+introduced, and the PyTorch laboratory work that accompanied it. It is deliberately dense, because it
+is designed to be used for revision rather than watched once.
+
+Five outcomes span the whole course. Foundations and optimisation: to explain core deep learning
+
+                                                         TI
+principles, training pipelines, mathematical cost functions and optimisation techniques accurately.
+Computer vision execution: to implement convolutional architectures from scratch or by transfer
+                                          EN
+learning, and to configure YOLO-based single-shot detection. Sequence and attention modelling: to
+build and deploy recurrent architectures alongside transformer-based models for language and
+vision. Generative framework synthesis: to construct, optimise and evaluate variational
+autoencoders, generative adversarial networks and diffusion models. And advanced adaptive AI and
+                               ID
+
+alignment: to implement deep reinforcement learning agents, carry out parameter-efficient fine-
+tuning, and coordinate multi-agent orchestration frameworks. Every week of the course maps onto
+one of these five.
+       NF
+
+
+
+Before the week by week walk, here is the shape of the whole course. The core focus is an advanced
+foundation in deep learning, with an emphasis on modern architectures, generative AI and
+multimodal systems. The evolutionary path is the rail across the bottom of the slide. The syllabus
+     CO
+
+
+
+
+begins with foundational networks, advances to computer vision with convolutional networks and
+YOLO, moves to sequential modelling with recurrent networks, and then to state of the art
+transformers and vision transformers. The latter half pivots to the generative frameworks,
+variational autoencoders, generative adversarial networks and diffusion models, and concludes with
+practical reinforcement learning, language model fine-tuning and agent orchestration. Underneath
+all of it sits the hands-on core: theoretical principles reinforced through weekly PyTorch engineering
+laboratories developed in Google Colab and virtual environments.
+
+Week one established the training mechanics that everything else depends on. It began with why
+deep neural networks act as large parameterised functions, and how that differs from classical
+machine learning. It covered the forward and backward propagation pipeline, gradient descent in its
+mathematical form, and the compounding problem of vanishing gradients. Hyperparameter tuning
+followed: learning rates, batch sizes, epochs, and the difficulty of traversing complex loss landscapes.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Loss metrics and layer counting came next, with mean squared error and cross-entropy as the
+fundamental cost functions, together with weight matrix calculations for fully connected linear
+layers. Hardware acceleration closed the theory, looking at GPU acceleration and memory
+management. The laboratory built a standalone neural network with a custom training loop, custom
+cost functions, and a performance comparison of different optimisers.
+
+Week two moved to images. It began with the spatial primitives, spatial hierarchy and translation
+invariance, which explain why dense layers fail on multidimensional image data. The building blocks
+followed: convolutional layers with their filters, kernels, strides and padding, and pooling operations
+for spatial downsampling. Classification heads covered the flattening step that bridges feature
+extraction and dense classification. Regularisation and stability addressed overfitting through
+dropout, batch normalisation and data augmentation. Performance assessment introduced the
+
+
+
+
+                                                          AL
+confusion matrix along with precision, recall, F1 score and accuracy. And transfer learning paradigms
+closed the week by contrasting feature extraction with targeted layer fine-tuning. The laboratory
+built a scratch CNN on CIFAR-10 and then repeated the task with a pretrained backbone.
+
+
+
+                                                        TI
+Week three deepened the vision track. AlexNet was dissected as the historical ImageNet
+breakthrough, with its pioneering use of ReLU activations and dropout. The VGG architectures
+followed, showing the benefit of small stacked three by three filters and contrasting VGG-16 with
+                                         EN
+VGG-19. Object detection was then introduced through YOLO, You Only Look Once, explaining how
+regression replaces multi-stage region proposals. The mechanics came next: the grid cell structure,
+bounding box coordinate regression, anchor configurations and confidence scoring. Real-time
+performance and metrics covered processing speed and intersection over union. Segmentation
+                              ID
+
+architectures closed with the symmetric encoder-decoder design of U-Net. The laboratory
+implemented AlexNet and VGG from scratch and ran real-time detection with the Ultralytics YOLO
+library.
+      NF
+
+
+
+Week four turned to sequences. Sequence modelling primitives explained why variable-length
+patterns require recurrent architectures with weight sharing. Hidden state dynamics traced how
+information propagates across time steps using unrolled computational graphs. The vanishing and
+    CO
+
+
+
+
+exploding gradient problem pinpointed the mathematical limits of backpropagation through time on
+long sequences. Gated architectures followed, dissecting long short-term memory cell states with
+their forget, input and output gates, alongside the more parameter-efficient gated recurrent unit.
+Bidirectional processing showed how reading a sequence in both directions exposes deeper context.
+And sequence to sequence models outlined encoder-decoder translation networks, exposing the
+bottleneck that made attention necessary. The laboratory built an LSTM network for autoregressive
+text generation or sentiment classification.
+
+Week five introduced attention. The parallelisation need came first: removing recurrence allows
+complete training parallelisation over large corpora. Scaled dot-product self-attention mapped the
+interaction of query, key and value matrices, with attention score derivation and softmax scaling.
+Multi-head attention showed how projecting those vectors into multiple subspaces lets the model
+attend jointly to information at different positions. Positional encodings covered the injection of
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+sinusoidal vectors to preserve token order inside a parallel structure. The encoder block examined
+layer normalisation, residual connections and position-wise feed-forward networks. The decoder
+block examined the adjustments for autoregressive generation: causal masked attention and cross-
+attention. The laboratory was a deep dive, writing self-attention and multi-head attention blocks
+entirely from scratch with tensor operations.
+
+Week six took the transformer apart by archetype. Structural archetypes compared encoder-only,
+decoder-only and full encoder-decoder designs. The encoder-only paradigm was illustrated with
+BERT, covering masked language modelling and next-sentence tasks for deep bidirectional
+embeddings. The decoder-only paradigm was illustrated with GPT, covering causal masking and
+autoregressive next-token prediction, the bedrock of modern generative models. Scaling dynamics
+reviewed scaling laws, computational thresholds and the emergent capabilities that appear as
+
+
+
+
+                                                         AL
+parameters and data grow. Tokenization paradigms compared byte-pair encoding, WordPiece and
+SentencePiece. Inference decoding options contrasted greedy search, beam search, top-k and nucleus
+sampling. The laboratory used Hugging Face Transformers to fine-tune DistilBERT for downstream
+classification.
+
+
+                                                       TI
+Week seven closed the loop between vision and language. Patch-based tokenization explained how an
+input image is unrolled, flattened and turned into a sequence of localised patch embeddings. The
+                                        EN
+internal configuration covered the classification token and one-dimensional positional embeddings.
+Spatial relationship modelling showed how global self-attention computes dependencies across the
+whole canvas without convolution. Inductive bias discrepancies contrasted the spatial biases built
+into convolutional networks with the unconstrained relationships a vision transformer must learn.
+                              ID
+
+Data scale constraints examined the high data requirements of pure vision transformers, along with
+pretraining datasets and augmentation. ViT iterations covered the efficiency-driven variants, data-
+efficient image transformers and hierarchical Swin transformers. The laboratory built a patch
+      NF
+
+
+
+embedding layer and fine-tuned a pretrained model using the timm repository and Hugging Face
+libraries.
+
+Week eight opened the generative half of the course. It began by separating generative from
+    CO
+
+
+
+
+discriminative modelling: classifiers draw boundaries, generative models simulate distributions.
+Deterministic autoencoders came next, with an encoder compressing input into a lower-dimensional
+representation and a decoder attempting reconstruction. Variants followed, sparse, denoising and
+contractive, each regularising the bottleneck differently. Variational autoencoders then replaced the
+deterministic bottleneck with a probabilistic one, forcing the latent layer to track means and
+variances. The reparameterization trick explained how moving the stochastic sampling step allows
+gradients to flow through an otherwise non-differentiable node. The loss blueprint dissected the
+evidence lower bound, balancing reconstruction accuracy against the Kullback-Leibler divergence
+penalty. The laboratory built a complete variational autoencoder on MNIST and walked its latent
+space by interpolation.
+
+Week nine covered adversarial training. The adversarial game mapped the minimax objective,
+framing training as an optimisation struggle toward a Nash equilibrium. Network dynamics
+
+
+
+                                        BITS Pilani Digital | 3
+
+
+contrasted the task of the generator, creating realistic fakes from random noise, with the role of the
+discriminator as a binary judge. Training instabilities diagnosed the familiar failure modes: mode
+collapse, extreme instability and vanishing gradients. Wasserstein GANs showed how the Earth
+Mover distance with gradient penalties stabilises the loop. Architectural modifications covered deep
+convolutional GANs for structural consistency and conditional GANs for directed synthesis. Advanced
+adaptations covered CycleGANs for unpaired image translation and InfoGANs for interpretable,
+disentangled representations. The laboratory implemented a complete DCGAN to synthesise faces or
+digits from latent noise.
+
+Week ten covered diffusion. The paradigm shift explained why breaking generation into many small
+denoising steps produces better stability and fidelity than adversarial training. The forward process
+traced the non-learned Markov chain that progressively destroys structure by injecting Gaussian
+
+
+
+
+                                                          AL
+noise on a schedule. The reverse process examined the task of the network: predicting and removing
+incremental noise to reconstruct clean samples from pure randomness. Denoising diffusion
+probabilistic models were dissected in full, with their training objectives, loss functions and sampling
+mechanics. Latent diffusion models showed how running the process inside the latent space of a
+
+
+                                                        TI
+pretrained autoencoder reduces cost. Conditioning mechanisms covered classifier guidance,
+classifier-free guidance and ControlNet adapters. The laboratory implemented a working DDPM
+script with the Hugging Face diffusers library.
+                                          EN
+Week eleven changed the question from describing data to acting in a world. The core elements
+outlined the cycle between an agent and its environment through states, actions and rewards.
+Markov decision processes formalised state transitions, policies and the effect of the discount factor
+                               ID
+
+on long-run reward. Value-based frameworks dissected the Bellman equation for optimal state-value
+and action-value functions. Deep Q-networks showed how deep networks scale tabular Q-learning,
+using experience replay and separate target networks for stability. Policy gradient methods covered
+      NF
+
+
+
+direct optimisation of policy parameters, with REINFORCE as the foundation. Actor-critic
+architectures analysed hybrids such as advantage actor-critic and proximal policy optimisation.
+Human-centric alignment introduced reinforcement learning from human feedback. The laboratory
+trained a deep Q-network agent in the Gymnasium CartPole environment.
+    CO
+
+
+
+
+Week twelve, the week just completed, applied everything to large language models. Adaptation
+choices weighed the cost of full-parameter fine-tuning against parameter-efficient methods. LoRA
+mechanics explained how injecting low-rank decomposition matrices into frozen attention layers
+produces large memory savings. Advanced variations covered QLoRA with its quantised base model,
+along with prompt tuning and prefix tuning. Information retrieval introduced retrieval-augmented
+generation built with LangChain. Autonomous agents examined agent design patterns, tool
+integration, execution loops and the ADK reasoning framework. Agentic RAG and orchestration
+explored multi-agent coordination, task planning and structured execution loops. The laboratory
+used Hugging Face PEFT to fine-tune a small open-source model with LoRA adapters, and then built
+a working tool-calling agent.
+
+
+
+
+                                         BITS Pilani Digital | 4
+
+
+Four points hold the whole course together. Foundational optimisation: deep networks are complex
+parameterised functions, and downstream stability rests entirely on managing loss landscapes,
+tuning hyperparameters and mitigating gradient degradation. From local primitives to global
+attention: architectural design moves from localised, translation-invariant spatial processing to fully
+parallelised self-attention that captures global context across both text and tokenised images.
+Generative architecture evolution: synthesis moves from probabilistic distribution mapping, through
+high-fidelity but unstable adversarial setups, to robust iterative noise-reversal. And adaptive AI and
+multi-agent ecosystems: deployment moves past isolated text prediction to interactive decision
+making, efficient fine-tuning, and coordinated orchestration. The next lesson restates the key
+takeaways module by module. That completes Lesson 1 of Module 13, the week by week recap of the
+entire course. Thank you.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 5

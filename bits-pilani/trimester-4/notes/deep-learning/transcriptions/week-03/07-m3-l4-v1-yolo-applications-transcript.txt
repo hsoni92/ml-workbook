@@ -1,0 +1,161 @@
+DEEP LEARNING
+
+YOLO Applications
+● ● ● ● ●
+Video Transcript
+
+
+
+Building a fast AI model is one thing, but deploying it safely into the chaotic real world is a completely
+different challenge. How does a system prove it's actually accurate enough to steer an autonomous
+vehicle, or spot a tumour in an X-ray? The answer lies in a combination of real time single network
+architecture and a brilliant spatial metric called intersection over union. Let's explore how YOLO
+bridges the gap between raw code and massive industrial deployment. By the end of this session, you
+
+
+
+
+                                                                          L
+will understand why YOLO Single Network Architecture is built for real time applications. Track how
+grid based outputs transform raw pixels into final bounding boxes, and master the mechanics of how
+
+
+
+
+                                                                     IA
+intersection over union converts localisation overlap into a concrete correctness decision.
+
+We will also evaluate production models using precision recall and map weighing the trade offs
+                                                 NT
+between them. Trace the architectural journey from Yolo v1 to Yolo V8, and see how each version
+improved speed and accuracy, and trace real world deployments across autonomous systems, retail
+security and medical imaging. Real time object detection why YOLO exists. Let's review why YOLO
+                                   DE
+
+represents such a monumental leap for real world deployment. Conventional computer vision
+pipelines relied on multi-stage region proposals. While highly accurate, these frameworks were
+computationally heavy and too slow for real time applications, introducing significant latency that
+                      I
+
+
+made deployment in dynamic environments impossible. YOLO solved this by condensing the entire
+                   NF
+
+
+
+task into a single convolutional network pass, outputting boxes, labels, and confidence values
+simultaneously at 45 plus frames per second without sacrificing detection quality.
+
+How YOLO thinks. Let's map out how YOLO processes data. The model maps the input image into an S
+     CO
+
+
+
+
+times S grid. Each cell is responsible for predicting objects whose centres fall within its borders,
+simultaneously outputting bounding box coordinates, class labels, and an object s confidence score.
+This confidence score acts as the vital link connecting grid predictions to spatial quality, encoding both
+the exact probability that an object exists and the structural accuracy of the box from overlap to
+decisions. IOU. To transform these continuous predictions into concrete decisions, we rely on
+intersection over union or IOU. IOU measures the exact ratio of the overlapping area to the total
+combined area between a predicted box and the ground truth, ranging from zero for no overlap to one
+for a perfect match.
+
+In simple terms, your box is considered correct only if it overlaps enough, not just if it is nearby.
+Production pipelines typically require an IOU greater than or equal to a set threshold, like 0.5 to
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+validate a true detection. Evaluating YOLO. Evaluating a deployed model requires a comprehensive
+look at three metrics. Together, they capture a model's robustness across IOU thresholds, the accuracy
+of its detections, and their completeness precision measures out of all detections made. What fraction
+are actually correct? Tracking your false alarm rate recall tracks out of all real objects present how
+many the model found. Measuring missed detections. To combine these, we use mean average
+precision.
+
+Map 50 evaluates performance at a lenient IOU threshold of 0.5, while the stricter Map 50 to 95
+averages precision across a gradient from 0.5 to 0.95, demanding tight box localisation from pixels to
+decisions. Full inference plus evaluation loop during production deployment. IOU drives the entire
+inference and evaluation loop. The full cycle begins with the data set and training then moves through
+
+
+
+
+                                                                        L
+inference, filtering, and evaluation before looping back to refine the model further. When raw pixel
+
+
+
+
+                                                                    IA
+stream in, the network executes a forward pass, filters low confidence results, and applies NMS to
+suppress duplicates. The remaining boxes are evaluated against IOU thresholds to score precision in
+critical safety environments like robotics or medical imaging.
+                                                NT
+Engineers tighten the IOU threshold toward 0.95. This demands highly accurate localisation, as even
+minor bounding box deviations could result in catastrophic system failures. YOLO across versions
+from V1 to V8. This continuous demand for tighter localisation precision led to the evolution from Yolo
+                                   DE
+
+v1 to V8. Yolo v1 built on its groundbreaking seven by seven grid. Pioneered single pass grid detection
+in 2016, achieving 45 frames per second on a GPU. YOLO v2, also called YOLO 9000, introduced anchor
+boxes and batch normalisation to better handle object shapes, adding multi-scale training for better
+                    I
+
+
+generalisation, while YOLO v3 added three distinct detection heads on a more powerful darknet 53
+                 NF
+
+
+
+backbone to capture multi-scale features, improving performance on small objects by 2020, Yolo v4
+and V5 integrated cross stage partial backbones and mosaic data augmentation, along with refined
+NMS for cleaner detections Today, Yolo V8, introduced by Ultra Lithics, offers a refined, anchor free
+     CO
+
+
+
+
+architecture with a unified CLI and API that delivers state of the art speed and accuracy.
+
+Real world YOLO applications where detection meets deployment. Today, YOLO is exceptional. Real
+time capabilities make it an industry standard across multiple fields. In autonomous vehicles, it tracks
+pedestrians and traffic signs at high speeds. In medical imaging, it assists radiologists by instantly
+flagging tumours, lesions, and anatomical structures in X-rays and MRI scans. Manufacturing lines
+utilise its sub millisecond latency to spot defects instantly, while retail platforms deploy it to run
+automated checkouts and optimise inventory management in security and surveillance. It powers real
+time crowd analysis, intrusion detection and anomaly flagging, and in sports analytics. It tracks
+players and the ball and recognises key events in broadcast footage to generate performance insights.
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+Key takeaways. Let's summarise. YOLO single pass architecture delivers exceptional real time
+performance. It's spatial grid simultaneously predicts box's confidence and class labels backed by IOU
+metrics to evaluate box overlap and eliminate duplicate detections via NMS. By monitoring precision
+recall and map, engineers can safely tune model thresholds. Its iterative architecture has evolved from
+version one to version eight, each version refining speed, accuracy, and scalability while preserving
+the one pass philosophy, making YOLO a highly versatile, dominant standard for real world computer
+vision tasks, from autonomous vehicles and medical imaging to sports analytics.
+
+
+
+
+                                                                        L
+                                                                    IA
+                                                NT
+                    I             DE
+                 NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3

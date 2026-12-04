@@ -1,0 +1,137 @@
+DEEP LEARNING
+
+Efficiency of Neural Networks
+● ● ● ● ●
+Video Transcript
+
+
+
+We are living in an era of massive AI models, but we are running headfirst into a hidden crisis.
+Transistors are hitting their physical limits, and moving data from memory to processing units
+consumes exponentially more energy than the actual mathematical computations. In fact, just a single
+autonomous car prototype generates roughly six gigabytes of data every 30s, requiring massive power
+and complex water cooling. The future of AI isn't just about building larger models, it's about building
+
+
+
+
+                                                                          L
+efficient models. In this video, we are breaking down the physical constraints of deep learning
+hardware, mastering the roofline model, and exploring acceleration strategies like quantisation that
+
+
+
+
+                                                                      IA
+make models faster, smaller, and vastly more efficient.
+
+By the end of this video, you will confidently decode the physics of performance. Understanding how
+                                                  NT
+energy consumption, memory bandwidth and arithmetic intensity dictate true execution speed. We
+will master the roofline model to identify real computational bottlenecks, and we will analyse the
+hardware algorithm handshake to see exactly how algorithms leverage specialised GPU architectures.
+                                   DE
+
+Problem. Hidden crisis. The deep learning industry is currently facing a silent structural crisis. Silicon
+advancements have slowed significantly, meaning transistor improvements no longer match our
+exponential software scaling needs. Crucially, the energy required to physically move data tensors
+                      I
+
+
+from high bandwidth memory across a chip to the compute core is orders of magnitude greater than
+                   NF
+
+
+
+the energy required to execute the actual arithmetic math.
+
+This creates a massive physical bottleneck. Consider modern autonomous test vehicles. A single
+prototype produces roughly six gigabytes of raw data every 30s, generating so much thermal energy
+     CO
+
+
+
+
+that it demands dedicated liquid cooling systems just to stay operational. CPUs versus GPUs. To handle
+this massive influx of data, we must select the correct processor architecture. Central processing units,
+or CPUs are built with a few highly complex cores designed to handle intricate sequential logic,
+branching decisions, and flow control. In stark contrast, graphics processing units, or GPUs consist of
+thousands of simpler, highly specialised cores. While a CPU struggles by processing operations one
+after another. A GPU thrives by executing millions of matrix calculations simultaneously, making it
+the ideal architecture for deep learning.
+
+Scale. A CPU is tuned for low latency on interactive tasks, while a GPU is tuned for high throughput,
+and because traditional programs are written for sequential CPU execution, additional software is
+required to convert those functions for parallel GPU execution. Roofline model. To accurately diagnose
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+where your execution speed is limited. We use a diagnostic tool called the roofline model. This model
+charts your operational performance against its arithmetic intensity, which is the ratio of
+mathematical operations performed per byte of data transferred. As you can see on the graph, if your
+program falls on the steep diagonal slope, it is permanently trapped by the memory wall. It is
+bandwidth limited, meaning no amount of raw processing power will speed it up because the
+processor is constantly waiting for data to arrive.
+
+True efficiency is achieved when we move into the flat horizontal ceiling where the workload becomes
+fully compute bound. Formally, runtime is the larger of two ratios total compute divided by peat
+compute and total data movement divided by peak bandwidth. So if a kernel cannot reuse data in
+registers or caches, no amount of raw flops will help accelerating the maths. Tensor cores and systolic
+
+
+
+
+                                                                         L
+arrays to push past the memory wall. Modern computing has evolved toward domain specific
+
+
+
+
+                                                                     IA
+architectures built explicitly for AI workloads. Nvidia's tensor cores are specialised hardware units
+designed to execute complex matrix matrix multiplications within a single clock cycle. For instance,
+architectures like the A100 deliver hundreds of TFLOPs of computing throughput by utilising
+optimised mixed precision math.
+                                                 NT
+Concurrently, Google's tensor processing units employ systolic arrays where data flows continuously
+through a physical grid of connected processors in a pipelined wave, drastically minimising expensive
+                                   DE
+
+trips to external memory efficiency strategies. As software engineers, we optimise model execution
+using three core optimisation strategies. First is quantisation, where we compress model weights from
+high precision 32 bit floating point numbers down to efficient eight bit integers. This instantly shrinks
+                     I
+
+
+the model's memory footprint by four times and dramatically accelerates hardware inference. Second
+                  NF
+
+
+
+is batching, which aggregates multiple inputs into a single parallel operation, maximising core
+utilisation and amortising the memory cost of loading weights. Third is kernel fusion, which
+mathematically combines multiple sequential operations into a single GPU.
+     CO
+
+
+
+
+Execution pass caching intermediate results inside fast on chip registers to completely bypass slow
+external memory lookups. Key takeaways. Remember that peak TFLOPs numbers can be highly
+deceptive. True runtime performance is strictly dictated by the balance between compute bounds and
+memory bandwidth. The physical movement of data across a chip remains a primary speed and
+energy bottleneck. Leveraging thousands of parallel GPU cores is essential for processing millions of
+weights efficiently. Purpose built hardware like tensor cores and systolic arrays provides massive
+performance leaps, while software techniques like quantisation, batching and kernel fusion optimise
+every layer of execution. Ultimately, the future of artificial intelligence depends on the symbiotic core
+design of advanced software algorithms and physical hardware architectures. Thank you for
+completing module one.
+
+
+
+
+                                           BITS Pilani Digital | 2

@@ -1,0 +1,104 @@
+DEEP LEARNING
+
+
+Wasserstein GANs
+Video Transcript
+
+
+
+By the end of this lesson, you will be able to define the Earth Mover distance and understand why it
+vastly outperforms Jensen-Shannon divergence for measuring distribution similarity. You will
+understand the 1-Lipschitz constraint and explain why WGANs replace the classic binary
+Discriminator with a continuous Critic function. Finally, you will master the gradient penalty
+technique that robustly stabilises WGAN training. Let us pinpoint the root cause of standard GAN
+failures.
+
+
+
+
+                                                          AL
+To appreciate the Wasserstein framework, we must first look closely at why traditional GANs fail. At
+their core, vanilla GANs minimise the Jensen-Shannon, or JS, divergence between the real data
+distribution and the generated distribution. Early in training, these two distributions have
+
+                                                        TI
+completely non-overlapping supports, meaning they do not share any common statistical territory.
+When this happens, the JS divergence mathematically saturates to a fixed constant. This saturation
+                                         EN
+means the gradient drops to zero, providing no learning signal to the Generator. This creates a pair of
+critical failure modes: vanishing gradients, where the Generator receives no guidance and training
+stalls completely, and mode collapse, where the Generator exploits narrow cracks in the
+Discriminator rather than learning the full data variety.
+                              ID
+
+This is where the Wasserstein metric comes in, often called the Earth Mover distance, or EMD.
+Imagine two piles of dirt, one representing our real data distribution and the other the generated
+distribution. The Earth Mover distance measures the minimum total cost required to physically
+       NF
+
+
+
+move and reshape one pile into the exact shape of the other. Under this formulation, the cost is
+simply the amount of dirt multiplied by the distance it travelled. This change provides huge benefits.
+Because it measures transport distance rather than simple statistical overlap, the EMD metric is
+     CO
+
+
+
+
+always differentiable. It provides a smooth, continuous gradient signal even when the distributions
+are completely separate, and it offers a geometrically meaningful value that accurately reflects the
+true proximity between data distributions.
+
+Calculating the exact optimal transport plan across high-dimensional space is computationally
+impossible to do directly. To solve this, WGAN uses an ingenious mathematical property known as
+Kantorovich-Rubinstein duality. This duality transforms the intractable transport optimisation
+problem into a highly tractable neural network formulation. Instead of minimising a binary
+classification loss, we maximise the expected score difference between real samples and generated
+samples. This requires a structural shift: we replace the traditional binary Discriminator with a
+Critic function. The Critic does not output a 0 or 1 probability; it outputs a continuous scalar score
+representing the relative realness of a sample. However, this duality only holds true if the Critic
+function obeys a strict mathematical property called the 1-Lipschitz constraint.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+How do we force a deep neural network to satisfy the 1-Lipschitz constraint? Early WGAN papers
+used weight clipping, but that caused severe optimisation bottlenecks. The modern solution is
+WGAN-GP, which introduces a gradient penalty. Look at the full objective function shown here. We
+have our standard scoring terms, followed by a regulariser that penalises the Critic whenever its
+gradient norm deviates from 1. We enforce this penalty on interpolated points, written as x-hat,
+which are sampled uniformly along straight lines connecting real and generated data pairs. The
+penalty coefficient, lambda, is typically set to 10. This elegant penalty replaces brittle weight clipping
+entirely, forcing the network's gradients to remain stable and smooth across the entire training
+space.
+
+Let us summarise the major takeaways from this lesson. First, traditional GAN flaws stem directly
+from the saturation of the Jensen-Shannon divergence when data distributions do not overlap.
+
+
+
+
+                                                           AL
+Second, the Earth Mover distance completely bypasses this by offering a continuous, non-saturating
+gradient signal across disjoint spaces. Third, WGANs replace the classic binary Discriminator with a
+Critic function that scores data realness rather than performing classification. Finally, the 1-Lipschitz
+constraint is robustly maintained via a gradient penalty, providing a highly stable training objective
+
+
+                                                         TI
+that delivers excellent convergence and image quality. Now that we have mastered training stability,
+let us explore how we can gain precise control over what the GAN generates. In the next lesson we
+look at conditional GANs and DCGANs.
+                                          EN
+                               ID
+       NF
+     CO
+
+
+
+
+                                          BITS Pilani Digital | 2

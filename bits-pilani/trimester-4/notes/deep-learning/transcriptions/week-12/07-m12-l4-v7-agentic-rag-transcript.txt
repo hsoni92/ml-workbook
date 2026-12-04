@@ -1,0 +1,106 @@
+DEEP LEARNING
+
+
+Agentic RAG
+Video Transcript
+
+
+
+Lesson 5 built a retrieval-augmented generation system, and that system had one fixed shape: every
+query triggered a retrieval, and the retrieved chunks were passed straight to the model. Lesson 6
+introduced agents, which decide what to do rather than following a fixed path. This lesson combines
+the two. In agentic RAG the retrieval step becomes a decision rather than a reflex: the system judges
+whether it needs to search at all, chooses which source to search, checks whether what came back is
+good enough, and searches again if it is not. The lesson sets out the decision layer, walks the five-
+
+
+
+
+                                                          AL
+stage agentic retrieval loop, identifies the three capabilities that make the approach powerful, and
+states plainly where it is worth the extra latency and cost, and where it is not.
+
+Four outcomes are set for this lesson. First, to distinguish between rigid single-shot pipelines and
+
+                                                        TI
+fully autonomous retrieval systems, which is the core architectural distinction. Second, to understand
+planning, tool use and reflection as a continuous reasoning cycle rather than as three separate
+                                         EN
+features. Third, to identify the scenarios where agentic workflows outperform traditional pipelines,
+and by implication where they do not. Fourth, to learn how iterative self-correction dramatically
+improves both output accuracy and citation grounding.
+
+The analogy is an open-book exam. A weak candidate looks up every single question, including the
+                              ID
+
+ones they already know, and runs out of time. A strong candidate answers what they know directly
+and consults their notes only where it is needed. That is the whole idea: the agent decides when to
+consult its notes, rather than doing so reflexively on every question. Three consequences follow. The
+       NF
+
+
+
+decision layer: the model evaluates each query and asks whether it can answer directly, or whether it
+must retrieve first. True autonomy: the system controls what to search, when to retry, and when to
+stop, which are three decisions that a fixed pipeline makes for it. And token efficiency: wasted
+     CO
+
+
+
+
+compute on simple queries is avoided, so resources go where they matter most. The cost of all this is
+latency and complexity, which is why the last slide of this lesson is about when the trade is worth
+making.
+
+This is the agentic retrieval loop, redrawn from the source diagram, and it has five stages. Query
+input: the user submits a complex question. Router and planner: the language model selects the tool
+and the strategy. Tool execution: the chosen tool searches a vector database, a SQL store, or the live
+web. Evaluator: the retrieved context is checked to see whether it is sufficient. Synthesizer: a
+grounded, cited answer is generated. The power of the loop lies in the evaluator, and the red return
+path is the part that matters. If the retrieved context is insufficient or irrelevant, the agent
+automatically re-routes to a different tool or reformulates the query, and it keeps iterating until a
+grounded answer is achievable. A conventional pipeline has no such path: whatever the first search
+returns is what the user gets.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+Three capabilities do the work. Planning and decomposition: complex, multi-part questions are
+broken into discrete sub-tasks, each handled by a specialised step in the pipeline, which is what
+makes multi-hop questions answerable at all. Multi-source integration: sub-tasks are dynamically
+routed to the most appropriate tool, and the diagram shows the three usual destinations, a SQL
+database for structured facts, a vector store for semantic similarity, and live web search for anything
+current. Self-correction: retrieved results are evaluated in real time, and the agent iterates until the
+context is sufficiently grounded before generating a final answer. Notice that the intelligence here is
+not inside any one model call. It is in the workflow that decides which call to make next.
+
+Four points close this lesson. Autonomous, iterative reasoning: agentic RAG replaces rigid one-shot
+pipelines with self-directed loops that verify and refine their own outputs. Intelligence lives in the
+workflow: the system itself carries the reasoning, which is what enables self-correction, multi-hop
+
+
+
+
+                                                           AL
+logic and dynamic tool selection. Design as a flowchart: assign specialised models to each role,
+planner, evaluator and generator, each optimised for its task, rather than using one large model for
+everything. And best for complex, multi-hop queries: this is where accuracy, citation grounding and
+cross-source reasoning are non-negotiable requirements, and where the extra latency is worth
+
+
+                                                         TI
+paying. For a simple lookup, the plain pipeline from Lesson 5 remains the better engineering choice.
+That completes Lesson 7 of Module 12. The agentic retrieval loop, its evaluator and its multi-source
+routing are now in place. Thank you.
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

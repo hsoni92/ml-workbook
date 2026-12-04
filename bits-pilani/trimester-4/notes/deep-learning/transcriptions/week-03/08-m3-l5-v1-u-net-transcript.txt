@@ -1,0 +1,114 @@
+DEEP LEARNING
+
+U-Net
+● ● ● ● ●
+Video Transcript
+
+
+
+In the world of medical AI, standard classification isn't enough. It's not helpful to just look at a scan
+and say there is a tumour in this image. A surgeon needs to know exactly which pixel is healthy tissue
+and which pixel is a disease. But how do you train a deep neural network to map pixels with absolute
+precision, when you only have a handful of medical scans? The answer is U-Net, an architecture whose
+unique shape revolutionised semantic segmentation forever. In this lesson, we will explore the elegant
+
+
+
+
+                                                                           L
+encoder decoder you design paradigm. You will see how high resolution feature maps are reused to
+restore lost spatial details and understand why aggressive data augmentation allows U-Net to succeed
+
+
+
+
+                                                                     IA
+even when labelled training data is scarce.
+
+Finally, we will map out the complete end to end pipeline required to run a real world medical
+                                                 NT
+segmentation task. The core challenge, let's define the core challenge. Traditional image classification
+assigns a single label to an entire image. Semantic segmentation is significantly more challenging. It
+demands dense pixel level prediction, where the input image and the output mask must share the
+                                   DE
+
+exact same spatial dimensions. Compounding this challenge, biomedical datasets are notoriously
+scarce, frequently containing only tens of annotated images, which forces models to learn complex
+visual features rapidly without overfitting. Why earlier approaches struggled prior to U-Net. Early
+                      I
+
+
+segmentation models relied on slow sliding window convolutional networks. These architectures
+                   NF
+
+
+
+processed local image patches step by step to predict individual pixels.
+
+This approach had two severe flaws. Inference was incredibly slow and analysing isolated patches
+discarded vital global context. U-Net solved this by replacing the patch by patch overhead with a single
+     CO
+
+
+
+
+end to end encoder decoder pass that captures global context and outputs a complete dense mask
+simultaneously. The you architecture this solution is powered by the symmetrical U-shaped
+architecture. The network consists of two primary pathways. On the left is the contracting path, an
+encoder that utilises repeated three by three convolutions, ReLU activations and two by two max
+pooling to half spatial dimensions and double channels, starting at 64 channels and doubling all the
+way to 1024 at the bottleneck.
+
+Capturing the contextual what? At the bottom, a bridge connects to the expanding path on the right. A
+decoder that uses transposed convolutions to progressively upsampling feature maps back toward the
+original resolution, though because the convolutions used are padded, the final output map ends up
+smaller than the input tile, meticulously recovering the spatial where a final one by one convolution
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+then maps those feature maps onto the output class channels, Producing the finished segmentation.
+Mask. Skip connections. Copy high resolution features during the encoders downsampling process,
+fine spatial details are inevitably lost. Unit's most brilliant innovation to fix this is the skip connection.
+At each resolution level, the high resolution feature maps from the contracting path are copied and
+concatenated directly into the matching layer of the expanding path.
+
+This gives the decoder immediate access to precise spatial structures from the early layers, allowing
+the network to assemble highly accurate boundaries in the final output. Mask making. Limited labels
+go far to train robustly on exceptionally scarce biomedical data sets. U-Net pioneered and aggressive
+data augmentation strategy. It heavily utilises elastic deformations, applying smooth, random spatial
+warps to training images to realistically mimic organic tissue variations combined with traditional
+
+
+
+
+                                                                             L
+rotations and flips. This artificially expands the data dataset. Furthermore, they implemented a
+
+
+
+
+                                                                       IA
+weighted loss function that assigns higher loss values to border pixels, forcing the network to cleanly
+separate closely packed cell boundaries. This all runs inside a continuous training loop.
+                                                   NT
+Annotated images are augmented pass through a U-Net forward pass scored against the weighted loss
+and back propagated before the cycle repeats. Let's summarise the key takeaways of the U-Net
+architecture. U-Net moved beyond classification to deliver pixel level precision. Its symmetric
+architecture balances a context rich contracting path with a spatial restoring, expanding path. By
+                                     DE
+
+utilising skipped connections, it directly copies high resolution features to preserve fine structural
+boundaries. Backed by elastic data augmentation, it learns effectively from limited labels, achieving
+landmark performance that remains a cornerstone of biomedical image segmentation today.
+                      I
+                   NF
+     CO
+
+
+
+
+                                             BITS Pilani Digital | 2

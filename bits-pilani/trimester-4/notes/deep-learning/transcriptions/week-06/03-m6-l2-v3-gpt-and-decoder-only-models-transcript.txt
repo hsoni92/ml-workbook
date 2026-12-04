@@ -1,0 +1,109 @@
+DEEP LEARNING
+
+
+GPT and Decoder-Only Models
+Video Transcript
+
+
+
+For years, the gold standard in deep learning was the classic two-stack encoder-decoder design. But
+then, researchers tried something daring. What if we completely ripped away the encoder? What if
+we stripped the architecture down to a single, hyper-focused generative engine designed to do just
+one thing: predict the very next word? This radical simplification birthed the decoder-only
+revolution, powering models like GPT, Llama, and Claude. Let's explore how causal masking and
+autoregressive generation built the modern AI landscape.
+
+
+
+
+                                                         AL
+Welcome to Video 3. Today, we are focusing on the dominant architecture of modern frontier AI: the
+Decoder-Only framework. We will start by examining the structural shift that led engineers to
+remove the traditional encoder stack entirely. We will map out the precise mechanics of
+
+                                                       TI
+autoregressive next-token prediction loops. Next, we will mathematically unpack causal masking,
+exploring how it protects the temporal integrity of training sequences by preventing the model from
+                                        EN
+looking ahead. Finally, we will trace the complete end-to-end technical flow of data as it travels
+through a modern GPT-style transformer block.
+
+Let’s analyze the major architectural evolution that paved the way for modern Large Language
+Models. Classic systems relied on a dual-stack configuration where an encoder processed the input
+                              ID
+
+and a decoder generated the output. But as models scaled to billions of parameters, researchers
+realized that a single, unified stack of pure decoder blocks was far more efficient. By completely
+removing the encoder and the complex cross-attention layers that connected the two stacks, models
+       NF
+
+
+
+like GPT, Llama, and Claude gained a massive advantage. This clean, uniform layout scales incredibly
+well, requires fewer distinct components, and funnels all computational power into a single
+generative objective. The comparison on the right places the two side by side: two linked stacks on
+     CO
+
+
+
+
+one side, and a column of identical decoder blocks with no encoder at all on the other.
+
+How exactly does a decoder-only model solve complex tasks like writing code or answering reasoning
+questions? It reframes every single problem into a completion puzzle. The core mechanism is
+autoregressive generation. Given an initial user prompt, the model runs a single processing pass to
+predict the most probable next token from its vocabulary. Once that token is selected, the generative
+loop immediately appends it to the existing prompt context. This expanded sequence is then fed right
+back into the model to predict the next token. This iterative loop repeats continuously until the
+model hits a specific stop condition or generates a dedicated end-of-sequence token. The loop on the
+right shows the four stages turning: input sequence, forward pass, probability distribution, then
+sample and append, feeding straight back to the start.
+
+
+
+
+                                        BITS Pilani Digital | 1
+
+
+To train a next-token predictor efficiently, we process the entire training sequence at once. But this
+creates a major problem: during parallel training, step 2 shouldn't know what step 3 or 4 generated.
+To prevent the model from looking ahead at future tokens, we enforce a strict temporal boundary
+using a causal mask. Algorithmically, before running the softmax operation on our raw attention
+score matrix, we apply an upper-triangular mask. For any matrix coordinate where the column index
+j is greater than the row index i, meaning any position representing a future token, we set the value
+to negative infinity. After the softmax step, these masked positions drop completely to zero, ensuring
+the model's attention looks strictly backward. The grid on the right is the finished mask: solid cells
+on and below the diagonal, and a cross wherever a token would be peeking forward.
+
+Let's trace the complete end-to-end technical data flow inside a modern decoder-only architecture.
+First, raw text enters the system and is broken down into a sequence of integer token IDs by the
+
+
+
+
+                                                          AL
+Tokenizer. Next, these IDs are mapped to dense semantic embedding vectors and combined with
+positional coordinates. This data then enters the main engine: a series of N stacked transformer
+blocks, where it passes through causal self-attention layers and position-wise feed-forward networks.
+The final block outputs raw hidden states, which are projected into a vocabulary-wide array of raw
+
+
+                                                        TI
+logits. A softmax pass converts these logits into a clean probability distribution, allowing the system
+to sample the final output token, append it to the context, and restart the loop.
+                                         EN
+Let’s lock in the core principles of decoder-only models. First, they are the foundation of modern
+frontier AI systems. Second, they frame every problem as an iterative next-token prediction task.
+Third, they use causal masking to protect temporal integrity during parallel training passes. Finally,
+their simplicity and uniform design make them incredibly scalable. Check out the foundational
+                              ID
+
+OpenAI papers listed on the right to study the baseline architectures that started the generative era,
+and I will see you in the next video.
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

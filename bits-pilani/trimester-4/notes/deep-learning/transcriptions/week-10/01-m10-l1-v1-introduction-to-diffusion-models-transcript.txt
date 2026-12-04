@@ -1,0 +1,151 @@
+DEEP LEARNING
+
+
+Introduction to Diffusion Models
+Video Transcript
+
+
+
+Here is what we want you to take from this lesson. First, understand the iterative addition of
+Gaussian noise over T steps, transforming structured data into pure noise. Second, comprehend how
+a neural network learns to reverse diffusion, reconstructing coherent images from random noise.
+Third, visualise the probabilistic architecture governing modern high-quality image synthesis. And
+fourth, analyse why diffusion models outperform GANs in stability, diversity and output quality. Keep
+these four in mind as we go, because the lesson follows them in exactly this order.
+
+
+
+
+                                                           AL
+Welcome to Deep Learning. Today, we are breaking down one of the most powerful paradigms in
+generative AI: diffusion models. To understand how they generate data, we must first look at how
+they destroy it. This is called the forward process. Inspired by non-equilibrium statistical physics, the
+
+                                                         TI
+forward process systematically takes an empirical data point and corrupts it. Let us start with the
+forward process, the part that destroys structure. It is inspired by non-equilibrium statistical physics,
+                                          EN
+and it incrementally corrupts an image by injecting small amounts of Gaussian noise at each of T
+timesteps. Look at the panel on the right. On the left we have x zero, a clean image. Each step adds a
+little noise, so x one is slightly grainy, x two more so, and by the time we reach x T there is no
+structure left at all, only random noise. The result is a smooth trajectory from high-fidelity data to
+                               ID
+
+completely unstructured noise, and the key point is that this trajectory is mathematically tractable
+and reversible: we know exactly what noise we added at every step. Think of it like a drop of ink
+diffusing into water. The structure dissolves gradually until nothing but randomness remains.
+       NF
+
+
+
+Nobody has to learn this process; it is fixed. The learning happens when we try to run it backwards.
+
+If the forward process is dissolving ink into water, the reverse process is the magic trick of pulling
+that ink back together into its original shape. This is where the actual machine learning happens. We
+     CO
+
+
+
+
+train a deep neural network, specifically using a U-Net architecture, to look at a noisy image at a
+given timestep and estimate exactly how much noise was added. Now the interesting half: the reverse
+process, denoising to creation. A U-Net architecture is trained to estimate the noise component at
+each timestep. So the network looks at a noisy image x t, together with the timestep t, and predicts
+what noise was added. Subtract that estimate and you take one step back towards a cleaner image.
+The panel on the right mirrors the previous slide: this time we start at pure noise, x T, and at every
+arrow the U-Net, epsilon theta, predicts and removes a little noise. By iterating this denoising
+operation across all T steps, the model progressively sculpts a coherent, high-quality image from
+probabilistic chaos, guided by learned score functions that track the data manifold. In plain terms,
+the network has learnt which direction points towards realistic images, and it nudges the noise that
+way, step after step, until an image emerges.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Let us look under the hood at the mathematics that make this duality possible. First, we have the
+beta schedule, denoted as beta t. This is a sequence of variance parameters that controls exactly how
+much noise we inject at any given timestep. Common implementations use linear or cosine schedules
+to smoothly transition from structure to noise over time. Let us make the two processes precise with
+three pieces of mathematics. First, the beta schedule. Beta t controls how much noise is added at each
+step. Common choices are linear or cosine schedules, which shape the corruption process over time;
+the chart on the right shows the two shapes, and note that it is illustrative rather than measured.
+Second, the reparameterisation trick. Rather than adding noise T times in sequence, it lets us sample
+any timestep directly: x t equals root alpha bar t times x zero, plus root one minus alpha bar t times
+epsilon, where epsilon is standard Gaussian noise. That single formula gives us any noisy version of
+the image in one shot, which is what makes training cheap. Third, the training objective. The
+simplified loss teaches the model to predict the injected noise: it is the expected squared difference
+
+
+
+
+                                                          AL
+between the true noise epsilon and the network prediction epsilon theta of x t and t. That is the
+whole objective. No discriminator, no game, just a regression on noise.
+
+For years, Generative Adversarial Networks, or GANs, were the gold standard for image synthesis. So
+
+
+                                                        TI
+why has the AI community pivoted so decisively to diffusion models? It boils down to four critical
+factors. First, training stability: GANs rely on a volatile zero-sum game between a Generator and a
+Discriminator, and if one outpaces the other the system collapses, causing severe issues such as mode
+                                         EN
+collapse. Diffusion models completely eliminate this adversarial dynamic, ensuring smooth,
+dependable convergence. So why has this approach overtaken GANs? Four reasons. Training stability:
+there is no adversarial game, which eliminates mode collapse and discriminator instability entirely.
+                              ID
+
+Explicit likelihood: diffusion provides tractable density estimation, whereas GANs are likelihood-free
+and harder to evaluate. Superior quality: higher sample diversity and perceptual fidelity across
+complex, high-resolution datasets. And an elegant objective: we replace complex adversarial
+minimax games with a simple, direct score-based denoising loss. If you think back to Module 9, you
+      NF
+
+
+
+will remember how much effort went into keeping the generator and the discriminator balanced.
+Diffusion simply removes that problem, because there is only one network and it is solving a plain
+regression task.
+    CO
+
+
+
+
+Let us summarise the foundational building blocks we covered today. The forward process is a fixed,
+analytically tractable process that gradually destroys data structure using Gaussian noise over T
+steps. The reverse process uses a learned U-Net neural network to iteratively denoise and reconstruct
+images from scratch. Let us pull the lesson together in five takeaways. The forward process gradually
+adds Gaussian noise over T timesteps, destroying structure; it is fixed and analytically tractable. The
+reverse process is a learned U-Net neural network that iteratively denoises, reconstructing images
+from pure noise. Reparameterisation enables efficient training by allowing direct sampling of any
+noisy timestep from the initial data x zero. The training objective simply predicts the injected noise
+epsilon at each step, avoiding complex adversarial dynamics. And superiority: diffusion outperforms
+GANs in stability, diversity and output quality, setting a new benchmark in generative AI.
+
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+That is our introduction to diffusion models: destroy slowly, learn to rebuild, and do it without an
+adversary. In the next lesson we slow down and study the forward diffusion process properly, the
+Gaussian noise schedule and the Markov chain that defines it. Thank you, and see you there.
+
+
+
+
+                                                         AL
+                                                       TI
+                                        EN
+                             ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 3

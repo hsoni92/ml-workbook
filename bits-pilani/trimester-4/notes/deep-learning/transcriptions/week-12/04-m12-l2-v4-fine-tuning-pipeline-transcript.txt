@@ -1,0 +1,126 @@
+DEEP LEARNING
+
+
+Fine-Tuning Pipeline
+Video Transcript
+
+
+
+The previous three lessons dealt with methods: what to change inside a model, and how cheaply. This
+lesson deals with process. A fine-tuning run is a pipeline with three stages, and each one has its own
+failure modes. Stage one is dataset preparation, where instruction and response pairs are curated and
+serialised. Stage two is the training loop, where a supervised objective is minimised, either over all
+parameters or over a small set of low-rank ones. Stage three is evaluation, where quantitative metrics
+and qualitative review together decide whether the model is fit for the target task. The lesson is
+
+
+
+
+                                                           AL
+deliberately practical. By the end it should be clear what artefacts each stage consumes and
+produces, which choices are reversible and which are not, and why data quality, rather than data
+volume, is the factor that most often decides the outcome.
+
+
+                                                         TI
+Three outcomes are set for this lesson. First, to identify and explain each core stage of the fine-tuning
+pipeline: data preparation, the training loop, and evaluation. Second, to distinguish between full-
+                                          EN
+parameter fine-tuning and parameter-efficient approaches such as LoRA, and to know when each is
+appropriate, which connects this lesson back to the first three. Third, to apply both quantitative
+metrics and qualitative review when assessing whether a fine-tuned model meets the requirements
+of the target task, because neither kind of evidence is sufficient on its own.
+                               ID
+
+Defining the task starts with curating the right data, and that curation is the foundation of every
+successful fine-tuning run. Three practices matter. First, structure every sample as instruction,
+context and output. That triple is the supervised signal the model learns from, and the diagram on
+       NF
+
+
+
+the right shows it: the instruction says what to do, the context supplies what to do it with, and the
+output is the target the loss is computed against. Second, serialise the records into newline-delimited
+JSON, or JSONL, one record per line, which gives standardised and scalable ingestion into training
+     CO
+
+
+
+
+pipelines. Third, quality control: ensure the samples are diverse and representative, because low-
+quality or repetitive data causes overfitting and degrades generalisation. It is worth being blunt here.
+Most disappointing fine-tuning runs are data problems wearing the costume of a modelling problem.
+
+This is the data pipeline, and each stage transforms raw content into structured, model-ready
+batches. Raw data enters as documents and examples. Tokenization maps that text to token
+identifiers, the integers the model actually consumes. Instruction formatting wraps those inputs in
+prompt templates, so that every sample presents itself to the model in the same shape it will meet at
+inference time. And training batches group the samples efficiently for GPU processing, which is
+where throughput is won or lost. Running underneath all four stages is the supervised signal, the
+target output, which anchors the learning objective of the model. If any one of these stages is
+inconsistent between training and deployment, and prompt formatting is the usual culprit, the
+model will appear to have learned less than it really has.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Stage two is the training loop itself. The objective is supervised fine-tuning: the model minimises
+cross-entropy loss against ground truth labels, and in doing so iteratively shifts its weight
+distribution toward task-specific outputs. Within that objective there are two ways to spend the
+compute budget, and they are the two routes from Lesson 1. In full fine-tuning, every parameter in
+the network is updated. That provides maximum flexibility, but it demands significant GPU memory
+and a large compute budget. In LoRA or other parameter-efficient approaches, the base model is
+frozen, and small low-rank decomposition matrices are injected and trained instead, achieving
+strong results with a fraction of the parameters. The choice is made once, before training starts, and
+it determines what hardware the run needs and how many task variants can be maintained
+afterwards.
+
+Stage three is evaluation, and it needs three kinds of evidence. The validation set comes first: test on
+
+
+
+
+                                                           AL
+held-out, unseen data to confirm that the model generalises beyond its training examples and has
+not overfit. Quantitative metrics come next: track training and validation loss curves, together with
+task-specific accuracy scores, using automated evaluation frameworks. The chart shows the pattern
+to watch for, with shapes drawn illustratively rather than measured. Training loss falls steadily, while
+
+
+                                                         TI
+validation loss falls and then flattens or turns upward. The point where the two diverge is where
+overfitting begins, and it is the signal to stop. Third, and easy to skip, qualitative review: manual
+inspection through a playground or a custom user interface, assessing instruction-following quality,
+                                          EN
+coherence, and edge-case behaviour. A model can improve on every metric and still be unusable,
+which is exactly what qualitative review is there to catch.
+
+Three points close this lesson. First, narrow the distribution: fine-tuning shifts the output
+                               ID
+
+distribution of a model toward a target domain, and that specificity is its greatest advantage over
+prompting alone. Second, data quality wins: prioritise curated, diverse, high-signal data over sheer
+volume, because a smaller clean dataset consistently outperforms a large noisy one. Third,
+      NF
+
+
+
+parameter-efficient fine-tuning is the pragmatic choice: LoRA and related methods deliver near full
+fine-tuning performance at a fraction of the computational cost, which makes them the default for
+most practitioners. Hold these three alongside the three pipeline stages, and the practical skeleton of
+fine-tuning is complete. The next lesson changes the strategy entirely, by adding knowledge at query
+    CO
+
+
+
+
+time instead of changing weights at all. That completes Lesson 4 of Module 12. The three pipeline
+stages, data preparation, the training loop, and evaluation, are now in place. Thank you.
+
+
+
+
+                                          BITS Pilani Digital | 2

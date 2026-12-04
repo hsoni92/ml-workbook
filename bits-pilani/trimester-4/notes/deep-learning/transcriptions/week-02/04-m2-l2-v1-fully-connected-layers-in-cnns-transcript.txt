@@ -1,0 +1,127 @@
+DEEP LEARNING
+
+Fully Connected Layers in CNNs
+● ● ● ● ●
+Video Transcript
+
+
+
+After all the filtering, slicing, dicing and pooling, how does an AI actually make up its mind? How does
+it look at thousands of scattered micro features and state with absolute certainty? This is a self-driving
+car path. Today we are opening up the final stage of a CNN, the Classification Head. We'll explore how
+we flatten 3D spatial intelligence into a 1D decision vector to form the ultimate decision making brain
+of modern AI. Let's trace the flow. Let's lay down our learning outcomes for this session. First, you will
+
+
+
+
+                                                                          L
+master the exact mechanics of creating a 1D vector out of 3D spatial feature maps, making the data
+ready for final decision making.
+
+
+
+
+                                                                      IA
+Second, you will understand the deep intuitive function of fully connected layers operating as the
+holistic brain of the network. And third, you will observe how the softmax mathematical function
+                                                  NT
+transforms raw neural activations into clear probabilistic classification percentages. What happened
+before flattening? To understand why we need a turning point, let's look at exactly what happened
+right before the stage. Up until now, our convolutional and pooling layers have functioned as
+                                    DE
+
+specialised feature extractors. They systematically searched the input image for patterns and build
+spatial intelligence locally, meaning no neurone ever had to stare at the whole image simultaneously.
+Because of this localised scanning, your data is still locked in a 3D spatial format.
+                      I
+
+
+Height times. Width times. Depth channels. This 3D structure is the core strength of the extraction
+                   NF
+
+
+
+phase, but it represents a hard limit for classification. A spatial grid cannot directly map to a set of
+distinct category labels. To make a final holistic decision, we must break down the spatial matrix and
+cross-reference every single detected feature against all others. That brings us to the turning point.
+     CO
+
+
+
+
+The flattening layer. Turning point. This critical turning point is executed by the flattening layer. Why
+do we flatten? Because flattening bridges the gap between the 3D convolutional space and the 1D
+decision space of our final classifiers. Here is the golden rule.
+
+Flattening does not lose or destroy a single ounce of information. All of your hard earned feature
+activations remain perfectly intact. We are simply changing their structural arrangement. Let's look at
+a real world production example. Imagine your final convolutional layer outputs a dense feature map
+tensor with a height of seven, a width of seven, and a depth of 512 channels. When we pass this tensor
+through the flattening layer, we multiply those dimensions together. Seven times seven times 512
+yields exactly 25,088. The 3D tensor is unrolled into a single massive 1D vector that is 25,088 elements
+long. This vector serves as a highly detailed digital fingerprint of the image, ready to be evaluated.
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+What is classification head? This 1D vector is fed directly into the classification head, which is built
+using fully connected or dense layers. If the convolutional layers are the eyes, the fully connected
+layers are the brain. They take all the extracted clues and reason globally to reach a verdict in a fully
+connected layer. A neurone in one layer is linked to every single neurone in the next layer. There is no
+more localised scanning. The entire feature vector hits the layer at once globally. This global
+connection allows the network to combine disparate clues. For example, if the vector shows a strong
+signature for whisker detected at the top left, fir texture in the middle and pointy ears at the top right.
+
+The fully connected layer weighs all these global combinations together and concludes this is a Cat
+technical flow diagram. Let's trace the complete technical flow on screen. We start on the far left with
+our processed 3D feature map volume. We slice and unroll it inside the flatten layer to create a 1D
+
+
+
+
+                                                                           L
+array. This array passes sequentially through our dense, fully connected layers where weights and
+
+
+
+
+                                                                      IA
+biases are applied. Finally, the raw scores hit the softmax layer, which normalises the numbers into a
+clean probability distribution that sums up to 100%, yielding our final classification output classes.
+Technical flow insights. Let's look at the mathematical insights operating inside this classification
+head.
+                                                  NT
+Every individual layer computes a standard matrix. Multiplication output equals the activation
+function applied to weights times input plus bias. We utilise the ReLU activation function across the
+                                    DE
+
+hidden layers to suppress negative values, introducing the non-linearity needed to model complex
+class relationships. Notice our neurone count strategy. We design the layers to narrow like a funnel.
+For instance, starting with 4096 neurones compressing down to 1024, then 256, and finally matching
+                     I
+
+
+the exact number of target classes like ten for a digit recogniser. This funnels broad, diverse features
+                  NF
+
+
+
+down into a razor sharp final answer. Key takeaways. Let's review our key pillars. Flattening bridges
+two worlds. Turning 3D spatial maps into a dense 1D vector without losing any information. Fully
+connected layers provide a global perspective, combining all clues to evaluate the image as a whole,
+     CO
+
+
+
+
+and the softmax function delivers the final verdict. Turning raw scores into clear, interpretable
+probabilities.
+
+
+
+
+                                            BITS Pilani Digital | 2

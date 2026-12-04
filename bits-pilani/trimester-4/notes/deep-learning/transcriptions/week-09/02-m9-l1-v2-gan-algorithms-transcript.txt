@@ -1,0 +1,116 @@
+DEEP LEARNING
+
+
+GAN Algorithms
+Video Transcript
+
+
+
+By the end of this lesson, you will deeply understand the architecture, role and objective function of
+each competing network. You will master the adversarial optimisation objective and see exactly how
+each player is trained, step by step. Finally, you will be able to visualise the competitive dynamic that
+ultimately produces incredibly sharp, realistic synthetic data. Let us dive straight into the
+foundational philosophy behind this setup.
+
+
+
+
+                                                           AL
+Traditional deep learning models are often discriminative: they take data and predict a label. GANs
+flip this entirely through a paradigm called analysis by synthesis. Our ultimate goal is to model the
+true data distribution, which we denote as P(x). We do not just want to classify an image; we want
+the AI to learn the underlying structure well enough to generate entirely new, convincing samples
+
+                                                         TI
+from scratch. To achieve this, think of the classic counterfeiter and detective analogy. The
+counterfeiter, our Generator, produces fake currency. The detective, our Discriminator, tries to catch
+                                          EN
+those fakes. As the detective gets sharper, the counterfeiter must adapt to survive. This continuous
+competitive loop, shown here, forces both networks to improve, driving the entire system towards
+flawless realism.
+
+Let us isolate the first player: the Generator, our creative counterfeiter. Its sole objective is to
+                               ID
+
+synthesise samples that are completely indistinguishable from the real training data, effectively
+fooling the Discriminator. But how does it start generating from nothing? It takes an input called a
+latent code, denoted as z. This is simply a random noise vector sampled from a standard prior
+       NF
+
+
+
+distribution, such as a Gaussian or uniform distribution. Think of this noise as the seed of creativity.
+A key mathematical trait of the Generator is that no invertibility is required. The mapping from the
+low-dimensional latent space to the high-dimensional data space is highly flexible and expressive.
+     CO
+
+
+
+
+The Generator maps this simple random seed into a full, high-dimensional output, like a synthetic
+image, in a single forward pass, requiring absolutely no iterative refinement.
+
+Now let us examine the opposing force: the Discriminator, our expert detective. Its objective is
+straightforward, to correctly classify whether a given sample is real, meaning it came directly from
+the true training data, or fake, meaning it was produced by the Generator. The output of the
+Discriminator, written as D(x), is a scalar probability. If D(x) approaches 1, the network is confident
+the sample is real; if it approaches 0, it believes the sample is a fake. What makes this setup brilliant
+is the Discriminator's role as a loss function. Instead of using static, human-designed metrics such as
+mean squared error, the Discriminator acts as an adaptive, learned critic. It provides the Generator
+with rich, constantly evolving gradient feedback signals during training.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+Mathematically, we formalise this interaction as a two-player zero-sum game. The core objective
+function is written as min over G of max over D of V(D, G). Let us break this down into its two
+components. The first term, the expectation of log D(x), represents the log-probability that the
+Discriminator correctly identifies real data. The second term, the expectation of log of one minus
+D(G(z)), represents the log-probability that it correctly catches the Generator's fakes. During step
+one, we train the Discriminator while keeping the Generator frozen, updating D to maximise this
+overall value. During step two, we train the Generator while keeping the Discriminator frozen,
+updating G to minimise the second term, essentially making the Discriminator believe that D(G(z))
+equals 1. Theoretical equilibrium is reached when the Discriminator can no longer tell them apart,
+outputting D(x) equal to 0.5 for all inputs.
+
+Let us look at the operational architecture of this pipeline. As you can see in this comprehensive flow
+
+
+
+
+                                                          AL
+diagram, the two networks are updated in alternating steps. First, we freeze G and train D to sharpen
+the detective's eye. We feed it real images and fake images, calculate the classification errors, and
+update the weights of D via backpropagation. Next, we freeze D and train G to improve the
+counterfeiter's craft. We pass random noise vectors through the Generator, run the outputs through
+
+
+                                                        TI
+the frozen Discriminator, and use the resulting gradients to modify the weights of G so its next batch
+of images looks even more convincing. We repeat this iterative adversarial loop thousands of times
+until we converge to a Nash equilibrium where synthesis is perfected and D(x) flattens out to 0.5.
+                                         EN
+To wrap up this lesson, remember these three main conclusions. First, competition drives quality. By
+pitting these two networks against each other, GANs achieve an exceptional level of sample sharpness
+and structural realism that completely surpasses earlier generative approaches such as variational
+                              ID
+
+autoencoders, all without needing explicit density estimation. Second, the Generator seamlessly maps
+random noise into realistic data via a highly expressive learned transformation. Finally, the
+Discriminator provides a beautifully adaptive, gradient-based feedback signal that acts as a moving
+      NF
+
+
+
+target, pushing the Generator towards constant perfection. Now that we understand the standard
+training loop, we must confront reality: training GANs is famously difficult. In our next lesson, we
+will look at common training issues such as mode collapse and vanishing gradients. Stay tuned.
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

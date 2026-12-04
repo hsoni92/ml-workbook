@@ -1,0 +1,103 @@
+DEEP LEARNING
+
+
+Conditional GANs and DCGANs
+Video Transcript
+
+
+
+By the end of this lesson, you will understand the deep minimax game between the Generator and
+Discriminator. You will master the specific architectural constraints that enable stable deep
+convolutional training. Furthermore, you will learn how to guide GANs using class labels to produce
+targeted outputs, and visualise the full pipeline from a low-dimensional latent space to high-fidelity
+images. Let us start with a brief review of the minimax framework.
+
+
+
+
+                                                           AL
+At the heart of every GAN is a competitive minimax game. The Generator acts as a master forger,
+crafting synthetic images from random noise vectors. The Discriminator acts as an expert detective,
+learning to distinguish real training samples from fakes. Each player improves by constantly
+challenging the capabilities of the other. This optimisation is driven by the classic objective function
+
+                                                         TI
+shown on screen. The Generator's goal is to minimise the Discriminator's ability to catch fakes,
+pushing D(G(z)) towards 1. Meanwhile, the Discriminator's goal is to maximise its detection accuracy
+                                          EN
+on both real and synthesised samples. While this mathematics is elegant, early implementations
+used fully connected networks, which struggled to scale up to complex images.
+
+To bridge the gap between game theory and high-resolution computer vision, Radford and colleagues
+introduced DCGANs, or deep convolutional GANs. They replaced unstable fully connected networks
+                               ID
+
+with a highly principled convolutional design, dramatically improving training stability and output
+quality. They established four key architectural constraints. First, they replaced spatial pooling layers
+with strided convolutions, allowing the networks to learn their own upsampling and downsampling
+       NF
+
+
+
+of spatial dimensions. Second, they eliminated fully connected hidden layers entirely, allowing deeper
+convolutional stacks. Third, they applied batch normalisation across both networks to stabilise
+gradient flow and accelerate convergence. Finally, they standardised activation functions: ReLU in
+     CO
+
+
+
+
+the Generator, except for Tanh at the final output, and LeakyReLU across all layers of the
+Discriminator to prevent dead neurons.
+
+Let us look closely at the spatial pipeline of a DCGAN. In the Generator path, we begin with a 100-
+dimensional random noise vector z. This vector is projected and reshaped into a small, deep feature
+map. It is then progressively upsampled through four transposed convolutional layers. Each layer
+doubles the spatial resolution while reducing the channel depth, moving from a small feature block
+to a full 64 by 64 pixel RGB image with three colour channels. The Discriminator path reverses this
+process. It takes the 64 by 64 image and passes it through four strided convolutional layers with
+LeakyReLU activations. This progressively compresses the spatial dimensions while increasing
+channel depth, ultimately outputting a single scalar probability representing real versus fake.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+While DCGANs give us high-quality images, they are still completely stochastic, meaning the
+Generator samples randomly from the learned space with no user control. Conditional GANs, or
+cGANs, solve this problem by injecting a conditioning variable, denoted as y, into both networks. This
+variable y is typically a class label, such as the category cat. In the Generator path, this label
+embedding y is concatenated directly with the random noise vector z before the very first layer,
+guiding the generation process from the start. In the Discriminator path, the same label y is injected
+into a hidden layer alongside the image features, allowing for joint evaluation. The detective now
+checks not just whether the image looks realistic, but whether it matches the specific requested class
+label.
+
+Let us summarise the core insights from this lesson. First, the GAN minimax game drives both
+networks towards a competitive Nash equilibrium. Second, the DCGAN framework shows that clear
+
+
+
+
+                                                          AL
+convolutional constraints are absolutely necessary to deliver stable, high-quality image synthesis
+from deep networks. Third, conditional GANs provide a precise interface to steer synthetic outputs by
+injecting label conditioning into both architectures. Finally, this conditional paradigm scales up
+beautifully, serving as the direct foundation for advanced real-world applications such as BigGAN,
+
+
+                                                        TI
+Pix2Pix image translation, and latent space manipulation. In our next lesson, we will see how far we
+can stretch this conditional framework by translating images without any paired training data at all.
+See you there.
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

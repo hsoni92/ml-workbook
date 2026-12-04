@@ -1,0 +1,104 @@
+DEEP LEARNING
+
+
+CycleGANs and InfoGANs
+Video Transcript
+
+
+
+By the end of this lesson, you will understand how CycleGANs enable cross-domain image translation
+without needing paired training data. You will master how InfoGANs decompose an uninterpretable
+latent space into highly interpretable, controllable semantic factors. Furthermore, you will analyse
+how mutual information maximisation drives structured latent code learning, and map the shift
+from coupled supervised training to fully unsupervised feature discovery. Let us address the core
+problem of paired data first.
+
+
+
+
+                                                          AL
+Traditional image-to-image translation models, such as Pix2Pix, require paired training data, for
+instance a photo matched directly with its exact architectural sketch. In the real world, collecting
+these paired datasets is incredibly expensive, time-consuming and often physically impossible.
+
+                                                        TI
+CycleGAN solves this problem by enabling training on two completely unordered collections of
+images. You simply give it a set of photos of horses, domain X, and a separate set of photos of zebras,
+                                         EN
+domain Y, with no matching pairs required. To make this work, CycleGAN sets up a dual architecture:
+two generators, G and F, along with two corresponding discriminators, operating in tandem to
+enforce realism in both directions simultaneously.
+
+How do we prevent the model from mapping images arbitrarily when there are no pairs to guide it?
+                              ID
+
+The key innovation is the cycle-consistency constraint, written mathematically as F(G(x))
+approximately equals x. Think of it like language translation: if you translate an English sentence
+into French, and then translate that French sentence back into English, you should get your original
+       NF
+
+
+
+sentence back unchanged. CycleGAN applies this exact principle to images. An image from domain X
+is mapped to domain Y via generator G, and then reconstructed back to domain X using generator F.
+By enforcing this bidirectional reconstruction loss alongside standard adversarial losses, the model
+     CO
+
+
+
+
+stabilises training and preserves the underlying structural content without needing any paired
+supervision.
+
+Now let us shift our focus from domain translation to latent space structure with InfoGAN. Standard
+GANs treat the input noise vector as a completely uninterpretable black box. The learned features
+become hopelessly entangled, meaning you cannot alter a single attribute, such as facial hair, without
+accidentally changing other attributes such as skin tone or age. InfoGAN solves this by decomposing
+the input. It splits the entry vector into standard incompressible noise z and a structured latent code
+c. The core objective is to maximise the mutual information between this structured code c and the
+Generator's output. This forces specific dimensions of the code to map to distinct semantic concepts.
+As a result, attributes such as digit rotation, stroke thickness or facial expression are automatically
+discovered and become independently controllable, with zero human supervision.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+To implement this information maximisation, InfoGAN extends the standard minimax objective
+function with a mutual information regularisation term, written as I of c and G(z, c). High mutual
+information guarantees that the structured latent codes hold a strong, predictable relationship with
+the final generated image. To calculate this value efficiently during training, the architecture
+introduces an auxiliary network, denoted as Q. This Q network shares the early convolutional layers
+with the Discriminator, acting as a structural decoder. It takes the generated image and attempts to
+predict the original latent codes c that produced it. By training the Generator to make c easy for Q to
+reconstruct, the system naturally forces each latent code dimension to represent a clear visual
+concept.
+
+Let us summarise the major takeaways from this lesson. CycleGAN enables cross-domain image
+translation using a cycle-consistency loss constraint, delivering translation capabilities without
+
+
+
+
+                                                          AL
+needing paired data. It relies on two generators, two discriminators and one elegant mathematical
+constraint. On the other hand, InfoGAN achieves disentangled, highly controllable data
+representations via mutual information maximisation, automatically discovering interpretable latent
+factors entirely unsupervised. Looking at the bigger picture, both architectures push GANs from
+
+
+                                                        TI
+simple random generation towards highly structured, controllable and transferable visual
+intelligence. In our final lesson, we will look at how we can add an Encoder to a GAN to create a
+complete bidirectional bridge. See you there.
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

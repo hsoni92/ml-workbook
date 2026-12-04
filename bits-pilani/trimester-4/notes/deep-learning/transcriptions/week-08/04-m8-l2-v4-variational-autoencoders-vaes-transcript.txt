@@ -1,0 +1,94 @@
+DEEP LEARNING
+
+
+Variational Autoencoders (VAEs)
+Video Transcript
+
+
+
+This fourth lesson of Module 8 introduces the variational autoencoder. It explains why a standard
+autoencoder cannot generate, how mapping inputs to distributions rather than points fixes that,
+what the Evidence Lower Bound balances, and how the reparameterisation trick keeps the whole
+pipeline differentiable.
+
+Four outcomes are targeted. First, understanding why standard autoencoders fail as generative
+
+
+
+
+                                                         AL
+models, due to sparse, unstructured latent spaces. Second, grasping the shift from mapping inputs to
+fixed points, to mapping them onto probability distributions. Third, mastering the Evidence Lower
+Bound, the core objective balancing reconstruction accuracy and latent regularisation. And fourth,
+understanding how a single elegant substitution makes stochastic sampling differentiable for end-
+to-end training.
+                                                       TI
+A standard autoencoder maps each input to a single fixed vector in latent space. The resulting space
+                                        EN
+is sparse and unorganised: points cluster in isolated islands with no meaningful structure between
+them, as the figure shows. Sampling a random point from this void almost always produces noise or
+artifacts, not a valid output. Three consequences follow. Point mapping: the autoencoder encodes x to
+a fixed vector z, with no guarantee of structure between encoded points. No continuous manifold:
+                              ID
+
+gaps in latent space decode to meaningless noise, which makes the space unsuitable for generation.
+And the VAE goal: map inputs to probability distributions to ensure a smooth, structured, and
+sampleable latent space.
+       NF
+
+
+
+The pipeline reads left to right. The encoder learns the recognition model q of z given x: a Gaussian
+distribution over z given x, described by a mean and a standard deviation. A latent code z is drawn
+from that distribution, and the decoder learns the generative model p of x given z. Training
+     CO
+
+
+
+
+maximises the ELBO, the reconstruction term minus the KL divergence: reconstruction forces
+accuracy, while KL divergence regularises the latent space toward a standard Gaussian prior, N of
+zero and one.
+
+Sampling z from a normal distribution with mean mu and variance sigma squared is a stochastic
+node: gradients cannot flow through a random operation during backpropagation, as the left panel
+shows. The fix is to reparametrise. The randomness is externalised to epsilon, making z a
+deterministic, differentiable function of mu and sigma, as the right panel shows. Gradients now flow
+freely through the encoder, enabling end-to-end training.
+
+Two forces shape the latent space, and their combination produces the property that matters. The
+reconstruction loss forces the decoder to retain meaningful data features, ensuring that encoded
+representations carry enough information to rebuild the original input faithfully. The KL divergence
+
+
+
+                                        BITS Pilani Digital | 1
+
+
+penalty regularises the latent distributions toward N of zero and one, preventing the model from
+memorising inputs by forcing compact, overlapping, centred representations. Together they produce
+an emergent property: a continuous, complete latent space, in which small steps in z yield smooth,
+meaningful transitions in output, enabling face morphing, digit interpolation, and controlled
+generation.
+
+Three takeaways summarise this lesson. Probabilistic encoding: VAEs encode inputs as Gaussian
+distributions q of z given x, not fixed points, creating a structured, sampleable latent manifold. ELBO
+optimisation: training maximises the Evidence Lower Bound, balancing reconstruction fidelity
+against KL regularisation toward a Gaussian prior. And reparameterisation: the trick z equals mu
+plus sigma epsilon externalises stochasticity, making gradients flow and enabling stable, end-to-end
+learning.
+
+
+
+
+                                                          AL
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

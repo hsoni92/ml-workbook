@@ -1,0 +1,136 @@
+DEEP LEARNING
+
+Transfer Learning & Fine-Tuning
+● ● ● ● ●
+Video Transcript
+
+
+
+Imagine you want to build a world class medical AI to spot rare conditions, but you only have 50
+patient scans. Training a deep neural network from scratch would be an absolute disaster. But what if
+you could borrow a digital brain that has already spent weeks studying millions of images, and
+instantly adapt it to your specific task for free? Today we are unlocking the ultimate cheat code of
+modern AI transfer learning. Let's see how you can achieve massive accuracy without a
+
+
+
+
+                                                                       L
+supercomputer budget.
+
+
+
+
+                                                                     IA
+Learning objectives. Let's review our learning outcomes for today. First, you will learn the art of
+leveraging powerful pre-trained models that have already mastered visual feature detection. Second,
+you will cleanly differentiate between feature extraction and fine tuning. Third, you will gain the
+                                                 NT
+engineering intuition to decide exactly which layers to lock down and freeze and which layers to
+unfreeze and adapt for your specific task. And finally, you will learn how to achieve high production
+accuracy even when your custom data set is incredibly small. Problem training from scratch is
+                                   DE
+
+expensive. Let's start by addressing the major bottleneck in deep learning. Training a massive network
+from scratch is incredibly expensive.
+
+If you want to train a modern deep vision model from absolute zero, you need millions of meticulously
+                      I
+
+
+labelled images, weeks of continuous high end GPU compute time, and thousands of dollars in energy
+                   NF
+
+
+
+expenses. For most companies and researchers, this is a total dealbreaker. But let's use a simple
+human analogy. Consider learning how to read a medical textbook if you already know the alphabet,
+how to structure sentences, and how to read basic language, you don't throw that knowledge away and
+     CO
+
+
+
+
+relearn how to see letters from scratch just to study a new topic. You use your pre-existing language
+skills and focus purely on the specialised medical terminology.
+
+Pre-trained models in AI do the exact same thing. These are elite models trained on massive public
+datasets like ImageNet, meaning they have already spent thousands of GPU hours mastering how to
+detect basic edges, complex textures, shapes and structural patterns. Transfer learning is the process
+of taking that pre-existing visual intelligence and applying it directly to our own new task transfer
+learning. Here is the core technical insight behind transfer learning. We split the network into two
+distinct functional blocks. We take our pre-trained model and completely freeze the feature Icer base.
+Freezing means we lock down its learned weights so they cannot change during training, allowing us
+to keep its rich visual vocabulary completely intact.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+Then we slice of the old classification head and swap in our own custom task specific classifier head. If
+the original model was trained to look at a million generic images and your goal is to detect a specific
+defect in a factory pipeline. You keep the frozen feature riser to handle the vision part, and you train
+only your small custom. Head to map those features to your specific categories. You essentially inherit
+years of world class AI training for free. This is often described as transferring from a source domain,
+where the network first learns on a large data set to your target domain, where only the new classifier
+is trained on your own data.
+
+Feature extraction versus fine tuning. When deploying transfer learning, you have two primary
+strategies to choose from feature extraction versus fine tuning. Feature extraction is the fastest, safest,
+and most computationally efficient strategy. You treat the pre-trained base model like an absolute,
+
+
+
+
+                                                                           L
+unchangeable blueprint. You freeze all the base layers and train exclusively the final, newly added
+
+
+
+
+                                                                      IA
+classification layer, because you are only updating a tiny fraction of the parameters. Training takes
+minutes, requires minimal compute power, and is highly protected against overfitting, making it ideal
+when your custom data set is very small. Fine tuning is a more advanced strategy. Instead of keeping
+                                                  NT
+the base completely locked. You carefully unfreeze some or all of the deep convolutional layers.
+
+Crucially, you deploy an incredibly small learning rate, a very gentle mathematical adjustment. This
+allows the network to slightly tweak its pre-trained weights, specialising its vision to match your
+                                    DE
+
+unique data perfectly without causing it to forget its foundational knowledge. Cheat sheet to make
+your engineering workflow simple. Look at this strategy. Cheat sheet matrix. Your decision depends on
+two variables your data set size and how similar your new task is to the original pre-trained data set. If
+                     I
+
+
+your data set is small and your task is highly similar, like using ImageNet to look at a new breed of
+                  NF
+
+
+
+animal, choose feature extraction. Freeze the base entirely and save your compute if you have a large
+data set and a similar task.
+
+Choose fine tuning. You have enough data to safely retrain the base weights slightly without the risk of
+     CO
+
+
+
+
+overfitting, pushing your accuracy to the absolute maximum. If your data set is small but your task is
+completely different, like medical ultrasound images, the situation is tricky. It's best to freeze only the
+earliest layers that detect basic lines and retrain the rest. And finally, if you have a massive dataset and
+a completely different task, you can fine tune deeply or even train from scratch if your compute budget
+allows. Key takeaways. Let's summarise our key takeaways. You do not need a multi-million dollar
+supercomputer to build elite AI. Reuse pre-trained knowledge. Choose feature extraction for speed and
+small data. Use fine tuning with a low learning rate for specialised precision and always align your
+strategy to your data. Set constraints.
+
+
+
+
+                                            BITS Pilani Digital | 2

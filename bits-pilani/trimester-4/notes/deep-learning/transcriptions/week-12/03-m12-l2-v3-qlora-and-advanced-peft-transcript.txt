@@ -1,0 +1,136 @@
+DEEP LEARNING
+
+
+QLoRA and Advanced PEFT
+Video Transcript
+
+
+
+This lesson completes the parameter-efficient fine-tuning picture. Lesson 2 examined LoRA in detail;
+here the family is widened in two directions. First downward in memory, with QLoRA, which
+quantises the frozen base model to four-bit precision while keeping the adapters in sixteen bit, and
+in doing so brings a seventy billion parameter model within reach of a single consumer GPU. Second
+sideways in method, with prompt tuning and prefix tuning, which do not touch the weights of the
+model at all and instead learn continuous virtual tokens. The lesson also sets out the three structural
+
+
+
+
+                                                          AL
+families of parameter-efficient method, additive, reparameterization and selective, so that any new
+technique met later can be placed in one of them. It closes with a decision rule: which strategy to
+choose for a given hardware constraint and performance goal.
+
+
+                                                        TI
+Four outcomes are set for this lesson. First, to understand why full fine-tuning is prohibitively
+expensive for most practitioners, stated in concrete memory figures rather than in general terms.
+                                         EN
+Second, to differentiate between prompt tuning, prefix tuning, and adapter-based approaches, which
+are often conflated. Third, to master the core mechanics of low-rank decomposition and of four-bit
+quantization, since those two ideas together are what make QLoRA possible. Fourth, to choose the
+right parameter-efficient strategy for a given set of hardware constraints and performance goals,
+                              ID
+
+which is the practical skill the lesson is aiming at.
+
+The numbers here are staggering, and they are worth saying out loud. In full fine-tuning, one
+hundred per cent of parameters are updated, which requires massive GPU clusters. A seventy billion
+       NF
+
+
+
+parameter model demands roughly eight hundred and forty gigabytes of video memory once
+gradients and optimiser states are counted, which is far beyond a single node. And on top of the cost,
+catastrophic forgetting risks degrading the general-purpose knowledge of the model. The analogy on
+     CO
+
+
+
+
+the right is a useful way to hold this in mind. Full fine-tuning is like sending a master chef back to
+culinary school for twenty years just to learn one regional cuisine. What if a focused two-week
+specialisation course could achieve the same result? That is exactly what parameter-efficient fine-
+tuning does, and the rest of the lesson makes the analogy precise.
+
+Parameter-efficient fine-tuning freezes the vast majority of the pre-trained model and trains only a
+compact, task-specific module. This reduces trainable parameters to under nought point one per cent
+of the original, which enables adaptation on consumer-grade hardware without sacrificing output
+quality. Within that idea there are three structural families, and every method met in practice
+belongs to one of them. Additive methods insert adapter layers between transformer blocks, adding
+new parameters in sequence. Reparameterization methods, of which LoRA is the leading example,
+decompose the weight update into low-rank matrices that sit alongside the frozen weights. Selective
+methods add nothing at all, and instead unfreeze and tune only specific layers or components. The
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+pictograms show the difference in shape: a new block in the chain, a parallel pair of thin matrices,
+and a single highlighted layer in an otherwise frozen stack.
+
+Prompt tuning and prefix tuning share one intuition. Instead of hand-crafting text prompts, the
+optimal continuous embedding instructions are learned directly in vector space, which is far more
+expressive than a sequence of discrete words. The two differ in where those learned vectors act, and
+the diagram shows it. Prompt tuning has the lightest footprint: it modifies only the input layer, so a
+single set of virtual tokens is prepended once. Prefix tuning gives richer control: it affects activations
+at every layer, so each layer receives its own learned prefix. The honest caveat comes last, and it
+matters for choosing a method. Both of these approaches are significantly less expressive than
+adapter-based approaches for complex tasks, which is why LoRA rather than prompt tuning is the
+default recommendation for demanding work.
+
+
+
+
+                                                           AL
+This brings us to the two methods that dominate practice. LoRA decomposes the weight update, delta
+W equals A times B, into two small low-rank matrices. Only A and B are trained, and the original
+weights remain frozen and unchanged. QLoRA extends LoRA by quantizing the frozen base model to
+
+
+                                                         TI
+four-bit NF4 precision, while the adapters themselves still train in sixteen bit. The result is the figure
+on the flow diagram: a seventy billion parameter model fits in roughly forty six gigabytes of video
+memory, down from eight hundred and forty. Read the flow left to right. The base weights are frozen.
+                                          EN
+The trainable update is low rank. The frozen base is then quantized to four bits. And the outcome is a
+model that can be fine-tuned on a single high-end consumer GPU rather than on a cluster.
+
+It is worth pausing on the size of that saving, because it is what changed who can fine-tune a large
+                               ID
+
+model. A seventy billion parameter model in full fine-tuning demands around eight hundred and
+forty gigabytes of video memory. With QLoRA, the same model fits in roughly forty six gigabytes. The
+two bars are drawn to scale, and the ratio is the point: the requirement falls by more than an order of
+       NF
+
+
+
+magnitude. Two things make that possible together. The base model is held in four-bit NF4 precision
+rather than sixteen bit, which cuts the dominant memory term. And the trainable parameters are
+held under nought point one per cent of the original, so gradients and optimiser states, which in full
+fine-tuning are the largest consumers of memory, become almost negligible. This is the sense in
+     CO
+
+
+
+
+which QLoRA enables fine-tuning a seventy billion parameter model on a single consumer GPU such
+as an RTX 4090.
+
+Four points close this lesson. Use LoRA for the best balance: it delivers near full fine-tuning quality
+at a fraction of the compute cost, and it is the default choice for most use cases. Use QLoRA when
+hardware is the binding constraint: four-bit quantization enables fine-tuning of seventy billion
+parameter models and larger on a single consumer GPU such as an RTX 4090. Use prompt or prefix
+tuning for ultra-light tasks, where memory is critical and task complexity is low, since virtual-token
+methods carry no adapter overhead at all. And keep the three families in mind as a map, additive,
+reparameterization and selective, because any new parameter-efficient method met later will sit in
+one of them. Module 12 now turns from fine-tuning single models to orchestrating them as agents.
+That completes Lesson 3 of Module 12, and with it the parameter-efficient fine-tuning sequence.
+Thank you.
+
+
+
+                                          BITS Pilani Digital | 2

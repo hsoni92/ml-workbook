@@ -1,0 +1,156 @@
+DEEP LEARNING
+
+Convolutional Layers
+● ● ● ● ●
+Video Transcript
+
+
+
+What if you could take a massive multi megapixel image and extract its entire structural DNA using
+just a tiny three by three grid of numbers? That isn't just optimisation, it's the core engine of
+convolutional layers. Today we are opening up the mathematical core of computer vision. We'll
+explore filters, strides, and padding to see exactly how raw pixels transform into deep spatial
+intelligence. Let's get started. Learning outcomes. Let's establish our targets for this lesson. First, we
+
+
+
+
+                                                                          L
+will understand how learnable convolutional filters act as highly specialised feature detectors.
+Scanning an image to map out lines, edges, and complex textures. Second, you will learn the exact
+
+
+
+
+                                                                      IA
+mechanics of strides and padding, discovering how these two parameters directly dictate the spatial
+dimensions and quality of your output.
+                                                  NT
+And third, we will look at how multiple layers of feature maps are stacked together to progressively
+build rich multidimensional semantic data streams. Core concept. What is a filter? Let's start with the
+absolute core concept. What exactly is a filter or a kernel? Mathematically, an image is just a matrix of
+                                   DE
+
+numbers representing pixel intensity values. A filter is a small window containing learnable weights
+that moves systematically across that matrix as it slides to a specific spatial location. It performs a
+basic mathematical operation. A element wise dot product. It multiplies each filter weight by the
+                      I
+
+
+overlapping pixel value and sums them all up into a single output number.
+                   NF
+
+
+
+Each individual filter is optimised during training to recognise a specific visual cue, like a sharp
+diagonal curve or a sudden shift in colour contrast. But remember this golden rule a filter never just
+looks at a flat surface. It always covers the entire depth of the input volume. If you are processing a
+     CO
+
+
+
+
+standard red green blue colour image, your image depth is three. Therefore, a five by five filter isn't
+just 25 numbers, it is a five by five by three block of weights, processing all three colour channels
+simultaneously to maintain true colour context. Feature maps. When a filter finishes scanning an
+entire image, its collected outputs create an activation map, also known as a feature map.
+
+This map is a direct spatial depiction of everywhere that specific feature was detected in the original
+image. High numbers mean a strong match. Low numbers mean no match. Take a close look at the
+slide visualisation. On the right you see a grid of 16 different learned filters. Notice how random and
+noisy they look? Those are grids of weights. But look at what happens on the left when we pass those
+filters over an image of the handwritten digit nine. Each filter yields a completely unique activation
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+map. One filter highlights only the top curve of the nine. Another filter completely isolates the straight
+vertical tail. A third filter highlights the empty negative space inside the loop.
+
+By using six, 16, or dozens of different filters, we generate dozens of unique activation maps. When we
+stack them on top of each other, we form a rich output volume, like turning a flat 28 by 28 image into a
+multi-layer 28 by 28 by six feature volume. Stride. Now, how do we control how a filter moves? This is
+determined by the stride parameter. When your stride is set to one, the filter crawls across the image,
+meticulously moving exactly one pixel at a time. This preserves the maximum amount of structural
+data, but it leaves your output feature map quite large and computationally heavy. If you increase the
+stride to two, the filter jumps two pixels at a time, skipping every alternate step.
+
+
+
+
+                                                                            L
+This is an incredibly smart engineering trade off. It cuts your spatial dimensions roughly in half,
+reducing compute time drastically. Though you do sacrifice a small amount of fine grained spatial
+
+
+
+
+                                                                       IA
+accuracy to calculate your exact output size. We use this foundational formula. Take your input size n
+subtract your filter size f divide by your stride s take the flow of that result and add one padding, but
+                                                   NT
+we run into an immediate boundary problem. If you slide a filter across an image, the central pixels are
+overlapped multiple times, but the pixels sitting on the absolute edges and corners are only visited
+once without intervention. Every single convolution layer will cause your image dimensions to shrink,
+and you will quickly lose crucial edge information deep in the network.
+                                    DE
+
+To fix this, we use padding. Look at the structural diagram on screen. Just like framing content in web
+design, padding adds an artificial border of neutral values, typically zeros around the entire perimeter
+                     I
+
+
+of our image matrix. With same padding. We add just enough zeros so that the output feature map
+                  NF
+
+
+
+retains the exact same spatial dimensions as the input image. With valid padding, we apply absolutely
+no padding at all, letting the image shrink naturally from pixels to concepts. This pipeline is the
+fundamental building block of every single CNN on Earth. Every layer applies this exact operational
+cascade. We take an input volume, pass a bank of learnable filters over it with a specified stride and
+     CO
+
+
+
+
+padding, generate our raw activation maps, pass them through a non-linear function like ReLU to
+suppress negative noise, and produce a new output volume.
+
+That output volume immediately becomes the input to the next layer, allowing the network to
+effortlessly build increasingly abstract, high level concepts out of raw pixels. On this slide, we're
+tracing that exact journey with concrete numbers a 32 by 32 by three RGB input image, passing
+through six filters of size five by five by three, yielding 628 by 28 activation maps that stack into a 28 by
+28 by six output volume. Let's review our key takeaways. Filters are learnable matrix windows that
+calculate dot products to map features. Activation maps. Each filter produces an activation map
+spatially indicating where its targeted feature was found in the input image.
+
+
+
+
+                                             BITS Pilani Digital | 2
+
+
+Stacking these maps creates multi-layered volumes. Stride control. Step size and compute efficiency.
+While padding preserves critical border data. Together, they build the core engine of deep vision
+pipelines, and running through it all is the core CNN pipeline itself. Input through filters into
+activation maps through ReLU to output volume. A cycle that repeats layer after layer to build
+increasingly abstract concepts.
+
+
+
+
+                                                                      L
+                                                                   IA
+                                               NT
+                    I             DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

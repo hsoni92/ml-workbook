@@ -1,0 +1,93 @@
+DEEP LEARNING
+
+
+Types of Autoencoders
+Video Transcript
+
+
+
+This third lesson of Module 8 surveys the main autoencoder variants. It revisits the encoder,
+bottleneck and decoder foundation, then works through sparse autoencoders and their sparsity
+penalties, denoising autoencoders and corruption-based training, and contractive autoencoders and
+the Jacobian penalty that makes their encodings invariant.
+
+Four outcomes are targeted. First, defining the encoder and decoder architecture and the role of the
+
+
+
+
+                                                          AL
+latent bottleneck. Second, understanding sparsity penalties for selective, high-level feature
+extraction. Third, learning how corruption-based training builds robust data manifold
+representations. And fourth, mastering Jacobian penalties for manifold-invariant, noise-resistant
+encodings.
+
+                                                        TI
+Every variant in this lesson rests on the same foundation, which reads left to right. The encoder maps
+the high-dimensional input x to a compressed latent code h equals f of x, capturing the most
+                                         EN
+essential features. The bottleneck constrains the dimension of h to be smaller than the dimension of
+x, so the model is forced to learn a compact, meaningful representation rather than copying the
+input. The decoder then reconstructs the output x prime equals g of h from the latent code, and the
+reconstruction error drives the learning signal.
+                              ID
+
+
+Sparse autoencoders take a different route to compression. Even with an overcomplete hidden layer,
+sparsity constraints force most units to remain inactive, close to zero, for any given input. The loss
+       NF
+
+
+
+becomes reconstruction error plus a penalty term omega of h, where the penalty is typically an L1
+norm or a KL-divergence from a target low activation rate. The figure shows the effect: a wide hidden
+layer in which only a handful of units fire for a given input. The result is that the model extracts
+meaningful, disentangled features rather than trivially memorising the input.
+     CO
+
+
+
+
+Denoising autoencoders train on deliberately damaged data. The clean input x is corrupted through a
+conditional distribution C of x-tilde given x, using Gaussian noise, masking, or salt-and-pepper noise,
+before being fed to the encoder. The pipeline shown here follows that path: clean input, corruption,
+corrupted input, encoder, decoder, recovered input. By learning to recover x from x-tilde, the model
+captures the true data manifold. It behaves like aggressive data augmentation or input-layer dropout,
+improving generalisation.
+
+Contractive autoencoders regularise the encoder itself. The regulariser penalises the Frobenius norm
+of the encoder's Jacobian matrix, which measures how sensitive h is to small changes in x. The figure
+shows what that achieves: large perturbations away from the data manifold produce almost no
+change in the latent code, while movement along the manifold still does. This forces the encoder
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+mapping to be locally flat along the data manifold, so the representation is robust to noise-induced
+fluctuations while remaining sensitive to true data variation.
+
+Five takeaways summarise this lesson. Latent representation: all autoencoders learn compressed
+features through an encoder-decoder bottleneck. Sparse features: sparse autoencoders extract
+selective, high-level features using sparsity penalties. Robust manifolds: denoising autoencoders
+build robust data representations via corruption-based training. Invariant encodings: contractive
+autoencoders use Jacobian penalties for noise-resistant, manifold-invariant codes. And diverse
+applications: each variant's inductive biases make it suitable for different downstream tasks and
+objectives.
+
+
+
+
+                                                         AL
+                                                       TI
+                                        EN
+                             ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 2

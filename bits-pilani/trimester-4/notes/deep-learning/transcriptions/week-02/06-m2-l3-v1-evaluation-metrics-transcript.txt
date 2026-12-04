@@ -1,0 +1,156 @@
+DEEP LEARNING
+
+Evaluation Metrics
+● ● ● ● ●
+Video Transcript
+
+
+
+Your brand new deep learning model claims an incredible 99% accuracy rate. Sounds flawless, right?
+But what if I told you that this model is actually completely useless, highly dangerous, and simply
+guessing healthy for every single patient because it's lazy? Raw accuracy is the biggest trap in machine
+learning. Today we are tearing down the illusion of accuracy and unlocking the core metrics that keep
+your AI honest. Let's master the maths of true evaluation.
+
+
+
+
+                                                                           L
+Learning objectives. Let's review our key learning objectives for this lesson. First, you will learn how to
+
+
+
+
+                                                                      IA
+build and interpret a confusion matrix, operating as the ultimate truth table for your model's
+predictions. Second, you will thoroughly understand the tension between precision and recall.
+Knowing exactly when to prioritise one over the other based on real world risk. And third, you will
+                                                  NT
+master calculating the F1 score. The mathematical mean that forces your model to remain fully honest.
+Confusion matrix. To evaluate an AI model properly, we have to move past single numbers and look at
+the definitive diagnostic truth table. The confusion matrix. This matrix maps every single prediction
+                                    DE
+
+made by your model directly against the actual ground truth reality, showing you exactly what your
+model is doing right and where it is getting confused.
+
+The matrix is divided into four distinct quadrants. First, true positives or TPI. Your model predicted
+                      I
+
+
+yes, and the ground truth was indeed yes, a flawless hit. Second true negatives or TN your model
+                   NF
+
+
+
+predicted no. And reality was indeed no a correct rejection. Then we enter the error zones. Third false
+positives or FP. This is a type one error where your model cries wolf predicting a yes when the actual
+ground truth was no. And forth. False negatives or fine. This is a catastrophic type two error where
+     CO
+
+
+
+
+your model completely misses the signal. Predicting a no when the reality was actually a definitive yes.
+Mastering these four quadrants is the key to understanding all advanced AI evaluation accuracy.
+
+Let's start with the most intuitive metric. Accuracy. Mathematically, accuracy is simple. It's the sum of
+your correct predictions. True positives plus true negatives divided by the total number of predictions
+made. It gives you a quick big picture snapshot, but it hides the failures that matter most. Here is why
+accuracy can be a dangerous illusion. Imagine you are building a model to detect a highly rare fraud
+transaction that only occurs in 1% of your data. If a lazy, broken model simply guesses no fraud for
+every single transaction, it will instantly achieve a stunning 99% accuracy rate. On paper it looks
+incredible. In reality, it is completely useless because it failed to capture a single positive instance of
+fraud.
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+Therefore, raw accuracy only works reliably when your data sets are perfectly balanced, meaning your
+positive and negative classes appear equally. Precision. To fix this, we look to our specialised metrics
+starting with precision. Precision poses a sharp question when your model flags a case as yes, how
+frequently is it actually telling the truth? It focuses strictly on the purity of your positive predictions,
+dividing true positives by the total number of predicted positives, both true and false. When is
+precision your most critical metric? It is non-negotiable. Whenever a false positive or a false alarm
+carries severe costs or consequences. Think about email spam filters. If a filter has poor precision, it
+will flag an important business email from a client as spam, costing you time and money.
+
+Think about medical alerts. An unnecessary procedure triggered by a false positive can cause real
+harm to a patient. Think about legal red flags or false allegations. A false warning can destroy
+
+
+
+
+                                                                           L
+reputation and trust. Whenever crying wolf is highly expensive. You must optimise for maximum
+
+
+
+
+                                                                      IA
+precision recall. Recall poses the opposite question. Out of all the actual positive cases out there in the
+world, how many did your model successfully capture? It measures the completeness of your model,
+dividing true positives by the total number of actual true cases. Both the ones you caught and the ones
+                                                  NT
+you missed. Recall is your most critical metric in high stakes domains where missing a single true
+positive can be absolutely disastrous.
+
+Think about rare disease detection. If a model misses a life threatening anomaly on a scan, a patient
+                                    DE
+
+goes undiagnosed, leading to severe medical consequences. Think about fraud detection overlooking a
+genuine fraudulent transaction results in a direct financial loss. Think about safety systems
+monitoring nuclear plants. Missing a hazard means catastrophic failure. In these environments, you
+                      I
+
+
+don't care. If you trigger a few false alarms. Your priority is to catch every single true case. Making
+                   NF
+
+
+
+high recall mandatory F1 score. In an ideal world, we want 100% precision and 100% recall. But in
+reality, these two metrics exist in a strict mathematical trade off. As you increase one, the other
+typically drops.
+     CO
+
+
+
+
+To find the balance point. We use the F1 scored. Mathematically, F1 equals two times precision times
+recall divided by precision plus recall. The F1 score is the single metric that manages both. Crucially, it
+does not use a standard average. It uses the harmonic mean. A standard average allows a high number
+to mask a low number. A harmonic mean does not. If a model has a perfect 100% precision, but a
+broken 0% recall. A standard average would give it a passing 50%, but the F1 score will punish that
+imbalance severely, dropping down to a flat 0%. The F1 score keeps your model completely honest,
+serving as the gold standard metric for evaluating real world performance.
+
+Key takeaways. Let's review our key takeaways. The Confusion Matrix is your definitive diagnostic
+tool. Accuracy can be a dangerous trap on imbalanced data. Precision measures prediction purity
+
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+essential when false alarms are costly. Recall measures completeness critical when missing a case is
+dangerous, and the F1 score balances them both via the harmonic mean.
+
+
+
+
+                                                                      L
+                                                                   IA
+                                               NT
+                    I            DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

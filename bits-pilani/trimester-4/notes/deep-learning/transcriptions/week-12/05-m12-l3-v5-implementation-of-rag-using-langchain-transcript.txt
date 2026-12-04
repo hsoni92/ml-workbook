@@ -1,0 +1,132 @@
+DEEP LEARNING
+
+
+Implementation of RAG using LangChain
+Video Transcript
+
+
+
+Everything so far in this module has changed the model. This lesson changes what the model is
+given. Retrieval-augmented generation, or RAG, leaves the weights untouched and instead supplies
+verified external context at query time. The lesson has two halves that mirror the two halves of any
+RAG system. The first is the offline pipeline: documents are loaded, split into chunks, embedded as
+dense vectors, and stored in a vector database. The second is the online path: a query retrieves the
+most relevant chunks, a prompt template merges them with the question, and the model answers
+
+
+
+
+                                                          AL
+from that context alone. Both halves are built with LangChain, and the code for each is read line by
+line. By the end it should be possible to assemble a working, source-grounded system and to say
+precisely which component to change when the answers are wrong.
+
+
+                                                        TI
+Four outcomes are set for this lesson. First, to articulate the core components and design principles
+of a retrieval-augmented generation system, so that RAG is understood as an architecture rather than
+                                         EN
+a library call. Second, to map the full technical flow: loading, splitting, embedding, storing, and
+retrieving. Third, to build a functional RAG system using the modular, composable framework that
+LangChain provides. Fourth, to apply source grounding techniques that anchor model responses in
+verified external data, which is the entire reason the architecture exists.
+                              ID
+
+Start with the problem. Large language models are powerful, but they are frozen in time. They have
+fixed training cut-offs. They have no access to private or proprietary data. And they have a dangerous
+tendency to hallucinate: to generate plausible but fabricated answers, confidently, when the
+       NF
+
+
+
+information they need is missing. The RAG solution does not attempt to retrain the model. Instead it
+injects verified, external context at query time, grounding every response in real, up-to-date facts.
+Three use cases show the pattern clearly. Customer support bots grounded in product
+     CO
+
+
+
+
+documentation. Legal research assistants grounded in case law. Internal knowledge bases grounded
+in company wikis. In each case the same base model is used; what changes is that the answer must
+be supported by a retrieved document, which is also what makes citation possible.
+
+This is the offline pipeline, and it runs once to prepare the knowledge base. Each document is loaded,
+chunked so that it fits within the token window of the model, transformed into dense vector
+embeddings, and stored in a high-speed vector database ready for semantic retrieval. Read the four
+stages with their practical detail. Ingest: LangChain document loaders can pull from PDFs, URLs,
+Notion, SQL databases, CSV files and more. Split: the recursive character text splitter with a chunk
+size of one thousand and a chunk overlap of two hundred is a common starting point, and the
+overlap is what stops a sentence being cut in half across two chunks. Embed: use text embedding ada
+zero zero two, or open-source alternatives such as sentence transformers. Store: popular vector
+databases include Pinecone, Chroma, FAISS and Weaviate. Nothing here touches the model weights.
+
+
+
+
+                                         BITS Pilani Digital | 1
+
+
+Here is the same pipeline as code, and it is worth reading line by line because each line maps to one
+stage of the diagram. The four imports bring in one component per stage: a PDF loader, the recursive
+character text splitter, the embeddings model, and the Chroma vector store. The loader is pointed at a
+single document and load returns a list of document objects. The splitter is constructed with a chunk
+size of one thousand characters and an overlap of two hundred, then split documents converts the
+loaded documents into chunks. Embeddings are instantiated next. And the final line does the work
+that matters: Chroma from documents takes the chunks and the embeddings model, computes a
+vector for every chunk, and writes the whole index to the store. After that line runs, the knowledge
+base is ready and this script need not run again until the documents change.
+
+This is the online path, the one that runs on every query. Retrieval comes first: semantic search finds
+the most relevant document chunks from the vector store. Augmentation follows: the LangChain
+
+
+
+
+                                                          AL
+prompt template merges the user query with the retrieved context into a single prompt. Then
+generation: the model responds exclusively from the provided context, which is what removes the
+opportunity to hallucinate. Two settings deserve explanation. Top k means retrieving the k most
+semantically similar chunks from the vector store; with k equal to four, the four best matches are
+
+
+                                                        TI
+returned. And temperature zero is recommended for factual RAG tasks, because it reduces
+randomness and helps keep answers consistent and grounded in the retrieved sources. Those two
+numbers, k and temperature, are the first things to adjust when a RAG system answers badly.
+                                         EN
+And here is the online path as code. Two imports: the retrieval question answering chain, and the
+chat model wrapper. The model is constructed with a named model and temperature zero, for the
+reason just given. The chain is then assembled from three arguments. The model itself. The retriever,
+                              ID
+
+which is the vector store presented as a retriever with search keyword arguments setting k to four, so
+four chunks are fetched per query. And return source documents set to true, which is the line that
+makes grounding auditable, because the chunks that produced the answer come back alongside it.
+      NF
+
+
+
+The last two lines run a query, in this case asking about a refund policy, and print the result. Note
+how little code separates a plain model call from a grounded, citable one.
+
+Four points close this lesson. No fine-tuning is required: RAG eliminates costly, time-intensive model
+    CO
+
+
+
+
+retraining by injecting knowledge at inference time instead. Accuracy improves because the model
+can cite sources directly from your own data, which dramatically reduces hallucinations. The
+architecture is fully modular: embedding models, vector databases and language models can each be
+swapped independently as the technology evolves. And updates are effectively real time: change the
+source documents and the knowledge available to the model changes instantly, with no retraining at
+all. Set this against Lessons 1 to 4 and the decision becomes clear. Fine-tuning changes how the model
+behaves; retrieval changes what it knows. Most production systems end up needing both. That
+completes Lesson 5 of Module 12. The RAG architecture, its offline indexing pipeline and its query-
+time chain are now in place. Thank you.
+
+
+
+
+                                         BITS Pilani Digital | 2

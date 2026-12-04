@@ -1,0 +1,88 @@
+DEEP LEARNING
+
+
+Latent Space Exploration
+Video Transcript
+
+
+
+This sixth lesson of Module 8 explores the latent space itself: what it is, how to travel through it by
+interpolation, why entangled representations limit control, and what disentanglement makes
+possible for controllable, interpretable generation.
+
+Four outcomes are targeted. First, understanding the latent space as an internal, compressed
+coordinate system where models store abstract knowledge. Second, learning how to traverse and
+
+
+
+
+                                                           AL
+calculate meaningful paths between points in a latent space. Third, understanding how isolating
+independent factors grants controllability over generated outputs. And fourth, visualising high-
+dimensional concepts using techniques like t-SNE and PCA.
+
+
+
+                                                         TI
+Every data point, an image, a sentence, a sound, lives on a complex high-dimensional manifold. As
+the figure shows, an encoder compresses input x into a compact latent vector z, while a decoder
+reconstructs the original from z, forcing the model to learn only the most meaningful features. The
+                                          EN
+bottleneck is intentional: by forcing information through a narrow channel, the model learns an
+efficient, structured internal representation of the world.
+
+Travelling through the latent space follows a few key principles. Linear interpolation, z of t equals
+                               ID
+
+one minus t times z A plus t times z B, is the simplest path and works well in structured spaces.
+Spherical interpolation, or slerp, follows the curvature of the manifold, producing more natural
+transitions. And the smoothness requirement: a well-trained model ensures that every step in z
+       NF
+
+
+
+yields a gradual, perceptually meaningful change in output x.
+
+Standard autoencoders entangle features: changing one latent dimension alters multiple output
+attributes simultaneously, as the left panel shows. Disentanglement isolates each generative factor
+     CO
+
+
+
+
+into an independent latent variable, enabling surgical control, as the right panel shows. VAEs and
+beta-VAEs enforce disentanglement by adding a KL-divergence penalty that encourages each latent
+dimension to encode a statistically independent factor.
+
+Disentanglement matters for three reasons. Controllability: a single attribute, such as age, lighting or
+pose, can be edited without degrading image quality or corrupting unrelated features. Downstream
+performance: independent latent features simplify classification, clustering, and transfer learning
+tasks significantly. And interpretability: researchers and practitioners can understand precisely what
+each dimension of the model's representation encodes.
+
+Three takeaways summarise this lesson. Latent space is the currency of modern representation
+learning: compact, structured, and meaningful. Effective traversal requires a structured, convex, and
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+smooth manifold for interpolation to be semantically valid. And disentanglement unlocks
+controllable, interpretable, and transferable AI representations.
+
+
+
+
+                                                    AL
+                                                  TI
+                                   EN
+                          ID
+      NF
+    CO
+
+
+
+
+                                   BITS Pilani Digital | 2

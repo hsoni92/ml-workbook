@@ -1,0 +1,193 @@
+DEEP LEARNING
+
+
+Transformer Decoder Block
+Video Transcript
+
+
+
+When an AI writes an essay, translates a language, or answers a prompt, it doesn't output the full
+response at once. It creates text one word at a time, using its own previous words to determine what
+comes next. This process is called autoregressive generation, and it is powered by the Transformer
+Decoder Block. Unlike the encoder, which looks at an entire sequence simultaneously, the decoder
+must carefully balance two tasks: it must prevent itself from peeking at future words during training,
+while staying anchored to the original prompt. How does the decoder manage this balancing act to
+
+
+
+
+                                                           AL
+generate fluent language? Let’s dive into the mechanics of masked attention, cross-attention bridges,
+and the pipeline that transforms raw math into human language.
+
+Welcome back to Advanced Deep Learning. Today, we will focus on the Transformer Decoder Block.
+
+                                                         TI
+By the end of this video, you will understand how the decoder generates tokens sequentially using an
+autoregressive pipeline. We will explain how causal masking prevents the model from peeking at
+                                          EN
+future tokens during training, and visualize how cross-attention bridges the encoder and decoder to
+keep generation grounded in the source context. We will trace the complete pipeline from hidden
+states to final probability distributions, examine how the feed-forward network acts as a memory
+store for factual knowledge, and analyze how pre-normalization and residual connections stabilize
+                               ID
+
+deep decoder stacks. You will also see how that feed-forward sublayer widens each token roughly
+fourfold through a non-linear activation such as ReLU or SwiGLU, and how skip connections hold off
+vanishing gradients so that pre-normalised stacks like GPT-3 and LLaMA stay trainable.
+       NF
+
+
+
+The primary objective of the Transformer Decoder is to power autoregressive generation. While the
+encoder processes a complete sequence simultaneously to build context, the decoder generates
+output sequentially, one single token at a time. During generation, the model takes the tokens it has
+     CO
+
+
+
+
+already produced and feeds them back as input for the next step. At each stage, the decoder
+conditions its predictions on two things: the history of all previously generated tokens, and the global
+context vectors provided by the encoder. This step-by-step loop runs continuously until the model
+generates a special end-of-sequence token, signaling that the generation is complete. The worked
+example on screen makes the loop concrete: from a start token the model emits “le”, then “chat”, then
+“dort”, with each prediction returning as input for the step that follows. The encoder-decoder stack
+shown alongside it places that loop inside the wider architecture.
+
+This sequential generation process introduces a unique challenge during training. Because the entire
+target sequence is fed into the model at once, a standard attention mechanism would allow tokens to
+look ahead and see the very words they are trying to predict, making the training task trivially
+simple and rendering the model ineffective during real-world inference. To prevent this, the decoder
+uses Masked Self-Attention. Before computing the Softmax step, the model applies a causal mask that
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+sets all future token positions to negative infinity. After passing through Softmax, these future
+positions drop to a weight of exactly zero. This step ensures that the token at position i can only
+attend to past positions from 0 to i, enforcing the necessary causal direction.
+
+To ensure that the generated text remains relevant to the user's initial prompt or source document,
+the decoder incorporates a second attention layer: Cross-Attention. This sublayer acts as a bridge
+between the two halves of the Transformer. In cross-attention, the roles are split. The Query vectors (
+Q ) are generated from the decoder's current state, representing what the model is looking for next.
+Meanwhile, the Key ( K ) and Value ( V ) vectors come directly from the final output of the encoder,
+representing the core information of the source text. By computing the attention weights between
+the decoder's queries and the encoder's keys, the model selectively extracts relevant information
+from the source to guide its generation. Read the three panels on screen as a matching problem: the
+
+
+
+
+                                                           AL
+query states what the decoder is looking for, each encoder key advertises what its source token
+contains, and the value is the content actually retrieved once a key scores a high attention weight.
+
+Let’s examine how these components fit together within a single decoder block. As shown in the
+
+
+                                                         TI
+block diagram, the architecture is built on three main sublayers. At the base sits Multi-Head Masked
+Self-Attention, which allows the decoder to process its own historical tokens while enforcing causal
+constraints. In the middle is Multi-Head Cross-Attention, which pulls in relevant source-side context
+                                          EN
+from the encoder stack. At the top sits the Position-Wise Feed-Forward Network, which refines the
+combined features. Each of these three sublayers is surrounded by a residual skip connection and
+layer normalization, creating a stable and repeatable block structure. As the panel on the right
+indicates, that feed-forward stage is simply two linear transformations with a ReLU activation
+                               ID
+
+between them, widening the model dimension about fourfold before projecting it back.
+
+Let's look closer at the final processing stage of the block: the Feed-Forward Network, or FFN. Once
+      NF
+
+
+
+the token has gathered context from its own history and the encoder bridge, it passes into this two-
+layer network. The vector is normalized, linearly expanded to a higher dimensional space, denoted as
+d sub f f, and passed through a non-linear activation function, typically ReLU or modern variants like
+SwiGLU. Finally, it is projected back to the original model dimension, d sub model, and added to the
+    CO
+
+
+
+
+initial input via a residual connection. In deep decoder stacks, this position-wise sublayer effectively
+acts as a key-value memory store, helping the network encode and recall factual knowledge during
+the generation process. Note that the residual addition is itself followed by a further layer
+normalisation, which keeps activations well behaved before the vector moves on.
+
+Stacking decoders deeply introduces significant training challenges, which requires a robust
+architectural backbone. As detailed here, the placement of layer normalization plays a key role in
+stability. While the original Transformer architecture relied on Post-Normalization, applying the
+normalization step after the residual addition, modern large language models like GPT-3 and LLaMA
+use Pre-Normalization, where normalization is applied before the data enters each sublayer. The two
+flow diagrams make the difference plain: post-norm normalises only after the residual has been
+added, which can leave gradients unstable in very deep networks, whereas pre-norm normalises first
+and adds the residual last.
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+This Pre-LN setup, combined with residual connections that provide a clear highway for gradient
+flow, ensures stable training dynamics even when stacking blocks deeply into architectures
+containing 96 layers or more. The skip path also means each sublayer only has to learn a small,
+incremental refinement on top of what it already receives, rather than an entire transformation from
+scratch; without it, a stack of this depth would be practically impossible to train.
+
+Let's trace how the decoder converts its final internal mathematical vectors into actual language.
+Once the vectors emerge from the top of the decoder stack, they enter the output pipeline. A final
+linear layer projects the hidden state vector into a massive logit vector matching the size of the
+model's entire vocabulary, typically spanning between 30,000 and 50,000 unique tokens. These raw
+logits then pass through a Softmax function, converting the scores into a clean probability
+distribution over all possible next words. The system then samples the next token from this
+
+
+
+
+                                                          AL
+distribution, using techniques like top- k or temperature sampling, adds it to the output sequence,
+and restarts the loop to generate the subsequent word. Sampling is not the only option on screen:
+greedy decoding simply takes the highest-probability token at every step.
+
+
+
+                                                        TI
+Let’s summarize the core pillars of the Transformer Decoder Block. The decoder drives autoregressive
+generation by producing text sequentially, one token at a time, using its own prior outputs as context.
+It utilizes causal masking to prevent looking ahead at future tokens during training, and leverages
+                                         EN
+cross-attention to pull in relevant source context from the encoder stack. Layer normalisation and
+residual connections sit behind all of this, stabilising training and keeping gradients flowing through
+the depth of the stack.
+                              ID
+
+Supported by pre-normalization and residual connections for training stability, the final hidden
+states are projected into vocabulary probabilities via a linear layer and Softmax. Each token also
+passes independently through a two-layer feed-forward network with a fourfold hidden expansion,
+      NF
+
+
+
+which acts as a key-value memory store for factual knowledge. That same pre-norm and residual
+backbone is what makes stacks of ninety-six layers or more feasible. This completes our
+comprehensive overview of Module 5, covering the attention mechanisms and foundational
+architectures of the Transformer. Keep reviewing these concepts, and I will see you in our future deep
+    CO
+
+
+
+
+learning modules. Thank you!
+
+
+
+
+                                         BITS Pilani Digital | 3

@@ -1,0 +1,156 @@
+DEEP LEARNING
+
+VGG (Part 1)
+● ● ● ● ●
+Video Transcript
+
+
+
+When it comes to deep learning is bigger, always better. In 2014, the researchers at Oxford University
+asked a radical question what if we threw out large convolutional filters entirely and replace them
+with the smallest possible odd kernel? The result was VGG, an architecture that proved simplicity,
+uniformity, and extreme depth could completely outlast complex design learning outcomes. Welcome.
+Today we delve into the first part of the VGG architecture paradigm. We will explore why deeper
+
+
+
+
+                                                                          L
+networks fundamentally outperform wider, shallower variants when learning hierarchical visual
+features. We will decode the mathematical brilliance of how small three by three filters simulate large
+
+
+
+
+                                                                    IA
+receptive fields while slashing parameter counts, and grasped the modular block philosophy that
+underpins modern backbones from AlexNet to VGG.
+                                                NT
+Let's contextualise the challenge. AlexNet proved that deep CNNs worked, but it left a wide open
+question how do we continue to boost accuracy? Should we make networks wider, or can we achieve
+superior performance by simply diving deeper? VGG addressed this by moving away from manually
+                                  DE
+
+adjusted diverse filters toward a uniform, systematic network design. At the 2014 ILS VRC challenge,
+VGG secured first place in localisation and second in classification, confirming that a depth first
+strategy was the way forward. Why? Three times three filters. Receptive fields and non-linearity.
+                      I
+
+
+Before we get to the innovation, a quick recap of the deep CNN template we saw with AlexNet, a
+                   NF
+
+
+
+network of learned layers using convolutional layers for hierarchical feature extraction, max pooling
+for spatial downsampling, and dense layers before the final classifier.
+
+Now let's look at the mathematical genius behind VGG score innovation. Why use three by three
+     CO
+
+
+
+
+filters? Consider a single seven by seven convolutional filter. It requires 49 parameters per channel.
+Now stack three three by three filters. Instead, they cover the exact same seven by seven receptive
+field, but require only 27 parameters. That is a massive 45% reduction in parameter weight. More
+importantly, because each individual three by three layer includes its own ReLU activation function,
+the network can learn far more complex, highly non-linear feature representations at every single
+stage. Visualising the VGG block. This uniform approach gave birth to the VGG block, the fundamental
+repetitive unit of the network following each two by two max pooling stage.
+
+The number of feature channels doubles precisely, progressing from 64 to 128, then 256 and up to 512.
+Building rich abstract feature maps. This modular blueprint yielded iconic variants VGG 11 with eight
+convolutional and three fully connected layers as the minimal baseline, VGG 16 containing 13
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+convolutional and three dense layers, and VGG 19 expanding to a maximum depth of 16 convolutional
+layers. Training VGG regularisation and multi-scale strategy VGS historic success relied heavily on a
+rigorous training discipline. The same regularisation, initialisation and multiscale strategies that let
+VG serve as a universal feature extractor to optimise millions of parameters without overfitting. The
+team utilised mini batch gradient descent with a high momentum of 0.9 and an L2 weight decay
+coefficient.
+
+High parameter fully connected layers were protected by a 0.5 dropout ratio because deep networks
+struggled to initialise smoothly. They used a progressive initialisation scheme, training a shallow VGG
+11 baseline first and using its weights to initialise deeper models. They also applied multi-scale
+training, including random resizing of input images and data augmentation such as horizontal flips
+
+
+
+
+                                                                         L
+and RGB colour shifts to for scale invariant feature learning VGG beyond ImageNet. Transfer learning
+
+
+
+
+                                                                     IA
+and applications. VGS. Ultimate triumph lies far beyond the ImageNet competition. Its highly uniform
+convolutional layers act as exceptional universal feature extractors. Through transfer learning,
+developers can freeze VGS convolutional base to extract generic features for small datasets or unfreeze
+                                                 NT
+later blocks and retrain them with a small learning rate for fine tuning.
+
+Today, VGG powers critical real world systems ranging from tumour detection in medical imaging and
+backbone features in object detection pipelines such as VGG 16, in faster R-cnn to face recognition
+                                   DE
+
+neural style transfer where VGS intermediate feature maps act as a perceptual loss, typically without
+batch normalisation, and satellite imagery where it classifies land use and monitors environmental
+change, balancing depth and efficiency. Every brilliant architecture involves structural trade offs. VGS
+                     I
+
+
+extreme simplicity comes with a steep computational price tag, packing roughly 140 million
+                  NF
+
+
+
+parameters, it demands significant GPU memory and intensive inference time. A challenge in 2014
+that is still recognised today. Yet despite this computational footprint, VGS enduring legacy is
+undeniable.
+     CO
+
+
+
+
+It established block based modular architecture as the universal norm, and its convolutional base
+remains a foundational cornerstone for transfer learning across the entire vision industry. Key
+takeaways. Let's review the core takeaways for VGG part one. First, depth wins increasing depth, not
+width or filter complexity is the primary driver of performance. Second, three by three filters are
+mathematically optimal, maximising non-linearity while keeping parameter counts down. Third,
+modularity endures. The repeatable block structure became the blueprint for ResNet dense net and
+virtually every modern backbone. Fourth, train smart, not just steep, progressive initialisation,
+dropout, regularisation, and multi-scale jittering were as critical as depth in achieving VGS
+generalisation performance. And finally, a universal backbone. VGS convolutional layers transfer
+remarkably well across domains, from medical imaging and satellite classification to neural style
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+transfer and object detection, cementing VGS place as one of the most impactful architectures in AI
+history.
+
+
+
+
+                                                                     L
+                                                                   IA
+                                               NT
+                    I            DE
+                 NF
+     CO
+
+
+
+
+                                         BITS Pilani Digital | 3

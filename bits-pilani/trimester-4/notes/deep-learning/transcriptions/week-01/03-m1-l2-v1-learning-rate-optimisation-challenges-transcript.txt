@@ -1,0 +1,159 @@
+DEEP LEARNING
+
+Learning Rate & Optimisation Challenges
+● ● ● ● ●
+Video Transcript
+
+
+
+In deep learning, setting your learning rate is a high stakes balancing act. If it's too small, your model
+will take an eternity to learn and get hopelessly trapped in local dead ends. If it's too large, the model
+will violently overshoot its targets and completely destabilise. Finding the perfect learning rate is
+known as the Goldilocks problem of AI. In this video, we'll demystify the core configuration levers of
+deep learning. We will separate the parameters the model learns from the hyperparameters you
+
+
+
+
+                                                                          L
+control. Break down the mechanics of epochs and batch sizes, and explore advanced optimisers like
+atom that make models converge faster and smarter.
+
+
+
+
+                                                                      IA
+Learning objectives. By the end of this video, you will clearly understand the distinction between
+parameters, what the model learns internally, and hyperparameters the external settings you control.
+                                                  NT
+We will explore the timing and mechanics of training by defining epochs and batch sizes. Finally, we
+will solve the Goldilocks problem of finding the ideal learning rate and explore modern optimisation
+algorithms that go far beyond basic gradient descent parameters versus hyperparameters. Let's
+                                   DE
+
+establish a foundational distinction. Parameters versus hyperparameters. Parameters. Specifically,
+weights and biases, represent the internal knowledge accumulated automatically by the model during
+training. Think of these as the actual knowledge a student picks up over an entire academic semester.
+                      I
+
+
+Hyperparameters, on the other hand, are the external configurations you must set before the training
+                   NF
+
+
+
+process ever begins. These are equivalent to selecting the textbooks, the specific curriculum, and the
+study schedule. As machine learning engineers, we carefully adjust hyperparameters to guide the
+model toward discovering the absolute best internal parameter settings. Epochs and batch size two
+     CO
+
+
+
+
+essential hyperparameters that dictate the rhythm of our training pipeline are epochs and batch sizes.
+An epoch represents one complete total pass of the entire dataset through the neural network. Think
+of this as doing one comprehensive revision of an entire study guide. However, passing a massive data
+set all at once is computationally impossible for memory.
+
+Instead, we break the data down into smaller segments called batch sizes. Selecting a small batch size
+results in fast, highly frequent, but volatile weight updates. Selecting a large batch size provides much
+smoother, highly stable updates, but at the cost of significantly delayed updates and higher memory
+overhead. The training loop on screen captures the rhythm, load a batch, calculate the gradients,
+update the weights, and repeat learning rate problems. The learning rate is arguably the single most
+critical hyperparameter you will configure, as it defines the precise step size the model takes down the
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+loss landscape toward minimum error. Let's look at the four scenarios on screen. If your learning rate
+is too low, the model takes microscopic steps, leading to agonisingly slow training speeds and causing
+the model to get trapped in suboptimal local dips.
+
+If the learning rate is high or much too high, the steps are far too large. The algorithm violently
+overshoots the target valley, causing the loss values to oscillate widely, bounce upward, or completely
+destabilise the sweet spot. Smoothly and efficiently converges directly to the lowest possible loss
+stability solutions. To maintain stability throughout this process, we rely on three powerful
+engineering tools. First is learning rate decay. This strategy alters the step size over time, allowing the
+model to take large, fast strides early in training and then systematically slowing down by a step decay
+or one over T decay as it nears the valley for maximum precision. Second is early stopping, which
+
+
+
+
+                                                                           L
+constantly monitors validation error at every epoch, instantly halting the training process the
+
+
+
+
+                                                                      IA
+moment performance plateaus to avoid wasting compute.
+
+Third is data shuffling, which randomise the sequence of our samples every epoch, preventing the
+                                                  NT
+network from memorising the order of the data. Beyond SGD, smarter optimisation algorithms. While
+standard stochastic gradient descent forms our foundation, modern deep learning uses highly
+advanced optimisers to handle complex landscapes. SGD with momentum adds a velocity term that
+accumulates past gradients, helping the model build speed in consistent directions and dampening
+                                    DE
+
+useless oscillations. Think of it as a ball rolling downhill that gains momentum. Rmsprop refines this
+by adapting the learning rate for each individual parameter, dividing by a running average of recent
+squared gradients to prevent massive overcorrection in steep directions, which makes it a strong
+                     I
+
+
+choice for non-stationary problems such as recurrent networks.
+                  NF
+
+
+
+Finally, atom or adaptive moment estimation combines the benefits of both momentum and rmsprop,
+making it the highly reliable default go to optimiser for most modern deep learning workloads.
+Keeping models honest regularisation and batch normalisation to ensure our optimised models
+     CO
+
+
+
+
+generalise properly rather than just memorising noise. We combine these optimisers with
+regularisation and normalisation layers. L1 and L2 regularisation penalties actively prevent the
+network from over, relying on any single feature. By keeping weight values distributed and small
+dropout layers randomly deactivate a set fraction of neurones during each training pass, forcing the
+network to discover redundant, robust computational pathways. Typical dropout rates sit between 20
+and 50%.
+
+Concurrently, batch normalisation normalises activations within each mini batch, stabilising the
+internal layer distributions, enabling faster convergence and allowing us to use significantly higher
+learning rates safely. Data augmentation completes the set. Expanding the training data with flips,
+crops and noise so we cut overfitting without collecting anything new. Key takeaways. Always
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+remember that training is a highly continuous iterative search for the lowest error using gradient
+based adjustments. Hyperparameters are the crucial external levers, like batch sizes and learning
+rates that completely reshape your training trajectory. Stability requires active engineering through
+decay, early stopping, and data shuffling. Advanced optimisers like Adam track gradient movement to
+accelerate convergence, and combining them with regularisation tools ensures your models generalise
+perfectly to the real world. Thank you and I will see you in our next video on cost functions.
+
+
+
+
+                                                                        L
+                                                                    IA
+                                                NT
+                    I             DE
+                 NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3
