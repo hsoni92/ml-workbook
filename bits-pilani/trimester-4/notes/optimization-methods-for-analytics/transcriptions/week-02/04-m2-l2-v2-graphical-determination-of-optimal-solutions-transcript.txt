@@ -1,0 +1,112 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Graphical Determination of Optimal Solutions
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous video, we identified the feasible region containing every production plan that satisfies
+the labour and machine constraints. However, feasibility alone does not guarantee maximum profit.
+In fact, there are infinitely many feasible solutions inside the shaded region. Evaluating each one
+individually would be impossible. Fortunately, linear programming provides an important theorem. If
+an optimal solution exists, it will always occur at one of the corner points of the feasible region, instead
+
+
+
+
+                                                                           L
+of searching every feasible point. We only need to identify the corner points and compare their
+objective function values. This dramatically simplifies the optimisation process and forms the basis of
+
+
+
+
+                                                                      IA
+the graphical method.
+
+Learning objectives. By the end of this video, learners will be able to formulate real world decision
+                                                  NT
+problems as linear programming models using objective functions and linear constraints.
+Furthermore, learners will apply graphical techniques to identify feasible regions and determine
+optimal solutions for two variable LP problems.
+                                    DE
+
+If thousands of feasible solutions exist, which one is the best in the previous module? The feasible
+region containing every production plan that satisfies the labour and machine constraints was
+identified. However, feasibility alone does not guarantee maximum profit. In fact, there are infinitely
+                      I
+
+
+many feasible solutions inside the shaded region, and evaluating each one individually would be
+                   NF
+
+
+
+impossible. Fortunately, linear programming provides an important theorem. If an optimal solution
+exists, it will always occur at one of the corner points of the feasible region. Instead of searching every
+feasible point. Only the corner points need to be identified and their objective function values
+     CO
+
+
+
+
+compared. This dramatically simplifies the optimisation process and forms the basis of the graphical
+method.
+
+Why focus on corner points? Although the feasible region contains infinitely many possible
+production plans. Linear programming allows every one of them to be avoided. Instead, the
+fundamental theorem of linear programming applies. If an optimal solution exists, it will always occur
+at one or more of the corner points of the feasible region. These corner points or extreme points are
+formed where two constraints intersect, or where a constraint meets one of the axes. For this problem,
+there are exactly four corner points to evaluate point zero at zero, zero point A at 50, zero point B at
+4020, and point C at zero 40. This dramatically simplifies the optimisation process.
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+Instead of examining infinitely many feasible solutions, only the objective function values of these
+four specific candidates need to be compared. The shaded area marks the feasible region and the
+corner points lie on its boundary. Identifying the corner points to determine the optimal solution.
+Graphically, the corner points of the feasible region at first identify the first corner point is the origin
+representing zero production of both products. The second corner point is obtained by finding where
+the labour constraint intersects the x axis. Setting the number of product B units equal to zero gives 50
+units of product A. Similarly, the third corner point is found by setting the number of product A units
+equal to zero in the machine constraint, resulting in 40 units of product B.
+
+The final and most important corner point is obtained by solving the two constraint equations
+simultaneously. This gives the intersection point 4020, where both labour and machine resources are
+
+
+
+
+                                                                           L
+fully utilised. These four corner points define the boundary of the feasible region and according to the
+
+
+
+
+                                                                      IA
+fundamental theorem of linear programming, the optimal solution must occur at one of these points.
+The next step is therefore to evaluate the objective function at each corner point and compare the
+resulting profits. Summary. The graphical method. In this module, the graphical method for
+                                                  NT
+identifying the optimal solution of a linear programming problem was demonstrated. Rather than
+evaluating every feasible solution, only the corner points of the feasible region were considered by
+calculating the objective function at each corner point, producing 40 units of product A and 20 units of
+                                    DE
+
+product B was found to yield the highest profit. This graphical approach illustrates one of the most
+important principles of linear programming. The optimal solution always lies at a corner point of the
+feasible region. The corner points themselves are obtained from the intersections of the constraints.
+                     I
+                  NF
+     CO
+
+
+
+
+                                            BITS Pilani Digital | 2

@@ -1,0 +1,174 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Fundamentals of Iterative Optimisation
+Video Transcript
+
+
+
+Iterative optimisation follows a simple but powerful philosophy: instead of searching for the perfect
+solution immediately, it improves the current solution repeatedly. Every iteration consists of five
+steps. First, it begins with an initial guess. Second, the quality of the current solution is evaluated by
+calculating the objective function or its gradient. Third, it is determined how the solution can be
+improved. Fourth, the solution is updated and the entire process repeats. And fifth, it stops when no
+further improvement is possible. Each iteration brings the solution closer to the optimum than the
+previous one. Returning to the start-up example, suppose the CEO initially allocates thirty lakh
+
+
+
+
+                                                                      AL
+rupees for marketing. After analysing the resulting profit, the algorithm recommends increasing the
+expenditure to forty-five lakh rupees, then fifty-eight lakh, then sixty-eight lakh, and eventually
+seventy-five lakh rupees. Instead of making one large leap, optimisation progresses through a
+sequence of intelligent improvements.
+
+                                                                    TI
+Analytical optimisation methods provide elegant mathematical solutions whenever objective
+                                                     EN
+functions are simple and differentiable. However, many practical optimisation problems involve
+thousands or even millions of decision variables. In such situations, solving equations analytically
+becomes computationally impossible. Iterative methods overcome this limitation by using repeated
+approximations instead of exact symbolic calculations. They require only local information, such as
+                                       ID
+
+the current objective value or gradient, to determine the next step. This makes them particularly
+useful in business analytics, machine learning, financial forecasting, logistics optimisation, and
+supply chain planning. Modern artificial intelligence systems are trained almost entirely using
+        NF
+
+
+
+iterative optimisation algorithms, because exact analytical solutions simply do not exist for such
+complex models.
+
+The start-up example may now be revisited from the perspective of iterative optimisation. As shown
+      CO
+
+
+
+
+in the flow at the bottom of the screen, this process works in five steps. First, it starts with an initial
+guess. Suppose the CEO initially believes that thirty lakh rupees is an appropriate marketing budget.
+Second, the profit at the current point is evaluated. Third, the algorithm moves in the direction that
+improves profit. As seen in the iteration table, the algorithm recommends increasing the expenditure
+to forty-five lakh rupees, because profit improves. Fourth, the process repeats with the new budget.
+The same evaluation is repeated, leading to fifty-eight lakh, then sixty-eight lakh rupees. And finally,
+step five: it stops when no further improvement is possible. As the trophy icon notes, the algorithm
+converges to the optimal seventy-five lakh rupee marketing budget. Notice that the algorithm never
+knew the optimal answer in advance. Instead, each decision was based solely on the information
+available at the current iteration. This gradual improvement process is precisely how iterative
+optimisation operates in practical applications.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Several elements are important for the success and efficiency of iterative methods. First is the cost
+function, which defines the optimisation goal. It must accurately reflect the desired outcome, such as
+minimising prediction error. Common examples include Mean Squared Error for regression and
+Cross-Entropy Loss for classification. The shape of the cost function surface, such as whether it is
+convex or non-convex, significantly affects the optimisation process. Second is the gradient
+calculation, denoted as grad J of omega. This is a central operation. For simple models it can be done
+analytically using calculus. For complex models such as deep neural networks, automatic
+differentiation libraries compute gradients efficiently. The computational cost of calculating the
+gradient often depends heavily on the dataset size and model complexity. Efficient data structures
+such as NumPy arrays are essential for these vector and matrix operations. Third is the learning rate,
+alpha, which dictates how large a step the algorithm takes during each iteration. It controls how
+quickly or cautiously the algorithm moves toward the optimum. Finally, there are the stopping
+
+
+
+
+                                                           AL
+criteria. Deciding when to stop the iteration prevents unnecessary computation and potential
+overfitting. Common criteria include reaching a maximum number of iterations, stopping when the
+change in the cost function between iterations falls below a small threshold, or stopping when the
+
+reached and a minimum is likely.
+                                                         TI
+magnitude of the gradient vector falls below a threshold, indicating that a flat region has been
+
+
+Choosing an appropriate learning rate is critical. As the graph shows, if the learning rate is too small,
+                                          EN
+such as the 0.01 line, convergence can be extremely slow. If it is too large, such as the 0.5 line, the
+algorithm might overshoot the minimum, oscillate wildly, or even diverge, meaning the cost actually
+increases. Finding a good learning rate, like the 0.1 line, often involves experimentation or the use of
+                               ID
+
+adaptive learning rate methods. To put this in perspective for the start-up, the learning rate
+determines how aggressively the CEO changes the marketing budget after each analysis. If it is too
+small, the company makes only tiny adjustments and takes a long time to discover the optimal
+      NF
+
+
+
+budget. If it is too large, the company changes its marketing budget too drastically, repeatedly
+overshooting the most profitable level. However, with an appropriate learning rate, the company
+quickly converges to the optimal marketing expenditure of seventy-five lakh rupees with minimal
+trial and error.
+    CO
+
+
+
+
+Many machine learning models, especially those involving complex relationships or large datasets,
+cannot be solved directly with a closed-form mathematical equation. Instead, iterative methods are
+used to find the optimal model parameters. These methods start with an initial guess and
+progressively refine it until a satisfactory solution is reached. This approach forms the basis of
+iterative optimisation algorithms, a fundamental algorithmic strategy in machine learning. The
+process generally follows four main steps. First, it starts with an initial guess for the model
+parameters, such as weights and biases. This could involve random values, zeros, or values based on
+some heuristic. Second, the performance of the current parameters is calculated using a predefined
+cost function, also called a loss function or objective function. This function quantifies the error, or
+cost, associated with the current parameters. Third, the parameters are adjusted in a direction
+expected to decrease the cost. The magnitude and direction of this adjustment are determined by the
+specific algorithm. Finally, as noted on the slide, steps 2 and 3 are repeated until a stopping criterion
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+is met. This could be reaching a maximum number of iterations, the cost decreasing below a certain
+threshold, or the changes in parameters becoming very small.
+
+Iterative optimisation is one of the most widely used computational techniques in modern analytics.
+Every time a recommendation system suggests products, a neural network recognises an image, or a
+financial institution estimates credit risk, iterative optimisation algorithms are operating behind the
+scenes. Businesses use these methods to determine optimal pricing strategies, allocate advertising
+budgets, optimise logistics networks, and improve inventory decisions. Machine learning relies
+almost exclusively on iterative optimisation, because model parameters must be updated repeatedly
+using massive datasets. The flexibility and scalability of iterative methods make them indispensable
+for solving the large and complex optimisation problems encountered in today's data-driven
+organisations.
+
+
+
+
+                                                          AL
+In this video the concept of iterative optimisation was introduced, together with the reasons why
+repeated improvement is often more practical than attempting to solve complex optimisation
+problems analytically. Optimisation algorithms begin with an initial estimate, evaluate the quality of
+
+
+                                                        TI
+the current solution, make an improvement, and continue this cycle until convergence. Using the
+start-up example, the marketing budget was observed to move gradually toward the profit-
+maximising value through successive iterations. This iterative framework is widely used in analytics,
+                                         EN
+engineering, finance, and artificial intelligence, because it scales effectively to large and complex
+problems. The next video examines the most influential iterative optimisation algorithm, Gradient
+Descent, and explains how it determines the direction in which each successive improvement should
+be made.
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

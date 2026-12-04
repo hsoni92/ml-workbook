@@ -1,0 +1,173 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Understanding Reduced Cost Resource Valuation
+● ● ● ● ●
+Video Transcript
+
+
+
+A soda manufacturing company, has already determined the optimal production plan using linear
+programming. Interestingly, one product, premium soda, is not produced in the optimal solution, even
+though market demand for premium soda is increasing. When the manager examines the
+optimisation report, it shows. See bar equals ₹4 per unit. The symbol C normally represents the
+objective coefficient or unit profit. However, the bar indicates that this is the reduced cost reported
+
+
+
+
+                                                                        L
+after the optimisation problem has been solved. The value four indicates that the product is currently
+₹4 away from becoming economically attractive for production. Let's understand these business
+
+
+
+
+                                                                    IA
+implications. Why isn't premium soda included in the optimal production plan? Does a reduced cost of
+₹4 indicate a loss? By how much must the unit profit increase before producing premium soda
+                                                NT
+becomes worthwhile? In this video, we will answer these questions using reduced costs a key post
+Optimality Analysis output.
+
+By the end of this video, learners will be able to interpret reduced costs in the context of resource
+                                  DE
+
+allocation and managerial decision making, and analyse optimisation solutions using duality theory to
+assess feasibility, optimality and economic significance.
+
+Before deciding whether a new product should be produced, we must first understand the value of the
+                      I
+
+
+resources it consumes. Every product requires labour hours, machine time, raw materials and other
+                   NF
+
+
+
+limited resources. These resources are scarce and are already being used efficiently in the current
+optimal production plan. As a result, assigning these resources to a new product creates an
+opportunity cost because those resources can no longer be used to produce existing profitable
+     CO
+
+
+
+
+products. To measure the opportunity cost. Linear programming uses shadow prices discussed in the
+previous videos of this module. The symbol Y represents the vector of shadow prices, where each
+element indicates the economic value of one additional unit of a resource.
+
+The symbol, a subscript J, represents the amount of each resource required to produce one unit of
+product j. When we multiply these two quantities written as y transpose a subscript j, we obtain the
+total economic value of all the resources consumed by one unit of that product. This value is called
+resource valuation. Before a product can become part of the optimal production plan, its profit must at
+least compensate for this economic value of the resources it uses. Once an optimisation problem has
+been solved, every product falls into one of two categories. Some products are produced because they
+contribute to the maximum profit, while others are excluded from the optimal production plan.
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+These excluded products are called non basic variables because their production quantity is zero.
+However, being excluded does not mean they are permanently unprofitable to evaluate them. Linear
+programming reports an additional quantity called the reduced cost. The reduced cost of product J is
+denoted by c bar subscript j. Here the subscript j simply identifies a particular product, such as
+premium soda or any other product under consideration. The bar over C indicates that this value is
+different from the original unit profit. It measures how competitive the product is relative to the
+current optimal solution. Unlike the objective coefficient, which represents the unit profit, the
+reduced cost measures how competitive a product is relative to the current optimal solution.
+
+It compares the product's direct profit with the economic value of the resources it consumes. The
+reduced cost compares two quantities. The first is the unit profit earned from producing the product.
+
+
+
+
+                                                                        L
+The second is the total economic value of the resources required to manufacture that product, which is
+
+
+
+
+                                                                    IA
+calculated using the shadow prices obtained from the dual solution. In this example, the product
+generates a profit of ₹20, but it consumes resources that are collectively worth ₹24. As a result,
+producing this product would reduce the overall profitability of the current production plan. The
+                                                NT
+difference between these two values is ₹4, which becomes the reduced cost. Economically, this tells us
+that the product must become ₹4 more attractive before it deserves a place in the optimal production
+schedule.
+                                  DE
+
+Reduced cost represents the minimum improvement required in the objective coefficient before a non
+basic product becomes economically attractive. It has a very practical managerial interpretation. It
+tells managers exactly how much the unit profit of a non produced product must improve before the
+                    I
+
+
+optimisation model considers producing it. In our example, the product currently earns ₹20 per unit,
+                 NF
+
+
+
+but its reduced cost is ₹4. This means the unit profit must increase to at least ₹24 before the product
+becomes competitive with the existing production plan. The improvement may come from increasing
+the selling price, reducing manufacturing costs, improving process efficiency, or negotiating cheaper
+    CO
+
+
+
+
+raw materials until such improvements occur.
+
+Introducing this product would reduce the company's maximum profit. Reduced costs therefore
+provide a quantitative benchmark for evaluating new product opportunities. Reduced costs are one of
+the most valuable outputs of post optimality analysis, because they allow managers to evaluate
+changes without solving the optimisation model again. They help determine whether introducing a
+new product is economically justified, whether an existing product requires a higher selling price, or
+whether production costs need to be reduced. Reduced costs also support decisions regarding product
+portfolio expansion and resource allocation. Notice the close relationship between reduced costs and
+shadow prices. Shadow prices measure the value of scarce resources, while reduced costs measure
+whether a product generates sufficient profit to justify consuming those valuable resources.
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+Together, these two concepts provide a complete economic interpretation of the optimal solution and
+transform linear programming into a practical decision support tool. In this video, we introduced
+reduced costs as an important extension of duality theory and post optimality analysis. We learned
+that the reduced cost of a product is represented by the notation c bar, where the bar indicates that it is
+not the original unit profit, but a value calculated after optimisation. We also learned that c subscript j
+represents the current unit profit of product j, while y transpose a subscript j represents the total
+economic value of the resources consumed in producing one unit of that product.
+
+The reduced cost therefore, measures the gap between the product's current profitability and the
+profitability required for it to become part of the optimal production plan. Managers can use this
+information to evaluate pricing decisions, cost reduction initiatives, and new product opportunities
+
+
+
+
+                                                                           L
+without resolving the linear programming model. Together with shadow prices, reduced costs provide
+
+
+
+
+                                                                      IA
+a comprehensive economic interpretation of both products and resources. Making Post Optimality
+Analysis a powerful tool for managerial decision making. Thank you.
+                                                  NT
+                     I              DE
+                  NF
+     CO
+
+
+
+
+                                            BITS Pilani Digital | 3

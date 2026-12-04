@@ -1,0 +1,200 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Nonlinear Objective Functions and Problem
+Structures
+
+
+
+
+                                                                                                  L
+Video Transcript
+
+
+
+
+                                                                                                A
+Consider a firm that manages inventory for several products. It must decide how much safety stock to
+
+
+
+
+                                                                          I
+hold for each product. Holding more stock increases the total inventory cost. At the same time,
+additional safety stock reduces the risk of a shortage. The firm minimises the sum of holding costs
+across products. The risk requirement is expressed as a sum of exponential terms. This makes the risk
+
+
+
+
+                                                                         T
+constraint nonlinear in the safety-stock decisions. Notice that the objective in this particular model is
+linear. The example shows that a nonlinear optimisation problem can arise from a nonlinear constraint
+
+
+
+
+                                                                       N
+even when its objective is linear. We will now examine how nonlinear objectives and different problem
+structures extend this idea.
+
+
+
+
+                                               E
+This lesson has three learning objectives. First, you should be able to distinguish a linear objective from
+a nonlinear objective. This distinction depends on the mathematical form of the function being
+
+
+
+
+                                              D
+optimised. Second, you should be able to formulate a nonlinear optimisation model. A formulation
+identifies decision variables, the objective function, and the constraints. The objective, the constraints,
+
+
+
+
+                                            I
+or both may be nonlinear. Third, you should be able to recognise different structures within nonlinear
+optimisation. We will consider quadratic, quadratically constrained, separable, and convex problem
+
+
+
+
+                  F
+forms. Classifying a problem helps us understand its mathematical properties and possible solution
+approaches. The examples will follow the framing and formulations in the supplied MIT study material.
+
+
+
+
+                 N
+Linear programming requires a linear objective and linear constraints. Nonlinear programming relaxes
+this restriction. In a nonlinear program, the objective function may be nonlinear. The constraints may
+
+
+
+
+               O
+also be nonlinear. It is sufficient for either the objective or at least one constraint to be nonlinear for the
+model to be a nonlinear program. The general formulation minimises a function f of the decision vector
+
+
+
+
+     C
+x. The inequality functions g sub i define the constraints. The decision vector belongs to an
+n-dimensional real space. This compact formulation covers a wide range of practical decision problems.
+The inventory reliability example is an NLP because its exponential risk constraint is nonlinear.
+
+A nonlinear objective is a function whose relationship with the decision variables is not linear. The
+supplied study material illustrates this through portfolio optimisation. Portfolio variance can be
+represented by the quadratic expression x transpose Q x. Here, x represents the portfolio allocation and
+Q is the covariance matrix. Portfolio standard deviation is the square root of this quadratic expression.
+The study material also discusses a facility-location problem that minimises total distance. That
+objective is written as the sum of distances from a chosen location to given points. These examples
+show that nonlinear objectives can represent risk or spatial distance. The form of the objective is
+
+
+
+
+                                             BITS Pilani Digital | 1
+
+
+important because it determines the mathematical class of the problem. We next examine how
+nonlinear programs can be classified by their structure.
+
+Nonlinear optimisation includes several distinct mathematical structures. A general nonlinear problem
+allows nonlinearities in the objective, the constraints, or both. An unconstrained problem has no
+
+
+
+
+                                                                                               L
+explicit constraints on the decision variables. A linearly constrained problem has constraints that are
+linear, even if its objective is nonlinear. A quadratic problem has a quadratic objective and linear
+constraints. A quadratically constrained quadratic problem has a quadratic objective and quadratic
+
+
+
+
+                                                                                             A
+constraints. A separable problem has an objective that can be written as a sum of functions of
+
+
+
+
+                                                                         I
+individual variables. A convex problem has a convex objective in minimisation and convex inequality
+constraints. Affine equality constraints are also permitted in the convex formulation. These categories
+
+
+
+
+                                                                        T
+help identify the structure that can be exploited in analysis and computation.
+
+The portfolio model and inventory model illustrate different sources of nonlinearity. In portfolio
+
+
+
+
+                                                                      N
+optimisation, x represents the allocation across assets. The full-investment condition requires the
+allocations to sum to one. The expected portfolio return is represented by the linear expression mu
+
+
+
+
+                                             E
+transpose x. A risk limit can be imposed using the quadratic variance expression x transpose Q x. The
+risk constraint is therefore nonlinear, even though expected return is linear. In the inventory reliability
+model, the holding-cost objective is linear. Its exponential risk constraint is nonlinear in the
+
+
+
+
+                                            D
+safety-stock decisions. Thus, one model uses a quadratic risk expression, while the other uses an
+
+
+
+
+                                          I
+exponential reliability expression. These examples show why we must inspect both the objective and
+every constraint when classifying an optimisation problem.
+
+
+
+
+               F
+A nonlinear optimisation problem is not defined only by a nonlinear objective. Nonlinearity may
+appear in the objective, in the constraints, or in both. The general NLP formulation captures these
+
+
+
+
+              N
+possibilities. Portfolio optimisation illustrates quadratic risk in the objective or constraints. The
+inventory reliability problem illustrates an exponential nonlinear constraint. We also identified
+unconstrained and linearly constrained nonlinear problems. Quadratic, QCQP, separable, and convex
+
+
+
+
+            O
+problems are important structural categories. The classification depends on the mathematical form of
+the objective and constraints. Before solving a model, examine each component and identify its
+
+
+
+
+    C
+structure. This classification provides the foundation for the next lesson on nonlinear constraints and
+constraint handling.
+
+
+
+
+                                            BITS Pilani Digital | 2

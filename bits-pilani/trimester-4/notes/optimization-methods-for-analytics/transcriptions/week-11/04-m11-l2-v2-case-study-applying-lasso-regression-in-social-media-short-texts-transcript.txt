@@ -1,0 +1,207 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Case Study: Applying LASSO Regression in Social Media
+Short-Texts
+
+
+
+
+                                                                                             L
+Video Transcript
+
+
+
+
+                                                                                           A
+Consider a technology company whose employees post reviews on an online platform. Each review
+
+
+
+
+                                                                        I
+contains comments about positive and negative aspects of working there. Employees also provide an
+overall rating on a scale from one to five. Researchers want to use the words in the comments to explain
+the rating. The study converted the text into a document-term matrix. It contained 808 reviews and
+
+
+
+
+                                                                       T
+1,135 word predictors. About 98.3 percent of the entries in this matrix were zero. This means most
+reviews contained only a small part of the total vocabulary. A regression model using every word could
+
+
+
+
+                                                                     N
+be unnecessarily complex and difficult to interpret. LASSO offers a way to shrink coefficients and select
+a smaller set of words.
+
+
+
+
+                                            E
+Online platforms generate large amounts of short text. Examples include comments, reviews, captions,
+and open-ended feedback. These texts can reveal opinions and experiences that structured questions
+
+
+
+
+                                           D
+may miss. To analyse them with regression, researchers first convert words into numerical predictors.
+Each distinct word or token can become a predictor variable. The vocabulary can therefore become very
+
+
+
+
+                                         I
+large. Yet each short text usually contains only a few of those words. The resulting data matrix is
+high-dimensional and sparse. LASSO addresses this challenge by penalising the size of regression
+
+
+
+
+                  F
+coefficients. We will see how this approach was applied to employee reviews and satisfaction ratings.
+
+This session has three learning objectives. First, learners will explain how lambda controls the strength
+
+
+
+
+                 N
+of the LASSO penalty. They will connect stronger penalties with coefficient shrinkage and fewer
+selected words. Second, learners will analyse how different methods for choosing lambda affect the
+
+
+
+
+               O
+model. They will compare a prediction-focused criterion with criteria that penalise model complexity.
+Third, learners will interpret the results of the short-text application. They will use the number of
+
+
+
+
+     C
+selected variables to assess model sparsity. They will use predictive R-squared to assess explanatory
+performance on held-out data. They will also consider how consistently a word is selected across
+repeated samples. Together, these measures show why choosing a penalty involves more than
+maximising fit.
+
+The unit of analysis in this case is an individual employee review. The response variable is the
+employee's overall rating from one to five. The predictors are words taken from two open questions
+about pros and cons. The researchers distinguish positive-field words with a p prefix and negative-field
+words with a c prefix. Text pre-processing removes numbers, punctuation, proper names, and common
+stop words. Contractions and misspellings are also addressed, and words are reduced to their roots. The
+processed text is represented as a document-term matrix. This matrix has 808 rows and 1,135 word
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+columns. Each row represents one review, and each column represents a word feature. The matrix is
+highly sparse: 98.3 percent of its entries are zero, and the median review contains 15 words.
+
+The paper models the rating as a function of the word predictors. In matrix notation, the model is Y
+equals X beta plus an error term. Y contains the observed ratings, while X is the document-term matrix.
+
+
+
+
+                                                                                              L
+Beta contains one coefficient for each word feature. LASSO minimises a penalised least-squares
+objective. The first part measures the squared difference between observed and fitted ratings. The
+second part is the L1 penalty, which sums the absolute values of the coefficients. Lambda controls the
+
+
+
+
+                                                                                            A
+relative importance of this penalty. As lambda increases, coefficients are generally pulled closer to zero
+
+
+
+
+                                                                        I
+and more words may be excluded. The selected words are those whose estimated coefficients remain
+nonzero.
+
+
+
+
+                                                                       T
+The regularisation parameter is not chosen arbitrarily. The paper compares several ways to select it.
+Ten-fold cross-validation chooses the value that minimises validation error. This approach is mainly
+
+
+
+
+                                                                     N
+oriented toward predictive performance. The Bayesian Information Criterion adds a penalty related to
+the number of selected coefficients. The paper estimates effective degrees of freedom using the number
+
+
+
+
+                                             E
+of nonzero coefficients. The extended BIC adds another complexity adjustment for a large candidate
+feature space. These criteria can therefore choose different values of lambda. The paper also examines
+stability selection, which checks how often variables are selected across repeated subsamples. The
+
+
+
+
+                                            D
+choice of tuning method affects the balance between predictive fit, model size, and selection reliability.
+
+
+
+
+                                          I
+The results make the trade-off between fit and model size visible. The prediction-focused lasso selected
+an average of 171 word variables. Its predictive R-squared was 0.851, the highest among the listed
+
+
+
+
+               F
+specifications. Extended BIC with gamma equal to one selected an average of seven variables. Its
+predictive R-squared was 0.302. Stability selection retained an average of 8.8 variables and achieved a
+
+
+
+
+              N
+predictive R-squared of 0.338. The LDA benchmark with nine topics achieved a predictive R-squared of
+0.390. Therefore, the smallest models were much more compact but explained less variation in held-out
+ratings. Among the text-regression approaches, the authors preferred stability selection for its balance
+
+
+
+
+            O
+of parsimony and persistence. For this ratings application, LDA performed slightly better in predictive
+R-squared, showing that no single method dominates every task.
+
+
+
+
+    C
+Short online texts can create a very large set of word predictors. Because each text contains only a few
+words, the resulting matrix is sparse. LASSO addresses this setting by combining squared-error fitting
+with an L1 penalty. Lambda controls the strength of shrinkage and influences the number of nonzero
+word coefficients. Cross-validation selects lambda to reduce validation error. BIC and extended BIC
+place more emphasis on controlling model complexity. Stability selection checks whether the same
+words are repeatedly selected across resamples. The case shows that higher predictive fit may require
+retaining many more words. A smaller model is easier to interpret, but it may explain less variation in
+ratings. Finally, selected words should be interpreted with their co-occurring words and review context,
+not in isolation.
+
+
+
+
+                                           BITS Pilani Digital | 2

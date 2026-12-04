@@ -1,0 +1,191 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Convex Sets and Their Properties
+Video Transcript
+
+
+
+
+                                                                                               L
+Consider a firm that manages inventory for several products. For each product, the firm must decide
+how much safety stock to hold. We represent the safety-stock decision for product i by s sub i. Holding
+
+
+
+
+                                                                                             A
+more stock increases the firm's inventory holding cost. At the same time, more safety stock reduces the
+
+
+
+
+                                                                         I
+expected shortage risk. The firm therefore minimises total holding cost while controlling risk. The risk
+constraint is a sum of decreasing exponential terms. Each safety-stock decision must also be
+
+
+
+
+                                                                        T
+nonnegative. The key question is: what does the set of all feasible safety-stock decisions look like?
+Convex-set geometry helps us understand why this model has a useful optimisation structure.
+
+
+
+
+                                                                      N
+This lesson has three learning objectives. First, you should be able to explain what makes a set convex.
+The central test is whether the line segment between any two points in the set remains inside it.
+
+
+
+
+                                             E
+Second, you should be able to distinguish convex regions from non-convex regions. This distinction is
+important when interpreting constraints in an optimisation model. Third, you should understand basic
+properties of convex sets. These include preservation under intersection and the role of affine
+
+
+
+
+                                            D
+constraints. We will connect these properties to feasible regions in optimisation. The lesson focuses on
+
+
+
+
+                                          I
+sets; convex functions will be developed in the next part of the foundations. Keep the inventory
+reliability problem in mind as a practical application.
+
+
+
+
+                  F
+A convex set is defined through the line segment joining two points. Take any two points x and y that
+belong to the set S. Now form a weighted average of these points using lambda and one minus lambda.
+
+
+
+
+                 N
+Lambda can take any value from zero to one, including the endpoints. As lambda changes, the
+expression traces every point on the line segment from y to x. The set is convex only if every one of
+these points remains within S. This condition must hold for every pair of points in the set. It is not
+
+
+
+
+               O
+enough for only some line segments to remain inside. The definition applies in one dimension, two
+dimensions, and higher-dimensional spaces. Use this line-segment test whenever you need to assess the
+
+
+
+
+     C
+convexity of a region.
+
+Convexity is fundamentally a geometric property. In a convex region, any two points can be connected
+by a straight line segment contained in the region. A disk, a rectangle, and a half-space are standard
+examples of convex sets. A region with an inward indentation may be non-convex. For a non-convex
+set, we need only one counterexample pair to disprove convexity. Select two points that belong to the
+set and inspect the segment joining them. If even one portion of that segment lies outside the set, the set
+is not convex. The test concerns the entire segment, not merely the midpoint. In optimisation, this
+geometry determines whether combinations of feasible decisions remain feasible. The next slide
+develops properties that help us establish convexity without checking every point pair directly.
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+Several useful properties make convexity easier to establish. First, the intersection of any collection of
+convex sets is convex. This means that adding convex constraints preserves convexity of the feasible
+region. Second, an affine equality such as A x equals b defines a convex set. A linear inequality such as a
+transpose x less than or equal to b defines a half-space, which is also convex. A feasible region is the
+intersection of the sets defined by its individual constraints. Therefore, when every constraint set is
+
+
+
+
+                                                                                               L
+convex, their intersection is convex. The displayed expression represents a feasible region formed by
+inequality constraints. This property is central to convex optimisation because it gives the feasible
+
+
+
+
+                                                                                             A
+region a predictable geometry. We will use the same logic when we combine convex objective and
+constraint functions.
+
+
+
+
+                                                                         I
+Return to the inventory reliability problem from the opening example. The decision variables are the
+
+
+
+
+                                                                        T
+safety-stock levels for the different products. The objective minimises the total holding cost. The risk
+constraint requires the sum of exponential shortage terms to remain below delta. The non-negativity
+conditions require every safety-stock level to be zero or positive. The non-negativity region is an
+
+
+
+
+                                                                      N
+intersection of half-spaces and is therefore convex. The exponential function is convex, and a positive
+weighted sum of convex functions is convex. Consequently, the risk constraint defines a sublevel set of a
+
+
+
+
+                                             E
+convex function. A sublevel set of a convex function is convex, so the risk-feasible region is convex as
+well. The intersection of these regions gives a convex feasible set for the inventory problem.
+
+
+
+
+                                            D
+Let us consolidate the main ideas from this lesson. A set is convex when the complete line segment
+
+
+
+
+                                          I
+between any two of its points remains in the set. This gives us a direct geometric test for convexity. We
+also learned that intersections of convex sets remain convex. Affine equalities and linear inequalities
+
+
+
+
+               F
+define familiar examples of convex sets. These properties help us assess the geometry of a constrained
+optimisation problem. In the inventory example, both the non-negativity region and the risk-feasible
+region are convex. Their intersection therefore forms a convex feasible region. Convexity matters
+
+
+
+
+              N
+because it supports stronger conclusions about optimisation solutions when combined with a convex
+objective. In the next video, we move from convex sets to convex functions and examine why local
+
+
+
+
+            O
+minima can then be global minima.
+
+
+
+
+    C
+                                            BITS Pilani Digital | 2

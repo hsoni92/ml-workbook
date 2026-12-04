@@ -1,0 +1,223 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Fundamentals of LASSO Regression
+Video Transcript
+
+
+
+
+                                                                                               L
+Imagine a credit-risk team trying to predict whether a customer may default. The team has collected
+500 possible predictor variables but has records for only 80 customers. This is a high-dimensional
+
+
+
+
+                                                                                             A
+dataset because the number of predictors is much larger than the number of observations. If the team
+
+
+
+
+                                                                         I
+uses every predictor without controlling model complexity, the fitted model may adapt too closely to
+these 80 cases. Some apparent relationships may be due to chance and may not continue in future
+
+
+
+
+                                                                        T
+customer data. The team needs a method that estimates coefficients while also limiting their overall
+size. LASSO adds a penalty based on the absolute values of the coefficients. During optimisation, some
+coefficients may become exactly zero, removing those predictors from the fitted model. The parameter
+
+
+
+
+                                                                      N
+lambda controls how strongly the penalty influences the estimates. This gives the team a formal
+optimisation framework for balancing data fit and a smaller set of predictors.
+
+
+
+
+                                             E
+LASSO is a regression method designed to estimate relationships while controlling coefficient size. Its
+name stands for Least Absolute Shrinkage and Selection Operator. It adds a penalty based on the
+
+
+
+
+                                            D
+absolute values of regression coefficients. This penalty can shrink coefficients and can set some of them
+
+
+
+
+                                          I
+exactly to zero. When a coefficient is zero, the corresponding predictor is not included in the fitted
+model. This makes LASSO useful for datasets with many possible predictors. It combines parameter
+
+
+
+
+                  F
+estimation and feature selection in a single procedure. The method can be expressed using a penalised
+optimisation objective. It can also be expressed as a constrained optimisation problem. We will examine
+the notation, the two formulations, and the role of the regularisation parameter.
+
+
+
+
+                 N
+This session has three learning objectives. First, learners should identify the components and notation
+used in the LASSO regression objective. They should distinguish the observed outcome, predictor values,
+
+
+
+
+               O
+intercept, coefficients, and sample dimensions. Second, learners should formulate LASSO as a penalised
+optimisation problem. They should understand how the L1 norm is added to the regression fitting
+
+
+
+
+     C
+criterion. Third, learners should express LASSO using a constrained optimisation formulation. They
+should recognise that the constraint limits the total absolute size of the coefficients. Learners should
+also understand that lambda and the constraint bound control regularisation strength in the two
+formulations. These formulations provide the mathematical foundation for understanding how LASSO
+estimates coefficients and selects features. These objectives guide the formulation work in the slides
+that follow.
+
+Begin by defining the regression data. We have n observations and p predictor variables. The observed
+outcome for observation i is denoted by y sub i. The value of predictor j for observation i is denoted by x
+sub i j. Beta zero represents the intercept, while beta j represents the coefficient for predictor j. The
+vector beta collects all p predictor coefficients. The fitted value is the intercept plus the sum of each
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+predictor multiplied by its coefficient. A residual is the observed outcome minus the fitted value.
+Ordinary least squares estimates the coefficients by minimising the sum of squared residuals. LASSO
+starts from this regression fitting idea and adds a regularisation penalty.
+
+This is the penalised form of the LASSO optimisation problem. The first term measures the squared
+
+
+
+
+                                                                                                L
+differences between observed and predicted outcomes. The scaling factor one over two n is a common
+convention in the objective. The second term is the L1 penalty, which adds the absolute values of the
+predictor coefficients. The L1 norm is written as the sum of the absolute values of all p coefficients.
+
+
+
+
+                                                                                              A
+Lambda is non-negative and controls the strength of regularisation. When lambda is zero, the penalty
+
+
+
+
+                                                                         I
+has no effect and the objective becomes the ordinary least-squares criterion. As lambda increases, the
+optimisation places greater emphasis on limiting coefficient magnitude. The intercept is commonly left
+
+
+
+
+                                                                        T
+outside the penalty term. The solution balances a good fit to the data against a smaller overall
+coefficient vector.
+
+
+
+
+                                                                      N
+The constrained form expresses the same broad regularisation idea in a different way. Here, the
+objective is to minimise the squared prediction error. However, the coefficients must satisfy an
+
+
+
+
+                                              E
+additional restriction. The sum of their absolute values cannot exceed t. This is written compactly as the
+L1 norm of beta being less than or equal to t. The parameter t is a non-negative bound on the total
+absolute coefficient size. A smaller t imposes a tighter restriction on the coefficients. That restriction
+
+
+
+
+                                             D
+can encourage sparse solutions in which some coefficients are exactly zero. The penalised formulation
+
+
+
+
+                                           I
+adds a cost to the objective, while the constrained formulation imposes a limit. Both formulations
+control coefficient size while seeking a model that fits the observed data.
+
+
+
+
+                F
+The two formulations describe regularisation from complementary perspectives. In the penalised form,
+lambda determines how much the L1 norm contributes to the objective. In the constrained form, t
+
+
+
+
+               N
+directly limits the total absolute size of the coefficient vector. A stronger penalty or a tighter constraint
+generally produces greater coefficient shrinkage. Some coefficient estimates can become exactly zero.
+These zero coefficients mean that the corresponding predictors are not used in the fitted model. The
+
+
+
+
+             O
+IBM article explains that lambda controls the strength of the LASSO penalty and the amount of
+shrinkage. The shared book chapter describes the L1 penalty as convex but non-smooth. It also explains
+
+
+
+
+    C
+that the L1 norm favours sparse vectors, in contrast to penalties that do not generally produce exact
+zeros. Thus, LASSO provides a mathematically defined way to combine regression fitting with feature
+selection.
+
+To summarise, LASSO begins with a regression fitting criterion based on squared prediction errors. The
+penalised formulation adds lambda multiplied by the L1 norm of the coefficient vector. The constrained
+formulation minimises the fitting error subject to an upper bound on that L1 norm. Lambda controls
+the weight of the penalty, while t sets the allowed coefficient magnitude in the constrained form. The L1
+norm is calculated by summing the absolute values of the predictor coefficients. This penalty can
+shrink estimates and set some coefficients exactly to zero. Zero coefficients remove the corresponding
+predictors from the fitted model. The resulting coefficient vector is sparse. The IBM article and book
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+chapter both emphasise the role of the L1 penalty in shrinkage and feature selection. The central point
+is that LASSO is an optimisation framework that balances fitting the data with controlling coefficient
+size.
+
+
+
+
+                                                                                         A L
+                                                                      TI
+                                           E                        N
+                                        I D
+              NF
+    C       O
+                                          BITS Pilani Digital | 3

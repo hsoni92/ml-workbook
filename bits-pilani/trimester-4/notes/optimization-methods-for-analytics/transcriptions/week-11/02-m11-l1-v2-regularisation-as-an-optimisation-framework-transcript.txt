@@ -1,0 +1,253 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Regularisation as an Optimisation Framework
+Video Transcript
+
+
+
+
+                                                                                             L
+Let us continue with the credit-risk example from the previous session. The team wants to predict
+whether a customer may default. It has 500 possible predictors but information on only 80 customers.
+
+
+
+
+                                                                                           A
+Because the number of predictors is much larger than the number of observations, this is a
+
+
+
+
+                                                                        I
+high-dimensional dataset. A model using many predictors may fit the available customers very closely.
+However, some of those relationships may be accidental and may not hold for future customers. The
+
+
+
+
+                                                                       T
+team therefore needs an optimisation framework that considers both fit and model complexity. LASSO
+adds a penalty based on the absolute values of the regression coefficients. During optimisation, some
+coefficients may be reduced to exactly zero, removing those predictors. The team can tune the penalty
+
+
+
+
+                                                                     N
+and evaluate the resulting model on data held out from model fitting.
+
+
+
+
+                                            E
+Predictive modelling can be viewed as an optimisation problem. We choose model parameters so that
+predictions fit the observed outcomes as closely as possible. However, focusing only on fit can produce a
+model that is unnecessarily complex. Such a model may capture random details in the training data.
+
+
+
+
+                                           D
+Regularisation changes the optimisation problem by adding a penalty term. The model must now
+
+
+
+
+                                         I
+balance fitting the data against keeping its parameters under control. LASSO is an important example
+because it uses the absolute values of coefficients in its penalty. This penalty can shrink some
+
+
+
+
+                  F
+coefficients exactly to zero. Those zero coefficients remove the corresponding predictors from the fitted
+model. We will study how this penalty changes the objective, the solution, and the model.
+
+
+
+
+                 N
+This session has three learning objectives. First, learners should explain how regularisation modifies
+the optimisation objective used in predictive modelling. They should recognise that a penalty term is
+added to the data-fitting criterion. Second, learners should interpret the two parts of the LASSO
+
+
+
+
+               O
+objective. The first part measures prediction error on the observed data. The second part penalises the
+absolute size of the regression coefficients. Together, these terms create a trade-off between fit and
+
+
+
+
+     C
+coefficient size. Third, learners should explain the role of the regularisation parameter lambda. They
+should understand that changing lambda changes the influence of the penalty on the solution. They
+should also connect this change to coefficient shrinkage and the sparsity of the fitted model.
+
+Start with ordinary least squares, which estimates coefficients by minimising the residual sum of
+squares. Each residual is the difference between an observed outcome and its predicted value. The
+ordinary least-squares objective focuses on reducing these residuals. Regularisation adds a second
+component to the objective: a penalty on the model parameters. This gives a general structure
+consisting of a data-fitting loss plus a weighted penalty. In LASSO, the penalty is the norm of the
+coefficient vector. The norm is calculated by adding the absolute values of the coefficients. The loss
+term encourages the model to fit the observed data. The penalty term discourages large coefficient
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+values. The optimisation procedure selects coefficients by balancing these two competing
+considerations.
+
+Bias-variance tradeoff is a well-known property of predictive models. Simultaneously reducing both
+bias and variance is not always feasible, hence the need for regularisation techniques, such as lasso
+
+
+
+
+                                                                                            L
+regression. Let's understand the figure. In a machine learning model, we can fit the lasso regression
+model on the training data and choose a value for with the objective of minimising the mean squared
+error (MSE). The mean square error (MSE) can help determine a suitable value. MSE is a means of
+
+
+
+
+                                                                                          A
+measuring the difference, on average, between predicted and true values of the dependent variable.
+
+
+
+
+                                                                       I
+Lasso regression minimises the mean squared error (MSE) while balancing the opposing factors of bias
+and variance to build the most accurate predictive model. It achieves this by adding a penalty term to
+
+
+
+
+                                                                      T
+the residual sum of squares (RSS) equal to the sum of the absolute values of the coefficients multiplied
+by a parameter .
+
+
+
+
+                                                                    N
+This is the penalised optimisation formulation of LASSO regression. The first term is the average
+squared prediction error, scaled by one over two n. The second term is the L1 penalty, which sums the
+
+
+
+
+                                            E
+absolute values of the predictor coefficients. The intercept is represented by beta zero, while beta
+contains the coefficients for the predictors. The sample size is n and the number of predictors is p.
+Lambda is non-negative and determines how strongly the penalty affects the solution. The intercept is
+
+
+
+
+                                           D
+commonly not included in the penalty. When lambda equals zero, there is no penalty and the objective
+
+
+
+
+                                         I
+reduces to the ordinary least-squares fitting criterion. The book chapter describes the L1 penalty as
+convex but non-smooth, with a structure that optimisation algorithms can exploit. This formulation
+
+
+
+
+               F
+can produce sparse coefficient vectors, in which some entries are exactly zero.
+
+Lambda controls the relative influence of the penalty in the LASSO objective. When lambda is small, the
+
+
+
+
+              N
+model places greater emphasis on fitting the observed data. In that case, more predictors may retain
+non-zero coefficients. As lambda becomes larger, the penalty has a stronger influence on the
+optimisation solution. Coefficient estimates are generally shrunk more strongly, and some may become
+
+
+
+
+            O
+exactly zero. With lambda equal to zero, the penalty is absent and the criterion is ordinary least
+squares. If the penalty is too weak, the model may remain unnecessarily complex and overfit. If the
+
+
+
+
+    C
+penalty is too strong, useful predictors may be removed and the model may underfit. IBM describes
+cross-validation as a common way to select an appropriate regularisation strength. After tuning, assess
+the model on held-out observations to evaluate how well it generalises.
+
+Regularisation can also be understood through a constrained optimisation formulation. In the
+penalised form, we minimise the fitting error plus lambda times the L1 norm. In the constrained form,
+we minimise the fitting error while requiring the L1 norm to remain below a chosen limit t. The
+parameter t controls the total allowed absolute size of the coefficient vector. A smaller value of t
+imposes a tighter restriction on the coefficients. The L1 constraint encourages sparse solutions,
+meaning that many coefficients can be zero. When a coefficient is zero, its predictor is excluded from
+the fitted model. The book chapter presents LASSO as an important prototype of regularisation using a
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+convex but non-smooth penalty. The penalised and constrained forms express the same broad idea
+through different ways of controlling coefficient size. Both formulations balance data fit against
+restrictions on model complexity.
+
+To summarise, ordinary least squares focuses on minimising prediction error on the observed data.
+
+
+
+
+                                                                                             L
+Regularisation modifies this objective by adding a penalty term. LASSO uses the L1 norm, which is the
+sum of the absolute values of the regression coefficients. This penalty discourages large coefficient
+values. It can also set some coefficients exactly to zero, which performs feature selection and creates a
+
+
+
+
+                                                                                           A
+sparse model. The regularisation parameter lambda controls the balance between fitting the data and
+
+
+
+
+                                                                        I
+shrinking coefficients. A small penalty may allow a more complex model, while a large penalty may
+remove useful predictors. Cross-validation can be used to select a suitable value of lambda using the
+
+
+
+
+                                                                       T
+training data. Held-out data should be used to assess how well the tuned model predicts new
+observations. The key idea is that regularisation makes model complexity part of the optimisation
+problem.
+
+
+
+
+                                            E                        N
+                                         I D
+              NF
+    C       O
+                                           BITS Pilani Digital | 3

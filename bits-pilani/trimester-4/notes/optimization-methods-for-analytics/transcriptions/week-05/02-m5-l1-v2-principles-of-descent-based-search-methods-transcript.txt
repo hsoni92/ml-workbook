@@ -1,0 +1,133 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Principles of Descent-Based Search Methods
+Video Transcript
+
+
+
+A descent-based search method is a systematic procedure for solving optimisation problems through
+repeated improvement. Unlike analytical optimisation, where equations are solved directly, descent
+methods begin with an initial estimate of the solution. At every iteration, the algorithm evaluates the
+local slope of the objective function, known as the gradient. This gradient indicates how the function
+changes around the current point. Rather than making a random decision, the algorithm deliberately
+moves in the direction that improves the objective function. After updating the solution, the gradient
+is calculated again, and the process repeats. Every iteration brings the solution closer to the
+
+
+
+
+                                                                      AL
+optimum. Returning to the blindfolded traveller, each step is determined solely by the slope felt
+beneath the feet, not by knowledge of the final destination. Similarly, optimisation algorithms rely
+only on local information to approach the optimal solution gradually.
+
+
+                                                                    TI
+Consider now the most important concept in descent-based optimisation, the gradient. On the graph
+shown, the vertical axis represents the objective function, often called the loss or cost function,
+                                                     EN
+denoted as J of w. The horizontal axis represents the parameter or weight, w. The black point
+indicates the initial weight. At this point, the tangent to the curve represents the gradient, which is
+the slope of the objective loss function. As outlined on screen, the gradient is more than just a
+number; it provides both direction and magnitude. It indicates how rapidly the objective function
+                                       ID
+
+changes and in which direction the change is greatest. Mathematically, this is expressed as grad J of
+w, where J of w is the objective loss function for parameters w. Notice that the gradient always points
+toward the direction of the steepest increase. Since the goal is to reach the global cost minimum at
+        NF
+
+
+
+the bottom of the curve, Gradient Descent deliberately moves in the opposite direction. This simple
+yet powerful idea forms the mathematical foundation of every descent-based optimisation
+algorithm.
+      CO
+
+
+
+
+Once the gradient has been calculated, the next question is how the algorithm should use this
+information. Imagine standing on the mountain once again. The slope indicates which direction goes
+uphill. Since the objective is to reach the lake at the bottom, one naturally walks in the opposite
+direction. Gradient Descent follows exactly the same principle: as noted on screen, if the gradient
+points uphill, then Gradient Descent moves downhill. The mathematical update rule shown on the
+slide captures this idea. The algorithm calculates the new weight by taking the current weight and
+subtracting a small quantity proportional to the gradient. In this formula, alpha represents the
+learning rate, which determines how large each step should be, while grad J of w is the gradient. As
+discussed earlier, if the learning rate is too large, the algorithm may overshoot the optimum. If it is
+too small, convergence becomes unnecessarily slow. By repeatedly updating the parameters in the
+opposite direction of the gradient, the algorithm gradually approaches the minimum of the objective
+function.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Consider now the meaning of first-order optimisation. As shown on screen, the term first-order
+indicates that the optimisation algorithm uses only the first derivative, or the gradient, to improve
+the current solution. Instead of solving the optimisation problem directly, it repeatedly updates the
+decision variable using the local slope of the objective function. Consider the start-up once again. The
+CEO does not know whether the optimal marketing budget is fifty lakh, seventy-five lakh, or one
+hundred lakh rupees. As the slide asks, should the next budget be higher or lower? Instead of trying
+every possible value, the algorithm evaluates the current budget and computes the gradient of the
+objective function. The answer to the CEO's question comes directly from this gradient, or slope,
+denoted here as grad J of omega. This indicates whether increasing or decreasing the marketing
+expenditure will improve the objective. Importantly, the algorithm does not require complete
+knowledge of the entire profit function; it needs only the local slope at the current point. By
+repeatedly using this first-order information, the optimisation process gradually approaches the
+
+
+
+
+                                                           AL
+optimum. This reliance on gradient information is what distinguishes first-order optimisation
+methods from higher-order methods such as Newton's Method, which also use second derivatives.
+
+Consider now descent-based search from a business perspective, following the action steps on the
+
+                                                         TI
+right side of the screen. For the initial guess, suppose the CEO starts with thirty lakh rupees allocated
+to the marketing campaign. Next, profit is evaluated at this current budget. The optimisation
+algorithm calculates the gradient of the profit function. As the chart highlights, the gradient
+                                          EN
+indicates that profit can increase by spending more. Consequently the algorithm recommends
+increasing the budget and moving to a higher marketing expenditure. This cycle repeats, evaluating
+the profit again and updating the budget. This continues until the optimal budget of seventy-five
+                               ID
+
+lakh rupees is reached, where profit is maximised and further adjustments no longer produce
+meaningful improvement. As noted in the centre of the graph, the algorithm never knows the
+optimum in advance. Every decision is based entirely on the information available at the current
+      NF
+
+
+
+iteration. This illustrates the central idea behind descent-based search methods: they continuously
+learn from the slope, or gradient, at each step and improve the decision through systematic,
+incremental updates.
+    CO
+
+
+
+
+In this video the fundamental principles of descent-based search methods were introduced. Using
+the example of a blindfolded traveller descending a mountain, an intuitive understanding was
+developed of how optimisation algorithms operate without knowing the final destination. As the
+summary highlights, descent-based methods improve solutions iteratively. The gradient measures
+the local slope of the objective function. Furthermore, the gradient indicates the direction of steepest
+increase. Since optimisation problems such as cost minimisation require movement toward lower
+objective values, optimisation moves in the opposite direction to reduce the objective. The
+mathematical update rule was also examined, showing how these repeated updates gradually lead to
+the optimal solution. Finally, these concepts were applied to the start-up example, where the
+marketing budget was continuously refined until it converged to the profit-maximising value. Next,
+the Gradient Descent algorithm is studied in detail, together with the way the learning rate
+influences convergence speed, stability, and optimisation performance.
+
+
+
+
+                                          BITS Pilani Digital | 2

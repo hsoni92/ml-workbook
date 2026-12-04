@@ -1,0 +1,211 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Projection Operators and Gradient Projection
+Algorithm
+Video Transcript
+
+
+
+Let us continue with the sensor placement example from the previous lesson. Suppose the current
+sensor location is feasible, and the gradient indicates that moving in a particular direction would
+improve the detection objective. The problem is that the proposed direction points partly outside the
+
+
+
+
+                                                                                L
+region where a sensor is allowed to operate. Following the gradient without modification would
+therefore produce an invalid sensor location. However, the gradient still contains useful information
+
+
+
+
+                                                                               A
+about how the objective changes. Projection allows us to retain that information while modifying the
+movement to respect the permitted region. The projected movement stays compatible with the
+
+
+
+
+                                                                            TI
+constraints. A step size rule then determines how far the sensor should actually move after the move.
+The same process is repeated from the new feasible position. This gives us an intuitive picture of why
+projection operators are central to gradient projection method.
+                                                          EN
+This lesson has three closely related learning objectives. First, to apply the gradient projection
+method to solve constrained optimisation problems. Second, to apply the method specifically through
+projection operators and feasible search directions, which requires understanding how an
+unrestricted gradient movement is modified by the constraints. Third, to apply the complete iterative
+                                                D
+
+logic of projection line search and convergence checking, the objectives move from the general
+method to its central computational components. The sensor example explains why each component
+                                  FI
+
+
+is needed, and the formulas show how each is represented mathematically. Projection operator and
+the gradient projection method. Algorithm. The gradient projection method extends gradient based
+optimisation to constrained problems. The key challenge is to improve the objective without leaving
+                        N
+
+
+
+
+the feasible region.
+              O
+
+
+
+
+A gradient shows how to improve the objective, but not whether that movement is allowed, and a
+proposed movement that violates a constraint produces an infeasible point. A projection operator
+addresses this by adjusting the proposed point or movement towards the feasible set, creating a
+    C
+
+
+
+
+direct connection between gradient information and feasibility. For simple bounds, projection can be
+performed independently for each decision variable component by component. For active
+constraints, the geometry matters more because the direction must be adapted to the active
+boundary. The gradient projection method therefore creates a feasible piecewise linear search path,
+rather than an unrestricted straight path, and step size selection through a line search determines
+how far the algorithm moves along it.
+
+This combines gradient information projection and step size selection in one iterative procedure, and
+this lesson develops the projection operator and then the complete search logic projection operator
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+for bound constraints. Projection is first defined for the simplest constraint setting. Lower and upper
+bounds. The feasible set Omega contains all vectors x, whose components lie between the lower
+bounds L and the upper bounds u. Suppose an algorithm generates a proposed point Y that violates
+one or more of these bounds. The projection operator maps Y to the feasible point that is closest to it
+under the chosen Euclidean projection. That is, p omega of y is the arg min over x in omega of the
+squared distance between x and y.
+
+For bound constraints, this calculation is applied component by component. Each component is
+clipped to its allowable interval. The ith component of the projection equals the maximum of Li, and
+the minimum of Yi and UI. A value below its lower bound is brought up to the lower bound. A value
+above its upper bound is brought down to the upper bound, and a value already inside the interval is
+
+
+
+
+                                                                               L
+left unchanged. Projection therefore converts an unrestricted candidate into a feasible candidate, and
+this is the basic operation used to maintain feasibility in bound constrained gradient projection
+
+
+
+
+                                                                   A
+method. The projection operator is now connected with the gradient. In an unconstrained
+minimisation problem, the descent direction is s k equals minus the gradient of f at xk.
+
+
+
+
+                                                                TI
+A conventional step moves from xk in that direction with step size alpha k, producing the proposed
+point y k equals x k minus alpha k times the gradient under constraints. Y k may lie outside the
+feasible set, so the gradient projection method considers its projection instead. X k plus one equals p
+                                              EN
+omega of x k minus alpha k times the gradient of f at x k. Projection therefore modifies the candidate
+after the gradient step. This is an important distinction. The gradient determines the intended
+improvement while projection enforces feasibility, so the resulting point remains in omega while
+retaining the objective improvement information from the gradient. The choice of the step size alpha
+                                      D
+
+K controls the size of the proposed movement before projection is applied, and this combination
+gives the method its characteristic projected gradient update search.
+                           FI
+
+
+The projected movement is not always a single straight line for bound constrained quadratic
+problems. Projection can create a piecewise linear feasible path. A variable can move freely until it
+                   N
+
+
+
+reaches one of its lower or upper limits, and the point where it does so is called a breakpoint. The
+breakpoints calculated component by component and then ordered. Divide the projected path into
+           O
+
+
+
+
+feasible segments along each segment. The objective can be examined as a function of the step
+parameter t for a quadratic objective. Restricting the function to a segment produces a one
+dimensional quadratic minimisation if its minimum occurs at the end of the current segment. The
+   C
+
+
+
+
+search continues to the next segment if the minimum occurs inside the segment, that point is the
+Cauchy point.
+
+This procedure turns a multidimensional constraint search into manageable one dimensional
+searches along the path. Projection creates the feasible path, while line search determines how far
+the method should move along it. The complete gradient projection algorithm can now be assembled.
+It starts with a feasible point x0, so the search holds a valid decision from the first iteration at the
+current point. The gradient of the objective is computed. That gradient is used to form a proposed
+candidate with a selected step size alpha k. Because the candidate may violate the constraints, it is
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+projected onto the feasible set omega, and for bound constraints, this may generate break points and
+a piecewise linear feasible search path.
+
+A line search is then performed along the feasible path to determine the appropriate point, and the
+new point that provides the appropriate objective improvement is accepted. It becomes the starting
+point for the next iteration, and the projection and search process is repeated. The algorithm stops
+when the projected movement is negligible or when the appropriate optimality conditions indicate
+convergence. The overall cycle is therefore gradient projection, line search, update and convergence
+check to summarise the complete picture. A projection operator maps a proposed point or movement
+towards the feasible set, and for bound constraints this is implemented component by component.
+The projected gradient update x k plus one equals p omega of x k minus alpha k times.
+
+
+
+
+                                                                            L
+The gradient combines the gradient step with this projection, so the algorithm retains the direction
+
+
+
+
+                                                                 A
+of improvement while enforcing feasibility when variables reach their bounds. Breakpoints divide
+the projected path into several feasible segments. Line search then examines the objective along
+
+
+
+
+                                                              TI
+these segments, and the Cauchy point is obtained when the minimum is found within the relevant
+projected segment. The algorithm repeats this process through gradient calculation, projection, line
+search, and updating. The result is a systematic, constrained optimisation procedure that improves
+the objective without leaving the feasible region.
+                                            EN
+This concludes the video on projection operators and the gradient projection algorithm. Thank you.
+                                    D
+                          FI
+                  N
+          O
+   C
+
+
+
+
+                                        BITS Pilani Digital | 3

@@ -1,0 +1,135 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Practical Considerations of Gradient Descent
+Video Transcript
+
+
+
+The second practical consideration is the computation of gradients. Every update performed by
+Gradient Descent depends entirely on the accuracy of the gradient calculation. For relatively simple
+mathematical models, gradients can be derived analytically using elementary calculus. However,
+modern deep neural networks often contain millions of parameters, making manual differentiation
+impossible. Instead, specialised algorithms such as backpropagation combined with automatic
+differentiation efficiently compute the gradient of the loss function with respect to every parameter.
+Although these algorithms are highly optimised, gradient computation remains the most
+
+
+
+
+                                                                      AL
+computationally expensive part of neural network training. As datasets become larger and models
+become deeper, millions of gradient calculations may be required during every training epoch.
+Consequently, efficient numerical computation, optimised linear algebra libraries, and modern
+
+
+                                                                    TI
+hardware accelerators such as GPUs play a critical role in practical machine learning optimisation.
+
+Consider how a neural network learns from its mistakes. Take an artificial neural network that
+                                                     EN
+predicts whether a customer will subscribe to the start-up's premium service. After the network
+makes a prediction, the predicted output, denoted by y-hat, is compared with the actual outcome, y.
+In most situations these two values will not be identical, creating a prediction error. This error is
+measured using a loss or cost function, represented by J, which quantifies how far the prediction is
+                                       ID
+
+from the true value. For example, in regression problems the Mean Squared Error is often used,
+where the loss is computed as one over N times the sum of the squared differences between y and y-
+hat. The larger the error, the higher the loss, indicating that the model needs improvement. Once the
+        NF
+
+
+
+loss is calculated, the neural network does not simply record the error; it sends this information
+backward through all the layers. This backward flow of error is called backpropagation. During
+backpropagation, the algorithm computes the gradient of the loss with respect to every weight in the
+network, identifying which weights contributed most to the prediction error. Finally, Gradient
+      CO
+
+
+
+
+Descent uses these gradients to update the weights, so that the next prediction is more accurate than
+the previous one. This continuous cycle of prediction, loss calculation, backpropagation, and weight
+update enables neural networks to learn from data iteratively and progressively improve their
+performance.
+
+One practical challenge in optimisation is deciding when to stop the learning process. Since Gradient
+Descent is an iterative algorithm, it could theoretically continue indefinitely unless a stopping
+condition is specified. In practice, several stopping criteria are commonly used. One simple approach
+is to terminate training after a predefined number of iterations. Another approach monitors the
+change in the cost function. If successive iterations produce only negligible reductions in the loss,
+additional computation is unlikely to provide meaningful improvement. A third criterion examines
+the gradient itself. When the gradient approaches zero, the objective function becomes nearly flat,
+indicating that the algorithm has reached or is very close to an optimum. Finally, practitioners may
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+stop training once the model achieves an acceptable level of prediction accuracy. Choosing an
+appropriate stopping criterion prevents unnecessary computation while ensuring that the model has
+learned sufficiently from the available data.
+
+As machine learning models become larger, computational efficiency becomes increasingly
+important. Training a simple regression model on a few hundred observations is relatively
+inexpensive. However, modern business applications often involve millions of customer records and
+neural networks containing millions of trainable parameters. Under these conditions, every iteration
+of Gradient Descent requires substantial computational effort. To address this challenge,
+practitioners employ optimised numerical libraries that perform vectorised matrix operations
+instead of slower element-by-element calculations. Graphics Processing Units, or GPUs, further
+accelerate optimisation by executing thousands of mathematical operations simultaneously. Parallel
+
+
+
+
+                                                          AL
+computing frameworks also distribute computations across multiple processors. These technological
+advances enable Gradient Descent to optimise extremely large models within practical time limits.
+Efficient implementation is therefore just as important as the optimisation algorithm itself.
+
+
+
+                                                        TI
+Successful optimisation depends not on a single factor but on the combined interaction of several
+practical considerations. A well-designed cost function ensures that the algorithm optimises the
+correct business objective. Accurate gradient computation provides reliable search directions, while
+                                         EN
+an appropriate learning rate balances convergence speed and stability. Proper initialisation prevents
+the algorithm from beginning in unsuitable regions of the search space, and carefully selected
+stopping criteria prevent unnecessary computation. Practitioners must also monitor the training
+process continuously by observing the behaviour of the loss function. Sudden oscillations, increasing
+                              ID
+
+loss values, or extremely slow convergence often indicate that adjustments to the optimisation
+settings are required. By following these best practices, Gradient Descent becomes a robust and
+efficient optimisation method capable of training sophisticated machine learning models used in
+      NF
+
+
+
+finance, healthcare, marketing, and engineering.
+
+This study of Gradient Descent concludes with a review of the complete optimisation framework.
+Every optimisation problem requires a clearly defined cost function that accurately reflects the
+    CO
+
+
+
+
+learning objective. Gradient Descent relies on gradient computation to determine the direction of
+improvement and uses the learning rate to control the size of each parameter update. Beyond these
+mathematical concepts, practical optimisation requires appropriate stopping criteria to determine
+when sufficient learning has occurred. The importance of computational efficiency was also
+discussed, particularly for modern machine learning systems trained on massive datasets. Finally,
+successful optimisation depends on the careful integration of objective functions, gradients, learning
+rates, initialisation, computational resources, and convergence monitoring. Collectively, these
+principles transform Gradient Descent from a simple mathematical equation into a powerful
+optimisation framework capable of solving complex real-world decision-making problems.
+
+
+
+
+                                         BITS Pilani Digital | 2

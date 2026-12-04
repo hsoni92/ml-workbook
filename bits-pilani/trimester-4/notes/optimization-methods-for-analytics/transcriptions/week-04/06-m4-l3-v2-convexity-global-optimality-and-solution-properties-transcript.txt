@@ -1,0 +1,115 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Convexity, Global Optimality and Solution
+Properties
+Video Transcript
+
+
+
+Before discussing global optimality, two important concepts must be distinguished. A local optimum
+is simply the best solution within a small neighbourhood of the decision space. Imagine the CEO
+compares seventy lakh, seventy-five lakh, and eighty lakh rupees and concludes that seventy-five
+lakh rupees gives the highest profit. This is a local optimum, because the comparison is limited to
+nearby alternatives. A global optimum, however, is much stronger. It means that no other marketing
+
+
+
+
+                                                                      AL
+budget, whether forty lakh or one hundred and fifty lakh rupees as shown in the graph, can generate
+greater profit. From a managerial perspective, local optimality provides confidence within a limited
+range, whereas global optimality provides confidence across every feasible decision. Naturally,
+businesses prefer global optimality, because it eliminates uncertainty about better alternatives
+elsewhere.
+                                                                    TI
+This is one of the most powerful results in optimisation. Earlier, concavity was introduced and the
+                                                     EN
+start-up's profit function was observed to have a single peak. That property may now be connected
+with decision-making by examining how a local maximum becomes a global maximum. As shown on
+screen, this happens in four steps. Step 1 is the First-Order Condition, which identifies the stationary
+point where P prime of x equals zero. Step 2 is the Second-Order Condition, which confirms it is a
+                                       ID
+
+local maximum, meaning P double prime of x is less than zero at that point. Step 3 is verifying the
+concavity of the function. The profit function is concave because P double prime of x is less than zero
+for all x in the feasible range. This leads directly to Step 4, the Key Result: for concave functions, any
+        NF
+
+
+
+local maximum is automatically the global maximum. In practical terms, the CEO does not need to
+compare hundreds of different marketing budgets. Once the optimum at seventy-five lakh rupees has
+been verified mathematically, convexity guarantees that every other feasible marketing expenditure
+      CO
+
+
+
+
+will produce equal or lower profit. This property dramatically simplifies optimisation, because the
+search ends immediately after identifying the unique optimum. Convexity therefore converts
+mathematical certainty into managerial confidence.
+
+Finding an optimum is only one aspect of optimisation. Decision-makers must also evaluate the
+quality of the solution itself. An effective optimisation solution possesses several desirable properties.
+First, the solution must be feasible, meaning that it satisfies the assumptions and decision space of
+the problem. Second, it should correspond to a stationary point identified through mathematical
+analysis. Third, it should ideally be unique, so that managers are not faced with multiple equally
+attractive alternatives. Fourth, the solution should be stable, meaning that small changes in the
+decision variable do not drastically alter the outcome. Finally, the strongest property is global
+optimality, which guarantees that no better solution exists anywhere else in the feasible region.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+These characteristics ensure that optimisation recommendations are both mathematically valid and
+practically useful.
+
+The complete optimisation process may now be summarised using the start-up example. It began by
+defining the objective function that represents profit. Next, a stationary point was identified by
+applying the First-Order Condition. The Second-Order Condition was then used to determine
+whether the stationary point represented a maximum or a minimum. After that, the shape of the
+profit function was examined and confirmed to be concave. This final property allowed the
+conclusion that the local maximum is also the global maximum. Consequently the CEO confidently
+selected seventy-five lakh rupees as the optimal marketing budget without evaluating every possible
+alternative. This framework illustrates how optimisation combines mathematical rigour with
+practical business decision-making. Every step contributes evidence, and together they produce a
+
+
+
+
+                                                           AL
+recommendation that management can trust.
+
+This module concludes by connecting all the concepts learned. Optimisation is not simply about
+finding a stationary point; it is about identifying the best possible decision. Local and global
+
+
+                                                         TI
+optimality were distinguished, and the reason businesses ultimately seek global solutions was
+explained. Using the start-up example, it was demonstrated that once the profit function is known to
+be concave, the stationary point verified by the first-order and second-order conditions becomes the
+                                          EN
+global maximum. This eliminates the need for further search and provides strong mathematical
+justification for the chosen marketing budget. Important solution properties such as feasibility,
+uniqueness, stability, and global optimality were also discussed, all of which contribute to the quality
+of an optimisation solution. Together, these concepts complete the analytical framework for
+                               ID
+
+unconstrained optimisation. In the next module, the focus moves from analytical methods to
+numerical optimisation techniques, beginning with Gradient Descent, where these theoretical
+principles guide the design of practical optimisation algorithms used in machine learning, finance,
+      NF
+
+
+
+and business analytics.
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

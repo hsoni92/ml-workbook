@@ -1,0 +1,177 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Fundamentals of Quadratic Programming
+Video Transcript
+
+
+
+Consider an investor deciding how much wealth to place in each of several assets. The natural
+objective is not simply to maximise expected return, because investment risk also matters. The
+source example captures this trade-off as expected return minus a risk penalty. The risk term is
+quadratic, because portfolio variance depends on the covariance relationships among the assets, that
+is, on how asset returns move together. The efficient frontier shows the outcome: for each target
+return, it traces the portfolio with the minimum variance, rising from the minimum variance
+portfolio towards higher return and higher risk. The portfolio weights must also satisfy simple linear
+
+
+
+
+                                                                      AL
+requirements. All wealth must be allocated, so the weights sum to one, and if short selling is not
+permitted, each weight must be non-negative. Together, this gives a quadratic objective with linear
+constraints, and that structure is exactly what defines a Quadratic Programming problem. This
+
+
+                                                                    TI
+example will now be used to build the fundamentals of QP, before quadratic objective functions are
+studied in detail.
+                                                     EN
+Quadratic Programming can be viewed as a natural extension of Linear Programming. In Linear
+Programming, both the objective and the constraints are linear. In Quadratic Programming, the
+constraints remain linear, but the objective contains a quadratic term, and that objective may be
+either minimised or maximised. The decision variables are collected in the vector x. In the standard
+                                       ID
+
+minimisation form, the objective is one-half x transpose H x, plus c transpose x, subject to A x plus b
+equal to zero, and C x plus d less than or equal to zero. The matrix H determines the quadratic part of
+the objective, the vector c represents the linear part, and the matrices A and C describe the equality
+        NF
+
+
+
+and inequality constraints. This makes QP a nonlinear optimization problem, but a highly structured
+one, and that structure makes many important problems computationally tractable. It appears in
+portfolio optimization, machine learning, control, resource allocation, economics and engineering
+design. The next slides unpack these components, without yet going deeply into the properties of
+      CO
+
+
+
+
+quadratic functions.
+
+Let us now examine the standard mathematical structure of a QP model. The objective contains two
+parts: a quadratic term and a linear term. The quadratic term is written as one-half x transpose H x,
+and the linear term is c transpose x. The vector x contains the decisions that the model will choose.
+The matrix H is symmetric and determines how the decision variables interact quadratically. The
+vector c determines the linear contribution of each decision variable. Equality constraints are
+represented by A x plus b equal to zero, and inequality constraints by C x plus d less than or equal to
+zero, where b and d are the right-hand-side vectors. The model therefore separates the objective
+structure from the constraint structure, and keeping these roles distinct makes the later study of
+objective-function properties much easier.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Although the objective is quadratic, the constraints in a standard QP remain linear, exactly as in
+Linear Programming. Equality constraints specify relationships that must hold exactly; in portfolio
+allocation, for example, the investment weights must sum to one. Inequality constraints specify
+upper or lower limits on decisions; a portfolio may require every asset weight to be non-negative.
+Together with any variable restrictions, these constraints define the feasible region. A point outside
+this region is not an acceptable solution, whatever its objective value. A feasible point satisfies every
+model restriction, and the objective then selects the feasible point that gives the best value. QP
+therefore separates two questions: what decisions are allowed, and which feasible decision is best.
+This separation between feasibility and optimality is one of the most important ideas to carry
+forward, and it is fundamental for interpreting QP models.
+
+Let us look at how this structure applies to portfolio optimization. As the efficient frontier shows,
+
+
+
+
+                                                           AL
+higher expected return is attractive, but it comes with higher portfolio risk. Because risk depends on
+how asset returns move together, a quadratic term involving the covariance matrix is introduced. A
+typical QP formulation is to maximise mu transpose x, minus lambda times x transpose Sigma x. This
+objective balances the expected return against the risk penalty. It is subject to two constraints: the
+
+                                                         TI
+sum of all portfolio weights x i, for i from one to n, must equal one, and each weight x i must be non-
+negative. The decision variables x i are therefore the portfolio weights. The model combines a
+quadratic objective with linear constraints, and this is the central idea behind Quadratic
+                                          EN
+Programming.
+
+One of the most important distinctions in Quadratic Programming is whether the problem is convex.
+For the standard minimisation form, convexity is associated with a positive semidefinite matrix H.
+                               ID
+
+The key practical implication is that any local minimum is also a global minimum. This is valuable
+because optimization algorithms do not have to distinguish among competing local minima, which
+removes the concern that a solver has found only a poorer local solution. When H is positive definite,
+      NF
+
+
+
+an unconstrained quadratic problem has a unique global minimum. These properties explain why
+convex QPs are particularly attractive computational models. The full mathematics of positive
+semidefiniteness is not developed on this slide; it belongs to the next lesson, on quadratic objective
+    CO
+
+
+
+
+functions and their properties. For now, the connection to remember is between the structure of H
+and the reliability of the optimization outcome. This provides the conceptual bridge from QP
+fundamentals to the deeper mathematics of quadratic objectives.
+
+Once the QP model has been formulated, the next question is how the solution is obtained. The first
+step is to define the decision variables clearly; suppose, for example, that an investor can invest in n
+assets. Next, the quadratic objective and its linear component are specified; here, the portfolio
+objective balances expected return and risk. The model then incorporates all the equality and
+inequality constraints, which are the investment restrictions the portfolio has to satisfy. Before
+optimization, it must be confirmed that the constraints are jointly feasible, in other words, that at
+least one portfolio satisfies all of them. Finally, an appropriate QP solution method is selected, one
+that searches for the portfolio weights giving the best return and risk trade-off while satisfying the
+investment constraints. For constrained QPs, the Karush-Kuhn-Tucker conditions provide a central
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+framework for describing optimality. In practice, algorithms such as active-set and interior-point
+methods can be used. Active-set methods focus on the constraints that are binding at the solution,
+whereas interior-point methods approach the solution through the interior of the feasible region.
+The mathematical foundations of these solution ideas will be developed once the properties of the
+quadratic objective have been established.
+
+Let us summarise the fundamentals of Quadratic Programming. A QP has a quadratic objective and
+linear constraints, which is how it extends Linear Programming. The standard model, minimise one-
+half x transpose H x plus c transpose x, subject to A x plus b equal to zero and C x plus d less than or
+equal to zero, separates the objective from the constraint system. The vector x represents the
+decisions made by the model, while the matrix H and the vector c define the quadratic and linear
+parts of the objective. The matrices A and C, together with b and d, define the feasible region.
+
+
+
+
+                                                           AL
+Feasibility answers which decisions are allowed, while the objective identifies the preferred feasible
+decision.
+
+The matrix H is central, because it determines the quadratic structure and the curvature of the
+
+
+                                                         TI
+objective. Convexity matters because, in a convex minimisation QP, where H is positive semidefinite,
+every local minimum is also a global minimum. Portfolio optimization illustrates how QP balances
+expected return and risk under allocation constraints, with the quadratic term representing the
+                                          EN
+interactions among asset returns. QP models are widely applicable in finance, machine learning,
+control, economics, operations and engineering. In the next lesson, the focus moves from the overall
+QP framework to the quadratic objective itself, and to the mathematical properties of H in greater
+detail.
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3

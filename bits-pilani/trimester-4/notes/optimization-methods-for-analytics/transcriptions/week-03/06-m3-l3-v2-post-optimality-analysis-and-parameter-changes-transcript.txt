@@ -1,0 +1,174 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Post-Optimality Analysis and Parameter Changes
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous lesson, we learned that premium soda was excluded from the optimal production plan
+because its reduced cost was ₹4 per unit. Based on the available resources and current profits,
+producing this product was not economically attractive. However, business environments rarely
+remain unchanged. Selling prices fluctuate, production costs change, new resources become available,
+and customer demand evolves over time. Suppose that one week later, the selling price of premium
+
+
+
+
+                                                                         L
+soda increases, labour availability improves, and raw material costs decrease. The manager now faces
+a new challenge. Does the existing production plan remain optimal or should the entire optimisation
+
+
+
+
+                                                                     IA
+model be solved again? Fortunately, linear programming provides techniques that allow managers to
+evaluate such changes quickly. These techniques are known as post optimality analysis and sensitivity
+analysis.
+                                                 NT
+By the end of this video, learners will be able to analyse optimisation solutions using duality theory to
+assess their feasibility, optimality and economic significance and apply post optimality and sensitivity
+                                   DE
+
+analysis techniques to evaluate the impact of parameter changes on optimal solutions.
+
+Once an optimal solution has been obtained, managers often need to make decisions in a changing
+business environment. Prices may increase, costs may decrease, additional labour may become
+                      I
+
+
+available, or customer demand may change unexpectedly. Rather than solving the entire linear
+                   NF
+
+
+
+programming model again, managers first perform post optimality analysis. As the name suggests, the
+word post means after. So post optimality analysis refers to analysing changes after the optimal
+solution has already been found. Its objective is to determine whether these changes affect the existing
+     CO
+
+
+
+
+production plan or whether the current solution remains the best available. This analysis saves both
+computational effort and managerial time by allowing quick evaluation of alternative business
+scenarios.
+
+Sensitivity analysis is one of the most widely used techniques in post optimality analysis. The word
+sensitivity refers to how responsive or how sensitive the optimal solution is to changes in the model's
+parameters. A parameter is simply any numerical value that defines the optimisation problem, such as
+the unit profit of a product, the amount of labour available, the quantity of raw materials, or the right
+hand side values of constraints. Instead of asking whether a change occurs. Sensitivity analysis asks
+how much change can occur before the current optimal solution is no longer valid. In other words, it
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+identifies the range within which business conditions may vary while allowing managers to continue
+using the same production plan with confidence.
+
+The figure helps us understand the meaning of the range of optimality. Sensitivity analysis studies
+how changes in a model parameter affect the current optimal solution. In this case, the parameter is
+the objective coefficient, which represents the unit profit of regular soda. The objective function can be
+visualised as a total profit line as the unit profit changes. The slope of this line rotates. The shaded
+region in the figure represents the range of optimality as long as the profit line rotates within this
+allowable range. The current production plan remains the best solution. Suppose the current unit
+profit of regular soda is ₹20. If the profit increases to 22 or even ₹24, the total profit line rotates
+slightly, but it remains within the allowable range shown in the figure.
+
+
+
+
+                                                                            L
+Consequently, the same production plan continues to maximise profit. However, if the profit increases
+
+
+
+
+                                                                      IA
+further, for example, to ₹26, the objective line rotates beyond the allowable range. At that point, a
+different corner point of the feasible region may generate a higher profit, and the current production
+                                                  NT
+plan may no longer be optimal. The manager must then solve the optimisation model again to identify
+the new optimal solution. Sensitivity analysis therefore provides an efficient way to evaluate business
+changes. Rather than repeatedly rebuilding the model for every small change in market conditions.
+Managers can use the allowable range to determine whether the existing production plan remains
+                                    DE
+
+valid, or whether a new optimisation is necessary.
+
+Let us use the premium soda example once again to understand the idea of sensitivity analysis. The
+                     I
+
+
+figure represents the company's current optimal production plan. The horizontal axis shows the
+                  NF
+
+
+
+number of units of regular soda produced while the vertical axis shows the number of units of diet
+soda produced. The yellow point represents the current optimal corner, which is the production
+combination that maximises total profit under the existing resource constraints. The blue line is the
+total profit line, whose slope is determined by the unit profits of the products. Suppose the current
+     CO
+
+
+
+
+profit of regular soda is ₹20 per unit. If the profit increases slightly, say to 22 or ₹24, the total profit
+line rotates, shown by the green dashed line.
+
+Notice that the rotation remains within the allowable range, often called the range of optimality. Since
+the line still touches the same corner of the feasible region, the current production plan remains
+optimal. In this situation, managers do not need to solve the linear programming model again because
+the optimal decision has not changed. Now look at this second case. Suppose the profit of regular soda
+increases further to ₹26 per unit. This larger increase causes the total profit line shown by the red
+dashed line to rotate beyond the allowable range. As a result, the original corner no longer produces
+the highest profit. Instead, a new corner point of the feasible region becomes optimal, indicated by the
+new yellow point.
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+This means that the optimal production plan has changed, and the company must resolve the
+optimisation model to identify the new production quantities. This example illustrates the
+fundamental purpose of sensitivity analysis. It tells managers how much a parameter, such as unit
+profit, can change before the current optimal solution changes. As long as changes remain within the
+allowable range, the existing solution remains valid. Once those changes exceed the allowable range, a
+new optimisation is required to determine the best course of action. We extended linear programming
+beyond finding an optimal solution by introducing post optimality analysis and sensitivity analysis.
+We learned that post Optimality Analysis examines the impact of changes that occur after the optimal
+solution has been determined.
+
+Sensitivity analysis as a specialised form of post optimality analysis measures how responsive the
+
+
+
+
+                                                                         L
+optimal solution is to changes in important model parameters such as unit profits, production costs,
+
+
+
+
+                                                                     IA
+resource availability, and constraint limits. Using the premium soda example, we saw that managers
+can evaluate whether the changes in selling price are likely to affect the production plan before solving
+the model again. These techniques reduce computational effort, support rapid business decisions, and
+                                                 NT
+help organisations adapt confidently to changing market conditions while making effective use of
+optimisation models. Thank you.
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 3

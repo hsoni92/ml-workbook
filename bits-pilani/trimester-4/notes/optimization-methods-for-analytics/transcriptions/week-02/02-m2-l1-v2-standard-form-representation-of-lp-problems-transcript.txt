@@ -1,0 +1,127 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Standard Form Representation of LP Problems
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous video, we identified the school transportation problem and recognised that the
+objective is to transport 400 students at the lowest possible cost. We also know the available resources
+ten large buses, eight small buses and only nine drivers. Now let's develop a mathematical model from
+this transportation plan. Our operational limitations determine which transportation plans are
+feasible. However, optimisation software cannot interpret business statements written in plain
+
+
+
+
+                                                                         L
+language before the problem can be solved. We must translate every decision and every operational
+rule into mathematical expressions. We begin by defining the decision variables followed by the
+
+
+
+
+                                                                     IA
+objective function and the constraints. Together, these mathematical expressions form the standard
+representation of a linear programming model, enabling the optimisation algorithm to identify the
+least cost. Transportation plan.
+                                                 NT
+Learning objectives. By the end of this video, learners will be able to formulate real world decision
+problems as linear programming models using objective functions and linear constraints, and convert
+                                   DE
+
+optimisation problems into standard form suitable for analytical and computational solution
+methods.
+
+From a transportation plan to a mathematical model. In the previous video, the school transportation
+                      I
+
+
+problem was identified and the objective recognised as transporting 400 students at the lowest
+                   NF
+
+
+
+possible cost. The available resources are also known. Ten large buses, eight small buses and only nine
+drivers. A mathematical model is now developed from this transportation plan. The operational
+limitations determine which transportation plans are feasible. However, optimisation software
+     CO
+
+
+
+
+cannot interpret business statements written in plain language before the problem can be solved.
+Every decision and every operational rule must be translated into mathematical expressions. The
+process begins by defining the decision variables followed by the objective function and the
+constraints.
+
+Together, these mathematical expressions form the standard representation of a linear programming
+model, enabling the optimisation algorithm to identify the least cost. Transportation plan. Step one
+define decision variables. The first step in building any LP model is defining the decision variables.
+These variables represent the decisions that the optimisation model will determine. In this
+transportation problem, there are only two decisions to make. The number of large buses and the
+number of small buses to higher. Everything else in the model is expressed in terms of these two
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+variables. Formally, X1 is the number of large buses and x2 is the number of small buses. Step two
+define the objective function.
+
+Once the decision variables have been identified, the objective function is defined. Since the school
+wishes to minimise transportation expenses, the objective is total rental cost. Each large bus
+contributes its rental cost multiplied by the number of large buses hired, while each small bus
+contributes its corresponding rental cost. The objective function simply adds these costs together,
+producing the total transportation cost that the optimisation model seeks to minimise. Z minimum
+equals KL times x1 plus CV times x2. Step three define the constraints. Next, every business rule is
+translated into mathematical constraints. The seating constraint ensures that enough seats are
+available for all 400 students. The driver constraint limits the total number of buses that can operate.
+
+
+
+
+                                                                        L
+Additional constraints ensure that the number of buses hired does not exceed those available from the
+
+
+
+
+                                                                    IA
+transport company. Finally, the non negativity constraints prevent meaningless negative values.
+Together, these equations define every feasible transportation plan. Complete LP model. The
+                                                NT
+mathematical formulation of the school transportation problem is now complete. Every decision,
+objective and operational limitation has been translated into mathematical expressions. This standard
+form is the input required by optimisation algorithms and software packages such as Excel solver,
+lingo or Python optimisation libraries. Once formulated, the model can efficiently determine the least
+                                   DE
+
+cost transportation plan while satisfying every operational constraint. Summary. A standard LP model
+requires. This video demonstrated how to transform a real world decision problem into the standard
+mathematical form of a linear programming model.
+                    I
+                 NF
+
+
+
+Beginning with decision variables, the objective function was developed and every business rule
+converted into mathematical constraints. The resulting formulation provides a complete
+representation of the optimisation problem that can be solved using computational tools, together
+with the concepts introduced in the previous module. This forms the foundation for solving a wide
+     CO
+
+
+
+
+range of optimisation problems in business, engineering, logistics and analytics. A standard LP model
+also requires the non negativity restrictions, giving a complete mathematical representation of the
+business problem.
+
+
+
+
+                                          BITS Pilani Digital | 2

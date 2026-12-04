@@ -1,0 +1,206 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Types of Nonlinear Constraints
+Video Transcript
+
+
+
+
+                                                                                                L
+Imagine an investor who has money to allocate across several financial assets. The investor wants to
+earn a high expected annual return. However, the investor also wants to keep the portfolio's risk within
+
+
+
+
+                                                                                              A
+an acceptable limit. Let x sub i represent the fraction of the investment placed in asset i. The first
+
+
+
+
+                                                                         I
+constraint says that all available money must be invested, so the weights sum to one. The second
+constraint requires every investment weight to be nonnegative, ruling out short selling. The third
+
+
+
+
+                                                                        T
+constraint limits portfolio variance using the covariance matrix Q. This risk constraint is nonlinear
+because it contains a quadratic expression in the decision variables. The investor must find asset
+weights that satisfy all the constraints at the same time. This example shows how different types of
+
+
+
+
+                                                                      N
+constraints work together to define feasible investment decisions.
+
+
+
+
+                                             E
+Welcome to this lesson on types of nonlinear constraints. An optimisation model does not only specify
+what decision is desirable. It must also specify which decisions are permitted. Constraints define these
+limits and determine the feasible region. In nonlinear optimisation, a constraint may contain quadratic,
+
+
+
+
+                                            D
+exponential, or other nonlinear expressions. Constraints can be expressed as inequalities or equalities.
+
+
+
+
+                                          I
+Their mathematical form influences the geometry of the feasible region. It also affects how feasibility
+and optimality are analysed. We will use portfolio optimisation as the opening business example. The
+
+
+
+
+                  F
+focus is on recognising constraint types and understanding their implications.
+
+This lesson has three learning objectives. First, you should be able to distinguish inequality constraints
+
+
+
+
+                 N
+from equality constraints. You should recognise when their mathematical expressions are nonlinear.
+Second, you should be able to assess feasibility when constraints contain quadratic or exponential
+functions. A decision is feasible only when it satisfies every constraint in the model. Third, you should
+
+
+
+
+               O
+understand how constraint structure affects the shape of the feasible region. This includes recognising
+when a constraint defines a convex set. The portfolio example will illustrate a quadratic risk constraint
+
+
+
+
+     C
+alongside linear constraints. The inventory reliability example will provide an exponential inequality
+constraint. Together, these examples connect constraint types with feasibility and optimality analysis.
+
+A useful first distinction is between inequality and equality constraints. An inequality constraint
+requires a function value to be less than or equal to zero. It defines a permitted region on one side of its
+boundary. An equality constraint requires a function value to equal zero exactly. It restricts feasible
+decisions to points satisfying that relationship. The general formulation shown here allows several
+inequalities and several equalities. Either type may be nonlinear depending on the mathematical form
+of its function. For example, a quadratic expression can appear in an inequality or an equality. A linear
+equality such as the full-investment condition is not itself a nonlinear constraint. The distinction
+between form and mathematical linearity is important when classifying a model.
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+The portfolio example contains a quadratic nonlinear constraint. The decision vector x contains the
+fractions invested in each asset. The matrix Q contains the covariances between asset returns. Portfolio
+variance is represented by x transpose Q x. The investor can impose a maximum acceptable standard
+deviation, denoted by rho. Since variance is the square of standard deviation, the risk limit can be
+written as x transpose Q x less than or equal to rho squared. This is a quadratic inequality constraint. It
+
+
+
+
+                                                                                                L
+restricts the portfolio weights to combinations whose variance does not exceed the chosen limit. The
+supplied portfolio study material also presents the alternative of minimising standard deviation subject
+
+
+
+
+                                                                                              A
+to a target expected return. The quadratic risk expression is central to both formulations.
+
+
+
+
+                                                                         I
+A second example of a nonlinear inequality comes from the inventory reliability problem. The firm
+chooses safety-stock levels represented by s sub i. The sum of the exponential shortage-risk terms must
+
+
+
+
+                                                                        T
+not exceed delta. The decision variables appear in the exponents, making this a nonlinear constraint.
+The constraint defines the set of stock decisions that satisfy the required reliability level. The supplied
+MIT study material uses this expression in its inventory reliability model. Nonlinear constraints can
+
+
+
+
+                                                                      N
+also contain polynomial terms of degree greater than one. They may include products or ratios of
+decision variables, depending on the application. The exact mathematical form determines the
+
+
+
+
+                                             E
+geometry and properties of the feasible region. When analysing a model, identify the function, the
+inequality direction, and the domain of each decision variable.
+
+
+
+
+                                            D
+We can now bring the different constraint types together in the portfolio model. The objective
+
+
+
+
+                                          I
+maximises expected portfolio return, represented by mu transpose x. The full-investment equality
+requires the portfolio weights to sum to one. The quadratic inequality limits portfolio variance to rho
+
+
+
+
+                F
+squared. The non-negativity constraints require every portfolio weight to be zero or positive. The
+feasible set is the collection of all weight vectors satisfying all three requirements. A portfolio that
+meets the risk limit but invests less or more than the available budget is infeasible. Likewise, a portfolio
+
+
+
+
+               N
+that meets the budget but violates the risk limit is infeasible. Feasibility is therefore a joint property:
+every constraint must hold at the same time. Only after identifying feasible portfolios can the investor
+
+
+
+
+             O
+compare their expected returns and assess optimality.
+
+Let us summarise the main ideas from this lesson. Constraints define the decisions that an optimisation
+
+
+
+
+    C
+model permits. Inequality constraints specify an upper or lower bound on a function. Equality
+constraints require an exact relationship to hold. A quadratic risk limit is a nonlinear inequality in the
+portfolio weights. An exponential shortage-risk limit is another nonlinear inequality, illustrated by the
+inventory model. The portfolio model combines a linear equality, a quadratic inequality, and
+non-negativity constraints. A candidate portfolio is feasible only when all these conditions hold
+together. Understanding constraint type and structure is essential for analysing feasible regions and
+optimal solutions. The next lesson examines methods for handling constraints and managing
+feasibility.
+
+
+
+
+                                            BITS Pilani Digital | 2

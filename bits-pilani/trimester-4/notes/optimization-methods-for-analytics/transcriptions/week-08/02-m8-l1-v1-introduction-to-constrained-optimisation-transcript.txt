@@ -1,0 +1,243 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Introduction to Constrained Optimisation
+Video Transcript
+
+
+
+Consider a simple monitoring problem involving stationary sensors around a protected area. An
+object moves between two specified points and may choose a path that reduces its chance of
+detection. The designer therefore wants to choose sensor locations to improve the overall monitoring
+objective. However, sensor locations cannot be chosen arbitrarily because they must remain within a
+
+
+
+
+                                                                                L
+permitted region. This creates a constrained optimisation problem in which sensor locations are the
+decision variables. A gradient can indicate how changing a sensor location would affect the objective
+
+
+
+
+                                                                               A
+locally, but the direction suggested by the gradient may move a sensor outside the allowed region.
+That is exactly where the idea of projection becomes useful instead of accepting an infeasible
+
+
+
+
+                                                                            TI
+movement. The method projects the search toward a feasible movement. The example gives us an
+intuitive reason for learning constrained optimisation and gradient projection method.
+
+By the end of this module, learners will be able to do three things. First, understand constrained
+                                                          EN
+optimisation and the role of the feasible region in decision making. Distinguishing the objective of a
+problem from the restrictions imposed on its decisions. Second, understand the principles that
+govern search within a feasible region, including feasible directions and constraint boundaries, and
+recognise why feasibility must be maintained whenever an algorithm generates a new candidate
+                                                D
+
+solution, since the unconstrained improving direction may not be an allowable one. Third, explain
+how projection adapts gradient based search to maintain feasibility. Together, these objectives
+                                  FI
+
+
+provide the foundation for the detailed mechanics of the gradient projection method.
+
+Optimisation becomes more realistic when decisions are subject to restrictions. Many real decisions
+cannot be made freely because resources, capacity, location or operating rules restrict the choices. In
+                        N
+
+
+
+
+an unconstrained problem, an algorithm can move in any direction that improves the objective.
+Constrained optimisation, by contrast, finds the best solution while respecting the restrictions. The
+              O
+
+
+
+
+objective function represents what is to be minimised or maximised, while the constraints define
+which decisions are allowed. The set of all decisions satisfying the constraints is called the feasible
+    C
+
+
+
+
+region, and the challenge is to find the best point inside it. Gradient based methods are attractive
+because the gradient shows how the objective changes locally, and so provides a direction for
+improvement.
+
+The difficulty is that an ordinary gradient step may leave the feasible region. The gradient projection
+method addresses this difficulty by incorporating the geometry of the constraints into the search, so
+that the constraints are respected. The central idea is simple move towards improvement, then keep
+the movement feasible. The method connects the logic of gradient descent with the requirements of
+constrained decision making, and this module builds the foundation for understanding that
+projected search. What is constrained optimisation? The mathematical structure of a constrained
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+optimisation problem comes first. In constrained optimisation, an objective function is optimised
+subject to one or more restrictions. A general minimisation problem is written as.
+
+Minimise f of x subject to g of x equal to zero and h j of x less than or equal to zero. The vector x
+contains the decision variables, and the function f of x measures the quantity to be minimised. The
+decision must also satisfy the equality and inequality constraints which restrict the allowable
+choices of X. Equality constraints require a condition to hold exactly, while inequality constraints
+define an allowable side of a boundary. A point is feasible only when all of these restrictions are
+satisfied simultaneously, and the collection of feasible points forms the feasible region. The task is
+therefore not simply to find a low value of the objective function, but to find the best point within
+this region.
+
+
+
+
+                                                                                 L
+This distinction is fundamental because the unconstrained optimum may lie outside the feasible
+
+
+
+
+                                                                    A
+region. The gradient projection method is designed to use gradient information while respecting this
+feasible structure, feasible directions, and the gradient recall from gradient descent that the negative
+
+
+
+
+                                                                 TI
+gradient gives the steepest local direction of decrease. The usual update subtracts a scaled gradient
+from the current point x k plus one equals x k minus alpha k times the gradient of f at x k. That
+works naturally when there are no constraints restricting movement under constraints. However, the
+same direction may cross a boundary and produce an infeasible point, so a feasible search direction
+                                               EN
+is needed, one that moves the solution without violating the relevant constraints.
+
+When a constraint is active, its boundary locally defines a surface that the search may need to follow,
+so the search can be restricted to a direction tangent to that boundary. A tangent direction is one that
+                                      D
+
+does not move through the active boundary. If the matrix A contains the gradients of the active
+constraints, the tangent condition for a direction P is written as a p equal to zero. The gradient
+                           FI
+
+
+projection method therefore modifies the gradient direction, transforming it into a search direction
+that is compatible with the active constraints. The key idea is not to abandon the gradient, but to
+adapt it to the constraints, and this is the geometric foundation of gradient projection.
+                    N
+
+
+
+
+What does projection do? Projection is the central geometric operation. In the gradient projection
+method, it maps a proposed point or direction towards the feasible set, adjusting the movement so
+           O
+
+
+
+
+that the resulting search respects the constraints for simple lower and upper bounds. L less than or
+equal to x less than or equal to U. The adjustment acts component by component. A value below its
+   C
+
+
+
+
+lower bound is moved to the lower bound. A value above its upper bound is moved to the upper
+bound, and values already inside the interval remain unchanged. The projected point therefore
+satisfies the bounds for more general active linear constraints. Projection works through the
+geometry of the active constraint gradients.
+
+It removes the component of the search direction that would move through the active boundary. A
+common projected direction is p equals the identity minus a transpose times a a transpose inverse
+times A, all multiplied by s. Here's is the original search direction, and A represents the active
+constraint gradients. The resulting direction satisfies a p equal to zero, so it lies in the tangent space
+of the active constraints. Projection is consequently the mechanism that converts an unrestricted
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+move into a constraint compatible move, and the bridge between gradient based improvement and
+feasible movement. The gradient projection method is iterative and begins with a feasible starting
+point at each iteration.
+
+The gradient of the objective is calculated at the current point. The gradient is then used to construct
+a projected search path that remains feasible with bound constraints. The path can bend when a
+variable reaches one of its bounds. The first useful minimum encountered along this piecewise
+feasible path is referred to as the Cauchy point. After the feasible search path is identified. A line
+search determines an appropriate step along it. The generic projected gradient update captures this
+logic compactly. X k plus one equals p omega of x k minus alpha k times the gradient of f at x k. The
+operator p subscript omega represents projection onto the feasible set, and the step size alpha
+
+
+
+
+                                                                               L
+controls how far the algorithm attempts to move in the projected direction.
+
+
+
+
+                                                                   A
+The iterations are repeated until the projected movement no longer provides meaningful
+improvement. The gradient projection method therefore combines gradient information projection
+
+
+
+
+                                                                TI
+and step size selection to bring together the main ideas from this introduction. Constrained
+optimisation differs from unconstrained optimisation because the solution must remain inside a
+feasible region defined by equalities inequalities or simple variable bounds. The negative gradient
+still provides valuable information about how to improve the objective locally, but an unrestricted
+                                              EN
+gradient step can violate one or more constraints. Feasible directions must therefore respect the
+geometry of the active constraints, and projection adapts an unrestricted direction or point so that it
+is compatible with feasibility. For active constraints, the projected direction is a tangent direction
+satisfying AP equal to zero, while for simple bounds, projection brings variables back within their
+                                      D
+
+allowable intervals.
+                           FI
+
+
+The gradient projection method starts from a feasible point and repeatedly combines gradient
+information with projection, while the search path and step size determine how it progresses
+through the feasible region. This gives a practical framework for maintaining feasibility while
+                   N
+
+
+
+pursuing improvement. Connecting gradient descent with constrained decision making. With this
+foundation in place. The next stage moves to the detailed mechanics and implementation of the
+           O
+
+
+
+
+gradient projection method.
+
+This concludes the introduction to constrained optimisation. The next video examines the principles
+   C
+
+
+
+
+of constrained optimisation in more detail. Thank you.
+
+
+
+
+                                          BITS Pilani Digital | 3

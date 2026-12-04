@@ -1,0 +1,125 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Objective Functions in Regression Analysis
+Video Transcript
+
+
+
+The same story used for Markowitz portfolio optimization continues here. In the portfolio problem,
+the manager chooses portfolio weights omega, and the objective function translates the manager's
+priorities, the trade-off between return and risk, into a measurable optimization criterion.
+Regression follows the same fundamental optimization logic, but the decision variables are now
+regression coefficients. Imagine a business analyst trying to predict sales from advertising
+expenditure, price and promotional activity. The decision is to choose regression coefficients beta
+that produce useful predictions. The question is not simply whether a relationship exists, but which
+
+
+
+
+                                                                      AL
+coefficient values provide the best fit to the observed data. The objective must therefore measure how
+well the model explains the observed data, converting prediction quality into an optimization
+problem.
+
+
+                                                                    TI
+The first step is formulation, which begins by identifying what the analyst can actually choose.
+Suppose sales are modelled as y hat i equals beta zero, plus beta one x i one, plus beta two x i two, and
+                                                     EN
+so on up to beta p x i p. The observed outcomes y and the explanatory variables X are already
+available in the dataset, so they are model inputs, that is, parameters of the optimization problem
+rather than decisions. The quantities to be estimated are the regression coefficients, collected in the
+vector beta: the intercept and the coefficients associated with the explanatory variables. These
+                                       ID
+
+coefficients determine the predicted value for every observation. From an optimization perspective,
+regression is therefore a coefficient-selection problem: the task is to determine beta from the
+observed data, and the objective function indicates which coefficient vector should be preferred.
+        NF
+
+
+
+Model performance is now translated into an objective function. For each observation i, the residual
+e i is the difference between what actually happened, y i, and what the model predicted, y hat i.
+Ordinary least squares squares each residual, shown here as the gold square built on each red
+      CO
+
+
+
+
+residual, and adds them across all observations to give the Sum of Squared Errors: SSE of beta equals
+the sum over i of y i minus x i transpose beta, all squared. The optimization problem therefore seeks
+the coefficient vector that minimises this total squared prediction error. This formulation makes
+regression a decision problem: among all possible coefficient values, choose those that produce the
+smallest objective value. That is the optimization perspective behind least squares estimation.
+
+The optimization perspective becomes even clearer in matrix notation. The least squares objective is
+one-half of the squared norm of the residual vector, y minus X beta. When expanded, f of beta equals
+one-half beta transpose X transpose X beta, minus X transpose y, transposed, times beta, plus a
+constant. It therefore contains a quadratic term in beta, a linear term in beta and a constant, and the
+constant does not affect the location of the optimum. What remains has exactly the standard
+quadratic programming structure, one-half beta transpose H beta plus c transpose beta, with H equal
+to X transpose X and c equal to minus X transpose y. Ordinary least squares is therefore not just
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+compatible with quadratic programming; it is a particularly important unconstrained quadratic
+optimization problem.
+
+The discussion now moves from formulation to analytical significance. The objective function is not
+merely a mathematical device; it determines what the regression model treats as a good prediction.
+Squared error penalises large prediction mistakes disproportionately more heavily than small ones,
+as the steep rise of the curve shows. That can be valuable when large forecasting errors have
+substantial business consequences, for example when forecasting demand to support inventory and
+production decisions. However, a coefficient vector with a lower SSE provides a better fit under the
+least squares criterion, but not necessarily the best decision for every business objective. The analyst
+must consider whether the objective reflects the consequences of prediction errors in the decision
+context, and this is where optimization connects statistical estimation to managerial relevance.
+
+
+
+
+                                                           AL
+To close the story, the optimization result is connected back to decision-making. Least squares
+provides beta star, the coefficient vector that minimises the chosen error criterion, SSE of beta. The
+estimated coefficients summarise how the predictors are associated with the outcome within the
+
+
+                                                         TI
+model, and the predictions generated from them can support forecasting, resource allocation, pricing,
+planning and many other applications. But the analytical significance of the result depends on more
+than obtaining a mathematically optimal coefficient vector: it depends on whether the objective
+                                          EN
+function and the model structure fit the decision problem, and whether the resulting predictions are
+useful for action. Optimization therefore provides both a formulation of regression and a basis for
+evaluating its usefulness in practice.
+                               ID
+
+To summarise the optimization story: it began with Markowitz portfolio optimization, where the
+objective translates the decision maker's priorities into a mathematical criterion. In regression, the
+decision variables become the coefficients beta, and ordinary least squares chooses them by
+      NF
+
+
+
+minimising the Sum of Squared Errors. Because the residuals are linear in beta, the squared-error
+objective is quadratic, and because X transpose X is positive semidefinite, it is convex, giving a well-
+defined global minimisation problem. The resulting coefficients provide the best fit under the chosen
+error criterion. However, the analytical value of the result goes beyond obtaining the smallest SSE: it
+    CO
+
+
+
+
+comes from assessing whether the objective reflects the consequences of prediction errors, and
+whether the fitted model supports the decisions the business needs to make.
+
+
+
+
+                                          BITS Pilani Digital | 2

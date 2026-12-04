@@ -1,0 +1,224 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Constraints and Modeling Assumptions
+● ● ● ● ●
+Video Transcript
+
+
+
+We have identified the decision variables, the number of sofas shipped from each plant to each
+warehouse, and formulated our objective function, which aims to minimise the total production and
+transportation cost. However, in practice, we cannot simply ship any number of sofas to any
+warehouse. Real world decision making is always subject to certain limitations or restrictions. These
+limitations are known as constraints in optimisation. When we combine the objective function with
+
+
+
+
+                                                                        L
+these constraints, we obtain a complete optimisation model. The optimisation algorithm then searches
+only among the feasible solutions, those that satisfy all the constraints and identifies the one that
+
+
+
+
+                                                                      IA
+minimises the total cost. In other words, optimisation is not simply about finding the cheapest
+solution, it is about finding the cheapest feasible solution.
+                                                  NT
+By the end of this video, we will be able to identify and interpret the key elements of optimisation
+models, including decision variables, objective functions and constraints, and formulate real world
+decision problems as algebraic optimisation models.
+                                    DE
+
+The objective function, in this case minimising the total cost, is subject to real world limitations or
+conditions. These limitations are called constraints. For example, let's understand this in the case of
+softer sofa. First, plant one cannot produce more than 2000 sofas. Second, plant two cannot produce
+                      I
+
+
+more than 2500 sofas. Third, warehouses A, B and C must receive exactly 1200 1000 And 1000 sofas
+                   NF
+
+
+
+respectively, and fourth, the number of sofas shipped cannot be negative. These are called constraints
+in optimisation problems. They represent the real world limitations such as limited resources,
+capacity, budget, demand or time that every feasible solution must satisfy. Any solution that violates
+     CO
+
+
+
+
+one or more constraints is considered infeasible.
+
+Let's denote the constraints as mathematical expressions. The plant capacity constraints ensure that
+the total number of sofas produced and shipped from each plant does not exceed its maximum
+production capacity. Plant one. The total number of sofas shipped from plant one to warehouses A, B
+and CX1A plus X1B plus X1C must be less than or equal to 2000 units, which is the maximum
+production capacity of plant one. Plant two. Similarly, the total number of sofas shipped from plant
+two to warehouses. A, B and CX2A plus X2B plus x to C must be less than or equal to 2500 units, which
+is the maximum production capacity of plant two.
+
+These constraints ensure that the production plant remains within the manufacturing capabilities of
+each plant, and does not exceed the available production capacity. Further, the warehouse demand
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+constraints ensure that the total number of sofas shipped to each warehouse exactly matches its
+customer demand. Since a warehouse can receive shipments from both plants, the combined
+shipments from plant one and plant two must equal the required demand. Warehouse A. The total
+number of sofas shipped from plant one and plant 2X1A plus x to A must equal 1200 units. Warehouse
+B the total number of sofas shipped from plant one and plant two. X1B plus x to B must equal 1600
+units.
+
+Warehouse C the total number of sofas shipped from plant one and plant 2X1C plus x to C must equal
+1000 units. These constraints ensure that customer demand is fully satisfied without under supplying
+or over supplying any warehouse. Finally, the non negativity constraints state that the number of sofas
+shipped on any route cannot be negative. In other words, the company may ship zero or more sofas,
+
+
+
+
+                                                                          L
+but it is impossible to ship a negative quantity. That is, x ij is greater than or equal to zero. These
+
+
+
+
+                                                                     IA
+constraints ensure that all decision variables represent realistic and physically meaningful shipment
+quantities. Let's understand constraints representing the real world restrictions within which an
+individual or a firm must operate.
+                                                 NT
+Focusing on the constraints associated with each of the prior discussed optimisation problems. Note
+that although the objective is different in every case, the constraints capture the real world limitations
+that prevent us from choosing any arbitrary solution. In the pharmaceutical mixing problem, the
+                                     DE
+
+constraints arise from government regulations and resource availability. Each ingredient must
+remain within prescribed percentage limits to ensure the medicine is safe and compliant with
+regulations. In addition, the manufacturer has only a limited supply of raw materials and cannot
+                     I
+
+
+produce more than the expected market demand. Further, the quantity of each ingredient cannot be
+                  NF
+
+
+
+negative, ensuring that all proportions are physically meaningful. In the electric utility wire selection
+problem, the constraints are primarily engineering and resource constraints.
+
+The power line must satisfy a required transmission capacity regardless of the type of wire selected.
+     CO
+
+
+
+
+Furthermore, the company must honour minimum purchase contracts with suppliers while operating
+within a fixed budget. Available labour hours and limited material availability for the project selection
+problem. The constraints are not physical, but financial and strategic. Management wants to
+maximise returns, but it must maintain a balanced investment portfolio. This means there are limits
+on the amount invested in high risk projects. Minimum investment requirements for low risk projects
+and an overall capital budget that cannot be exceeded. Finally, in the textile cutting problem. The
+constraints come from production requirements. Customer demand for different cloth sizes must be
+completely satisfied.
+
+Production is limited by the available roll sizes, and the cutting patterns must be chosen from those
+that are physically feasible. The optimisation model then minimises material waste while respecting
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+these manufacturing limitations. Notice that the nature of the constraints changes from one
+application to another. They may represent regulatory requirements, engineering specifications,
+financial policies, production capacities, or customer demand. Regardless of their form constraints
+define the set of feasible solutions within which the optimisation model searches for the best possible
+outcome. Note X by quantity of ingredient, wire or project selected AI available quantity of ingredient
+I. The pharmaceutical mixing problem is governed by regulatory, production, and market constraints.
+
+Government regulations require that ingredients C constitutes at least 6%, but no more than 10% of
+the total formulation. While ingredients A and B must each account for at least 10%, with ingredient A
+restricted to a maximum of 65%. In addition, the availability of each raw material is limited,
+preventing the manufacturer from using unlimited quantities. Finally, production cannot exceed the
+
+
+
+
+                                                                         L
+anticipated market demand of 200,000 bottles. Together, these constraints ensure that the medicine is
+
+
+
+
+                                                                     IA
+safe, compliant, manufacturer, and aligned with market demand. Note for x one equals miles of copper
+wire and x two equals miles of aluminium wire. C minimum transmission capacity required. B
+available budget l available labour hours m by minimum contractual purchase of wire I.
+                                                 NT
+The wire selection problem involves technical, contractual and resource constraints. The selected
+combination of copper and aluminium wire must provide the minimum transmission capacity
+required for the power line. At the same time, the utility company must operate within its available
+                                   DE
+
+budget and labour hours for installation. Long term supplier agreements also require minimum
+purchases of each type of wire, preventing the company from choosing only the cheaper alternative.
+These constraints ensure that the solution is technically feasible, economically viable, and compliant
+                     I
+
+
+with contractual obligations. Project selection is subject to financial and strategic constraints. The
+                  NF
+
+
+
+total investment across all selected projects cannot exceed the available capital budget. Be. To manage
+risk, the company limits the number or investment in high risk h max projects while ensuring that a
+minimum level of investment is maintained in low risk projects.
+     CO
+
+
+
+
+L min. Since a project X I is either undertaken or not undertaken. Each decision variable is binary,
+taking a value of either 0 or 1. These constraints help the organisation achieve an appropriate balance
+between expected return and investment risk. The textile cutting problem is constrained by customer
+demand and production feasibility. X number of times cutting pattern J is used a I j. Number of pieces
+of type I produced by cutting pattern j. D I demand for cloth type I r total available fabric rolls. The
+cutting pattern selected must collectively produce enough pieces to satisfy the demand for each cloth
+size without shortages. If the number of fabric rolls is limited, the total number of cutting patterns
+used cannot exceed the available stock.
+
+Additionally, the number of times each cutting pattern is used must be non-negative. These
+constraints ensure that customer orders are fulfilled while enabling the optimisation model to
+
+
+
+                                           BITS Pilani Digital | 3
+
+
+minimise material waste. By the end of this video, you will be able to. Constraints capture real world
+limitations. Parameters are fixed inputs. Optimisation models evaluate multiple feasible alternatives
+simultaneously. A solution is feasible only if it satisfies all constraints. The optimal solution is the best
+feasible solution.
+
+
+
+
+                                                                            L
+                                                                       IA
+                                                   NT
+                        I           DE
+                     NF
+     CO
+
+
+
+
+                                             BITS Pilani Digital | 4

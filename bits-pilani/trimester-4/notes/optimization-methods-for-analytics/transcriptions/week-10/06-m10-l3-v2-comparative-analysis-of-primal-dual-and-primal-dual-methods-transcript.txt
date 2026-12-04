@@ -1,0 +1,151 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Comparative Analysis of Primal, Dual, and Primal-
+Dual Methods
+Video Transcript
+
+
+
+Imagine a factory that can shift some electricity use across the day. Power is cheaper at some hours
+and more expensive at others. The factory wants to lower its electricity bill. It cannot simply move all
+activity to the cheapest hour. Production requirements and power capacity limit its choices. The
+
+
+
+
+                                                                                  L
+primal approach asks for the best feasible schedule. The dual approach asks what the limits are
+worth at the margin. The primal-dual approach considers the schedule and these values together.
+
+
+
+
+                                                                               A
+These are not three different business problems. They are three ways to organise the search for a
+solution.
+
+
+
+
+                                                                            TI
+In this presentation, we compare three approaches to constrained optimisation. The setting is
+electricity scheduling for a factory. The factory must decide when and how much electricity to use.
+                                                          EN
+Electricity prices change over time. Demand must still be met while capacity limits are respected. A
+primal approach focuses on the electricity-use schedule. A dual approach studies the value of
+constraints such as capacity. A primal-dual approach updates the schedule and constraint values
+together. We will compare their information, strengths, and limitations. The goal is to understand
+when each approach may be useful.
+                                                D
+
+The first objective is to compare the main variables in each approach. Primal methods emphasise the
+                                  FI
+
+
+original decision variables. Dual methods emphasise multipliers associated with constraints. Primal-
+dual methods work with both sets of variables. The second objective is to understand how
+constraints enter the search. Feasibility matters because a schedule must respect operational limits.
+                        N
+
+
+
+
+Dual values help explain the marginal value of scarce resources. The third objective is to compare
+practical strengths and limitations. We will consider convergence and computational effort as well as
+              O
+
+
+
+
+interpretation. By the end, learners should be able to justify a method choice.
+
+A primal method starts from the original decision problem. Here, the decision variable is electricity
+    C
+
+
+
+
+use in each time period. The objective is to minimise the cost of the scheduled electricity. The
+schedule must support required production. It must also remain within the available power capacity.
+A primal algorithm changes the schedule to improve the objective. Some primal methods maintain
+feasibility at every iteration. Other methods may allow temporary constraint violations and penalise
+them. The approach is easy to explain because it works directly with decisions. Its practical difficulty
+depends on how hard feasibility is to maintain.
+
+A dual method changes the focus from decisions to constraints. For electricity scheduling, a key
+constraint is the capacity limit in each period. Its multiplier indicates the marginal value of relaxing
+that limit. A positive multiplier can signal that capacity is scarce and valuable. If the capacity limit is
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+not binding, complementary slackness sets its multiplier to zero. This information can help
+managers evaluate capacity investments. It can also help explain why some hours are more
+restrictive than others. However, dual values are not the same thing as the full operating schedule.
+The primal decisions may still need to be recovered or checked. Dual methods are especially
+informative when resource valuation matters.
+
+Primal-dual methods work with decisions and constraint values together. The primal variables
+describe the electricity schedule. The dual variables describe the value attached to capacity
+constraints. The algorithm checks whether the schedule satisfies the constraints. It also checks
+whether the current variables satisfy stationarity conditions. These checks are often represented by
+primal and dual residuals. The method updates both sets of variables to reduce these errors. This
+
+
+
+
+                                                                             L
+coordinated search can be effective for structured constrained problems. The calculations may be
+more involved than a simple primal update. The method is useful when joint progress toward
+
+
+
+
+                                                                  A
+optimality is important.
+
+
+
+
+                                                               TI
+The primal approach is attractive when the main need is a usable schedule. The dual approach is
+attractive when managers need to value scarce capacity. Primal-dual methods are attractive when
+decisions and multipliers must be solved together. But these are tendencies, not universal rules. The
+best method depends on the structure of the optimisation model. We should compare total runtime,
+                                             EN
+iterations, and numerical stability. We should also check whether the final solution is feasible and
+sufficiently accurate. Interpretability matters when results must guide operational decisions. In the
+electricity example, each approach provides a different useful view. A careful choice matches the
+algorithm to the model and the decision need.
+                                     D
+
+To summarise, primal, dual, and primal-dual methods address the same optimisation problem.
+                          FI
+
+
+Primal methods focus on the schedule and its objective value. Dual methods focus on constraints and
+the value of relaxing them. Primal-dual methods coordinate both views during the search. The
+electricity example shows why each perspective can be useful. A good schedule must meet
+                   N
+
+
+
+production needs and respect capacity limits. Useful dual values help explain where capacity is
+scarce. A reliable solution should satisfy feasibility and optimality checks. Computational cost and
+          O
+
+
+
+
+numerical stability also affect the choice. Select the approach that best matches the model structure
+and decision purpose.
+   C
+
+
+
+
+                                         BITS Pilani Digital | 2

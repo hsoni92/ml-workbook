@@ -1,0 +1,329 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Translating Real-World Problems into
+Mathematical Models
+● ● ● ● ●
+Video Transcript
+
+
+
+Let's revisit the Strait of Hormuz crisis. Imagine you are the procurement manager of a European oil
+refinery that sources nearly all of its crude oil from suppliers in the Persian Gulf. Every shipment must
+pass through the Strait of Hormuz, one of the world's busiest maritime chokepoints. If geopolitical
+tensions escalate and the strait closes, your refinery receives no crude oil, forcing production to stop.
+
+
+
+
+                                                                         L
+The financial losses from idle facilities, contractual penalties and unmet customer demand quickly
+
+
+
+
+                                                                     IA
+exceed the savings gained from buying from the cheapest supplier. Relying on a single supplier is
+inexpensive during normal times, but highly risky during disruptions. Now imagine the refinery has
+already signed an agreement with a backup supplier outside the disruption zone. Maintaining this
+                                                 NT
+backup relationship requires paying a reservation fee even when it is not used. However, if the
+primary supplier fails, the backup supplier can immediately provide crude oil, allowing production to
+continue. Although procurement costs are slightly higher, the refinery avoids massive shortage costs
+                                   DE
+
+and production shutdowns. The challenge is deciding how much to order from the primary supplier
+and how much backup capacity to reserve balancing cost and resilience.
+
+By the end of this video, you will be able to mathematically define the key elements of optimisation
+                      I
+
+
+models, including decision variables, objective functions and constraints.
+                   NF
+
+
+
+You will also formulate real world decision problems as algebraic optimisation models, and apply
+optimisation tools to evaluate alternative decisions and support evidence based problem solving.
+Consider a European refinery that procures crude oil through the Strait of Hormuz. Under uncertain
+     CO
+
+
+
+
+geopolitical conditions, the refinery faces two major sources of uncertainty a possible supply
+disruption caused by the closure of the Strait of Hormuz. An uncertain market demand for crude oil.
+The objective is to determine an optimal procurement strategy that minimises the refinery's expected
+total cost, while ensuring business continuity. The refinery must make procurement decisions before
+knowing whether disruption will occur or what the exact market demand will be.
+
+Choosing too little inventory may result in costly shortages, while ordering too much increases storage
+and excess inventory costs. Introducing a backup supplier improves resilience but also incurs
+reservation and execution costs. Since these competing objectives and uncertainties interact
+simultaneously. Optimisation provides a systematic approach for identifying the procurement
+strategy that minimises expected total cost while satisfying operational requirements. Let us first
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+consider scenario one, where the refinery operates without a backup supplier. Now that we have
+identified the decision variables, the next step is to understand the role of parameters in an
+optimisation model. Parameters are the known inputs of the model. Unlike decision variables, they are
+not under the control of the decision maker.
+
+Instead, they describe the operating environment in which decisions must be made. In this scenario,
+the decision variable is Q, representing the quantity of crude oil ordered from the primary supplier.
+The objective function is to minimise the expected procurement cost expressed as minimised. T.C. of Q
+consider our crude oil procurement example. The refinery cannot decide the purchase price of crude
+oil. The probability of a disruption in the Strait of Hormuz or the holding cost of storing excess
+inventory. Similarly, the shortage cost the reservation fee for a backup supplier. The execution cost of
+
+
+
+
+                                                                         L
+using the backup supplier and the market demand distribution are all determined by external
+
+
+
+
+                                                                    IA
+business conditions.
+
+These values are treated as parameters because they are known or can be estimated before the
+                                                NT
+optimisation model is solved. Specifically, M denotes the probability of supply disruption. D represents
+the random market demand. W is the purchase cost per barrel. S is the surplus or inventory holding
+cost per barrel, and P is the shortage cost per barrel. The role of parameters is to define the
+optimisation problem. They provide the numerical coefficients that appear in the objective function
+                                   DE
+
+and constraints. For example, purchase cost determines the cost of procuring crude oil. Shortage cost
+determines the penalty for unmet demand and disruption probability captures the uncertainty
+associated with the primary supplier.
+                    I
+                 NF
+
+
+
+Notice that while the optimisation algorithm chooses the best decision variables, it never changes the
+parameters. Instead, it uses these fixed values to evaluate the consequences of different decisions and
+identify the procurement strategy that minimises the expected total cost. Having defined our decision
+variable and parameters, we now arrive at the most important part of the optimisation model. The
+     CO
+
+
+
+
+objective function mathematically represents what the refinery is trying to achieve. In this case, the
+goal is to minimise the expected procurement cost under uncertain demand and possible supply
+disruptions. Here. Total cost of cue represents the expected total procurement cost, which depends on
+the quantity Q ordered from the primary supplier.
+
+Let's understand the equation m multiplied by p multiplied by the expected value of D represents the
+expected cost when a supply disruption occurs. Here M is the probability of disruption, P is the
+shortage cost for unit and the expected value of D is the expected market demand. If the primary
+supplier becomes unavailable, the refinery incurs shortage costs because it cannot meet customer
+demand one minus M within brackets multiplied by the expected value of S multiplied by q minus D in
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+parentheses. Positive plus p multiplied by d minus q in parenthesis. Positive represents the expected
+cost when no disruption occurs. Since demand is uncertain, two situations are possible.
+
+If the refinery orders more than the actual demand, excess inventory remains. This incurs a holding
+cost. Represented by s multiplied by q minus T in parentheses. Positive. On the other hand, if the
+refinery orders less than the actual demand shortages occur, this incurs a holding cost represented by
+s multiplied by q minus T in parentheses. Positive. On the other hand, if the refinery orders less than,
+the actual demand shortages occur, leading to a penalty cost represented by P multiplied by D minus q
+in parentheses. Positive x in parenthesis positive equals the maximum of x and zero means we only
+consider positive values. The optimisation model is also subject to three important assumptions.
+
+
+
+
+                                                                          L
+The procurement quantity Q must be non-negative. The market demand D follows a known
+probability Distribution and the primary supplier fails with probability m. Therefore, the optimisation
+
+
+
+
+                                                                     IA
+model simultaneously balances three competing costs. The expected shortage cost caused by supply
+disruptions, the expected inventory holding cost when demand is lower than expected, and the
+                                                 NT
+expected shortage cost when demand exceeds the quantity ordered. Rather than minimising only the
+purchase cost. The objective function minimises the overall expected procurement cost. Taking
+uncertainty into account, the optimal order quantity is therefore the one that provides the best trade
+off between ordering too much and ordering too little, while accounting for the risk of supply
+                                   DE
+
+disruption.
+
+Now consider a more resilient procurement strategy, one that includes a backup supplier. Unlike the
+                     I
+
+
+previous scenario, the refinery is no longer completely dependent on a single supplier. Instead, it
+                  NF
+
+
+
+maintains a contractual agreement with a backup supplier who can provide crude oil whenever the
+primary supplier is disrupted. This improves supply chain resilience, but also introduces additional
+costs and decisions. As a result, our optimisation model now has two decision variables. The first
+decision variable is Q, which represents the quantity of crude oil ordered from the primary supplier.
+     CO
+
+
+
+
+This is the regular procurement decision made before demand is realised. The second decision
+variable is EI which represents the backup reservation quantity.
+
+This is the amount of supply capacity reserved with the backup supplier. Reserving more capacity
+provides greater protection against disruptions, but it also increases reservation costs. The objective is
+to minimise the expected procurement cost, written mathematically as minimise total cost of q comma
+I within brackets. In this model, two suppliers work together to support a single procurement decision,
+how much to order from the primary supplier and how much backup capacity to reserve to evaluate
+different procurement strategies. The model uses several parameters that describe the operating
+environment. M denotes the probability of supply disruption affecting the primary supplier. D
+represents the market demand, which is uncertain and therefore treated as a random variable.
+
+
+
+                                           BITS Pilani Digital | 3
+
+
+W is the purchase cost per unit from the primary supplier. R is the reservation cost paid to the backup
+supplier for keeping emergency capacity available, regardless of whether it is used. E is the execution
+cost or the additional cost incurred when the refinery actually purchases crude oil from the backup
+supplier during a disruption. S represents the inventory holding cost for excess crude oil remaining
+after demand has been satisfied. Finally, P is the shortage cost, which captures the financial loss
+associated with failing to meet customer demand. Notice that just as in the previous model, these
+parameters are fixed inputs, the refinery cannot control them. Instead, the optimisation model uses
+these values to determine the best combination of primary procurement and backup reservation that
+minimises the refinery's expected total cost, while improving resilience against supply disruptions
+compared with the single supplier model.
+
+
+
+
+                                                                         L
+This formulation gives the decision maker and additional strategic choice how much backup capacity
+
+
+
+
+                                                                     IA
+to reserve. This added flexibility allows the refinery to proactively manage risk rather than simply
+reacting when a disruption occurs. Our objective remains the same to minimise the expected total
+procurement cost. However, the cost structure is now more comprehensive because it includes the
+                                                 NT
+costs associated with maintaining and using a backup supplier. The objective is written
+mathematically as minimise total cost of q comma I, where total cost of q comma I represents the
+expected total procurement cost. The expected total cost is given by total cost of q comma I equals the
+                                   DE
+
+complete mathematical expression shown on the slide.
+
+The first part of the objective function corresponds to the case where the primary supplier fails, and
+the backup supplier provides the required supply. The second part corresponds to the normal
+                     I
+
+
+operating case where the primary supplier delivers successfully the execution cost parameter. E
+                  NF
+
+
+
+represents the cost of drawing on the reserved backup capacity whenever a shortfall occurs. The first
+term multiplied by the disruption probability M, represents the situation where the primary supplier
+fails completely. In this case, the refinery relies on the backup supplier. The term E, multiplied by the
+     CO
+
+
+
+
+expected value of the minimum of I and D captures the expected execution cost of purchasing crude oil
+from the backup supplier.
+
+Since the refinery can receive only the quantity it has reserved, the actual supply is the smaller of the
+reserved quantity I and the market demand D. If the reserved backup quantity is still insufficient to
+satisfy demand, the refinery incurs a shortage cost represented by P multiplied by the expected value
+of d I within parentheses. Positive. The second term, multiplied by one minus m within parenthesis,
+represents the normal operating situation in which the primary supplier delivers successfully. If the
+refinery orders more crude oil than the market requires excess inventory remains, resulting in a
+holding cost given by s multiplied by q minus d within parentheses positive.
+
+
+
+
+                                           BITS Pilani Digital | 4
+
+
+However, even during normal operations, demand may exceed the quantity supplied by the primary
+supplier. In that case, the refinery can draw from its reserved backup capacity. The associated
+execution cost is represented by E multiplied by the minimum of D minus q within parentheses
+positive and I. Which means the refinery purchases only the amount required to cover the shortage up
+to the reserved backup quantity. Finally, if demand still exceeds the combined supply from both the
+primary and backup suppliers, the refinery incurs an additional shortage cost represented by P
+multiplied by D minus I minus q within parentheses. Positive. The model is also subject to several
+constraints.
+
+The procurement quantity Q must be non-negative. The backup reservation quantity I must also be
+non-negative. The amount drawn from the backup supplier cannot exceed the reserved capacity.
+
+
+
+
+                                                                      L
+Demand follows a known probability distribution and the primary supplier fails with probability m.
+
+
+
+
+                                                                   IA
+The backup supplier model extends this to a two variable optimisation problem by introducing a
+second decision. The amount of backup capacity to reserve. This additional decision allows the
+refinery to proactively manage disruption risk, although reservation costs increase total procurement
+                                               NT
+expenses under normal conditions. The model demonstrates that maintaining backup capacity
+significantly reduces expected total costs when disruptions occur. The paper's case study shows that
+introducing a backup supplier reduces expected procurement costs by approximately 34 percentage,
+                                  DE
+
+highlighting how optimisation supports resilient decision making under uncertainty.
+
+By the end of this video, you will be able to. The optimisation model determines the best balance
+between ordering from the primary supplier and reserving capacity with a backup supplier to
+                    I
+
+
+minimise the refinery's expected total cost. Under uncertain demand and supply disruptions. The case
+                 NF
+
+
+
+study demonstrates that introducing a backup supplier reduces expected procurement costs by
+approximately 34 percentage, highlighting the value of proactive risk management. Ultimately,
+optimisation helps organisations make evidence based decisions by balancing cost efficiency with
+    CO
+
+
+
+
+supply chain resilience in uncertain operating environments. Thank you. I will see you in the next
+video.
+
+
+
+
+                                         BITS Pilani Digital | 5

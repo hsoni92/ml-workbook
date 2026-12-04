@@ -1,0 +1,166 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Convergence and Computational Efficiency
+Video Transcript
+
+
+
+Imagine a factory trying to schedule electricity use around changing prices. It wants to lower its bill,
+but production and capacity limits must still be respected. One algorithm may reduce the bill quickly
+while leaving a capacity violation. Another may take more iterations but eventually produce a
+feasible schedule. A primal-dual method may adjust the schedule and the multipliers associated with
+
+
+
+
+                                                                                 L
+constraints together. The question is not simply which algorithm takes the fewest steps. We must ask
+whether it approaches a solution that satisfies the constraints and optimality conditions. We must
+
+
+
+
+                                                                               A
+also count the computational work required for those steps. Runtime, memory use, stability, and
+solution quality all matter. The practical choice depends on the factory's model and how quickly a
+
+
+
+
+                                                                            TI
+decision is needed.
+
+An optimisation method is useful only if it can make progress toward a reliable solution.
+Convergence describes how the sequence of estimates behaves as the algorithm continues.
+                                                          EN
+Computational efficiency describes the work required to obtain an acceptable result. Primal
+approaches emphasise the original decision variables and primal feasibility. Dual approaches
+emphasise multipliers and the dual formulation. Primal-dual approaches work with primal and dual
+information together. Their relative performance depends on the objective, constraints, scale, and
+                                                D
+
+numerical properties of the model. We can compare methods using residuals, iteration counts,
+function evaluations, and elapsed time. We will use the factory electricity example to explain these
+                                  FI
+
+
+measures.
+
+This lesson has three learning objectives. First, you will compare primal, dual, and primal-dual
+approaches in terms of convergence requirements. Second, you will compare their computational
+                        N
+
+
+
+
+efficiency using practical performance measures. Third, you will compare their suitability for
+electricity scheduling based on feasibility, stability, and solution quality. These objectives are derived
+              O
+
+
+
+
+from the outcome to compare primal, dual, and primal-dual solution approaches. The lesson does not
+assume that one approach is always best. A method may converge reliably but require substantial
+    C
+
+
+
+
+computation. Another may be fast on one model but less reliable on a poorly scaled problem.
+Performance should therefore be assessed using more than one measure. We will use the same
+factory example to keep the comparison consistent.
+
+Optimisation algorithms usually generate a sequence of candidate solutions. We call these candidates
+iterates. Convergence means that the iterates approach a solution or satisfy a suitable set of stopping
+tolerances. For constrained problems, the algorithm must do more than improve the objective.
+Equality constraints should be satisfied, which means their residuals should be close to zero. The
+Lagrangian stationarity condition should also be satisfied within a chosen tolerance. For inequality
+constraints, the method must additionally check multiplier signs and complementary slackness.
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+These checks provide evidence that the algorithm is approaching the required conditions. A nearly
+unchanged electricity bill may simply mean that the method has stalled. Therefore, objective stability
+should be considered alongside feasibility and optimality residuals.
+
+Computational efficiency is not the same as having the fewest iterations. Each iteration may involve
+very different amounts of work. A simple update can be inexpensive but may need many repetitions.
+A Newton-type primal-dual step may require solving a large linear system. That step can be more
+expensive, even if it reduces the number of iterations. For large models, matrix factorisation and
+memory requirements may dominate the computation. We should therefore record runtime, memory
+use, and function or gradient evaluations when possible. Comparisons should use the same dataset,
+hardware, tolerances, and stopping rules. Otherwise, differences in reported performance may reflect
+
+
+
+
+                                                                               L
+the setup rather than the method. A useful report presents both the quality of the solution and the
+cost of obtaining it.
+
+
+
+
+                                                                   A
+We can now compare the three broad approaches. A primal method concentrates on the original
+
+
+
+
+                                                                TI
+decision variables and the original constraints. A dual method works with multipliers and the dual
+formulation. A primal-dual method coordinates information from both formulations during the
+search. For an equality-constrained illustration, the primal residual records the constraint error. The
+stationarity residual records how far the Lagrangian gradient is from zero. Inequality-constrained
+                                              EN
+problems also require checks for dual feasibility and complementary slackness. A dual formulation
+may be attractive if its structure is simpler than the primal problem. A primal-dual approach can
+help evaluate decisions and constraint values together. The best choice depends on the model, and no
+approach should be assumed universally superior.
+                                     D
+
+To compare methods fairly, use the same electricity model and stopping tolerances. First check
+                           FI
+
+
+whether every candidate schedule meets production and capacity requirements. Only compare final
+electricity costs after confirming that feasibility is acceptable. Record iteration counts, runtime,
+memory use, and evaluation counts. Inspect the relevant residuals to assess convergence rather than
+                   N
+
+
+
+relying on cost alone. It is also useful to examine how the solution responds to changes in prices or
+demand. This matters when the factory operates near peak capacity. A method with fewer iterations
+           O
+
+
+
+
+may still take longer if each step is expensive. A low-cost schedule that violates a power limit cannot
+be used as a valid operating plan. The practical choice should balance accuracy, reliability, and the
+time available for a decision.
+   C
+
+
+
+
+Let us close with the main distinction. Convergence concerns whether the algorithm approaches a
+solution that satisfies the required conditions. Computational efficiency concerns how much time
+and computational resource it takes to get there. Residuals help assess feasibility and optimality.
+Iteration counts alone are not enough because the cost of each iteration can vary. Primal methods
+focus on the original decision problem. Dual methods focus on the dual formulation, while primal-
+dual methods use both sides together. The best approach depends on problem size, structure,
+numerical conditioning, and stopping tolerances. In electricity scheduling, a solution must respect
+operational limits as well as reduce cost. The objective is a reliable, sufficiently accurate solution
+obtained with reasonable computational effort.
+
+
+
+                                          BITS Pilani Digital | 2

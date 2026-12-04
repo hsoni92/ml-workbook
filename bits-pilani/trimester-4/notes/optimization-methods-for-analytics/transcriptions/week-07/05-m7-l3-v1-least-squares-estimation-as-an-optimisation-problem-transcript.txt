@@ -1,0 +1,124 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Least Squares Estimation as an Optimisation
+Problem
+Video Transcript
+
+
+
+The Markowitz model uses optimization to determine portfolio weights omega, balancing expected
+return and risk. The covariance matrix creates a quadratic risk term, omega transpose Sigma omega,
+so the portfolio problem fits naturally into the quadratic programming framework. The focus now
+shifts from choosing asset weights to a different decision problem: estimating regression coefficients
+beta from observed data. In regression, the unknown quantities are the coefficients, and the aim is
+
+
+
+
+                                                                      AL
+for the predictions to be as close as possible to the observed outcomes. Instead of minimising
+portfolio risk, least squares minimises prediction error, specifically the squared prediction errors.
+The key connection is that this loss function is itself quadratic in the regression coefficients, so least
+squares estimation can also be written as a quadratic optimization problem, and regression provides
+a direct and familiar example of quadratic optimization.
+                                                                    TI
+The first step is to identify what the optimization model is allowed to choose. Suppose an outcome y
+                                                     EN
+is modelled using p explanatory variables, so that the prediction y hat i equals beta zero, plus beta
+one x i one, and so on up to beta p x i p. In regression, the observations and explanatory variables are
+already given, so the observed data y and X are fixed inputs, that is, parameters rather than decision
+variables. The decision variables are the regression coefficients, collected in the vector beta, which
+                                       ID
+
+includes the intercept and the coefficient associated with each explanatory variable. The
+optimization task is therefore to determine the coefficient vector beta that best fits the observed
+data. This is conceptually similar to portfolio optimization, where the decision variables were the
+        NF
+
+
+
+portfolio weights.
+
+Once the decision variables are defined, an objective function is needed. For each observation i, the
+residual e i is the difference between the actual outcome y i and the model prediction y hat i, shown
+      CO
+
+
+
+
+here as the red segment between each point and the fitted line. Least squares measures overall
+prediction error by adding up the squared residuals, minimising one-half of the sum over i of y i
+minus x i transpose beta, all squared. The factor of one-half is used simply to make the quadratic
+programming form cleaner; it does not change the minimising solution. The crucial point is that
+each residual is linear in beta, and squaring it produces a quadratic function of beta. Squaring the
+residuals therefore makes the objective quadratic in beta, and this is what connects least squares
+directly to quadratic programming.
+
+Matrix notation makes the quadratic structure especially clear. Let X be the design matrix, which
+contains the explanatory variables, and y the vector of observed outcomes. The least squares
+objective can then be written as minimising one-half of the squared Euclidean norm of the residual
+vector, y minus X beta. Expanding this expression gives one-half beta transpose X transpose X beta,
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+minus X transpose y, transposed, times beta, plus one-half y transpose y. The terms involving beta
+form a quadratic term and a linear term, while the final term depends only on the observed data.
+Because that final term is constant with respect to beta, it does not affect the optimal coefficients.
+The regression objective can therefore be recognised as a standard quadratic program, even though
+ordinary least squares has no constraints.
+
+The regression problem can now be mapped directly onto the standard unconstrained quadratic
+programming form, minimise one-half beta transpose H beta plus c transpose beta. For least squares,
+the Hessian matrix H is X transpose X, and the linear coefficient vector c is minus X transpose y. An
+important property is that X transpose X is always positive semidefinite, which means the least
+squares objective is convex. Consequently, a stationary point is not merely a local solution; it is a
+global minimum. This is the same convexity logic that was discussed earlier for portfolio
+
+
+
+
+                                                          AL
+optimization, now appearing in a very familiar statistical estimation problem.
+
+The final step is to characterise the optimum. Because the least squares objective is differentiable
+and convex, its gradient, X transpose X beta minus X transpose y, can be set equal to zero. This
+
+
+                                                        TI
+produces the normal equations, X transpose X beta equals X transpose y, which are the familiar
+equations used to obtain the ordinary least squares estimator. When X transpose X is invertible, the
+solution has the closed form beta star equals X transpose X inverse, times X transpose y. The
+                                         EN
+important conceptual takeaway is that the regression coefficients are not simply calculated by a
+statistical formula: the regression estimator is the optimal solution of a convex quadratic
+optimization problem.
+                              ID
+
+To summarise how least squares estimation works as an optimization problem: first, the regression
+coefficients beta are treated as the decision variables, while the observed data X and y act as fixed
+inputs. Second, the objective minimises the sum of squared residuals, which in matrix form means
+      NF
+
+
+
+minimising one-half of the squared norm of y minus X beta. Third, this maps exactly onto an
+unconstrained quadratic program, in which the Hessian H equals X transpose X and the linear vector
+c equals minus X transpose y. Fourth, because X transpose X is positive semidefinite, the objective is
+convex, guaranteeing that any stationary point is a global minimum. Finally, setting the gradient to
+    CO
+
+
+
+
+zero gives the familiar normal equations, which shows that the ordinary least squares estimator is
+not just a statistical formula, but the solution to a convex quadratic optimization problem.
+
+
+
+
+                                         BITS Pilani Digital | 2

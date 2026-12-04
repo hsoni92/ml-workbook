@@ -1,0 +1,238 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Solution Analysis and Interpretation
+● ● ● ● ●
+Video Transcript
+
+
+
+The real value of optimisation lies in solving the model, analysing the results and translating
+mathematical solutions into meaningful business decisions. In this module, we will solve for real
+world optimisation problems from marketing, manufacturing, operations and logistics. More
+importantly, we will learn how to interpret the optimal solution and understand its managerial
+implications.
+
+
+
+
+                                                                           L
+By the end of this video, you will be able to identify and interpret the key elements of optimisation
+
+
+
+
+                                                                      IA
+models, including decision variables, objective functions and constraints.
+
+You will also analyse optimisation solutions in terms of feasibility, optimality and sensitivity to
+                                                  NT
+changing conditions, and apply optimisation tools to evaluate alternative decisions and support
+evidence based problem solving. This problem illustrates one of the most common optimisation
+decisions in marketing pricing. Suppose you want to sell a certain number of items, denoted by n, in
+                                    DE
+
+order to maximise your profit. Market research shows that if you set the selling price at $1.50, you can
+sell 5000 items. Furthermore, for every ten cent reduction in price below $1.50, demand increases by
+1000 additional items. Lowering the selling price increases demand, but it also reduces the profit
+earned on each unit sold.
+                      I
+                   NF
+
+
+
+Conversely, charging a higher price increases the profit margin but reduces sales volume. Also, assume
+that your business has fixed start up costs of $2,000, while the production cost for each item or
+marginal cost is $0.50 per item. The challenge is to determine the price that provides the highest
+     CO
+
+
+
+
+overall profit. In other words, our objective is to determine the optimal selling price. The
+corresponding number of items sold and the maximum profit that can be achieved. To solve this
+optimisation problem. We first define our decision variable X as the number of ten cent price
+reductions from the initial price of $1.50. We then construct the profit function p of X, which is equal to
+revenue minus cost, to find the profit maximising solution.
+
+We differentiate the profit function with respect to x and set the derivative equal to zero. Solving this
+equation gives the optimal solution x equals four. Although lowering the price reduces the profit
+earned per unit, the increase in sales volume more than compensates. The optimal strategy is
+therefore not the highest price, but the price that maximises total profit. Since the price is reduced by
+$0.10, four times the optimal selling price becomes $1.10. At this price, the expected demand increases
+to 9000 units, giving the maximum overall profit. Manufacturers continuously seek the most
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+economical production level. Suppose a manufacturer knows that the daily average cost of producing
+Q units is described by the average cost function shown on the slide, producing two few units.
+
+Spreads fixed costs across a small output, resulting in high average costs. Producing too many units,
+however, increases operational inefficiencies. Optimisation helps identify the production level that
+minimises the average cost per unit. As illustrated by the graph, both producing too few units and
+producing too many units lead to higher average costs. The objective is therefore to determine the
+number of units produced per day that minimises the average cost, which corresponds to the lowest
+point on the average cost curve. Recall that our objective is to determine the production quantity that
+minimises the average cost per unit. The first step is to differentiate the average cost function with
+respect to the production quantity q.
+
+
+
+
+                                                                         L
+This gives us the rate at which the average cost changes as production increases to locate the minimum
+
+
+
+
+                                                                     IA
+point. We set the first derivative equal to zero and solve for q. Solving this equation gives the optimal
+production quantity. Q star equals 500 units per day. However, finding a critical point alone is not
+                                                 NT
+sufficient. We must verify whether it represents a minimum or a maximum. To do this, we compute
+the second derivative. Since the second derivative is positive for every positive value of q, the average
+cost curve is convex. This confirms that our critical point corresponds to a minimum average cost.
+Finally, substituting q equals 500 back into the average cost function gives us the minimum average
+                                   DE
+
+production cost of $60 per unit.
+
+This is the minimum average cost shown on the screen. Therefore, the optimal decision for the
+                     I
+
+
+manufacturer is to produce 500 units per day at this production level. The average cost per unit is
+                  NF
+
+
+
+minimised, allowing the manufacturer to achieve the most cost efficient level of production. Managers
+frequently monitor factory utilisation throughout the year. In this example, the operating rate of a
+manufacturer's factories over a 365 day period is described by the operating rate function shown on
+the screen, where T represents the day of the period. Understanding when the operating rate reaches
+     CO
+
+
+
+
+its maximum helps schedule maintenance, allocate labour, and manage production capacity more
+effectively. Our objective is to determine the day on which this operating rate is maximised.
+
+That is the point of peak utilisation over the 365 day period. We begin by differentiating the operating
+rate function with respect to time. The first derivative tells us how the operating rate changes
+throughout the year. As shown on the slide. We then set the first derivative equal to zero, giving the
+equation 9000 minus t squared equals zero. Solving this equation gives t equals 300 days. However,
+finding a critical point alone is not enough. We must verify that it represents a maximum. By
+examining the sign of the first derivative, we observe that it changes from positive to negative at day
+300, confirming that the operating rate reaches its highest value at this point.
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+Finally, substituting t equals 300 into the original function gives a maximum operating rate of
+approximately 101.33%. From a managerial perspective, this result identifies the period during which
+the factory operates at peak capacity. Managers can use this information to schedule preventive
+maintenance before or after this peak period. Allocate labour more effectively and ensure sufficient
+inventory and raw materials are available during the factory's highest production phase. Note that
+both optimisation problems follow exactly the same framework that we learned earlier. The decision
+variable is the quantity we TB control. In the manufacturing problem, it is the number of units
+produced per day represented by Q while in the factory problem it is the day of the year represented by
+T.
+
+The objective function is the mathematical expression we want to optimise, minimising average
+
+
+
+
+                                                                          L
+production cost in the first problem and maximising the operating rate in the second. As summarised
+
+
+
+
+                                                                     IA
+on the screen. The manufacturing problem can therefore be written as the decision variable Q, with
+the objective of minimising c bar of q, while the factory problem is written as the decision variable T,
+with the objective of maximising f of t. This illustrates how the concepts of decision variables and
+                                                 NT
+objective functions work together to produce an optimal decision. This is a classical transportation
+optimisation problem. Suppose you want to reach point A, which lies across a stretch of sand from a
+straight road.
+                                   DE
+
+You begin at point D on the road, and must decide the point B at which you leave the road and head
+across the sand. As shown in the diagram. You travel at speed V on the road and speed W on the sand,
+where W is less than V. Travelling on the road is faster while travelling across sand is slower, leaving
+                     I
+
+
+the road too early. Increases travel distance on sand while leaving too late. Increases travel distance on
+                  NF
+
+
+
+the road. Optimisation. Identifies the turning point B that minimises the total travel time to point A.
+The optimal route balances fast travel on the road with slow travel on sand.
+
+The shortest route is not necessarily the fastest route. Optimisation minimises travel time rather than
+     CO
+
+
+
+
+distance. Our decision variable is X, which represents the distance from point C to the point B where
+we leave the road and begin travelling across the sand. The total travel time consists of two parts. The
+first term represents the time spent travelling on the road where the speed is V. The second term
+represents the time spent travelling across the sand where the speed is slower at W. Together, these
+two components form our objective function, which we want to minimise to determine the optimal
+turning point. We differentiate the total travel time function with respect to x and set the derivative
+equal to zero.
+
+Solving this equation gives the optimal value, denoted by x star as shown on the screen. The optimal
+turning point satisfies x star Divided by the square root of x star squared plus b squared equals w
+divided by v. The resulting condition tells us that the optimal turning point depends on the ratio of the
+
+
+
+                                           BITS Pilani Digital | 3
+
+
+two travel speeds. Since travelling on the road is faster than travelling on the sand, the optimal
+strategy is not necessarily the shortest path. Instead, the traveller remains on the road for some
+distance before turning onto the sand, balancing fast travel on the road with a shorter distance across
+the slower terrain. Since W is less than B, the optimal solution satisfies zero less than x star less than A,
+meaning the turning point always lies between points D and C on the road.
+
+This example demonstrates an important principle of optimisation. The best solution is not always the
+most direct one. Instead, it is the solution that minimises the objective function, in this case the total
+travel time. By the end of this video, you will be able to. Across all four examples, we observe a common
+optimisation workflow. First, we formulate the problem by defining the objective function and
+decision variables. Next, we solve the mathematical model to identify the optimal solution whether
+
+
+
+
+                                                                            L
+determining the optimal selling price, production quantity, factory operating schedule or travel route.
+
+
+
+
+                                                                       IA
+Optimisation provides a systematic approach for transforming mathematical solutions into actionable
+business insights. Ultimately, the goal of optimisation is not merely to compute numbers, but to
+support better evidence based decision making. Thank you. I will see you in the next video.
+                                                   NT
+                     I              DE
+                  NF
+     CO
+
+
+
+
+                                             BITS Pilani Digital | 4

@@ -1,0 +1,195 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Fundamentals of Primal-Dual Optimisation
+Video Transcript
+
+
+
+Imagine a factory that can schedule some electricity-intensive tasks during cheaper hours. The
+factory must still meet production requirements and remain within its power capacity. Its primal
+decisions specify the amount of electricity used at different times. Its dual variables represent the
+value associated with constraints such as the power limit. An initial schedule may be too expensive
+
+
+
+
+                                                                                L
+or may exceed a constraint. A primal-dual algorithm changes the operating decisions and the
+associated dual values as it searches. The primal step changes the proposed electricity schedule. The
+
+
+
+
+                                                                               A
+dual step uses information about constraint violations to update the multipliers. The algorithm
+repeats these steps while checking progress toward feasibility and optimality. The intended result is
+
+
+
+
+                                                                            TI
+an efficient schedule that respects the factory's operating limits.
+
+In the previous lessons, we saw that primal and dual problems provide two connected views of an
+optimisation model. The primal variables represent the decisions that the organisation must make.
+                                                          EN
+The dual variables represent values associated with constraints in the model. Primal-dual algorithms
+use information from both sides during the solution process. Rather than solving the decision
+problem and interpreting the constraints only afterward, the algorithm works with both together. It
+seeks a point that satisfies the constraints and the optimality conditions. This requires monitoring
+                                                D
+
+both feasibility and progress toward optimality. We will continue with the electricity scheduling
+example to make the process concrete. By the end, you should understand the basic steps and
+                                  FI
+
+
+purpose of a primal-dual algorithm.
+
+This lesson has three learning objectives. First, you will apply the idea of updating decision variables
+and dual multipliers together. Second, you will use feasibility and optimality residuals to assess
+                        N
+
+
+
+
+whether the algorithm is progressing. Third, you will interpret the solution process through the
+factory electricity example. These objectives are derived from the module outcome, which is to apply
+              O
+
+
+
+
+the principles of primal-dual optimisation algorithms. These objectives build directly on the module
+outcome to: Learners will distinguish primal and dual variables. Learners will interpret why both
+    C
+
+
+
+
+sets of variables are updated. Learners will recognise that a small objective value alone does not
+prove feasibility. Learners will use the electricity example to connect algorithm steps to management
+decisions.
+
+Remember that primal variables describe the decisions. Dual variables describe the values associated
+with constraints. The algorithm must assess more than whether the objective value has improved. It
+must also check whether the constraints and optimality conditions are being satisfied. The following
+slides explain the core mechanics.
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+A primal-dual algorithm needs a way to measure progress. One measure is the primal residual, which
+captures violations of the primal constraints. For an equality constraint, feasibility means that the
+constraint expression equals zero. If the expression is not zero, the current point still violates that
+equality. The residual records the size and direction of that error. The algorithm also checks
+stationarity of the Lagrangian. The Lagrangian combines the objective with constraint terms
+weighted by multipliers. At a stationary solution, its gradient with respect to the decision variables is
+zero. The stationarity residual measures how far the current point is from this condition. Reducing
+both residuals helps the algorithm approach a feasible and optimal solution.
+
+We can illustrate the main idea with a simple equality-constrained problem. The Lagrangian
+combines the objective function and the equality constraints using multipliers. The primal update
+
+
+
+
+                                                                                L
+changes the decision variables in response to the Lagrangian gradient. The step size controls how far
+the algorithm moves in that direction. The dual update changes the multipliers according to the
+
+
+
+
+                                                                    A
+current constraint residual. If the equality constraint is not satisfied, the residual provides a signal
+for updating its multiplier. Both updates are repeated as the algorithm searches for a solution. In the
+
+
+
+
+                                                                 TI
+electricity example, the primal step changes the schedule and the dual step adjusts the value
+attached to a capacity or balance constraint. This is a basic illustration, not a universal update
+formula for every primal-dual method. More advanced methods may use Newton systems, quadratic
+                                               EN
+subproblems, or interior-point updates.
+
+Real optimisation models often contain inequality constraints as well as equalities. The factory's
+electricity use cannot exceed its capacity. We can express this limit as power use minus capacity
+being no greater than zero. Under the standard convention for this minimisation example, the
+                                      D
+
+inequality multiplier is nonnegative. Complementary slackness links the multiplier to the unused
+capacity. If the factory leaves capacity unused, the multiplier must be zero at an optimal solution
+                           FI
+
+
+satisfying the condition. If the multiplier is positive, the capacity constraint must be binding. A
+primal-dual algorithm works toward satisfying these relationships along with feasibility and
+stationarity. Different algorithms handle inequalities in different ways. For example, active-set
+                   N
+
+
+
+
+methods identify binding constraints, while interior-point methods use slack variables and barrier
+terms.
+           O
+
+
+
+
+The algorithm needs a clear rule for deciding when to stop. A lower electricity bill is encouraging, but
+it is not enough on its own. The schedule must meet production requirements and respect the power
+   C
+
+
+
+
+limit. The stationarity condition should also be satisfied within an acceptable tolerance. Dual
+multipliers must obey the sign restrictions imposed by the formulation. Complementary slackness
+checks the relationship between the constraint slack and its multiplier. A practical implementation
+evaluates these conditions using numerical tolerances. If an important residual remains large, the
+algorithm should not declare success merely because the objective has stopped changing. Step sizes,
+scaling, and the choice of algorithm influence stability and speed. A reliable result is one that is
+feasible and satisfies the relevant optimality conditions to the required accuracy.
+
+To conclude, primal-dual optimisation methods work with decisions and constraint values at the
+same time. Primal residuals show whether the original constraints are satisfied. Stationarity
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+residuals show whether the Lagrangian first-order condition is satisfied. A simple equality-
+constrained method illustrates how decision variables and multipliers can be updated in alternating
+steps. For inequality constraints, dual feasibility and complementary slackness must also be
+considered. These conditions help distinguish genuine progress from a merely improved objective
+value. The exact update rules depend on the chosen algorithm. Step sizes and scaling can influence
+both numerical stability and convergence speed. In the electricity example, the algorithm improves
+the schedule while evaluating the values attached to operating limits. The overall aim is a feasible
+and optimal solution, assessed through the relevant conditions.
+
+
+
+
+                                                                            L
+                                                                 A
+                                                              TI
+                                            EN
+                                    D
+                          FI
+                  N
+          O
+   C
+
+
+
+
+                                        BITS Pilani Digital | 3

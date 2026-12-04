@@ -1,0 +1,68 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Module Introduction
+Video Transcript
+
+
+
+Welcome to module eight of optimisation method for analytics. This module is based on gradient
+projection methods.
+
+To understand this particular method, I would urge you to imagine a surveillance system which is
+protecting a sensitive area. Imagine that this particular surveillance system has several stationary
+
+
+
+
+                                                                                L
+sensors continuously monitoring this predictive area. Now suppose an object is trying to evade
+detection while moving through this sensitive area. The object cannot simply move in any direction
+
+
+
+
+                                                                               A
+because otherwise it will be detected and hence its movement is subject to certain constraints. The
+question, therefore is how can we determine a direction of movement that improves the objective of
+
+
+
+                                                                            TI
+not being detected while still remaining within the sensitive area, which is our feasible region?
+
+This takes us from unconstrained optimisation to constrained optimisation. In unconstrained
+                                                          EN
+optimisation, we can move in the direction of the negative gradient. The gradient tells us the
+direction in which the objective increases most rapidly, so moving in the opposite direction provides
+a direction for improvement. However, once constraints are introduced, a direct gradient step may
+take us outside the feasibility reaching. For example, the algorithm may identify a movement that
+                                                D
+
+improves the objective, but that movement may violate one of the allowable bounds of the decision
+variables, hence violating the constraint.
+                                  FI
+
+
+The gradient projection method addresses this problem by projecting the gradient based movement
+back onto the feasible region, instead of simply taking the unconstrained step. The algorithm projects
+the proposed solution into the feasible set. The basic idea is very straight forward. We want to move
+                        N
+
+
+
+
+in a direction that improves the objective, but which is also within the feasible region, without
+violating any constraint.
+              O
+
+
+
+
+Let us take this forward by studying the contents of the model. Thank you.
+    C
+
+
+
+
+                                                      BITS Pilani Digital | 1

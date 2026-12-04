@@ -1,0 +1,184 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Quadratic Convergence and Computational
+Complexity
+Video Transcript
+
+
+
+Let us first clarify what convergence actually means. Convergence describes how an iterative
+algorithm approaches an optimal solution. Let x star denote the optimal solution, and x k denote the
+estimate at iteration k. The optimisation error is represented as the norm of x k minus x star.
+Convergence occurs when this error becomes progressively smaller. Simply converging is not enough,
+however, so the rate of convergence must be studied, which compares the error at successive
+
+
+
+
+                                                                      AL
+iterations. First-order methods often exhibit linear convergence near a well-behaved optimum.
+Under suitable conditions, Newton-type second-order methods can exhibit quadratic convergence.
+Faster convergence means fewer iterations are required to reach a specified accuracy, which makes it
+a central measure of optimisation performance.
+
+                                                                    TI
+Now let us compare two different rates of convergence. With linear convergence, the new error is
+approximately a constant fraction of the previous error. For example, if the error is reduced by ninety
+                                                     EN
+per cent repeatedly, the algorithm still needs several iterations to gain additional decimal places of
+accuracy. Quadratic convergence behaves differently, because the previous error is squared. Suppose
+the current error is one tenth. Squaring it produces one hundredth. If the error becomes one
+hundredth, squaring it produces one ten-thousandth. The reduction therefore becomes dramatically
+                                       ID
+
+larger as the algorithm gets closer to the optimum. This explains why quadratic convergence is so
+attractive for high-precision optimisation. It is important to remember, however, that quadratic
+convergence is generally a local property. The method may not display this behaviour when it is far
+        NF
+
+
+
+from the optimum. Once the iterates enter an appropriate neighbourhood, the rapid error reduction
+can become very pronounced.
+
+The mathematical definition makes the intuition precise. The error is defined as the distance
+      CO
+
+
+
+
+between the current solution and the optimum. Quadratic convergence occurs when the next error is
+bounded by a constant multiplied by the square of the current error. The important feature is the
+squared error term. When the current error is small, its square is much smaller. This is exactly why
+the method can suddenly appear to accelerate near the solution. Care is needed with the word
+guarantee. Quadratic convergence is normally a local property, which means that it applies once the
+algorithm is sufficiently close to the appropriate optimum and the required smoothness conditions
+are satisfied. It does not mean that every starting point will immediately produce quadratic
+behaviour. In practice, an algorithm may initially move more cautiously and only later enter the
+quadratic convergence region. This distinction between global behaviour and local convergence is
+important when evaluating optimisation methods.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Let us return to the parabolic valley, because it provides an excellent visual interpretation of
+convergence behaviour. The valley is narrow and curved, which makes the optimisation landscape
+difficult for a method that relies only on slope. A gradient direction can point substantially across the
+valley instead of directly towards its lowest point. The algorithm may then correct itself repeatedly,
+producing a zig-zag pattern. Second-order information changes this behaviour, because it captures
+how the slope changes in different directions. The search direction can therefore be rotated and
+scaled according to the local geometry. Instead of repeatedly crossing the valley, the algorithm can
+move more intelligently towards the bottom. Once the solution enters the neighbourhood where the
+local approximation is highly accurate, the error can fall quadratically. The parabolic valley therefore
+connects three ideas: curvature, search direction and convergence speed.
+
+This brings us to computational complexity. A convergence rate reports how quickly the number of
+
+
+
+
+                                                           AL
+iterations decreases, but it does not report how expensive each iteration is. A gradient-based method
+mainly needs first-order derivative information. A second-order method must additionally obtain
+and process curvature information. With n decision variables, a dense Hessian has n squared entries,
+so its storage requirement grows quadratically with the number of variables. The computational
+
+                                                         TI
+burden of solving the resulting linear system can also be substantial. This means that an algorithm
+requiring ten iterations is not automatically better than one requiring one hundred iterations. If each
+of those ten iterations is extremely expensive, the total runtime can still be higher. Computational
+                                          EN
+complexity must therefore be evaluated together with convergence rate. This trade-off becomes
+especially important in large-scale machine learning and analytics problems.
+
+A useful way to think about algorithmic efficiency is to multiply the number of iterations by the cost
+                               ID
+
+of each iteration. First-order methods generally have relatively inexpensive iterations, because they
+primarily use gradient information. Their disadvantage is that they may need many iterations.
+Second-order methods reverse this trade-off. Their iterations are more expensive because they
+      NF
+
+
+
+process curvature information, but they can require far fewer iterations. For a small or medium-sized
+optimisation problem, this additional computation may be an excellent trade. For a very high-
+dimensional problem, however, the memory and computational requirements of a full curvature
+    CO
+
+
+
+
+matrix can become prohibitive. This is why there is no universally superior optimisation algorithm.
+The right choice depends on problem size, structure, required accuracy and available computational
+resources. The central lesson is that convergence speed and computational complexity must always
+be evaluated together.
+
+When should quadratic convergence actually be valued? It becomes particularly useful when high
+numerical precision is needed and the optimisation problem is reasonably smooth. If derivative
+calculations are reliable and the number of variables is manageable, the reduction in iterations can
+justify the extra work. The advantage is also stronger when the curvature accurately describes the
+local landscape. On the other hand, noisy gradients or expensive derivative calculations can reduce
+the practical benefit. Highly irregular or non-smooth objectives can also violate the assumptions
+needed for the desirable local convergence behaviour. For very large problems, practitioners often
+avoid constructing a full curvature matrix and instead use approximations or specialised algorithms.
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+Quadratic convergence should therefore not be treated as a universal solution. It is an important
+advantage that becomes valuable when the problem structure and the computational environment
+support it.
+
+The practical interpretation is therefore broader than simply asking which method converges faster.
+The cost of each iteration, the accuracy achieved, memory consumption and the reliability of
+derivative information must all be considered. The starting point also matters, because rapid local
+convergence generally requires the algorithm to enter an appropriate neighbourhood of the solution.
+Stopping criteria should be selected according to the accuracy actually required by the application,
+rather than an arbitrary number of iterations. For a small optimisation problem, the extra cost of
+second-order information may be easily justified. For a large-scale problem, a cheaper first-order
+method may produce a better overall computational outcome. The decision is ultimately a balance
+
+
+
+
+                                                         AL
+between speed and scalability. This is the key connection between convergence theory and
+computational complexity. A theoretically faster convergence rate must always be interpreted in the
+context of actual computational cost.
+
+
+
+                                                       TI
+Let us summarise the main ideas from this lesson. Convergence reports how an iterative algorithm
+approaches its optimal solution. Linear convergence reduces error by an approximately fixed
+proportion, while quadratic convergence reduces the error in proportion to its square. This squared
+                                        EN
+relationship explains the dramatic acceleration observed near the optimum under suitable
+conditions. The parabolic valley gives an intuitive picture of why curvature can improve the search
+direction and reduce the number of iterations. However, second-order information is
+computationally expensive, particularly as the number of variables increases. Fewer iterations
+                             ID
+
+therefore do not necessarily mean lower total computational cost. Memory, derivative calculations,
+linear-system solution and scalability must all be considered. The best optimisation method is the
+one that provides an appropriate balance between convergence speed and computational burden.
+      NF
+
+
+
+This trade-off will be important when Gradient Descent is compared with Newton's Method in the
+next video.
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 3

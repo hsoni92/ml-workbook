@@ -1,0 +1,183 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Quadratic Objective Functions and Their
+Properties
+Video Transcript
+
+
+
+The portfolio example from the previous video offers a natural starting point for quadratic objectives.
+An investor has a fixed amount of money and wants to build a portfolio across several assets. At first
+the decision seems simple: invest more in the assets that offer higher expected returns. But investing
+heavily in one asset can expose the portfolio to greater risk, so the investor asks how expected return
+can be balanced against portfolio risk. Expected return can be represented by a linear expression in
+
+
+
+
+                                                                      AL
+the portfolio weights. Portfolio risk is different, because it depends not only on the variances of
+individual assets but also on their covariances, since asset returns can move together. Those
+interactions produce the quadratic expression x transpose Sigma x, and a parameter lambda controls
+how strongly risk is penalised relative to expected return. The complete objective therefore combines
+
+                                                                    TI
+a linear reward with a quadratic risk term, and this quadratic structure is what makes the portfolio
+model a Quadratic Programming problem. The question for this video is what a quadratic objective
+reveals about the shape and behaviour of the optimization problem.
+                                                     EN
+A quadratic objective function contains a quadratic term and a linear term. The general form is f of x
+equals one-half x transpose H x, plus c transpose x. The vector x contains the decision variables. The
+matrix H controls the quadratic component and the interactions among those variables, and the
+                                       ID
+
+vector c controls the linear contribution. The factor one-half is mainly a convenient scaling
+convention, because it simplifies the derivatives. For a symmetric H, the quadratic term determines
+the curvature of the objective. In applications, the objective can represent costs, risks, penalties,
+        NF
+
+
+
+rewards, or combinations of these, for example risk, interaction effects, or nonlinear costs and
+benefits. The key structural question is therefore not simply whether the objective is quadratic, but
+what the matrix H implies about its shape and its optimization behaviour.
+      CO
+
+
+
+
+The quadratic structure becomes especially useful when the objective is differentiated. Starting from
+one-half x transpose H x plus c transpose x, with H symmetric, the gradient is H x plus c, and the
+Hessian is simply H. This is an important distinction from many general nonlinear objectives. The
+gradient still changes with the decision vector, because it depends on H x. For a quadratic objective,
+however, the Hessian does not change as x changes, so the curvature information is fixed across the
+whole objective surface. The Hessian describes how the gradient changes when moving through the
+decision space. Consequently, H directly describes the curvature of the objective, and it is central to
+understanding the geometry and optimization behaviour of a QP.
+
+The most important classification of the quadratic matrix H is based on definiteness, because H
+determines whether a quadratic minimization problem is convex. If H is positive definite, the
+quadratic objective is strictly convex. For an unconstrained minimization problem, strict convexity
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+gives a unique global minimum, which makes the optimization landscape particularly well behaved.
+If H is positive semidefinite, the objective is convex, but not necessarily strictly convex. A convex
+objective still has the valuable property that every local minimum is a global minimum. However, the
+solution need not be unique, because there may be a flat direction, or several points with the same
+optimal value. Positive definiteness therefore provides uniqueness as well as convexity, whereas
+positive semidefiniteness guarantees convexity but may allow multiple optima. These distinctions
+are essential when interpreting QP solutions and solver behaviour.
+
+The quadratic objective can now be connected directly to optimality. For an unconstrained quadratic
+minimization problem, a stationary point satisfies H x plus c equal to zero, which gives the candidate
+solution. But a stationary point is not automatically a minimum. If H is positive definite, the objective
+is strictly convex, and the stationary point is the unique global minimum. If H is positive
+
+
+
+
+                                                            AL
+semidefinite, the objective is convex, and a minimum can exist without being unique. If H is
+indefinite, the objective has directions of both positive and negative curvature, and the stationary
+point may be a saddle point rather than an optimum. Solving for a zero gradient is therefore not
+enough by itself: first-order stationarity must be interpreted together with the second-order
+
+                                                          TI
+curvature encoded in H. This is the key link between the algebra of H and the practical meaning of a
+QP solution.
+                                           EN
+This slide introduces the most important intuition for H. H is not simply a matrix of coefficients; it
+determines how the objective function bends. For two variables, H contains h one one and h two two
+on the diagonal, and h one two off the diagonal. The diagonal entries describe the quadratic effect of
+each variable independently. In the first example, H with entries four and two on the diagonal gives
+                                ID
+
+two x one squared plus x two squared. There are no cross-terms, so the surface curves independently
+along the x one and x two directions, aligned with the coordinate axes. When off-diagonal entries are
+present, terms such as x one x two appear. In the second example, H with rows four, two and two,
+       NF
+
+
+
+three gives two x one squared, plus two x one x two, plus one point five x two squared. The cross-term
+means that the effect of one variable depends partly on the level of the other, and it rotates or tilts the
+geometry of the surface. The key message is that H encodes both individual curvature and variable
+     CO
+
+
+
+
+interactions, and that the geometry of the quadratic objective is directly determined by this
+structure.
+
+This slide connects the matrix directly to applications. In portfolio optimization, H is often the
+covariance matrix Sigma of asset returns, and portfolio risk is x transpose Sigma x, where x contains
+the portfolio weights. The diagonal entries of Sigma are the individual asset variances, while the off-
+diagonal entries are the covariances between pairs of assets, so the matrix describes both individual
+risk and how assets move together. In production, the same mathematical structure can represent
+increasing costs and interactions between products; a term in x one x two can capture the additional
+cost incurred when two products are produced together. In machine learning, H is the Hessian of the
+loss function and describes curvature with respect to the model parameters; its diagonal entries
+describe parameter-specific curvature, and its off-diagonal entries describe curvature interactions.
+The important teaching point is that H has no single business meaning by itself. The same
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+mathematical structure acquires a different interpretation in each application, but its role remains
+the same: H is the bridge between the mathematics of QP and the real decision problem.
+
+The final step is to connect the geometry of H to optimization theory. The definiteness of H
+determines important properties of a quadratic objective. When H is positive definite, the quadratic
+is strictly convex, giving a bowl-shaped objective with a unique global minimum. When H is positive
+semidefinite, the function remains convex, so every local minimum is global, although multiple
+minimisers can exist because of flat directions. If H is indefinite, the objective bends upward in some
+directions and downward in others, producing saddle-type behaviour and removing the convexity
+guarantee. For a quadratic objective, H is exactly the Hessian, so this is not an indirect interpretation:
+H directly determines the second-order curvature. Its structure also influences computational
+methods, particularly when the problem is large, or when H has exploitable sparsity or other
+
+
+
+
+                                                           AL
+structure. The key idea is that H shows how the objective bends, and whether that bending supports
+a global optimum. Understanding H means understanding the geometry, the optimality properties
+and the computational behaviour of the quadratic programme.
+
+
+
+                                                         TI
+To summarise the key ideas about quadratic objective functions: a standard quadratic objective
+consists of a quadratic term plus a linear term. Its gradient is H x plus c, and its Hessian is H. Because
+the Hessian is constant, H directly determines the curvature of the objective. When H is positive
+                                          EN
+definite, the objective is strictly convex and the unconstrained global minimum is unique.
+
+When H is positive semidefinite, the objective is convex and every local minimum is global, although
+multiple optima may exist. An indefinite H can create saddle points, so a stationary point cannot
+                               ID
+
+automatically be called a minimum. The portfolio example shows how a quadratic term can
+represent economically meaningful risk and interactions. Together, these properties explain much of
+the structure and behaviour of Quadratic Programming problems, and they prepare the ground for
+       NF
+
+
+
+applying QP optimality conditions and interpreting solutions in practical models.
+     CO
+
+
+
+
+                                          BITS Pilani Digital | 3

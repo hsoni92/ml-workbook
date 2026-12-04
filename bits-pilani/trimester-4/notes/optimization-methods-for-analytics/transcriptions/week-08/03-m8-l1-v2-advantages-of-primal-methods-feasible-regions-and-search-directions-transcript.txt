@@ -1,0 +1,214 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Advantages of Primal Methods: Feasible Regions
+and Search Directions
+Video Transcript
+
+
+
+Consider a protected area monitored by stationary sensors. The designer wants to choose sensor
+locations so that the monitoring objective improves. At first, this sounds like an ordinary
+optimisation problem, but there is an important restriction. Sensors can only be placed in an
+
+
+
+
+                                                                                L
+approved region. Suppose the gradient says that moving a sensor in a particular direction would
+improve the objective. If that direction crosses the boundary, the resulting sensor position would not
+
+
+
+
+                                                                               A
+be allowed. The problem is therefore not just finding a direction that improves the objective. The
+direction must also respect the feasible region. A primal method addresses this directly, and GBM
+
+
+
+
+                                                                            TI
+uses projection to keep the search compatible with feasibility. This simple sensor example gives us
+the central motivation for studying feasible regions and search directions.
+                                                          EN
+This video has three learning objectives. First, to understand the advantages of primal methods for
+constrained optimisation, with the emphasis on working directly with the decision variables and
+maintaining feasibility during the search. Second, to understand the feasibility region and why it
+determines which candidate solutions are allowed. Distinguishing feasible points from points that
+violate constraints. Third, to understand search directions in the gradient projection method, why
+                                                D
+
+are primal methods useful in constrained optimisation? A primal method works directly with the
+decision variables. Rather than first transforming the problem into a different representation, the
+                                  FI
+
+
+search is performed within the feasible region defined by the constraints, looking for better values of
+the decision variables while respecting every restriction.
+                        N
+
+
+
+
+A feasible solution satisfies all of these restrictions, which makes feasibility a central part of the
+search process. In an unconstrained problem, the negative gradient provides a natural descent
+              O
+
+
+
+
+direction for reducing the objective. Once constraints are introduced, however, that direction may
+leave the feasible region and lead to an infeasible point. A primal method must therefore account for
+the constraints while generating the next move, modifying the search so that the solution remains
+    C
+
+
+
+
+feasible. The gradient projection method does this by projecting the gradient based movement onto
+the feasible set. The result is a direct link between objective improvement and feasible decision
+making, and this video develops that idea through feasible regions, search directions and the
+advantages of the approach connecting the ordinary gradient direction with the geometry of the
+constraints, and seeing how projection modifies a proposed movement when the unrestricted
+direction is not feasible.
+
+Together, these concepts explain why the method can search for improvement without abandoning
+the constraints. One primal methods search directly in x. The first advantage comes from the
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+meaning of the word primal. A primal method keeps the original decision vector x at the centre of
+the optimisation process. The constraint problem can be written as. Minimise f of x subject to X
+belonging to omega, where omega denotes the feasible region. This gives the algorithm a direct
+representation of the decisions being optimised, and at each iteration the objective and its gradient
+are evaluated at feasible values of x. The next candidate is then generated from the current primal
+solution.
+
+The main advantage of this direct structure is that the algorithm remains closely connected to the
+actual decision variables. Feasibility can also be checked directly after each movement, rather than
+treated as an afterthought. For simple bounds, projection provides a particularly clear way to enforce
+L less than or equal to x less than or equal to U, keeping every variable within its permitted interval.
+
+
+
+
+                                                                               L
+The gradient projection method uses this primal perspective to guide the search towards better
+feasible solutions. The second idea is the feasibility region, which contains every decision that the
+
+
+
+
+                                                                   A
+problem permits, that is, every decision satisfying all the constraints. For simple bound constraints,
+every variable must remain between its lower limit L and its upper limit you.
+
+
+
+
+                                                                TI
+A candidate outside those limits is infeasible even if it gives a better objective value, which is why
+constrained optimisation cannot simply use the unrestricted gradient step. A primal method instead
+searches while keeping the candidate solutions inside this region. In the gradient projection method,
+                                              EN
+projection provides a direct mechanism for handling feasibility by mapping a proposed point
+towards the feasible set. For bound constraints, the projection operates component by component. A
+value below its lower bound is moved. To the lower bound lie a value above its upper bound is moved
+to the upper bound UI, and a value already inside the interval remains unchanged. The important
+                                      D
+
+advantage is that feasibility becomes part of the search process itself, rather than something checked
+only after optimisation.
+                           FI
+
+
+Search directions under constraints. The focus now turns from the feasible region to the direction of
+movement in an unconstrained minimisation problem. The steepest descent direction is s equals
+                   N
+
+
+
+minus the gradient of f at x, which reduces the objective most rapidly. For a small movement with
+constraints. However, the same direction may point outside the feasible region, so an acceptable
+           O
+
+
+
+
+direction must account for the active constraints. If a constraint is active, the allowable movement is
+shaped by the boundary of that constraint. When the matrix A contains the gradients of the active
+constraints, a tangent direction P satisfies a p equal to zero, which means that P does not move
+   C
+
+
+
+
+through the active constraint boundary.
+
+The gradient projection method uses this geometry to project the gradient based search, so that the
+movement is compatible with feasibility. The gradient therefore remains important and its useful
+information is preserved, but it is adapted to the constraints rather than followed blindly. The search
+direction becomes a balance between objective improvement and feasible movement for GBM.
+Feasible search path and step size. The gradient projection method brings these ideas together in an
+iterative search. It begins from a feasible starting point, so the algorithm already holds an allowable
+decision. The gradient is then used to identify a direction in which the objective can improve, and
+projection modifies that movement so that the resulting search path remains feasible.
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+With bound constraints, the path changes direction when a variable reaches a lower or upper bound,
+and these changes create a piecewise linear feasible path. The points where variables reach their
+bounds are called breakpoints. A line search can then examine the objective along each piece of the
+path. Continuing while improvement is possible, the first useful minimum reached along the
+projected path is called the Cauchy point. The process therefore combines projection, feasible
+directions, and step size selection, and this is the practical advantage of the gradient projection
+method. Improvement is pursued without abandoning feasibility.
+
+To summarise the main ideas, primal methods work directly with the decision variables, keeping the
+actual decision problem at the centre of the search, and a major advantage is that feasibility can be
+incorporated directly into that search. The feasible region defines which decisions are allowed. An
+
+
+
+
+                                                                               L
+unrestricted negative gradient step can leave that region, so it may not be a feasible search direction,
+and the active constraints influence which directions are allowable. Provides the mechanism for
+
+
+
+
+                                                                   A
+adapting a proposed gradient movement to the feasible set and for active constraints. Tangent
+movement is described by the condition AP equal to zero. The gradient projection method combines
+
+
+
+
+                                                                TI
+these ideas with a feasible starting point, a projected search path, and a line search for bound
+constraints. The path changes when variables reach their limits, reducing breakpoints and a
+piecewise path. With these foundations in place, the next step is to study the gradient projection
+                                              EN
+method algorithm in greater detail.
+
+This concludes the video on the advantages of primal methods, feasible regions, and search
+directions. Thank you.
+                                      D
+                           FI
+                   N
+           O
+   C
+
+
+
+
+                                          BITS Pilani Digital | 3

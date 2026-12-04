@@ -1,0 +1,238 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Computational Approaches for Nonlinear
+Optimisation
+
+
+
+
+                                                                                               L
+Video Transcript
+
+
+
+
+                                                                                             A
+Imagine an investor who has money to distribute across several financial assets. Each possible
+
+
+
+
+                                                                         I
+allocation produces an expected return and a level of risk. The investor wants to maximise expected
+return. However, all available money must be invested, so the weights must sum to one. The portfolio
+variance must also remain below the chosen risk limit. The non-negativity condition rules out short
+
+
+
+
+                                                                        T
+selling. The risk expression x transpose Q x is quadratic in the portfolio weights. There may be many
+allocations that satisfy the constraints, and they may produce different returns. A computational
+
+
+
+
+                                                                      N
+approach can search for an allocation that satisfies the restrictions while optimising the objective. The
+important question is not only what answer the computer returns, but also whether that answer is
+
+
+
+
+                                             E
+feasible and optimal.
+
+Welcome to this lesson on computational approaches for nonlinear optimisation. Nonlinear models can
+
+
+
+
+                                            D
+involve curved objective functions and nonlinear constraints. Their solutions are not always available
+through the methods used for linear programming. The mathematical structure of the model therefore
+
+
+
+
+                                          I
+matters when choosing a computational approach. The supplied MIT material discusses convex
+optimisation, optimality conditions, and a linear-optimisation approximation for separable convex
+
+
+
+
+                  F
+problems. These ideas provide useful routes from a nonlinear formulation to a computable solution. A
+computational result must also be checked against the original constraints. For convex problems,
+
+
+
+
+                 N
+optimality conditions can help establish whether a candidate is optimal. We will use portfolio allocation
+as the running business example. The goal is to understand the computational workflow and the
+interpretation of its output.
+
+
+
+
+               O
+This lesson has three learning objectives. First, you should be able to relate the structure of a nonlinear
+
+
+
+
+     C
+model to a suitable computational approach. A convex problem and a general non-convex problem do
+not offer the same optimality guarantees. Second, you should be able to apply a computational
+workflow to a constrained nonlinear model. We will examine how a separable convex objective can be
+approximated using piecewise-linear functions. The approximation can then be represented as a linear
+optimisation problem. Third, you should be able to assess the quality of a computed solution. This
+includes checking all constraints and examining the relevant optimality conditions. The portfolio
+model will illustrate the role of quadratic risk constraints. The emphasis is on applying and
+interpreting computational methods rather than treating software output as automatically correct.
+
+A computational solution begins with a correctly specified mathematical model. The general
+formulation minimises an objective function subject to inequality and equality constraints. The
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+decision vector contains the variables that the model will determine. The functions and parameters
+must be defined consistently before computation. Next, classify the objective and constraints by their
+mathematical structure. Check whether the objective and inequality constraints are convex. Also
+determine whether the objective is separable into functions of individual variables. Identify equality
+constraints, inequality constraints, and variable bounds. This classification matters because the
+
+
+
+
+                                                                                                L
+supplied study material presents different analytical and computational routes for different structures.
+A solver should be selected only after the model structure and requirements are understood.
+
+
+
+
+                                                                                              A
+The supplied MIT material uses the Karush-Kuhn-Tucker conditions to characterise optimality in
+
+
+
+
+                                                                         I
+constrained convex optimisation. Stationarity balances the objective gradient with the weighted
+gradients of the active constraints. Primal feasibility checks whether the original inequality constraints
+
+
+
+
+                                                                        T
+are satisfied. Dual feasibility requires each inequality multiplier to be nonnegative. Complementary
+slackness links each multiplier to the slack in its corresponding constraint. These conditions combine
+information about the candidate solution and the constraints. For a convex objective over a convex
+
+
+
+
+                                                                      N
+feasible region, a local minimum is also a global minimum. Under suitable regularity conditions, KKT
+conditions characterise an optimum for this convex problem. In a non-convex problem, satisfying KKT
+
+
+
+
+                                             E
+conditions generally does not prove global optimality. Thus, convexity analysis is essential when
+interpreting the guarantees associated with a computed solution.
+
+
+
+
+                                            D
+The supplied MIT material presents a computational approach for separable convex optimisation. A
+
+
+
+
+                                          I
+separable objective is expressed as a sum of functions, each depending on an individual decision
+variable. When these component functions are convex, they can be approximated using
+
+
+
+
+                F
+piecewise-linear segments over a selected range. The first step is to choose breakpoints for each
+variable. Next, evaluate the original function at those breakpoints. The values are used to construct a
+piecewise-linear representation. The approximated objective can then be incorporated into a linear
+
+
+
+
+               N
+optimisation formulation. A linear programming solver can be used to solve that reformulated model.
+The result is an approximation to the original nonlinear problem, not automatically an exact solution.
+
+
+
+
+             O
+The approximation quality depends on the selected range and the placement of the breakpoints.
+
+Return to the portfolio model from the opening example. The objective maximises expected return,
+
+
+
+
+    C
+represented by mu transpose x. The full-investment equality requires the portfolio weights to sum to
+one. The quadratic risk constraint requires variance to remain within rho squared. The non-negativity
+constraints require all portfolio weights to be zero or positive. After a computational method returns a
+candidate allocation, check the budget equality. Then calculate portfolio variance using the covariance
+matrix and confirm that the risk limit is met. Check every weight for non-negativity. Finally, calculate
+the expected return and interpret the allocation in terms of the investor's decision. The supplied
+portfolio study material defines these quantities; feasibility verification is necessary before treating the
+allocation as acceptable.
+
+Let us summarise the computational approach developed in this lesson. Begin by formulating the
+objective function and all constraints. Classify the problem by examining convexity, separability, and
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+constraint structure. For convex constrained problems, use KKT conditions to characterise optimality
+under suitable regularity conditions. For separable convex problems, the supplied study material
+describes piecewise-linear approximation followed by linear optimisation. The computational method
+produces a candidate solution or an approximation, depending on the approach. Check the candidate
+against every original constraint. Interpret the objective value and the decision variables in the context
+
+
+
+
+                                                                                              L
+of the application. For the portfolio model, this means checking the investment budget, quadratic risk
+limit, and non-negativity conditions. The key lesson is to combine computational output with
+
+
+
+
+                                                                                            A
+mathematical verification and sound interpretation.
+
+
+
+
+                                                                       TI
+                                             E                       N
+                                          I D
+              NF
+    C       O
+                                           BITS Pilani Digital | 3

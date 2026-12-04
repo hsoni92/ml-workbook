@@ -1,44 +1,36 @@
-# Optimization Methods For Analytics
+# Optimization Methods for Analytics
 
-Lecture and deck notes grouped by teaching week. File names match the
-topic in each note's title. Jump by week below or use the
-[topic index](#topic-index) for alphabetical lookup.
+Crisp Feynman-style notes per teaching week, built from official module
+class notes and video transcript PDFs.
 
-**Revision:** [Mind map](mind-map.md) — acronyms and one-liners for the whole course.
+**Revision:** [Mind map](mind-map.md) — course arc, method picker, formula sheet.
 
-## Week 2
+**Sources**
 
-1. [Linear Inequalities and the Simplex Method](week-02/01-linear-inequalities-and-the-simplex-method-transcript.md)
+- Raw downloads: [raw/](raw/) (`Week N.zip`, `Optimization_Methods_for_Analytics_ModuleN_Class_Notes.pdf`)
+- Organized transcripts and formatted class notes: [transcriptions/](transcriptions/) (`week-NN/`)
 
-## Week 3
+Regenerate transcriptions from raw:
 
-1. [Artificial Variables, Big M and LP Duality](week-03/01-artificial-variables-big-m-and-lp-duality-transcript.md)
+```bash
+python3 scripts/organize-oma-transcription-raw.py
+```
 
-## Week 5
+## Weekly notes
 
-1. [Duality, Dual Solutions and Cost Sensitivity](week-05/01-duality-dual-solutions-and-cost-sensitivity-transcript.md)
-1. [Sensitivity Analysis Recap and Convexity Foundations](week-05/02-sensitivity-analysis-recap-and-convexity-foundations-makeup-transcript.md)
-
-## Week 6
-
-1. [Convexity and Unconstrained Optimization Basics](week-06/01-convexity-and-unconstrained-optimization-basics-transcript.md)
-
-## Week 7
-
-1. [Gradient Descent for Fitting a Line](week-07/01-gradient-descent-for-fitting-a-line-transcript.md)
-
-## Week 8
-
-1. [Newton's Method for Unconstrained Optimization](week-08/01-newtons-method-for-unconstrained-optimization-transcript.md)
-
-## Topic index
-
-| Topic | Week |
+| Week | Note |
 | --- | --- |
-| [Artificial Variables, Big M and LP Duality](week-03/01-artificial-variables-big-m-and-lp-duality-transcript.md) | 3 |
-| [Convexity and Unconstrained Optimization Basics](week-06/01-convexity-and-unconstrained-optimization-basics-transcript.md) | 6 |
-| [Duality, Dual Solutions and Cost Sensitivity](week-05/01-duality-dual-solutions-and-cost-sensitivity-transcript.md) | 5 |
-| [Gradient Descent for Fitting a Line](week-07/01-gradient-descent-for-fitting-a-line-transcript.md) | 7 |
-| [Linear Inequalities and the Simplex Method](week-02/01-linear-inequalities-and-the-simplex-method-transcript.md) | 2 |
-| [Newton's Method for Unconstrained Optimization](week-08/01-newtons-method-for-unconstrained-optimization-transcript.md) | 8 |
-| [Sensitivity Analysis Recap and Convexity Foundations](week-05/02-sensitivity-analysis-recap-and-convexity-foundations-makeup-transcript.md) | 5 |
+| 1 | [Optimization Foundations](week-01/01-optimization-foundations-notes.md) |
+| 2 | [Linear Programming](week-02/01-linear-programming-notes.md) |
+| 3 | [Duality and Sensitivity](week-03/01-duality-and-sensitivity-notes.md) |
+| 4 | [Unconstrained Optimization](week-04/01-unconstrained-optimization-notes.md) |
+| 5 | [Gradient Descent](week-05/01-gradient-descent-notes.md) |
+| 6 | [Newton's Method](week-06/01-newtons-method-notes.md) |
+| 7 | [Quadratic Programming](week-07/01-quadratic-programming-notes.md) |
+| 8 | [Gradient Projection](week-08/01-gradient-projection-notes.md) |
+| 9 | [Reduced Gradient Methods](week-09/01-reduced-gradient-methods-notes.md) |
+| 10 | [Primal-Dual Optimization](week-10/01-primal-dual-optimization-notes.md) |
+| 11 | [LASSO and Regularisation](week-11/01-lasso-and-regularization-notes.md) |
+| 12 | [Nonlinear and Convex Optimisation](week-12/01-nonlinear-convex-optimization-notes.md) |
+
+Week 9 has module class notes only (no `Week 9.zip` in raw at present).

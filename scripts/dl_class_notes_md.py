@@ -112,7 +112,11 @@ def extract_cover(lines: list[str]) -> tuple[int | None, str]:
         s = line.strip()
         if not s or s.upper() == "CLASS NOTES":
             continue
-        if "DEEP LEARNING" in s.upper() and "MODULE" in s.upper():
+        if "MODULE" in s.upper() and (
+            "DEEP LEARNING" in s.upper()
+            or "OPTIMIZATION" in s.upper()
+            or "|" in s
+        ):
             m = re.search(r"MODULE\s+(\d+)", s, re.I)
             if m:
                 module_num = int(m.group(1))
@@ -289,7 +293,7 @@ def format_class_notes(raw: str, module_num: int | None = None) -> str:
     out: list[str] = [
         heading,
         "",
-        "> BITS Pilani Deep Learning study notes. For enrolled learners' personal study only.",
+        "> BITS Pilani study notes. For enrolled learners' personal study only.",
         "",
     ]
 
@@ -339,7 +343,9 @@ def format_class_notes(raw: str, module_num: int | None = None) -> str:
             continue
         if STUDY_NOTES_RE.search(line):
             continue
-        if "DEEP LEARNING" in line.upper() and "|" in line and "MODULE" in line.upper():
+        if "|" in line and "MODULE" in line.upper() and (
+            "DEEP LEARNING" in line.upper() or "OPTIMIZATION" in line.upper()
+        ):
             continue
 
         m_mod = MODULE_HDR_RE.match(line)

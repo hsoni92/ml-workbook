@@ -1,0 +1,160 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Introduction to Primal and Dual Problems
+● ● ● ● ●
+Video Transcript
+
+
+
+Let us begin with a common question what's best for nutrition, supplements or diet? To explore this,
+imagine the dietitians perspective. A dietitian wants to prepare a meal plan that satisfies all the
+patient's nutritional requirements at the lowest possible cost. By selecting the most appropriate
+combination of available foods, now consider a completely different perspective. A pharmaceutical
+company sells nutrients as pills instead of food. Its goal is to determine the highest possible price for
+
+
+
+
+                                                                         L
+each nutrient, while ensuring that buying nutrients in pill form does not become more expensive than
+purchasing the equivalent nutrients through regular food. Although they appear to be solving
+
+
+
+
+                                                                     IA
+different problems, they are analysing the exact same decision from opposite viewpoints. How can we
+use optimisation to help the dietician focus on minimising the cost of purchasing foods, while guiding
+                                                 NT
+the pharmaceutical company? Focus on maximising the value of the nutrients.
+
+By the end of this video, learners will be able to formulate the dual of a linear programming problem
+and explain the fundamental relationship between primal and dual models.
+                                   DE
+
+Every linear programming problem has two related optimisation models, known as the primal and the
+dual. The primal is the original decision problem that we formulate, while the dual is constructed
+directly from the primal. Although they appear to solve different optimisation problems, they are
+                      I
+
+
+mathematically linked and ultimately provide the same economic interpretation. In our example, the
+                   NF
+
+
+
+dietician minimises the cost of meeting nutritional requirements. Whereas the pharmaceutical
+company maximises the value assigned to nutrients. These two perspectives represent different
+viewpoints of the same optimisation problem. One of the most important ideas in duality is that as the
+     CO
+
+
+
+
+objective changes from maximisation to minimisation, constraints and variables interchange, the
+relationship between the primal and dual can be expressed mathematically as shown on the left.
+
+For a maximising primal, we seek to maximise c transpose x subject to axe less than or equal to B and x
+greater than or equal to zero. In this scenario, x tells us how much we should produce given a per unit
+profit of C consuming resources a per unit. The total contribution is C transpose X for the available
+resources. B when we convert this, the corresponding dual becomes a minimisation problem shown on
+the right. Minimise B transpose Y subject to A transpose y greater than or equal to c and y greater than
+or equal to zero. The coefficient matrix is transposed and the roles of variables and constraints are
+systematically exchanged.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+Every constraint in the primal generates a variable in the dual, and every variable in the primal
+becomes a constraint in the dual. Economically, the dual variables represent the value or worth of the
+available resources. These values are often called shadow prices. The dual tells us that if Y is the worth
+of each resource, B transpose Y is the total economic value of all available resources. The constraint A
+transpose y greater than or equal to C simply means that the value of the resources required to produce
+one unit is at least equal to its contribution to the objective function. Ultimately, the primal asks what
+is the best production or allocation decision?
+
+Meanwhile, the dual asks what is the economic value of the resources used to make those decisions.
+This complementary relationship is the foundation of duality theory in linear programming. This
+table summarises the relationship between the mathematical components of the primal and dual
+
+
+
+
+                                                                          L
+problems. Let us begin with the optimisation objective. If the primal seeks to maximise profit or
+
+
+
+
+                                                                     IA
+revenue, the corresponding dual seeks to minimise the value or cost of the resources. The vector x
+represents the decision variables in the primal, such as production quantities, while the vector y
+represents the dual variables, also known as shadow prices, which measure the economic value of
+                                                 NT
+each resource. The vector C contains the objective function coefficients such as profit or cost per unit,
+whereas B represents the available resources and appears as the right hand side of the constraints.
+
+The matrix A captures how each decision variable consumes resources, and in the dual it appears as its
+                                   DE
+
+transpose, denoted by a transpose where rows and columns are interchanged. Continuing with the
+expressions C transpose X calculates the total objective value in the primal, while B transpose Y
+calculates the total value of the available resources in the dual. The primal constraints axe less than or
+                     I
+
+
+equal to B ensure that resource usage does not exceed availability, whereas the dual constraints A
+                  NF
+
+
+
+transpose Y greater than or equal to C ensure that the value assigned to the resources required for
+producing one unit is at least equal to its contribution to the objective function.
+
+Finally, the non-negative key conditions x greater than or equal to zero and y greater than or equal to
+     CO
+
+
+
+
+zero. Ensure that neither production quantities nor resource values can take negative values.
+Together, these relationships illustrate how the primal focuses on making optimal decisions, while the
+dual focuses on valuing the resources needed to support those decisions. Duality is much more than a
+mathematical transformation. It provides valuable managerial insights into how resources contribute
+to organisational performance. Managers can identify which resources are scarce, determine the
+economic value, and prioritise investments accordingly. Duality also supports sensitivity analysis by
+explaining how changes in resource availability influence the optimal solution. In addition, the dual
+solution can be used to verify the optimality of the primal solution, making duality an essential
+concept in optimisation and decision analysis.
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+In this video, we introduce the concept of primal and dual problems in linear programming. We
+learned that every optimisation problem has a corresponding companion problem that views the same
+decision from a different perspective, while the primal focuses on the original objective. The dual
+focuses on the value of the available resources. The systematic relationship between variables,
+constraints, and objective functions forms the foundation of duality theory. Beyond mathematics,
+duality provides managers with meaningful economic interpretations that support better decision
+making and resource allocation. Thank you.
+
+
+
+
+                                                                     L
+                                                                   IA
+                                               NT
+                    I            DE
+                 NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 3

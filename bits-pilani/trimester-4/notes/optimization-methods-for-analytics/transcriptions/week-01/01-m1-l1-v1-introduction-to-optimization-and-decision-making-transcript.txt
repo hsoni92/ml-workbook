@@ -1,0 +1,159 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Introduction to Optimization and Decision Making
+● ● ● ● ●
+Video Transcript
+
+
+
+Imagine a container ship carrying billions of dollars worth of goods from Asia to Europe. Under
+normal conditions, the shortest route passes through the Strait of Hormuz, one of the world's busiest
+maritime chokepoints. But geopolitical tensions between Iran, Israel and the United States suddenly
+make the strait unsafe. Shipping companies now face a critical question should they wait? Reroute
+around the Cape of Good Hope or accept higher insurance and operational costs? This is no longer just
+
+
+
+
+                                                                           L
+a navigation problem. It is an optimisation problem.
+
+
+
+
+                                                                      IA
+By the end of this video, you will be able to explain the fundamental concepts of optimisation,
+understand the relevance and applications of optimisation in diverse business and operational
+settings.
+                                                  NT
+The first objective builds the conceptual vocabulary of objectives, decision variables and constraints.
+The second shows how the same framework applies across business and operational contexts.
+                                    DE
+
+Optimisation provides a systematic framework for solving complex decision making and resource
+allocation problems by identifying the best possible solution among multiple alternatives. These
+alternatives represent different candidate solutions from which the most suitable one is selected.
+Every optimisation problem is guided by a single objective, such as maximising profit, minimising cost
+                      I
+
+
+or improving efficiency while determining the optimal values of decision variables. Solutions are
+                   NF
+
+
+
+subject to constraints which represent practical limitations such as budgets, capacities, time,
+regulations, or resource availability. Optimisation models can be linear or nonlinear, depending on the
+mathematical relationships between the objective function, decision variables and constraints.
+     CO
+
+
+
+
+The outcome is an optimal evidence based choice that best satisfies the objective while respecting all
+constraints. Finally, optimisation is a foundational tool in data science, analytics and machine
+learning, enabling evidence based decision making, efficient resource utilisation and intelligent model
+development. The optimisation framework is now applied to the Hormuz Strait logistics crisis.
+Consider a shipping company that must transport 10,000 tons of cargo from Mumbai, India to
+Rotterdam, the Netherlands. Under normal conditions, the vessel would travel through the Strait of
+Hormuz as it is the shortest and most cost effective route. However, a geopolitical conflict has led to the
+temporary closure of the strait, creating a routeing problem and requiring the company to evaluate
+alternative routes before deciding on the best option.
+
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+Step one is to understand the problem environment. Several alternative routes are available and each
+differs in transportation cost, travel time, fuel consumption, insurance premiums, and safety risk. The
+company must determine which route should be selected. Recognising these differences clearly
+provides the foundation for formulating the optimisation problem. Step two defines the goal or
+objective in this scenario. The decision maker aims to minimise the overall transportation cost while
+ensuring the cargo reaches Rotterdam safely and on schedule. Depending on business priorities, other
+objectives could instead focus on reducing delivery time, lowering logistics risk or minimising fuel
+consumption. For this case study, however, cost minimisation is selected as the objective.
+
+Step three identifies the decision variables. The choice the model controls. Which route should the
+shipping company choose. Route one passes through the Strait of Hormuz. If open, route two travels
+
+
+
+
+                                                                          L
+around the Cape of Good Hope, route three is an alternative multimodal route through another
+
+
+
+
+                                                                         IA
+regional port. These route options are now represented mathematically as the decision variables that
+the optimisation model will evaluate, because the company must choose exactly one route. Each route
+is represented using a binary decision variable. For route one, x one equals one if that route is selected
+                                                     NT
+and zero otherwise. Similarly, x two equals one if route two is chosen, and zero otherwise, while x three
+equals one if route three is selected and zero otherwise.
+
+This binary representation enables the optimisation model to identify the single route to be selected,
+                                    DE
+
+while ruling out all other alternatives. Step four develops the mathematical relationships. The
+following assumptions are made regarding the transportation cost and expected travel time for each
+route. Route one costs 1.20 million USD and has a travel time of 18 days. Route two costs 1.65 million
+                     I
+
+
+USD and takes 29 days. Route three costs 1.45 million USD and has a travel time of 24 days. Using the
+                  NF
+
+
+
+transportation costs, the objective function is formulated to minimise the total cost z. Where z equals
+1.2 x one plus 1.65 x two plus 1.45 x three.
+
+Each coefficient represents the transportation cost associated with the corresponding route. However,
+     CO
+
+
+
+
+the objective function alone is not sufficient. The solution must also satisfy certain constraints. Step
+five defines the constraints and solves the model. The optimisation problem is subject to four
+constraints. Only one route can be selected. The Strait of Hormuz remains closed. Delivery must be
+completed within 25 days, and the route selection is represented using binary decision variables.
+Applying these constraints narrows the feasible solutions. Route one is immediately eliminated
+because the Strait of Hormuz is closed of the remaining options. Route two costs 1.65 million USD,
+whereas route three costs 1.45 million USD. In addition, route three satisfies the delivery deadline by
+completing the journey in 24 days, which is within the 25 day limit.
+
+Therefore, route three is identified as the optimal route. Step six interprets the results. The
+optimisation model recommends selecting route three as it provides the lowest feasible transportation
+
+
+
+                                               BITS Pilani Digital | 2
+
+
+cost of 1.45 million USD while completing the journey in 24 days, which is within the 25 day delivery
+deadline. As a result, all operational constraints are satisfied. Interpretation Proses the loop a
+mathematical solution becomes a managerial decision only when its practical implications are clearly
+understood. In summary, every optimisation model rests on three core components. Decision
+variables which shipping routes should be selected. An objective function. Minimise total
+transportation cost and constraints. The Strait of Hormuz closure the delivery deadline and selecting
+exactly one route. Thank you. I will see you in the next video.
+
+
+
+
+                                                                       L
+                                                                     IA
+                                                 NT
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 3

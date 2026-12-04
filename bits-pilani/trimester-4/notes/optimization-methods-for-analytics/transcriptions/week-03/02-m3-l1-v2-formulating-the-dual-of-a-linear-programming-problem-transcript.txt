@@ -1,0 +1,123 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Formulating the Dual of a Linear Programming
+Problem
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous video, we examined the diet problem from two different perspectives. The dietitian
+wanted to identify the least cost combination of foods that satisfies all nutritional requirements. While
+the pharmaceutical company wanted to determine the highest prices, it could charge for individual
+nutrients without making synthetic nutrition more expensive than buying food. Although both
+
+
+
+
+                                                                         L
+organisations are analysing the same decision problem, their optimisation models are not identical.
+
+
+
+
+                                                                     IA
+This raises an important question how do we convert the dietitians model into the pharmaceutical
+companies model? The answer lies in a systematic set of transformation rules known as dual
+formulation. Rather than building a new optimisation model from scratch. We transform the primal
+                                                 NT
+model by exchanging objectives, variables, constraints, and coefficients according to well-defined
+mathematical rules. In this video, we will learn these rules step by step and formulate the dual of the
+diet problem.
+                                   DE
+
+By the end of this video, learners will be able to formulate the dual of a linear programming problem
+and explain the relationship between primal and dual models.
+                      I
+
+
+The first step in formulating the dual is to write the primal problem in standard form. We identify the
+                   NF
+
+
+
+objective function, decision variables, constraint matrix, and right hand side values. A clear and
+consistent primal formulation makes the transformation into the dual straightforward. In the diet
+problem, the objective is to minimise the total cost of purchasing foods while ensuring that all
+nutritional requirements are satisfied. the decision variables represent the quantities of the different
+     CO
+
+
+
+
+foods that the dietitian will select. Each nutritional requirement, such as protein, vitamins, or
+minerals, becomes a constraint in the model. The right hand side values represent the minimum
+amount of each nutrient that the patient must consume.
+
+Once these components are identified, we can express the entire optimisation problem in a compact
+mathematical form. Here, the vector x represents the food quantities. C contains the cost of each food.
+Item A describes the nutrient composition of each food, and B represents the required minimum
+nutrient levels. We can write this formally as minimise C transpose x subject to a x greater than or
+equal to b, and x greater than or equal to zero. Writing the primal problem in this standard form is
+essential, because every element of this formulation will later be transformed into its corresponding
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+component in the dual problem. The dual is created by systematically transforming each component
+of the primal model.
+
+The optimisation direction changes from maximisation to minimisation. Decision variables become
+constraints, and constraints become decision variables. The coefficient matrix is transposed, while the
+right hand side values and objective coefficients exchange positions. These transformation rules apply
+to every linear programming problem in standard form. After applying the transformation rules, we
+obtain the complete dual model as shown on screen. The objective coefficients and right hand side
+values have exchanged places While the constraint matrix has been transposed, although the
+mathematical expressions appear different, transforming our maximising primal max C transpose X
+into A, minimising dual mini B transpose Y. The dual represents exactly the same optimisation
+
+
+
+
+                                                                         L
+problem from the perspective of resource valuation.
+
+
+
+
+                                                                     IA
+Returning to our diet problem, the table illustrates how this transformation works in practice. Both
+models reach the same optimal economic decision from different viewpoints. In this specific
+                                                 NT
+formulation, the primal function aims to maximise the nutrient value of foods subject to nutrient
+requirements. Conversely, the corresponding dual model takes the opposite perspective. It seeks to
+minimise food cost and nutrient prices subject to food price constraints. Although the objectives differ,
+both models describe the same economic system and lead to equivalent optimal decisions. This
+                                   DE
+
+illustrates the practical significance of duality in managerial decision making. In this video, we
+learned how to formulate the dual of a linear programming problem by applying a systematic set of
+transformation rules.
+                     I
+                  NF
+
+
+
+Starting from the primal model, we converted the objective function, exchanged variables and
+constraints, transposed the coefficient matrix, and constructed the corresponding dual problem. This
+process demonstrates that duality is not simply a theoretical concept, but a structured analytical tool
+that provides valuable economic interpretations and strengthens optimisation based decision making.
+     CO
+
+
+
+
+Thank you.
+
+
+
+
+                                           BITS Pilani Digital | 2

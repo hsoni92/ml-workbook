@@ -1,0 +1,111 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Module Summary
+Video Transcript
+
+
+
+Let us summarise the learnings of the module eight, which is on gradient projection method in the
+context of optimisation method for analytics. In this module, we studied how optimisation method
+can be extended to problems where decision variables are subject to constraints.
+
+We began by introducing constrained optimisation and understanding why constraints matter in
+
+
+
+
+                                                                                L
+practical decision making. So unlike unconstrained optimisation, where algorithm can freely move in
+the search space, constrained optimisation requires every candidate solution to respect what we
+
+
+
+
+                                                                               A
+came to know as the feasible region. The objective is therefore not simply to find an improving
+direction, but to find an improving direction that remains consistent with the constraints. the
+
+
+
+                                                                            TI
+problem is subjected to.
+
+We then examine the advantages of primal methods, particularly their focus on maintaining the
+                                                          EN
+sanctity of the feasible solutions throughout the optimisation process. The feasible region presents
+all solutions that satisfy the constraints and the primal methods. So the search direction therefore
+have to be considered together with feasibility. This provides an intuitive interpretation of
+constrained optimisation rather than moving freely and correcting in feasibility later on. The
+                                                D
+
+algorithm attempts to make progress while respecting the constraints during the search.
+
+The second lesson introduced the gradient projection method. We first discussed projection
+                                  FI
+
+
+operators and how they help bring a proposed solution back into the feasible region. The gradient
+projection method combines the direction suggested by the gradient with a projection onto the
+feasible region. This allows the algorithm to pursue improvement while ensuring that the resulting
+                        N
+
+
+
+
+point remains feasible. We also examined how the method can generate a feasible, likewise linear
+search path, particularly when variables are subject to bounds as different variables reach their
+              O
+
+
+
+
+bounds. The search path can change, producing different segments of the feasibility path.
+
+We then focused on what should be the optimum step size selection while maintaining feasibility.
+    C
+
+
+
+
+The size of a movement is important because if a step size is too large, it may cross a variable bound
+or move outside the allowable region. When a variable reaches one of its bounds, its movement
+becomes restricted and the algorithm adjusts the search accordingly. This allows the optimisation
+process to continue without sacrificing feasibility.
+
+Thereafter, we learned about convergence behaviours and the practical considerations in the
+gradient projection method and optimisation algorithm is considered to have converged when
+further iterations produced only very small improvements. So what are we trying to do? We are
+trying to balance the step size while we are trying to provide the optimal solution. We considered
+several indicators of convergence. This includes the changes in the objective value, changes in the
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+decision variables, and the size of the projected gradient or related optimality measure. We also
+discussed practical issues such as. Like I said before, the step size selection, active constraints,
+numerical precisions, computational effort required for a particular step size and the number of
+steps taken, and the importance of selecting appropriate stopping criteria.
+
+Finally, we end with discussing numerical examples and algorithm performance to understand how
+the gradient projection method behaves in practice. Happy learning!
+
+
+
+
+                                                                            L
+                                                                 A
+                                                              TI
+                                            EN
+                                    D
+                          FI
+                  N
+          O
+   C
+
+
+
+
+                                        BITS Pilani Digital | 2

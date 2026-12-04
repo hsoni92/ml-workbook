@@ -1,0 +1,295 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Logic and Mechanics of the Simplex Algorithm
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous videos, we solved linear programming problems graphically by identifying the feasible
+region and evaluating the corner points. That approach works well for small problems involving only
+two decision variables. However, real world optimisation problems often involve many constraints
+and many decision variables, making graphical methods impractical. Consider the Himalayan
+orchard's problem. We must determine the optimal mix of bottled juice and canned apples, while
+
+
+
+
+                                                                        L
+satisfying limitations on labour, machine time, and raw materials. Although we still have only two
+products, the problem is becoming more structured and representative of industrial decision making.
+
+
+
+
+                                                                    IA
+Instead of searching visually, we now require a systematic Algorithm. This algorithm is known as the
+simplex method, one of the most influential optimisation techniques in operations research.
+                                                NT
+Learning objectives. By the end of this video, learners will be able to formulate real world decision
+problems as linear programming models using objective functions and linear constraints.
+Furthermore, learners will explain and implement the simplex method to solve linear programming
+                                  DE
+
+problems.
+
+What if graphical methods are no longer enough? In the previous modules, linear programming
+problems were solved graphically by identifying the feasible region and evaluating the corner points.
+                      I
+
+
+That approach works well for small problems involving only two decision variables. However, real
+                   NF
+
+
+
+world optimisation problems often involve many constraints and many decision variables, making
+graphical methods impractical. Consider the Himalayan orchards problem. The optimal mix of bottled
+juice and canned apples must be determined, while satisfying limitations on labour, machine time and
+     CO
+
+
+
+
+raw materials. Although there are still only two products, the problem is becoming more structured
+and representative of industrial decision making. Instead of searching visually, a systematic algorithm
+is now required.
+
+This algorithm is known as the simplex method. One of the most influential optimisation techniques
+in operations research. Why the simplex method? The graphical method has an important limitation.
+It is practical only when there are two decision variables. As soon as additional products or decision
+variables are introduced, the feasible region can no longer be visualised. The simplex method
+overcomes this limitation by replacing graphical search with an algebraic procedure. Instead of
+examining every feasible solution. It systematically moves from one corner point to another,
+improving the objective function at each step until the optimal solution is reached. The simplex
+
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+method also handles multiple constraints efficiently and is applicable to large scale optimisation
+problems.
+
+LLP formulation for Himalayan orchards. The first step in the simplex method is to formulate the
+linear programming model. Two decision variables are defined, representing the number of bottled
+juice units and canned apple units to produce. The objective is to maximise total profit where bottle
+juice contributes ₹1 and canned apples contribute ₹2 per unit. Three constraints represent the
+available labour machine hours and material resources. Finally, non negativity constraints ensure
+that production quantities cannot be negative. This mathematical formulation becomes the starting
+point for the simplex algorithm. Logic of the simplex algorithm. Now that the model has been
+formulated, consider the underlying logic of the simplex algorithm. Rather than guessing, the
+
+
+
+
+                                                                           L
+algorithm follows a highly structured iterative process to find the best answer.
+
+
+
+
+                                                                     IA
+First, it starts from an initial feasible solution. From there, it identifies the entering variable, which
+indicates which product to produce more of in order to increase profit. Next, it determines the leaving
+                                                 NT
+variable to ensure that available resources are not exceeded. By making this swap, the algorithm safely
+moves to a better, more profitable, feasible solution. Finally, these steps are repeated until no further
+improvement is possible, which guarantees that the absolute optimal solution has been reached.
+Mechanics of the simplex method. Before the simplex method can begin. The linear programming
+                                   DE
+
+model must be converted into a form that the algorithm can process. The simplex method requires
+every constraint to be written as an equality rather than an inequality.
+                     I
+
+
+To achieve this, slack variables are introduced. A slack variable is an additional variable that
+                  NF
+
+
+
+represents the unused portion of a resource, such as labour hours, machine time, or raw materials. For
+example, if the available labour is 12 hours but only ten hours are used, the slack variable equals two,
+indicating two hours of unused labour. By adding one slack variable to each less than or equal to
+constraint, the model is transformed into its standard form. These slack variables also form the initial
+     CO
+
+
+
+
+basic variables, allowing the initial simplex tableau to be constructed. The tableau organises all the
+coefficients of the decision variables, slack variables, and resource values into a structured format,
+providing the starting point for the simplex algorithm.
+
+Introducing slack variables before the simplex method can be applied. Every inequality constraint
+must be converted into an equality by introducing slack variables. A slack variable measures the
+unused portion of a resource, and is added only to less than or equal to constraints. For example, in the
+labour constraint, S1 represents the unused labour hours after production. Similarly, S2 and S3
+represent the unused machine hours and material respectively. By adding these variables, every
+constraint becomes an equation, which is the form required to construct the simplex tableau. Initially,
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+when no products are produced, all resources are unused, so the slack variables equal the available
+resources. These slack variables therefore become the initial basic variables in the simplex method.
+
+As the algorithm progresses and production increases, the slack variables decrease, indicating that
+more resources are being utilised. At the optimal solution, a slack value of zero indicates that the
+corresponding resource is fully consumed, while a positive slack indicates that some resource capacity
+remains unused. Initial simplex tableau. The initial simplex tableau for the Himalayan orchard's
+problem is now constructed. The tableau organises all variables and coefficients into a structured
+computational format. The rows correspond to the constraints representing labour with slack variable
+s one machine, time with s two, and raw materials with s three. The right hand side column displays
+the available resource limits. 12 hours for labour.
+
+
+
+
+                                                                         L
+6.9 hours for machine time and 4.9 units for raw materials. At the very bottom sits the objective
+
+
+
+
+                                                                     IA
+function rho for maximising z equals x one plus two x two. This initial tableau gives the starting basic
+feasible solution, where all production variables are zero and all resources are completely unutilised.
+                                                 NT
+Finally, to take the first step towards optimisation, the objective row is inspected to find the entering
+variable because minus two is the most negative coefficient. The column for x two is selected as the
+entering variable, indicating that increasing production of canned apples will improve total profit.
+Determine leaving variable. Once the entering variable has been selected, the variable that leaves the
+                                   DE
+
+basis is determined using the minimum ratio test.
+
+Dividing the right hand side value by the corresponding positive coefficient in the pivot column.
+                     I
+
+
+Among the three ratios, the smallest positive value is three, corresponding to the second row.
+                  NF
+
+
+
+Therefore, slack variable s two leaves the basis and the pivot element is 2.3. Normalising the pivot row.
+Once the entering and leaving variables have been identified, the pivot operation is performed. The
+first objective is to make the pivot element equal to one. Every value in the pivot row is divided by the
+pivot element, which in this example is 2.3. This converts the entering variable into a unit variable.
+     CO
+
+
+
+
+Next, all the remaining values in the pivot column are eliminated by applying elementary row
+operations.
+
+As a result, the pivot column becomes an identity column containing a one in the pivot row and zeros
+everywhere else. This means that the entering variable x two now becomes a basic variable, while the
+leaving variable s two leaves the basis. The updated tableau represents a new feasible solution with an
+improved objective value. The same process is then repeated until no further improvement is possible.
+Simplex. Tableau. Second iteration. After performing the pivot operation, a new simplex tableau is
+obtained. X two has now replaced s two as the basic variable, indicating that canned apples have
+entered the optimal production mix. The pivot column now forms an identity column with a value of
+
+
+
+
+                                           BITS Pilani Digital | 3
+
+
+one in the pivot row and zeros elsewhere, confirming that the pivot operation has been completed
+correctly.
+
+The updated tableau represents a new feasible solution with three units of canned apples, while
+bottled juice is still zero at this stage, the objective value has increased from 0 to 6. Demonstrating that
+the solution has improved after just one iteration. However, before declaring optimality, the objective
+row is examined once again. The coefficient of x one is still -0.1304, which is negative. This indicates
+that increasing bottle juice production can further improve the objective function. Therefore, the
+current solution is not yet optimal, and the simplex method proceeds to another iteration where x one
+becomes the next entering variable. The algorithm continues until there are no negative coefficients
+remaining in the objective row, indicating that the maximum profit has been reached.
+
+
+
+
+                                                                           L
+Minimum ratio test repeated. The second simplex iteration is now performed, since the coefficient of
+
+
+
+
+                                                                      IA
+x1 in the objective row is still negative after the first iteration. X1 becomes the entering variable using
+the minimum ratio test. The ratios of the right hand side values to the positive coefficients in the x1
+                                                  NT
+column are compared. The smallest positive ratio occurs in the third row, so S3 leaves the basis and the
+pivot element is 0.3913, normalising the pivot row. The second iteration begins by normalising the
+pivot row. The pivot element is 0.3913. Located at the intersection of the entering variable x1 and the
+leaving variable S3. To make x1 a basic variable.
+                                    DE
+
+Every element in the pivot row is divided by the pivot element. The coefficient of x1 changes from
+0.3913 to 1, while every other value in the row is scaled accordingly. At the same time, the row label
+                     I
+
+
+changes from S3 to x1. Because X1 has entered the basis and S3 has left, this normalised row now serves
+                  NF
+
+
+
+as the reference row for the next step, where the remaining values in the X1 column are eliminated to
+complete the pivot operation. This process ensures that the pivot column becomes an identity column
+representing the new basic feasible solution. Simplex. Tableau. Third iterations. After normalising the
+pivot row and eliminating the remaining values in the X1 column, the new tableau is obtained.
+     CO
+
+
+
+
+Both decision variables x1 and x2 are now basic variables. Most importantly, there are no negative
+coefficients remaining in the objective role. This indicates that the algorithm has reached the optimal
+solution. Himalayan orchards should produce approximately 1.79 units of bottled juice and 2.22 units
+of canned apples. Generating a maximum profit of approximately ₹6.23. The slack values also show
+that machine time and raw material are fully utilised, while Labour still has unused capacity. In
+summary, this video introduced the logic and mechanics of the simplex method, one of the most
+widely used algorithms for solving linear programming problems. While graphical methods are useful
+for small problems, larger optimisation models require a systematic computational approach.
+
+
+
+
+                                            BITS Pilani Digital | 4
+
+
+The first step is to convert every inequality constraint into an equality by introducing slack variables,
+which represent the unused portion of available resources. These slack variables become the initial
+basic variables and allow the initial simplex tableau to be constructed. The tableau provides a
+structured representation of the entire optimisation problem and serves as the starting point for the
+algorithm. The simplex method then iteratively improves the current solution by selecting, entering,
+and leaving variables and performing pivot operations. Each iteration produces a better feasible
+solution while maintaining all constraints. The process continues until the objective function can no
+longer be improved at that point. The final tableau identifies both the optimal decision and the
+utilisation of the available resources, providing valuable managerial insights for decision making.
+
+
+
+
+                                                                         L
+                                                                     IA
+                                                 NT
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 5

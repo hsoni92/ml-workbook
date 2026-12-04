@@ -1,0 +1,106 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Introduction to Unconstrained Optimisation
+Problems
+Video Transcript
+
+
+
+An unconstrained optimisation problem is perhaps the simplest, yet one of the most powerful,
+optimisation models. The objective is to maximise or minimise a mathematical function without
+imposing explicit restrictions such as budget limits, production capacities, or resource availability.
+This does not imply that resources are unlimited; rather, their costs are embedded directly into the
+objective function. Returning to the start-up example, instead of stating that spending cannot exceed
+
+
+
+
+                                                                      AL
+fifty lakh rupees, a more meaningful business question is asked: how much should be spent if
+additional capital is available at a known cost? The optimisation process then naturally balances
+higher revenue against higher financing costs to determine the best decision. This modelling
+philosophy appears across economics, finance, analytics, and engineering, because it captures the
+
+                                                                    TI
+trade-offs that businesses actually face. The absence of explicit constraints allows full attention to be
+given to the behaviour of the objective function and to the way decision variables influence its value.
+                                                     EN
+A reasonable question is why the study of optimisation should begin with the unconstrained case,
+when real business problems so often involve numerous constraints. The answer is that
+unconstrained optimisation provides the theoretical foundation for nearly every optimisation
+algorithm encountered later in this course. Algorithms such as Gradient Descent, Newton's Method,
+                                       ID
+
+and many machine learning training procedures first learn how to optimise objective functions
+without constraints, before extending those ideas to more complex settings. Moreover, many real-
+world decisions fit this framework naturally. Consider the choice of an optimal advertising budget,
+        NF
+
+
+
+the selection of the best product price, or the determination of how much to invest in research and
+development. Such decisions are governed not by fixed limits but by economic trade-offs, in which
+additional investment brings diminishing returns and increasing costs. Understanding
+      CO
+
+
+
+
+unconstrained optimisation therefore provides both mathematical intuition and practical analytical
+tools that extend well beyond the classroom.
+
+Mathematically, every unconstrained optimisation problem begins with a single objective function.
+Depending on the business goal, either a cost function is minimised or a profit, utility, or
+performance measure is maximised. The vector x represents all decision variables under the control
+of the decision-maker. In the start-up example, x could represent marketing expenditure. The
+objective function might express expected profit as the revenue generated from advertising minus
+the cost of financing that expenditure. One point deserves particular attention: no inequality or
+equality constraints are written below the objective function. The optimisation problem is defined
+entirely by the behaviour of the objective function itself. Consequently, solving the problem requires
+an understanding of how changes in the decision variables affect the objective, which leads naturally
+to the concepts of derivatives, stationary points, and optimality conditions studied next.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Every optimisation model begins by identifying the decision variable. In this example, the start-up's
+decision is the amount of money to be spent on marketing, denoted by x. Once the decision variable
+is identified, the objective function is defined, that is, the quantity to be optimised. Here the goal is to
+maximise the start-up's net profit, represented by P of x. Profit is simply the revenue generated from
+marketing, R of x, minus the total cost, C of x. Note that the cost term includes not only the
+advertising expenditure but also the interest or financing cost associated with borrowing additional
+funds. This is precisely why a separate budget constraint is no longer required. Instead of restricting
+spending to fifty lakh rupees, the optimisation model determines the most profitable spending level
+by balancing additional revenue against additional cost. The mathematical model therefore captures
+the entire business trade-off within a single objective function. This simple equation illustrates the
+essence of unconstrained optimisation: finding the value of the decision variable that maximises or
+minimises an objective without imposing explicit constraints.
+
+
+
+
+                                                            AL
+An unconstrained optimisation problem does not ignore resource limitations; instead, it represents
+them more realistically by incorporating their costs into the objective function. By broadening the
+scope of the decision problem, many apparent constraints disappear and become economic trade-offs
+
+                                                          TI
+instead. This perspective allows attention to be focused on maximising value or minimising cost
+through careful analysis of objective functions. The mathematical simplicity of unconstrained
+optimisation makes it the ideal starting point for understanding optimisation theory, and it forms
+                                           EN
+the basis for many algorithms used in analytics, finance, engineering, and artificial intelligence. In
+the next lesson, the objective function is examined in greater detail, and stationary points are
+introduced as a means of identifying candidate optimal solutions.
+                                ID
+       NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 2

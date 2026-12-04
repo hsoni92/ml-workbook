@@ -1,0 +1,197 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Gradient Descent versus Newton's Method
+Video Transcript
+
+
+
+Let us first establish the mathematical foundation for the comparison. Both Gradient Descent and
+Newton's Method can be used to solve unconstrained optimisation problems. The starting point is a
+general objective function to be minimised. Gradient Descent uses first-order information,
+represented by the gradient, and moves in the negative gradient direction. The size of that movement
+is controlled by the learning rate alpha. Newton's Method goes one step further by incorporating the
+Hessian, which contains second-order curvature information. Its update therefore adjusts the
+gradient direction according to the local geometry of the objective function. This distinction is
+
+
+
+
+                                                                      AL
+fundamental. Gradient Descent asks primarily where the function is decreasing, whereas Newton's
+Method also considers how the function is bending. Both approaches can reach an optimum, but the
+information used to determine their respective search directions is different. This difference
+
+
+                                                                    TI
+ultimately affects their convergence behaviour and computational requirements.
+
+The first major difference appears in the search direction. Gradient Descent moves opposite to the
+                                                     EN
+gradient, because this represents the direction of steepest local decrease. This is an effective strategy,
+but it does not explicitly account for how the landscape curves. In a narrow parabolic valley, the
+steepest descent direction can point across the valley rather than directly towards its bottom. The
+algorithm may then move from one side of the valley to the other and correct itself repeatedly.
+                                       ID
+
+Newton's Method uses the Hessian to modify the gradient direction according to the local curvature.
+This allows the algorithm to account for the shape of the landscape before deciding how to move. As
+a result, the Newton direction can be much more direct in problems with significant curvature. The
+        NF
+
+
+
+practical implication is that better directional information can reduce the number of iterations
+required to reach the optimum.
+
+The second major comparison is convergence speed. Gradient Descent often exhibits linear
+      CO
+
+
+
+
+convergence near a well-behaved optimum. This means that the error decreases approximately by a
+fixed proportion from one iteration to the next. Newton's Method can exhibit quadratic convergence
+under suitable conditions. In that case, the next error is approximately proportional to the square of
+the current error. When the current error is already small, squaring it makes it dramatically smaller.
+This is why Newton's Method can appear to accelerate rapidly as it approaches the optimum.
+However, this advantage is primarily local and depends on appropriate smoothness and curvature
+conditions. Gradient Descent may require many more iterations, particularly in narrow or poorly
+conditioned valleys. If performance is measured purely by iteration count, Newton's Method can
+therefore have a substantial advantage. But iteration count alone is not sufficient, because the
+computational cost of those iterations is different.
+
+Now the comparison moves from convergence speed to computational complexity. Gradient Descent
+has a relatively simple iteration, because its main derivative requirement is the gradient. The update
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+involves multiplying the gradient by the learning rate and adjusting the current solution. Newton's
+Method requires additional second-order information through the Hessian. If there are n decision
+variables, a dense Hessian contains n squared elements, which creates a quadratic memory
+requirement. In addition, the Newton step requires solving a linear system involving the Hessian.
+This can be substantially more expensive than a simple gradient update. Newton's Method can
+therefore achieve rapid convergence while paying a much higher computational cost at each
+iteration. Gradient Descent makes the opposite trade-off: each iteration is relatively cheap, but more
+iterations may be required. This distinction becomes increasingly important as the number of
+decision variables grows. The appropriate method therefore depends partly on the scale of the
+optimisation problem.
+
+This leads to an important point: total optimisation cost depends on both the number of iterations
+
+
+
+
+                                                          AL
+and the cost of each iteration. Conceptually, total cost is approximately equal to the number of
+iterations multiplied by the cost per iteration. Gradient Descent may need many iterations, but each
+iteration can be relatively inexpensive. Newton's Method may need far fewer iterations, but each one
+can be substantially more expensive. Simply reporting that Newton's Method converges in fewer
+
+                                                        TI
+iterations therefore does not prove that it is computationally superior. For small or medium-sized
+optimisation problems, the reduction in iterations may easily justify the additional curvature
+calculations. For very large problems, however, constructing and processing a full Hessian can
+                                         EN
+become impractical. In such cases, a lower-cost first-order method may produce a better overall
+result. The comparison must therefore be based on total computational burden rather than iteration
+count alone.
+                              ID
+
+The third dimension of the comparison is solution accuracy and numerical stability. Both algorithms
+can be stopped when the gradient norm becomes sufficiently small, which indicates that the solution
+is close to a stationary point. Newton's Method can often achieve high local accuracy in relatively few
+      NF
+
+
+
+iterations, because of its rapid convergence. Gradient Descent can also achieve high accuracy, but it
+may require considerably more iterations. At the same time, Newton's Method introduces additional
+numerical issues, because the Hessian may be ill-conditioned or may not provide a suitable descent
+    CO
+
+
+
+
+direction. Practical implementations can therefore use safeguards such as damping, line searches or
+modified Hessian calculations. Gradient Descent is often easier to control, because its learning rate
+directly regulates the step size. Accuracy is therefore not simply a property of the theoretical
+algorithm. It also depends on numerical stability, stopping criteria, parameter choices and
+implementation strategy.
+
+The two methods can now be compared directly. In terms of convergence speed, Gradient Descent is
+generally slower near the optimum, while Newton's Method can achieve quadratic local convergence.
+In terms of per-iteration cost, the relationship is reversed. Gradient Descent has a relatively
+inexpensive update, whereas Newton's Method requires curvature information and a linear-system
+solution. Memory requirements also differ, because a dense Hessian grows quadratically with the
+number of variables. In terms of accuracy, both algorithms can achieve high numerical precision
+when appropriate stopping criteria are used.
+
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+The comparison continues across the remaining dimensions. Gradient Descent is generally more
+attractive for very high-dimensional problems, because of its lower per-iteration requirements, and it
+may require more iterations, particularly in narrow valleys. Newton's Method can be highly effective
+when the problem is sufficiently small and the local curvature is informative, and it uses both
+gradient and second-order information. The overall trade-off is therefore cheaper iterations against
+potentially more of them, or more expensive iterations against potentially fewer of them. There is no
+single winner across all dimensions. The correct choice depends on the characteristics of the
+optimisation problem and the computational resources available.
+
+The final question is when one method should be chosen over the other. Gradient Descent is
+attractive when low computational cost per iteration and scalability are important. This is
+particularly relevant for very high-dimensional problems, where constructing a full Hessian would
+
+
+
+
+                                                          AL
+be impractical. It is also useful when gradients are readily available but second-order information is
+expensive. Newton's Method becomes attractive when rapid local convergence is important and the
+number of variables is manageable. It can be especially effective for smooth problems, where the
+Hessian provides reliable curvature information. However, the computational cost of obtaining and
+
+                                                        TI
+processing that curvature must be justified by the reduction in iterations. In practice, hybrid
+approaches and approximate second-order methods can provide a compromise between these
+extremes. The key is therefore not to ask which algorithm is universally better, but which
+                                         EN
+computational trade-off is appropriate for the problem at hand.
+
+Let us summarise the comparison between Gradient Descent and Newton's Method. Gradient
+Descent relies on first-order gradient information, while Newton's Method combines the gradient
+                              ID
+
+with second-order curvature information. Gradient Descent therefore has relatively inexpensive
+iterations, but can require many iterations to converge. Newton's Method has more expensive
+iterations, but can achieve quadratic local convergence and may therefore require substantially fewer
+      NF
+
+
+
+iterations. Both methods can achieve high solution accuracy when suitable stopping criteria are
+used. Gradient Descent generally has an advantage in very high-dimensional settings, because it
+avoids the full Hessian computation. Newton's Method can be highly effective for smaller smooth
+    CO
+
+
+
+
+problems, where curvature information is reliable and computationally affordable. The comparison
+therefore involves a trade-off rather than a simple winner. The appropriate algorithm depends on
+convergence speed, computational complexity, required accuracy, scalability and the structure of the
+objective function. This is the central lesson when choosing between first-order and second-order
+optimisation methods.
+
+
+
+
+                                         BITS Pilani Digital | 3

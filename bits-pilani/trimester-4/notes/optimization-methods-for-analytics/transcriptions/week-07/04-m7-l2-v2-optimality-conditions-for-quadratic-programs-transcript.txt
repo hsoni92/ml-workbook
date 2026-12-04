@@ -1,0 +1,171 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Optimality Conditions for Quadratic Programs
+Video Transcript
+
+
+
+The portfolio optimization story continues. It has been established that the quadratic risk objective is
+convex, giving a predictably shaped basin. But how is the exact bottom located mathematically?
+Imagine an investor who has constructed a portfolio that perfectly obeys all the budget and
+diversification rules. It is a valid, feasible choice, but in a landscape of infinite possibilities, how can
+this specific portfolio be proved to be the absolute best? The decision variables are the asset weights,
+collected in the vector omega. The aim is to find the specific omega that minimises risk while strictly
+obeying every linear constraint, such as the budget and diversification limits. A feasible portfolio
+
+
+
+
+                                                                      AL
+satisfies all these rules, but feasibility alone does not guarantee that it is the optimal choice. Proving
+optimality requires a system that balances the objective against every restriction simultaneously.
+This video introduces the Karush-Kuhn-Tucker conditions, which provide that rigorous
+mathematical checklist.
+
+                                                                    TI
+The discussion now returns to the portfolio example and moves from the shape of the problem to the
+                                                     EN
+question of optimality. The decision vector is omega, containing the portfolio weights. The objective,
+minimise one-half omega transpose H omega plus c transpose omega, is quadratic because risk
+depends on omega transpose H omega, while expected return and other linear terms enter through c
+transpose omega. The portfolio constraints are linear: A omega plus b equal to zero, and C omega plus
+                                       ID
+
+d less than or equal to zero. They include a budget constraint, bounds on individual weights,
+diversification restrictions and possibly turnover restrictions. A feasible portfolio satisfies all of
+them, as the shaded region on the chart shows, but feasibility alone does not reveal whether the
+        NF
+
+
+
+portfolio is the best one.
+
+A set of conditions is therefore needed that accounts for the objective and every constraint at the
+same time. For constrained quadratic programs, these are the Karush-Kuhn-Tucker, or KKT,
+      CO
+
+
+
+
+conditions. They provide a systematic way to characterise a candidate optimum. For a convex
+quadratic program, satisfying the KKT conditions is sufficient for global optimality, under the usual
+constraint qualification or regularity conditions. The next step is to understand what each KKT
+condition means, both economically and geometrically, and the four conditions are now unpacked
+one by one.
+
+The KKT framework has four parts. First is stationarity: H omega star plus c, plus A transpose
+lambda star, plus C transpose mu star, equals zero. It says that at the candidate optimum, the gradient
+of the quadratic objective is balanced by the gradients of the active constraints, through their
+Lagrange multipliers; in other words, the objective gradient is balanced by the constraint forces.
+Second is primal feasibility: A omega star plus b equals zero, and C omega star plus d is less than or
+equal to zero, so the portfolio itself must obey every equality and inequality restriction. Third is dual
+feasibility, mu star greater than or equal to zero, which requires the multipliers of the inequality
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+constraints to be non-negative under the convention used here. Fourth is complementary slackness:
+for every inequality constraint, mu i star times the quantity C i omega star plus d i equals zero. This
+is particularly intuitive. If an inequality constraint is inactive, it has slack and its multiplier must be
+zero; if it is active, its multiplier may be positive. Together, the four conditions connect the portfolio
+weights, the constraints and their marginal economic values, and they turn the question, is this
+portfolio optimal, into a set of mathematical checks.
+
+Complementary slackness is especially useful for interpreting portfolio constraints. Consider an
+inequality constraint, C i omega plus d i less than or equal to zero. If the constraint is inactive at the
+solution, then C i omega star plus d i is strictly less than zero, and complementary slackness forces
+the multiplier mu i star to be zero. If the constraint is active, then C i omega star plus d i equals zero,
+and its multiplier may be positive. That multiplier has an economic interpretation: it measures the
+
+
+
+
+                                                            AL
+marginal value associated with relaxing the restriction, subject to the sign convention of the model.
+
+Suppose an inequality says that an asset weight cannot exceed a particular upper bound. If the
+optimal portfolio stays below that bound, the constraint is inactive and its multiplier is zero. If the
+
+
+                                                          TI
+optimal portfolio exactly reaches the bound, the constraint is binding, and the corresponding
+multiplier can indicate the value of allowing a larger position. The same logic applies to turnover
+limits and other portfolio restrictions. KKT conditions are therefore not merely computational
+                                           EN
+checks; they reveal which restrictions are economically important and actually shape the solution.
+For a convex quadratic program, KKT satisfaction provides the bridge from a feasible portfolio to a
+globally optimal portfolio, and this is the foundation for solving and interpreting quadratic
+programs.
+                                ID
+
+
+The third condition is dual feasibility. KKT conditions also impose restrictions on the inequality
+multipliers. Under the convention used here, inequality constraints are written as C omega plus d
+       NF
+
+
+
+less than or equal to zero, so their associated multipliers must be non-negative. These multipliers
+have an important interpretation: they indicate the marginal effect, or value, associated with
+relaxing a restriction, subject to the sign convention. A positive multiplier suggests that the
+corresponding active constraint is influencing the objective at the optimum. The sign restriction
+     CO
+
+
+
+
+ensures that each multiplier is consistent with the direction of its inequality. Dual feasibility
+therefore does more than impose a mathematical sign rule: it checks that the economic, or shadow,
+value assigned to each inequality constraint has the correct sign.
+
+The fourth condition is complementary slackness, and it is particularly useful for interpretation. For
+every inequality constraint, the multiplier multiplied by the constraint slack must equal zero, so the
+condition links the slack of each constraint to its multiplier. If a constraint is inactive, it has some
+slack, and therefore its multiplier must be zero. If a constraint is active, it has no slack, and its
+multiplier may be positive. Consider an upper limit on an asset weight: if the optimal portfolio stays
+below that limit, the restriction is not influencing the solution; if the portfolio reaches the limit, the
+constraint is binding, and its multiplier can reveal the marginal value of relaxing it. Complementary
+slackness therefore identifies which restrictions actually matter at the optimum.
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+To summarise, feasibility and optimality are different ideas. A feasible portfolio satisfies all the
+constraints, while the KKT conditions add the requirements needed to characterise a constrained
+optimum. Stationarity balances the objective gradient with the effects of the constraints. Primal
+feasibility confirms that every restriction is satisfied. Dual feasibility imposes a non-negative sign on
+the inequality multipliers, under the convention that inequalities are written as less than or equal to
+zero.
+
+Complementary slackness identifies whether a constraint is active, and whether its multiplier can be
+nonzero. Together, these four conditions form a systematic optimality test for a constrained quadratic
+program. When the QP is convex and the appropriate regularity conditions hold, satisfying the KKT
+conditions is sufficient for global optimality. Importantly, the multipliers also provide useful
+managerial information about the value of binding restrictions, and about which constraints are
+
+
+
+
+                                                           AL
+driving the portfolio decision.
+
+
+
+
+                                                         TI
+                                          EN
+                               ID
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 3

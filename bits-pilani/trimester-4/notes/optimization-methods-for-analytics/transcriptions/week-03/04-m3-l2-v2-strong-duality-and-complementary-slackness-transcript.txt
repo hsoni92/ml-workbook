@@ -1,0 +1,102 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Strong Duality and Complementary Slackness
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous videos, we learned how dual variables assign an economic value to each production
+resource. The manufacturer now has two different sets of results. An optimal production plan from the
+primal problem and shadow prices from the dual problem. At first glance, these seem unrelated. One
+focuses on production decisions, while the other focuses on resource valuation. However, when the
+total value of all available resources is calculated using the shadow prices, it matches the maximum
+
+
+
+
+                                                                          L
+profit obtained from the production schedule. Is this simply a coincidence, or is there a deeper
+mathematical reason behind it? In this video, we will discover that this equality is guaranteed by the
+
+
+
+
+                                                                        IA
+strong duality theorem, and we will also examine how unused resources and shadow prices are
+connected through complementary slackness.
+                                                    NT
+By the end of this video, learners will be able to analyse optimisation solutions using duality theory to
+assess their feasibility, optimality and economic significance and utilise these insights from duality to
+support data driven decision making.
+                                   DE
+
+Let us understand what each symbol represents. The vector C contains the profit earned from each
+product, while x star represents the optimal production quantities determined by the primal problem.
+Multiplying these two gives C transpose x star, which is simply the maximum total profit on the other
+                      I
+
+
+side. B represents the available quantities of cotton, Dacron, and linen thread, while y star contains the
+                   NF
+
+
+
+corresponding shadow prices or economic values of these resources. Their product B transpose Y star
+represents the total economic value of all available resources. The strong duality theorem is expressed
+mathematically as C transpose x star equals B transpose y star. The theorem states that these two
+     CO
+
+
+
+
+quantities are exactly equal at Optimality.
+
+In other words, the maximum profit obtained from the optimal production plan is exactly equal to the
+total value assigned to the resources required to achieve that production plan. This remarkable
+equality forms the foundation of duality theory in linear programming. Although the primal
+determines what to produce and the dual determines how valuable each resource is. Both optimisation
+problems produce the same optimal objective value. Complementary slackness establishes a direct
+relationship between the shadow price of a resource and its slack value. The product of the dual
+variable and the slack variable must always equal zero. This means that a resource cannot
+simultaneously have unused capacity and a positive economic value.
+
+
+
+
+                                              BITS Pilani Digital | 1
+
+
+Either the resource is fully utilised and has a positive shadow price, or it has unused capacity and its
+shadow price is zero. Complementary slackness provides managers with immediate business insights.
+If a resource is fully utilised, its shadow price is usually positive because obtaining additional units
+would improve profitability. On the other hand, if some of the resource remains unused. Acquiring
+even more of that resource provides no additional benefit and its shadow price becomes zero. This
+relationship helps managers prioritise investments in scarce resources rather than abundant ones. In
+this video, we completed our study of duality by examining strong duality and complementary
+slackness. We learned that the primal and dual problems always produce the same optimal objective
+value when both have feasible solutions.
+
+We also saw that slack variables and shadow prices are closely connected through complementary
+
+
+
+
+                                                                         L
+slackness, providing valuable insights into resource utilisation and scarcity. Together, these concepts
+
+
+
+
+                                                                     IA
+enable managers to move beyond mathematical optimisation and make informed decisions about
+resource allocation, procurement and operational planning. Thank you.
+                                                 NT
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 2

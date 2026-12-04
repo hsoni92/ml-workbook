@@ -1,0 +1,153 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Feasibility and Optimality in Optimization
+Problems
+● ● ● ● ●
+Video Transcript
+
+
+
+Let's revisit the first scenario of the case backup supply strategies under supply disruptions and
+stochastic demand. A case study of crude oil procurement via the Strait of Hormuz. Ordering too much
+increases inventory costs. Ordering too little risks. Shutting down refinery operations. Is every
+procurement decision acceptable? If not, how do we identify the best one? Clearly, not every ordering
+
+
+
+
+                                                                         L
+decision is equally good. Some decisions may even be impossible or unacceptable. This introduces two
+
+
+
+
+                                                                     IA
+fundamental ideas in optimisation feasibility and optimality.
+
+By the end of this video, you will be able to formulate real world decision problems as algebraic
+                                                 NT
+optimisation models.
+
+You will also analyse optimisation solutions in terms of feasibility, optimality and sensitivity to
+changing conditions, and apply optimisation tools to evaluate alternative decisions and support
+                                      DE
+
+evidence based problem solving. The refinery has only one decision to make how much crude oil
+should it order from the primary supplier? In other words, it must determine the decision variable Q,
+which represents the quantity ordered from the primary supplier. However, this decision is made
+                      I
+
+
+under uncertainty because both supply and demand are unpredictable. Specifically, the refinery faces
+                   NF
+
+
+
+uncertainty due to possible supply disruptions and uncertain market demand. The objective is
+therefore to identify an order quantity that minimises the expected procurement cost, while
+accounting for these uncertainties.
+     CO
+
+
+
+
+While making this decision, the refinery seeks to minimise three key sources of cost. Shortage costs
+when demand cannot be met. Excess inventory costs when more oil is ordered than required, and
+disruption related losses caused by supply failures in optimisation. A feasible solution is any solution
+that satisfies every single constraint of the problem. If even one constraint is violated, that solution
+immediately becomes infeasible. To put this into perspective, suppose our refinery faces a market
+demand of 250,000 barrels. However, our primary supplier has a strict maximum capacity of 300,000
+barrels. This means any order quantity from zero up to 300,000 barrels lies within the supplier's
+capacity and is therefore feasible.
+
+In this scenario, any proposed order quantity greater than 300,000 barrels is physically impossible to
+fulfil. Therefore, any order over 300,000 barrels becomes an infeasible solution. Let's look at how we
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+represent this feasibility Mathematically, our decision variable is Q, which represents the quantity of
+crude oil ordered from the primary supplier. Because we cannot order a negative amount and our
+suppliers maximum capacity is 300,000 barrels. We express this limitation as a mathematical
+constraint. Zero is less than or equal to q, and q is less than or equal to 300. This constraint defines our
+feasible region. Mathematically, we say that Q belongs to the interval from 0 to 300, including both end
+points on the number line.
+
+Every value between 0 and 300 lies within the feasible region, whereas any value greater than 300 falls
+outside this region and becomes infeasible because it exceeds the supplier's capacity. Any order
+quantity falling perfectly within this specific range is considered a mathematically feasible solution.
+Now that we have established our feasible region. How do we choose the right order quantity? This
+
+
+
+
+                                                                           L
+brings us to the concept of optimality among all possible feasible solutions. Our goal is to select the
+
+
+
+
+                                                                      IA
+single option that minimises our expected total procurement cost or total cost of quantity. Q the
+expression q star equals the value of q that minimises total cost of quantity.
+                                                  NT
+Q is just a formal way of stating that q star is the specific value of q that results in the lowest possible
+expected cost, as shown by the cost curve. Ordering too little increases shortage costs, while ordering
+too much increases inventory holding costs. The lowest point on the curve represents the minimum
+expected cost, and this occurs at Q star. In short, while feasibility tells us which decisions are
+                                    DE
+
+physically possible, optimality tells us which of those possible decisions is the absolute best. Notice
+that several procurement plans satisfy all constraints, However, not all of them produce the same cost.
+Ordering 250,000 barrels gives the lowest expected procurement cost among all feasible alternatives.
+                     I
+                  NF
+
+
+
+Therefore, it is the optimal solution as shown in the table and the bar chart. The feasible procurement
+plans of 180, 220, 250 and 280,000 barrels all satisfy the constraints, whereas an order quantity of
+350,000 barrels is infeasible because it violates the supplier capacity constraint among the feasible
+plans. The bar corresponding to 250,000 barrels, has the lowest expected cost of 19.2 million USD,
+     CO
+
+
+
+
+making it the optimal solution. Thus, every optimal solution must be feasible, but not every feasible
+solution is optimal. This distinction is one of the most important ideas in optimisation. Every optimal
+solution must satisfy every constraint, so it is always feasible. However, many feasible solutions exist
+and most are not optimal.
+
+Optimisation identifies the single feasible solution that produces the best objective value. By the end of
+this video you will be able to. Optimisation is therefore a two step process. First, it eliminates all
+infeasible decisions that violate the constraints. Second, it evaluates the remaining feasible solutions
+and identifies the one that minimises the objective function. In other words, optimisation does not
+simply search for the cheapest solution, it searches for the best feasible solution. This distinction
+between feasibility and optimality lies at the heart of every optimisation model, regardless of whether
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+it is applied to logistics, finance, healthcare or supply chain management. Thank you. I will see you in
+the next video.
+
+
+
+
+                                                                        L
+                                                                    IA
+                                                NT
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                          BITS Pilani Digital | 3

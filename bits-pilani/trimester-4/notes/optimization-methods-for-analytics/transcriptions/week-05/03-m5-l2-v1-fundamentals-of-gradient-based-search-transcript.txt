@@ -1,0 +1,133 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Fundamentals of Gradient-Based Search
+Video Transcript
+
+
+
+Before an optimisation algorithm can begin searching, it must know what it is trying to optimise. In
+neural networks, the objective is not to maximise profit directly but to minimise prediction error.
+This error is quantified using a mathematical expression called the loss function. Whenever the
+network makes a prediction, the loss function compares the predicted value with the actual value
+and measures how inaccurate the prediction is. If the prediction is poor, the loss will be large. If the
+prediction is accurate, the loss becomes small. Once the loss is calculated, the algorithm determines
+how each weight contributes to this error by computing the gradient. The gradient therefore
+
+
+
+
+                                                                      AL
+provides the information required to improve the prediction. Every update attempts to reduce the
+loss, making the network progressively more accurate after each iteration.
+
+To understand gradient-based search, the loss function must first be understood. Think of the loss
+
+                                                                    TI
+function as a report card for the neural network. After every prediction, the network receives a score
+indicating how accurate or inaccurate its prediction was. If the predicted value differs significantly
+                                                     EN
+from the actual outcome, the loss becomes large. Conversely, when the prediction closely matches
+reality, the loss becomes very small. In mathematical notation, the loss function is represented as J of
+w, where w represents the network's parameters or weights. The optimisation objective is therefore
+simple: find the values of the weights that minimise the loss function. This objective transforms the
+                                       ID
+
+learning problem into an optimisation problem. Every improvement in the network corresponds to a
+reduction in the value of the loss function.
+
+Once the loss has been calculated, the neural network must determine how to reduce it. This is the
+        NF
+
+
+
+role of the gradient. The gradient measures the slope of the loss function at the current set of
+weights. More importantly, it indicates the direction in which the loss increases most rapidly. Since
+the objective is to minimise the loss, the algorithm deliberately moves in the opposite direction of the
+      CO
+
+
+
+
+gradient. If the gradient is positive, the algorithm adjusts the weights in one direction. If the gradient
+is negative, the weights are adjusted in the opposite direction. The magnitude of the gradient also
+carries valuable information, because it indicates how steep the loss surface is. A large gradient
+suggests that substantial improvement can still be achieved, whereas a very small gradient indicates
+that the algorithm is approaching an optimum. The gradient therefore acts like a compass,
+continuously guiding the neural network toward better predictions.
+
+Once the neural network calculates the prediction error, the next challenge is determining which
+weights caused that error. This is accomplished through backpropagation. During the forward pass,
+information flows from the input layer to the output layer, producing a prediction. The prediction is
+then compared with the actual output using the loss function. Instead of stopping there, the
+algorithm works backwards through the network, distributing the error to every connection. Using
+calculus and the chain rule, backpropagation computes the gradient of the loss function with respect
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+to every weight in the network. These gradients indicate how much each weight contributes to the
+overall prediction error. Weights that contribute more receive larger corrections, while those with
+little influence are adjusted only slightly. Backpropagation therefore provides the information
+required for gradient-based search to improve the model systematically after every iteration.
+
+Having computed the gradient, the neural network is now ready to learn. The mathematical update
+rule shown on the slide is the heart of Gradient Descent. The algorithm begins with the current
+weight values and subtracts a quantity proportional to the gradient. The negative sign is extremely
+important, because the gradient always points toward the direction of greatest increase in the loss
+function. Since the objective is to minimise the loss, the algorithm deliberately moves in the opposite
+direction. The learning rate determines how large each adjustment should be. After updating the
+weights, the network performs another forward pass, produces a new prediction, and evaluates the
+
+
+
+
+                                                          AL
+loss again. If the prediction has improved, the loss decreases. This process continues repeatedly until
+the network gradually learns the most appropriate weight values for the prediction task.
+
+The purpose of gradient-based search is not to continue indefinitely but to reach a point where
+
+
+                                                        TI
+further improvement is insignificant. This stage is known as convergence. During the early
+iterations, the neural network usually makes large improvements, because the prediction error is
+relatively high. As learning progresses, the loss decreases and the gradient becomes smaller.
+                                         EN
+Consequently each weight update becomes more refined. Eventually the algorithm reaches a stage
+where additional updates produce almost no reduction in the loss function. At this point the gradient
+is close to zero, indicating that the algorithm is operating near an optimum. Depending on the
+implementation, optimisation may also stop after reaching a predetermined number of iterations, or
+                              ID
+
+when the reduction in loss falls below a specified threshold. Convergence therefore provides a
+practical stopping point for iterative optimisation.
+      NF
+
+
+
+As an applied example of the Gradient Descent method, every neural network learns by solving an
+optimisation problem whose objective is to minimise prediction error. This error is quantified using a
+loss function, which serves as the objective function for optimisation. After each prediction, the
+network calculates the loss and then uses backpropagation to compute the gradient of that loss with
+    CO
+
+
+
+
+respect to every weight. The gradient provides both the direction and the magnitude of the required
+adjustments. Using the Gradient Descent update rule, the weights are modified iteratively so that the
+loss decreases after every iteration. As the network becomes more accurate, the gradients become
+smaller, indicating that the algorithm is approaching the optimum. Eventually the optimisation
+process converges, producing a set of weights that minimises prediction error. These principles form
+the foundation of almost every modern deep learning algorithm. The next video studies the Gradient
+Descent algorithm in detail, examining its mathematical formulation, search direction, and
+implementation for solving optimisation problems in machine learning and business analytics.
+
+
+
+
+                                         BITS Pilani Digital | 2

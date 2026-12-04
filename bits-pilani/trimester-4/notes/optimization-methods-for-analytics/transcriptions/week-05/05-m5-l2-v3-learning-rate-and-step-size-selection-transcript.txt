@@ -1,0 +1,154 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Learning Rate and Step Size Selection
+Video Transcript
+
+
+
+The learning rate is one of the most influential parameters in Gradient Descent, because it controls
+the size of every update performed by the algorithm. Recall the Gradient Descent update equation
+introduced in the previous module. While the gradient determines the direction in which the
+parameters should move, the learning rate determines how far they move during each iteration. A
+larger learning rate produces larger updates, while a smaller learning rate results in more cautious
+adjustments. Importantly, the learning rate does not change the direction of optimisation; it changes
+only the distance travelled in that direction. This seemingly simple parameter has a profound impact
+
+
+
+
+                                                                      AL
+on the efficiency of learning. A well-chosen learning rate enables the algorithm to reach the
+optimum quickly, whereas an inappropriate value may slow learning dramatically or even prevent
+convergence altogether.
+
+
+                                                                    TI
+To understand why this parameter is so critical, consider the effect of the learning rate on Gradient
+Descent through these three scenarios. On the left is a small learning rate of 0.001. This results in
+                                                     EN
+slow, gradual convergence. Because the steps are very small, the loss decreases very slowly, meaning
+the algorithm will require many iterations to reach the minimum. In the middle, an appropriate
+learning rate of 0.05 achieves fast, stable convergence. The step size is balanced, allowing the loss to
+decrease rapidly and smoothly without overshooting. Finally, on the right, a large learning rate of 1.5
+                                       ID
+
+causes the algorithm to take steps that are too large, leading to oscillation or divergence. The
+algorithm jumps erratically and completely misses the minimum. As the key takeaway states, the
+learning rate controls the step size in each iteration, and choosing an appropriate value is essential
+        NF
+
+
+
+for fast and efficient optimisation.
+
+Consider first what happens when the learning rate is very small. In this situation the optimisation
+algorithm updates the parameters by only tiny amounts during each iteration. Returning to the
+      CO
+
+
+
+
+start-up example, suppose the neural network begins with a marketing budget estimate of thirty
+lakh rupees. Rather than making substantial improvements, it adjusts the estimate only slightly, to
+thirty-two lakh, then thirty-four lakh, and then thirty-six lakh rupees. While every update moves in
+the correct direction, the progress is extremely slow. The advantage of a small learning rate is that
+the algorithm is very stable and unlikely to overshoot the optimum. However, the disadvantage is
+that it may require thousands of iterations before reaching the best solution. Consequently, training
+large machine learning models using an excessively small learning rate becomes computationally
+expensive and time-consuming. Now consider the opposite situation, where the learning rate is
+extremely large. Instead of making careful adjustments, the optimisation algorithm makes very large
+jumps during each iteration. In the start-up example, the marketing budget may jump from thirty
+lakh to ninety-five lakh rupees in one update, only to swing back to forty-five lakh rupees during the
+next iteration. Rather than approaching the optimal value of seventy-five lakh rupees, the algorithm
+repeatedly overshoots the solution. This behaviour is known as oscillation. In more extreme cases the
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+updates become so large that the loss function increases instead of decreasing, causing the
+optimisation process to diverge completely. Although a large learning rate appears attractive because
+it promises faster learning, it often prevents the algorithm from converging to the optimum. This
+demonstrates that selecting the largest possible learning rate is not necessarily the best strategy.
+
+Having examined the consequences of choosing learning rates that are either too small or too large,
+the characteristics of a good learning rate may now be identified. As the slide outlines, an
+appropriate learning rate converges quickly, avoids overshooting, and reaches the optimum
+efficiently. It makes moderate adjustments that steadily reduce the loss function without oscillating.
+However, as noted on screen, in practice the learning rate is rarely known beforehand. The
+appropriate value depends on the complexity of the model, the size of the dataset, and the
+characteristics of the objective function. Consequently, practitioners rely on the common approaches
+
+
+
+
+                                                          AL
+shown here. The first is trial and error, where an initial learning rate is chosen and refined through
+experimentation. More sophisticated approaches employ learning rate scheduling, which gradually
+reduces the step size as training progresses. Finally, modern optimisation relies on adaptive learning
+algorithms, such as AdaGrad, RMSProp, and Adam, which go one step further by adapting the
+
+                                                        TI
+learning rate automatically for individual parameters during optimisation. In business applications
+these adaptive methods have become the standard, because they improve both computational
+efficiency and predictive accuracy.
+                                         EN
+The learning rate has a direct influence on how quickly and how reliably the optimisation algorithm
+converges. When the learning rate is extremely small, the loss decreases gradually, requiring many
+iterations before meaningful improvement is achieved. Although convergence eventually occurs, the
+                              ID
+
+computational cost becomes unnecessarily high. An appropriate learning rate produces a smooth
+and consistent reduction in the loss function, allowing the algorithm to reach the optimum
+efficiently. In contrast, an excessively large learning rate causes the optimisation path to oscillate
+      NF
+
+
+
+around the optimum or even diverge completely, preventing the algorithm from minimising the loss.
+This relationship between learning rate and convergence explains why selecting an appropriate step
+size is one of the most important decisions in optimisation. Practitioners often spend considerable
+    CO
+
+
+
+
+time tuning the learning rate, because it significantly influences both training time and final model
+performance.
+
+Once the gradient determines the correct search direction, the learning rate decides how far the
+algorithm should move during each iteration. A very small learning rate produces stable but slow
+optimisation, while an excessively large learning rate causes oscillation and may even prevent
+convergence. The most effective optimisation occurs when the learning rate achieves an appropriate
+balance between speed, stability, and accuracy. Practical approaches for selecting learning rates were
+also discussed, including experimentation, learning rate schedules, and adaptive optimisation
+algorithms such as Adam. These techniques have become essential in modern machine learning,
+because they enable efficient optimisation of highly complex neural networks. Together, the gradient
+and the learning rate form the two fundamental components of Gradient Descent: one determines
+where to move, and the other determines how far to move. The next video builds upon these concepts
+
+
+
+
+                                         BITS Pilani Digital | 2
+
+
+by exploring the practical considerations of Gradient Descent, including initialisation strategies,
+stopping criteria, computational efficiency, and real-world optimisation challenges.
+
+
+
+
+                                                        AL
+                                                      TI
+                                        EN
+                             ID
+      NF
+    CO
+
+
+
+
+                                       BITS Pilani Digital | 3

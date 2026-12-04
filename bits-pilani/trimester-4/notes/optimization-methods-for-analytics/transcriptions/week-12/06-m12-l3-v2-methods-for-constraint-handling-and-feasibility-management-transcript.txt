@@ -1,0 +1,222 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Methods for Constraint Handling and Feasibility
+Management
+
+
+
+
+                                                                                                  L
+Video Transcript
+
+
+
+
+                                                                                                A
+Imagine an investor who wants to allocate money across several assets. The investor prefers a higher
+
+
+
+
+                                                                          I
+expected return but also wants to limit portfolio risk. The decision variable x records the fraction
+invested in each asset. The full-investment constraint requires all investment fractions to sum to one.
+The non-negativity constraint prevents negative investment weights. The quadratic constraint limits
+
+
+
+
+                                                                         T
+portfolio variance using the covariance matrix Q. A portfolio that violates even one of these conditions
+is not feasible. The investor must first identify portfolios that satisfy all constraints together. At the best
+
+
+
+
+                                                                       N
+feasible portfolio, some constraints may be binding while others may have slack. This lesson explains
+how feasibility and constraint activity can be analysed.
+
+
+
+
+                                               E
+Welcome to this lesson on methods for constraint handling and feasibility management. An
+optimisation model combines an objective with restrictions on the decisions. A candidate solution is
+
+
+
+
+                                              D
+feasible only when it satisfies every restriction. Constraint handling therefore begins with a precise
+mathematical representation of the restrictions. Feasibility management then examines whether
+
+
+
+
+                                            I
+candidate decisions lie within the permitted region. The supplied MIT material develops this through
+feasible sets, convex optimisation, and optimality conditions. It also explains how multipliers and
+
+
+
+
+                  F
+complementary slackness describe the role of constraints at an optimum. We will use the portfolio
+allocation problem as a practical example. The emphasis is on interpreting constraints and assessing
+
+
+
+
+                 N
+candidate solutions. These ideas prepare us to understand how constrained nonlinear models are
+analysed.
+
+
+
+
+               O
+This lesson has three learning objectives. First, you should be able to check whether a candidate
+decision satisfies every model constraint. This includes equality constraints, inequality constraints, and
+
+
+
+
+     C
+non-negativity restrictions. Second, you should be able to distinguish active constraints from
+constraints with slack. Complementary slackness links the status of a constraint with its associated
+multiplier. Third, you should understand how convexity and KKT conditions support optimality
+analysis. The supplied study material presents KKT conditions for convex constrained optimisation.
+Under suitable conditions, these conditions provide a characterisation of an optimum. We will interpret
+the conditions using the portfolio model. The goal is to connect mathematical conditions with practical
+feasibility and decision analysis.
+
+The first step in constraint handling is to write every restriction clearly. The general model minimises
+an objective function f of the decision vector x. The inequality functions g sub i must be less than or
+equal to zero. The equality constraints are represented by A x equals b. The feasible set contains all
+
+
+
+
+                                             BITS Pilani Digital | 1
+
+
+decision vectors that satisfy all these conditions. A candidate point is feasible only if it satisfies every
+inequality and every equality. Checking only the objective value is not enough to establish feasibility.
+The feasible region is formed by intersecting the sets defined by the individual constraints. In convex
+optimisation, convex inequality functions and affine equalities produce a convex feasible region. This
+set-based representation provides the foundation for all subsequent feasibility and optimality checks.
+
+
+
+
+                                                                                                  L
+Now apply the feasibility test to the portfolio model. The objective maximises expected return,
+represented by mu transpose x. The first constraint requires the investment weights to sum exactly to
+
+
+
+
+                                                                                                A
+one. The second constraint requires portfolio variance to remain within the specified risk limit. The
+
+
+
+
+                                                                          I
+third constraint requires every investment weight to be nonnegative. For a proposed portfolio, first add
+the weights and check that the total is one. Next, calculate x transpose Q x and compare it with rho
+
+
+
+
+                                                                         T
+squared. Finally, inspect every weight to confirm that none is negative. The portfolio is feasible only if
+all three checks pass. This procedure distinguishes a high-return portfolio from a high-return portfolio
+that is actually permitted by the model.
+
+
+
+
+                                                                       N
+At an optimum, it is useful to identify which inequality constraints are active. For a constraint written
+
+
+
+
+                                               E
+as g sub i of x less than or equal to b sub i, slack is b sub i minus g sub i of x. A binding constraint has
+zero slack because it holds at equality. A nonbinding constraint has positive slack because the
+inequality is satisfied strictly. The KKT conditions associate a nonnegative multiplier y sub i with each
+
+
+
+
+                                              D
+inequality constraint. Complementary slackness requires the product of the multiplier and the slack to
+
+
+
+
+                                            I
+equal zero. If a constraint is nonbinding, its positive slack forces its multiplier to be zero. If a multiplier
+is positive, the associated constraint must be binding. A binding constraint can still have a zero
+
+
+
+
+                F
+multiplier, so binding does not always imply a positive multiplier. This relationship helps interpret
+which restrictions are influential in characterising an optimal solution.
+
+
+
+
+               N
+The Karush-Kuhn-Tucker conditions combine feasibility and optimality information. Stationarity
+requires the objective gradient and the weighted constraint gradients to balance. Primal feasibility
+requires the candidate point to satisfy the original constraints. Dual feasibility requires the inequality
+
+
+
+
+             O
+multipliers to be nonnegative. Complementary slackness links each multiplier with the slack of its
+constraint. The supplied MIT material presents these conditions for convex constrained optimisation.
+
+
+
+
+    C
+Under suitable regularity conditions, they characterise an optimum for the convex problem. Because
+the objective and feasible region are convex, a local minimum is also a global minimum. For a
+non-convex problem, satisfying KKT conditions generally does not establish global optimality. Thus,
+feasibility checks and convexity analysis are essential when interpreting KKT-based solutions.
+
+Let us summarise the main methods discussed in this lesson. Begin by writing all equality and
+inequality constraints in a clear mathematical form. Use these constraints to define the feasible set.
+Check every candidate solution against every constraint before comparing objective values. For
+inequality constraints, calculate slack to identify which constraints are binding. Use complementary
+slackness to interpret the relationship between slack and multipliers. For convex constrained problems,
+apply the KKT conditions under suitable regularity conditions. Remember that KKT conditions alone
+
+
+
+                                             BITS Pilani Digital | 2
+
+
+do not generally prove global optimality for non-convex problems. In the portfolio example, the budget,
+risk, and non-negativity constraints must all be satisfied simultaneously. These tools provide a
+systematic basis for analysing feasibility and solution characteristics in nonlinear optimisation.
+
+
+
+
+                                                                                         A L
+                                                                      TI
+                                           E                        N
+                                        I D
+              NF
+    C       O
+                                          BITS Pilani Digital | 3

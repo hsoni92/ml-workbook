@@ -1,0 +1,223 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Evaluating Predictive Performance and Model Quality
+Video Transcript
+
+
+
+
+                                                                                               L
+Imagine that you are part of the people analytics team in a technology company. The company collects
+anonymous employee reviews from an online review platform. Each employee provides an overall
+
+
+
+
+                                                                                             A
+rating and writes short comments about pros and cons. The research dataset contains 808 reviews and
+
+
+
+
+                                                                         I
+1,135 distinct word predictors. Most words occur in only a small number of reviews, so the matrix is
+highly sparse. The lasso-min approach retains many words and achieves a high mean predictive
+
+
+
+
+                                                                        T
+R-squared. The eBIC10 approach retains very few words, but its predictive R-squared is lower. Stability
+selection also produces a compact model with a somewhat higher predictive R-squared than eBIC10.
+The company must decide whether prediction, simplicity, or repeatability matters most. This is why
+
+
+
+
+                                                                      N
+model evaluation must go beyond a single performance statistic.
+
+
+
+
+                                             E
+Today we move from selecting a regularisation parameter to evaluating the resulting model. A value of
+lambda is not useful merely because an algorithm has selected it. We need to know how well the model
+performs on observations not used to estimate it. We also need to examine how many predictors remain
+
+
+
+
+                                            D
+in the model. A model with many predictors may fit well but be difficult to interpret. A smaller model
+
+
+
+
+                                          I
+may be easier to communicate but may lose predictive information. The case study of
+technology-company employee reviews illustrates this trade-off. We will distinguish predictive
+
+
+
+
+                  F
+performance from model stability and model complexity. We will use the reported results rather than
+treating one metric as sufficient. The central question is which model offers a defensible balance for the
+analytical purpose.
+
+
+
+
+                 N
+This session has three learning objectives. The first objective is to evaluate predictive performance
+using data not used for model fitting. We will connect holdout predictions with predictive R-squared
+
+
+
+
+               O
+and prediction error. The second objective is to assess model complexity and selection stability. We will
+examine the number of selected words and how often each word is selected. The third objective is to
+
+
+
+
+     C
+compare alternative tuning procedures. The case study shows that different tuning rules can produce
+very different model sizes. It also shows that higher predictive performance may come with a less
+parsimonious model. By the end, you should be able to interpret these trade-offs in an applied setting.
+The aim is a reasoned model choice, not simply selecting the largest reported statistic.
+
+The first principle of predictive evaluation is to assess the model on data not used to fit it. In the case
+study, the authors use repeated bootstrap samples. Within each replication, about two-thirds of
+observations form the training sample. The remaining one-third form the holdout sample. Variable
+selection and model estimation take place using the training observations. The LASSO objective
+minimises residual sum of squares plus an L1 penalty. Lambda controls the strength of the penalty and
+therefore influences the selected variables. Ten-fold cross-validation is used within training data for the
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+lasso-min tuning approach. The holdout sample then evaluates the fitted model, so tuning and
+evaluation have distinct roles. This separation helps avoid reporting performance that is inflated by
+evaluating on training data.
+
+Predictive R-squared evaluates predictions against observed outcomes in the holdout sample. The
+
+
+
+
+                                                                                              L
+displayed expression is the standard holdout R-squared form. It compares the squared prediction
+errors with the variation around the holdout sample mean. A value closer to one indicates stronger
+predictive performance relative to that benchmark. Root mean squared error is another useful measure
+
+
+
+
+                                                                                            A
+because it is expressed in the outcome scale. The paper summarises predictive R-squared across 500
+
+
+
+
+                                                                        I
+bootstrap replications. The lasso-min approach reports a mean predictive R-squared of 0.851. The
+lasso-bic approach reports a mean of 0.784, but with a much larger standard deviation. These values
+
+
+
+
+                                                                       T
+describe predictive performance in the study's evaluation design. They do not establish that particular
+words cause employee satisfaction or dissatisfaction.
+
+
+
+
+                                                                     N
+A model can predict well and still be unnecessarily large. In LASSO, model size is commonly counted as
+the number of non-zero coefficients. A compact model can be easier for managers to interpret and
+
+
+
+
+                                             E
+communicate. The paper also examines how frequently each word is selected across bootstrap
+replications. Inclusion frequency is the proportion of replications in which a coefficient is non-zero.
+High inclusion frequency indicates more repeatable selection under the study's resampling design. The
+
+
+
+
+                                            D
+stability-selection procedure uses a threshold of 0.70. The authors additionally report model class
+
+
+
+
+                                          I
+reliance to assess the predictive relevance of selected variables. The reported MCR values only
+negligibly exceed one, so the practical predictive contribution is modest. These diagnostics help
+
+
+
+
+               F
+distinguish a large high-fit model from a compact and repeatable model.
+
+The case results make the trade-off visible. Lasso-min selects an average of 171 words and reports the
+
+
+
+
+              N
+highest mean predictive R-squared. Lasso-bic selects even more words and has greater variation in
+predictive performance. eBIC10 selects about seven words, but its mean predictive R-squared is lower.
+Stability selection selects about nine words and has a mean predictive R-squared of 0.338. Compared
+
+
+
+
+            O
+with eBIC10, stability selection is slightly better on mean predictive R-squared in this case. The paper
+reports that eBIC10 and stability selection tend to identify variables with higher inclusion frequency.
+
+
+
+
+    C
+Therefore, the highest predictive R-squared is not automatically the best model for every purpose. If
+prediction is the main objective, lasso-min is attractive in this case. If a compact and repeatable set of
+words is important, stability selection or eBIC10 may be preferable.
+
+Let us summarise the main ideas from this session. Model evaluation must use observations that were
+not used to estimate the model. Cross-validation can tune lambda within the training sample, while
+holdout data assess performance. Predictive R-squared and RMSE provide evidence about
+out-of-sample prediction quality. Model size tells us how many predictors remain after regularisation.
+Inclusion frequency shows whether selected predictors recur across bootstrap replications. Model class
+reliance provides an additional view of the predictive contribution of selected variables. The
+employee-review case demonstrates a clear trade-off between fit and parsimony. The best model
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+depends on the purpose of the analysis and the cost of model complexity. Always interpret
+LASSO-selected text features as associations, not causal effects.
+
+
+
+
+                                                                             A L
+                                                                TI
+                                      E                       N
+                                   I D
+            NF
+   C      O
+                                    BITS Pilani Digital | 3

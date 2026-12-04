@@ -1,0 +1,229 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Numerical Examples and Algorithm Performance
+Video Transcript
+
+
+
+Think again about the sensor trying to improve its position. The sensor can move only within its
+permitted operating region. Suppose the optimisation direction points toward a better location
+outside that region. A very small step may be safe, but could require many iterations. A larger step
+may reach the boundary quickly and create a new feasible direction. Projection makes sure the
+
+
+
+
+                                                                                L
+sensor never finishes an iteration outside its allowed region. Breakpoints tell us when the movement
+encounters a boundary. This means algorithm performance depends on both the size of movement
+
+
+
+
+                                                                               A
+and the geometry of the feasible region. We will now use numerical examples to see these effects
+directly. The sensor story will help us interpret each calculation in simple operational terms.
+
+
+
+
+                                                                            TI
+By the end of this lesson, learners will be able to interpret projection operators and feasible search
+directions in three ways first, by applying them to numerical optimisation problems following the
+direction produced by a gradient, and deciding whether the proposed movement remains feasible.
+                                                          EN
+Second, by calculating projected trial points and break points, understanding how projection changes
+a point and how break points divide the feasible search path. Third, by evaluating convergence and
+algorithm performance using iteration behaviour to judge whether the algorithm is making progress.
+These skills prepare learners to interpret the output of the method in practical, constrained settings.
+                                                D
+
+Numerical examples make the gradient projection method easier to follow, because every step can be
+calculated, and they show how projection and line search become actual solution steps.
+                                  FI
+
+
+Mall bound constrained quadratic problems so that the projection operation is visible. Each problem
+starts from a feasible point. The gradient identifies the direction that improves the objective, and the
+step size determines how far the algorithm attempts to move. If a trial point crosses, a bound,
+                        N
+
+
+
+
+projection brings it back to feasibility. In some examples, the chosen step reaches a boundary and
+creates a breakpoint where the feasible search path changes and line search then selects a useful
+              O
+
+
+
+
+point along the next feasible segment. Performance can be judged through progress, the number of
+iterations and behaviour near the solution. Throughout these examples connect the mathematics of
+    C
+
+
+
+
+the method with the sensor repositioning problem, showing exactly how it moves from a feasible
+starting point towards an optimum numerical problem.
+
+One one dimensional projection. Consider problem one a one dimensional decision with a lower and
+an upper bound. Minimise q of x equals one half x squared minus four x, subject to x between 0 and
+3. The objective has its unconstrained minimum at x equal to four, but the feasible interval ends at
+three starting from x0 equal to one. The gradient g of x equals x minus four takes the value minus
+three. So the negative gradient direction is three towards increasing x with a step size of one. The
+trial point is one minus one times minus three, which equals four because four is greater than three.
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+The trial point violates the upper bound. The trial point is therefore projected onto the feasible
+interval. X one equals p of 403, which is three. The projected point is feasible and improves the
+objective. Although the unconstrained minimiser is x equal to four, the feasible optimum lies at the
+upper bound. X star equals three, so the projected point is exactly the constraint. Optimum projection
+has converted an infeasible gradient movement into a feasible solution, and this simple example
+shows how a seemingly two large step can reach the active boundary immediately, and still give a
+valid result. Numerical problem two A two dimensional feasible move. Problem two has two
+coordinates which can be read as two sensor movement coordinates.
+
+The task is to minimise one half of x1 minus two squared plus x2 minus four squared, subject to both
+coordinates lying between 0 and 3. The unconstrained target is at two four, but the second coordinate
+
+
+
+
+                                                                               L
+is restricted to a maximum of three. Starting from x0 equals zero one. The gradient is x1 minus two
+x2 minus four, which takes the value minus two minus three pointing towards the target with t equal
+
+
+
+
+                                                                   A
+to one half. The trial point is 12.5. That half step point is already feasible, so projection leaves it
+unchanged with t equal to one. The full step reaches two four, which violates only the upper bound
+
+
+
+
+                                                                TI
+on x2 projection clips only that coordinate giving p of two four equals two three.
+
+The feasible optimum is x star equals two three because the unconstrained target exceeds the bound
+on x2. The example shows how the step size changes progress, while projection preserves the useful
+                                              EN
+part of a movement and corrects only the infeasible component. Numerical problem three
+breakpoint and piecewise search. Problem three has two variables with different active boundaries.
+Minimise one half of x one squared plus x two squared minus four x one minus x two with x one at
+most two and x two at least one starting from one two. The gradient is x one minus four x two minus
+                                      D
+
+one, which equals minus three one at the start.
+                           FI
+
+
+So the negative gradient direction is three minus one. It increases the first variable and decreases the
+second. The next step is to calculate when each variable first hits its relevant bound for x one. The
+upper bound breakpoint is one minus two divided by minus three, which is one third for x two. The
+                   N
+
+
+
+lower bound breakpoint is two minus one divided by one, which is one. The first breakpoint is.
+Therefore t one equals one third. Since x1 reaches its upper bound first at t equal to one third. The
+           O
+
+
+
+
+point is two 5/3. After this breakpoint, x1 is fixed at two, while x2 can continue moving towards its
+lower bound.
+   C
+
+
+
+
+Continuing to t equal to one reaches the second breakpoint, where x2 meets its lower bound, giving
+the projected .21, which is the constrained optimum. The example shows why the method uses
+breakpoints to create a feasible piecewise linear search path, rather than one unrestricted straight
+line numerical problem for performance across step sizes. Finally, problem four compares two step
+sizes on the same constraint problem minimise one half of x minus four squared subject to x
+between 0 and 3. Starting from x0 equals zero. The unconstrained optimum is four, but the feasible
+maximum is three with a step size of one. The first projected movement p of zero -zero.
+
+Minus four with bounds zero and three. Reaches three immediately the constrained optimum in one
+step with a step size of one quarter. The update before projection is x k plus one equals x k plus 0.25
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+times four minus x k. So the iterates are zero one, 1.75, 2.3125, 2.7344, and then three. The smallest
+step makes steady progress, but requires more iterations. Once the upper bound x equal to three is
+reached. Projection prevents the solution from moving beyond it. Keeping every iterate feasible, a
+step size therefore affects the speed of progress even when the projection rule is unchanged. This
+gives a simple performance measure the number of iterations needed to reach a satisfactory solution.
+Another check is whether every iterate remains feasible throughout the process. The example does
+not mean that the largest step is always best in practice. Step size selection balances progress per
+iteration with stable and feasible behaviour.
+
+To summarise what the numerical examples have shown. Projection is the mechanism that turns
+each gradient based trial point into a feasible point inside the permitted region. Example one showed
+
+
+
+
+                                                                              L
+that a large step can reach an active bound immediately. Example two showed how different step
+sizes produce different amounts of feasible progress, and that projection may correct only the
+
+
+
+
+                                                                  A
+variable that violates a bound. Example three showed how breakpoints divide the projected search
+into piecewise linear segments, and that after a break point, the active bound can restrict one
+
+
+
+
+                                                               TI
+variable while others continue to move. Example four showed that the step size strongly affects the
+number of iterations. Performance is not just about taking the largest possible step.
+
+It must be interpreted through progress, feasibility, and convergence behaviour together. The Cauchy
+                                             EN
+point provides a useful, feasible improvement along the projected path, and the projection and active
+set loop is repeated until no further progress is available and optimality has been checked for the
+sensor. Good performance means reaching a useful, feasible position efficiently without ever violating
+the operating restrictions and stopping at the right time.
+                                     D
+
+For further reading. Refer to chapter 12 of Linear and Nonlinear Programing by David Lundberg and
+                          FI
+
+
+Yi New Yi, published by Springer. The 2021 conference paper by Guliyev, Samuelsen and Sam Okina
+on the gradient projection method for sensor arrangement and the online explanation of the
+gradient projection method. All linked on this slide.
+                   N
+
+
+
+
+This concludes the video on numerical examples and algorithm performance and week eight of
+optimisation methods for analytics. Thank you.
+           O
+   C
+
+
+
+
+                                         BITS Pilani Digital | 3

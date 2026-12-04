@@ -1,0 +1,156 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Solving LP Problems using the Simplex Method
+● ● ● ● ●
+Video Transcript
+
+
+
+In the previous video, we learned how to construct the simplex tableau and understood the mechanics
+of the simplex method. However, building the tableau is only the beginning. The real objective is to
+determine the optimal production plan and understand what it means for managerial decision
+making. Once the algorithm reaches the final tableau, it tells us not only how much of each product
+should be produced, but also how efficiently labour, machine time and raw materials are being
+
+
+
+
+                                                                         L
+utilised. Managers are rarely satisfied with a single optimal solution. They also want to know what
+happens if profits change or additional resources become available. This is where sensitivity analysis
+
+
+
+
+                                                                     IA
+becomes an important extension of the simplex method.
+
+By the end of this video, learners will be able to explain and implement the simplex method to solve
+                                                 NT
+linear programming problems and interpret the managerial implications of sensitivity analysis.
+
+Once the initial tableau is constructed, the simplex method begins its iterative search for the optimal
+                                   DE
+
+solution. At each iteration, the algorithm identifies the entering variable that offers the greatest
+improvement in the objective function. It then applies the minimum ratio test to determine which
+current basic variable must leave the basis while maintaining feasibility. A pivot operation updates
+the tableau, producing a new feasible solution. This process continues until every coefficient in the
+                      I
+
+
+objective row satisfies the optimality condition, indicating that the maximum profit has been
+                   NF
+
+
+
+achieved. Once the optimal production plan is found, business conditions rarely stay static. Managers
+need to look ahead and ask what happens if things change?
+     CO
+
+
+
+
+For instance, what if the profit from bottled juice increases from 1 to ₹1.5 per unit. What if available?
+Labour increases from 12 to 14 hours or raw material availability decreases from 4.9 to 4.2 units. These
+changes prompt critical business questions. Does the optimal product mix change? Which resource
+has the greatest impact on bottom line profit? And is the current solution still optimal under these new
+conditions? This is where sensitivity analysis applies. It answers all of these questions directly,
+allowing the effects of changing parameters to be evaluated without rebuilding, or re computing the
+entire linear programming model from scratch. To see how sensitivity analysis works in practice.
+
+Consider specific operational changes to the Himalayan orchard's model. First, suppose the profit
+margin for bottle juice increases. Changing the objective function from max z equals x one plus two x
+two to max z equals 1.5 x one plus two x two second. Shifts in available resources are evaluated.
+Suppose additional labour is secured, increasing the constraint limit from 12 to 14 hours. At the same
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+time, suppose a supply constraint reduction in raw materials occurs, lowering its limit from 4.9 to 4.2
+units. Evaluating these individual changes allows managers to see whether the current optimal
+product mix still holds, or whether it requires adjustment to evaluate how the operational changes
+affect the optimisation problem.
+
+The initial simplex tableau must first be recreated using the updated parameters. The changes directly
+impact the constraints and objective function. Labour constraint. The right hand side limit for the first
+constraint has increased from 12 to 14 hours, reflecting the newly available labour capacity. Raw
+material constraint. The right hand side limit for the third constraint has decreased from 4.9 to 4.2
+units, capturing the reduced supply availability. Objective function. The profit coefficient for bottle
+juice X1 in the bottom row has shifted from -1 to -1.5, reflecting the updated profit margin. This
+
+
+
+
+                                                                           L
+recreated tableau provides the new baseline starting point. From here, the simplex algorithm can be
+
+
+
+
+                                                                      IA
+run to determine whether these operational shifts alter the optimal production mix and overall
+profitability.
+                                                  NT
+This table summarises how changes in key model parameters influence the optimisation problem.
+First, when the profit of bottle juice increases, it affects only the objective function. This makes bottle
+juice more attractive and may change the optimal product mix. Second, increasing the available labour
+hours from 12 to 14 relaxes the labour constraint, allowing more production combinations to become
+                                    DE
+
+feasible. As a result, the feasible region expands, creating opportunities for higher profits. Finally,
+reducing the available raw material from 4.9 to 4.2 units tightens the material constraint. This reduces
+the number of feasible production plans causing the feasible region to contract. Sensitivity analysis
+                     I
+
+
+therefore helps managers understand whether the current solution remains optimal, or whether the
+                  NF
+
+
+
+production plan should be revised when business conditions change.
+
+It enables faster and more informed decision making without requiring the entire optimisation model
+to be rebuilt from scratch. Obtaining an optimal solution is not the end of the optimisation process.
+     CO
+
+
+
+
+Business environments are dynamic and parameters such as profits, resource availability and
+production capacities frequently change. Sensitivity analysis helps in understanding how these
+changes influence the optimal solution, without altering the overall structure of the linear
+programming model. This video examined how changes in the objective function and resource
+constraints affect the feasible region. The optimal product mix and the maximum profit binding
+constraints play a critical role in determining whether additional resources will improve
+organisational performance by evaluating different scenarios before making decisions.
+
+Managers can reduce uncertainty and allocate resources more effectively. Ultimately, sensitivity
+analysis extends the value of the simplex method by supporting robust, evidence based and adaptive
+
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+managerial decision making. Thank you for watching. This concludes week two of Optimisation
+Methods for analytics.
+
+
+
+
+                                                                L
+                                                               IA
+                                           NT
+                    I         DE
+                 NF
+    CO
+
+
+
+
+                                     BITS Pilani Digital | 3

@@ -1,0 +1,132 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Convex Sets and Convex Functions
+Video Transcript
+
+
+
+Before studying convex functions, convex sets must first be understood. A convex set describes the
+collection of all feasible decisions available to the decision-maker. By definition, a set is convex if
+every line segment joining any two points in the set lies completely inside the set. Imagine the start-
+up can choose any marketing expenditure between forty lakh rupees and ninety lakh rupees. Let
+forty lakh rupees be feasible budget A, and ninety lakh rupees feasible budget B. If both are feasible,
+and they are connected with a straight line, then fifty lakh, sixty lakh, seventy lakh, and every
+amount in between must also be feasible for the decision space to be a convex set. This property
+
+
+
+
+                                                                      AL
+makes optimisation significantly easier, because there are no gaps or disconnected regions where
+better solutions might hide. In contrast, if certain expenditure levels are prohibited or infeasible, the
+decision space becomes non-convex, making optimisation considerably more challenging. Convex
+
+
+                                                                    TI
+sets therefore provide the foundation on which many optimisation algorithms are built.
+
+Now consider convex functions. A convex function has a characteristic bowl-shaped appearance. One
+                                                     EN
+way to visualise this property is to imagine drawing a straight line between any two points on the
+curve. If the entire line always remains above the function, then the function is convex.
+Mathematically, this property is represented by the convexity inequality shown on the slide.
+Although the expression may initially appear complex, its underlying intuition is simple. Convex
+                                       ID
+
+functions reward balanced decisions and possess only one lowest point. Many business cost
+functions behave this way, because costs tend to increase more rapidly as production, advertising, or
+investment continues to expand. This predictable mathematical structure makes convex
+        NF
+
+
+
+optimisation both reliable and computationally efficient.
+
+While cost functions are often convex, profit functions frequently exhibit the opposite behaviour:
+they are concave. Recall the start-up example. Initially, every additional rupee spent on marketing
+      CO
+
+
+
+
+significantly increases customer awareness and sales. However, after a certain point, diminishing
+returns begin to appear, because most potential customers have already been reached. Meanwhile
+advertising and financing costs continue to increase. Consequently the profit curve rises, reaches a
+single peak, and then begins to decline. This inverted bowl shape is known as a concave function. For
+maximisation problems, concavity is extremely valuable, because it ensures that the local maximum
+identified through derivative analysis is also the global maximum. This means the CEO does not need
+to continue searching for another marketing budget elsewhere.
+
+Convexity is one of the most important concepts in optimisation, because it transforms difficult
+decision problems into predictable ones. If the objective function is non-convex, there may be several
+local optima, and optimisation algorithms can become trapped before finding the best solution. A
+business may therefore adopt a marketing budget that appears optimal but is actually inferior to
+another alternative. Convexity eliminates much of this uncertainty. When minimising a convex
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+function or maximising a concave function, every local optimum is automatically the global
+optimum. Returning to the start-up example, suppose the profit function is concave. Once the CEO
+identifies a stationary point and verifies it using the second-order condition, no further search is
+necessary, because convexity guarantees that no better marketing expenditure exists elsewhere. This
+is why convexity plays such a central role in modern optimisation, machine learning, finance,
+engineering, and operations research.
+
+Everything learned so far may now be connected to answer the CEO's final question: can the search
+for a better marketing budget confidently be stopped? Recall that the objective is to maximise the
+start-up's profit, represented by the function P of x. As marketing expenditure increases, profit
+initially rises, because greater advertising reaches more customers and generates higher sales.
+However, this growth does not continue indefinitely. Over time the market becomes saturated, and
+
+
+
+
+                                                           AL
+each additional rupee spent produces progressively smaller increases in revenue, a phenomenon
+known as diminishing returns. At the same time, operating and financing costs continue to increase,
+eventually reducing overall profitability. This creates the concave shape of the profit function, with a
+single highest point occurring at a marketing expenditure of seventy-five lakh rupees. This point has
+
+                                                         TI
+already been verified to satisfy both the First-Order and Second-Order Conditions. Now, because the
+profit function is concave, an even stronger result is obtained: the local maximum is also the global
+maximum. This means there is no other marketing expenditure within the feasible decision space
+                                          EN
+that can generate a higher profit. Consequently the CEO can confidently invest seventy-five lakh
+rupees, knowing that it is not just the best nearby decision but the best possible decision overall. This
+illustrates how convexity transforms mathematical analysis into confident and reliable managerial
+                               ID
+
+decision-making.
+
+This video concludes by connecting convexity with everything learned so far. It began with convex
+sets, which describe decision spaces where every intermediate solution between two feasible
+      NF
+
+
+
+decisions is itself feasible. It then explored convex functions, whose bowl-shaped structure makes
+minimisation problems particularly well behaved, and concave functions, which are ideal for
+maximisation problems such as the start-up's profit optimisation. The most important takeaway is
+    CO
+
+
+
+
+that convexity provides a powerful guarantee: when minimising a convex function or maximising a
+concave function, a local optimum is also the global optimum. Decision-makers therefore no longer
+need to worry about hidden better solutions elsewhere in the decision space. Convexity thus
+transforms optimisation from a process of searching into one of confidently identifying the best
+decision. In the upcoming module, these concepts are built upon by introducing numerical
+optimisation methods, beginning with Gradient Descent, which efficiently exploits convexity to solve
+large-scale optimisation problems.
+
+
+
+
+                                          BITS Pilani Digital | 2

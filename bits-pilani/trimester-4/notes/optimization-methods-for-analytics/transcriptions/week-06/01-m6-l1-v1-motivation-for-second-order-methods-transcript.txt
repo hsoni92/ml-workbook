@@ -1,0 +1,169 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Motivation for Second-Order Methods
+Video Transcript
+
+
+
+To understand the motivation for second-order methods, let us first distinguish first-order and
+second-order information. Gradient Descent is called a first-order optimisation method because it
+uses the first derivative, or gradient, of the objective function. The gradient reports the local slope
+and therefore provides information about the direction in which the objective function increases or
+decreases. However, the gradient alone does not describe how that slope is changing. The second
+derivative provides this additional information. In one dimension, the second derivative reports how
+the slope changes as movement occurs along the function. In multiple dimensions, this information
+
+
+
+
+                                                                      AL
+is represented by the Hessian matrix. First-order optimisation can therefore be understood as asking
+where movement should occur, while second-order optimisation additionally asks how the objective
+function is curved around the current point. This distinction is fundamental to understanding why
+Newton's Method can behave very differently from Gradient Descent.
+
+                                                                    TI
+Consider two different locations on an optimisation surface where the gradient happens to have
+                                                     EN
+approximately the same value. Gradient Descent interprets this information primarily through the
+slope. However, these two locations may have very different curvature. At the first location, the
+objective function may be relatively flat, which means that the slope changes slowly. At the second
+location, the function may be sharply curved, which means that the slope changes rapidly. Even
+                                       ID
+
+though the gradient values look similar, the appropriate movement through these two regions can be
+very different. This illustrates an important limitation of relying exclusively on first-order
+information. Gradient Descent does not directly account for how rapidly the slope itself is changing.
+        NF
+
+
+
+It therefore depends heavily on the learning rate and on repeated adjustment to discover the
+appropriate scale of movement. Second-order methods address this limitation by incorporating
+curvature information into the optimisation decision.
+      CO
+
+
+
+
+Let us make the idea of curvature more intuitive. For a one-dimensional function, curvature is
+represented by the second derivative, written as f double prime of x. If the second derivative is
+positive, the function bends upward around that point, as would be expected near a local minimum.
+If the second derivative is negative, the function bends downward, which is characteristic of a local
+maximum. More generally, the magnitude of the second derivative indicates how rapidly the slope is
+changing. A highly curved region changes direction quickly, while a relatively flat region changes
+more gradually. This information is valuable because an optimisation algorithm can use it to
+understand the local geometry of the objective function. Returning to the start-up, the CEO does not
+only want to know whether increasing marketing expenditure improves profit. The CEO also wants
+to understand how rapidly the marginal effect of additional expenditure is changing. Curvature
+provides precisely this additional information.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Let us apply this directly to the start-up example. Let P of x represent the start-up's profit and let x
+represent marketing expenditure. The first derivative, P prime of x, represents the marginal effect of
+changing marketing expenditure on profit. If P prime of x is positive, increasing expenditure
+currently increases profit. If it is negative, increasing expenditure reduces profit. Now consider P
+double prime of x. This reports how the marginal effect itself is changing. For example, if P double
+prime of x is negative, the marginal benefit of additional marketing expenditure is declining as
+expenditure increases. This is exactly what would be expected when diminishing returns begin to
+appear. The gradient therefore gives the CEO information about the current direction of
+improvement, while the second derivative provides information about the shape of the profit curve.
+Combining these two pieces of information can produce a much more efficient optimisation strategy.
+
+Gradient Descent determines its update using the gradient and a learning rate. The standard update
+
+
+
+
+                                                           AL
+is written as x at iteration k plus one equals x at iteration k minus alpha times the gradient of f at x
+k, where alpha represents the learning rate. This learning rate determines how far the algorithm
+moves in the direction suggested by the gradient. A very small learning rate makes the optimisation
+stable in many situations, but it can require a large number of iterations before reaching the
+
+                                                         TI
+optimum. A very large learning rate allows the algorithm to move aggressively, but it may overshoot
+the optimum or even become unstable. The algorithm therefore requires an appropriate balance
+between speed and stability. Importantly, the learning rate does not directly incorporate the
+                                          EN
+curvature of the objective function. It applies a step-size rule based primarily on gradient
+information. This is one reason why Gradient Descent may require many iterations, particularly
+when the objective function has regions with very different curvature.
+                               ID
+
+Real optimisation problems are rarely perfectly shaped bowls. Different regions of an objective
+function can have very different curvature. Some regions may be relatively flat, while others may be
+sharply curved. Gradient Descent can struggle when these differences become substantial. If the
+      NF
+
+
+
+learning rate is selected to be safe in a steep region, it may produce very slow progress in a flat
+region. If the learning rate is increased to move faster through the flat region, the algorithm may
+overshoot in the steep region. In multidimensional problems, this can produce a characteristic zig-
+    CO
+
+
+
+
+zag pattern, particularly inside narrow valleys. The algorithm repeatedly moves across the valley
+rather than directly towards its bottom. This behaviour increases the number of iterations required
+for convergence. Understanding the geometry of the optimisation landscape is therefore essential.
+Second-order methods are motivated by precisely this issue, because they explicitly incorporate local
+curvature into the search.
+
+Now the central idea behind second-order optimisation can be formulated. Suppose that the
+algorithm is currently at a point x k. Instead of using only the current objective value and gradient,
+the curvature at that point is also calculated. As outlined on screen, three pieces of local information
+are therefore available: the current value, the current slope and the current curvature. Together these
+provide a much richer description of the objective function around the current point, which allows a
+local approximation of the objective landscape to be constructed. In one dimension, this
+approximation can be represented by a quadratic function. In multiple dimensions, the Hessian
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+matrix provides the corresponding curvature information. The important point is that the algorithm
+is no longer looking only at the direction of the slope; it is also considering how the slope is changing.
+This provides the foundation for Newton's Method, which uses this local second-order
+approximation to determine a potentially more direct path towards the optimum.
+
+Second-order methods provide a richer understanding of the optimisation landscape by considering
+not only the current direction of improvement but also how the objective function behaves around
+the current solution. This additional information allows the optimisation process to adapt to the
+local geometry of the problem. When the landscape changes from a relatively flat region to a sharply
+curved region, the method can respond accordingly rather than treating every region in exactly the
+same way. This leads to a more informed search direction and helps the algorithm move more
+directly towards an optimal solution. Because each step makes better use of the local structure of the
+
+
+
+
+                                                           AL
+objective function, the algorithm may require fewer iterations to reach convergence. Optimisation
+can consequently become substantially faster, particularly for problems where the shape of the
+objective function varies significantly across the search space. The key advantage is therefore not
+simply taking larger steps, but taking more informed steps based on the local structure of the
+
+                                                         TI
+problem. However, obtaining this additional information also involves greater computational effort,
+which creates an important trade-off between the cost of each iteration and the total number of
+iterations required.
+                                          EN
+                               ID
+       NF
+     CO
+
+
+
+
+                                          BITS Pilani Digital | 3

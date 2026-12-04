@@ -1,0 +1,101 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Gradient Descent: Algorithm, Mathematics and
+Search Direction
+Video Transcript
+
+
+
+Although Gradient Descent appears to be a sophisticated algorithm, its mathematical foundation is
+remarkably straightforward. The update equation shown on the slide describes the entire learning
+process. The current parameter value is represented by omega sub k. After computing the gradient of
+the loss function at that point, the algorithm updates the parameter by subtracting a quantity
+proportional to the gradient. The learning rate determines the size of this adjustment. If the gradient
+
+
+
+
+                                                                      AL
+is large, the algorithm recognises that the current solution is far from optimal and performs a more
+substantial correction. As the gradient becomes smaller, the updates also become smaller, allowing
+the algorithm to refine the solution more carefully. Every iteration generates a new estimate of the
+parameters that ideally reduces the loss function. Repeating this mathematical operation thousands
+
+                                                                    TI
+of times enables modern neural networks to learn highly complex relationships from data.
+
+To fully appreciate Gradient Descent, every component of the update equation may be examined
+                                                     EN
+individually. The term omega sub k represents the current value of the model parameters. These
+parameters determine how the neural network behaves at the present iteration. The gradient
+measures the slope of the loss function at the current point and indicates the direction in which the
+loss increases most rapidly. Since the objective is minimisation, the negative sign instructs the
+                                       ID
+
+algorithm to move in precisely the opposite direction. The learning rate controls the size of this
+movement, preventing steps that are either too small or excessively large. Once the adjustment is
+made, a new set of parameter values is obtained, represented by omega sub k plus one. These
+        NF
+
+
+
+updated parameters are then used in the next iteration, where the process begins again. This
+continuous cycle of measuring, adjusting, and improving enables Gradient Descent to learn optimal
+parameter values without ever solving the optimisation problem analytically.
+      CO
+
+
+
+
+One of the most common questions is why Gradient Descent moves in the negative direction of the
+gradient instead of following the gradient itself. The answer lies in the meaning of the gradient. The
+gradient always points in the direction where the objective function increases most rapidly. If a
+function were being maximised, movement along the gradient would be natural. However, in
+machine learning the objective is usually to minimise the loss function. Moving in the direction of
+the gradient would therefore actually make predictions worse by increasing the error. To reduce the
+loss, the direction is simply reversed and movement follows the negative gradient. Imagine climbing
+a mountain versus descending it. The gradient indicates the steepest uphill direction. Since Gradient
+Descent seeks the valley rather than the summit, it deliberately walks downhill by following the
+negative gradient. This simple idea explains why the negative sign appears in every Gradient Descent
+update equation.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Let us summarise the Gradient Descent algorithm. It began with the understanding that optimisation
+is an iterative process rather than a one-step calculation. Gradient Descent uses only first-order
+information, namely the gradient of the loss function, to guide the search for better solutions. Since
+the gradient always points toward increasing loss, the algorithm deliberately moves in the opposite
+direction to reduce prediction error. The mathematical update equation was examined and each of its
+components interpreted, including the current weights, gradient, learning rate, and updated weights.
+The complete algorithmic procedure was then studied, beginning with initialisation and continuing
+through prediction, loss computation, gradient calculation, parameter updates, and convergence.
+Finally, these concepts were applied to the start-up's neural network, where repeated weight updates
+gradually improved customer subscription predictions. Together, these ideas explain why Gradient
+Descent remains one of the most important optimisation algorithms in machine learning, deep
+learning, and business analytics. The next video focuses on one of the most influential factors
+
+
+
+
+                                                          AL
+affecting Gradient Descent, the learning rate, and examines how step size selection determines the
+speed, stability, and success of optimisation.
+
+
+
+
+                                                        TI
+                                         EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                         BITS Pilani Digital | 2

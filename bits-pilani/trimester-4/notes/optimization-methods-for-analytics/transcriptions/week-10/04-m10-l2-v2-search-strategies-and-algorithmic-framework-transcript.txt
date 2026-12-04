@@ -1,0 +1,166 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Search Strategies and Algorithmic Framework
+Video Transcript
+
+
+
+Imagine that a factory already has a schedule that satisfies its operating limits. However, the
+schedule is expensive because some tasks run during high-price hours. The factory could move more
+electricity use into a cheaper period. That change may reduce cost, but it could also exceed the
+capacity available in that period. The algorithm must therefore choose not only a promising direction
+
+
+
+
+                                                                                L
+but also a suitable step length. A large step might lower cost substantially while breaking a
+constraint. A smaller step may be safer but could make progress slowly. A merit function helps assess
+
+
+
+
+                                                                               A
+cost and constraint satisfaction together. The algorithm may also update which constraints it treats
+as active or use an interior-point strategy. This is the central challenge of search strategies: make
+
+
+
+
+                                                                            TI
+progress without losing control of feasibility.
+
+This lesson on search strategies and the algorithmic framework builds on our earlier discussion of
+primal-dual optimisation methods. A primal-dual method updates decision variables and constraint
+                                                          EN
+multipliers as it searches. But an algorithm also needs a strategy for choosing its direction and step.
+It needs a way to judge whether the proposed move is making useful progress. A merit function can
+combine information about the objective and constraint violations. Different frameworks handle
+constraints in different ways. Active-set methods focus on constraints believed to be binding.
+                                                D
+
+Interior-point methods use barrier terms and move through interior points. We will use the
+electricity scheduling example to compare these ideas.
+                                  FI
+
+
+This lesson has three learning objectives. First, you will apply the ideas of search direction and step
+size. Second, you will apply merit-function and feasibility checks to evaluate a proposed update.
+Third, you will apply active-set, Newton-type, or interior-point ideas to explain different search
+                        N
+
+
+
+
+choices. These objectives are derived from the module outcome, which is to apply the principles of
+primal-dual optimisation algorithms. The emphasis is on how an algorithm chooses its next move. A
+              O
+
+
+
+
+useful move should improve the objective or help satisfy the constraints. The algorithm must also
+account for numerical stability. We will compare several strategies using the factory's electricity
+    C
+
+
+
+
+schedule. Keep in mind that no single strategy is best for every optimisation problem.
+
+The first design choice is the search direction. The direction indicates how the current decision
+vector should change. The step size determines how far the algorithm moves in that direction. In the
+electricity example, the direction might shift load away from an expensive hour. The step size
+controls how much load is shifted in one update. A merit function helps assess whether the proposed
+move is worthwhile. One simple illustration adds the objective value to a penalty for equality-
+constraint violations. The penalty weight controls how strongly violations affect the score. If a
+candidate step performs poorly, the algorithm may shorten the step or choose another direction.
+Practical algorithms use specific merit functions and acceptance rules suited to their method.
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+An active-set method focuses on constraints that are binding or expected to be binding at the
+solution. For the factory, an hourly capacity constraint is active when power use reaches the limit.
+The algorithm uses this information to determine which movements are allowed or useful. If a
+different hour reaches its capacity, the active set may need to change. Newton-type methods take a
+different but related approach. They use derivative and curvature information to build a local
+approximation of the optimisation problem. For constrained problems, the step often comes from a
+linearised system of optimality conditions. This step can also be viewed as solving a local quadratic
+optimisation problem. Newton-type methods can be fast near a suitable solution. However, practical
+implementations may need safeguards against poor scaling or unreliable local approximations.
+
+Interior-point methods handle inequalities by keeping the search inside the feasible region during
+
+
+
+
+                                                                               L
+the main iterations. A slack variable represents unused capacity in the electricity model. The
+capacity equation can be written using power use plus slack equal to the capacity limit. The slack is
+
+
+
+
+                                                                   A
+kept positive in the interior-point framework. A logarithmic barrier discourages the slack from
+reaching zero too early. The barrier parameter is gradually reduced as the algorithm approaches the
+
+
+
+
+                                                                TI
+boundary and the solution. Primal variables, dual multipliers, and slack variables are updated
+together. A primal-dual Newton system often provides the search direction. Step control and residual
+checks help the method make progress reliably. This framework is especially useful for many large
+                                              EN
+constrained optimisation problems, subject to problem structure and implementation.
+
+There is no universally best search strategy for every model. The choice depends on the number of
+variables, the type of constraints, and the structure of the objective. After proposing a step, the
+algorithm evaluates whether it improves the objective or a merit function. It also checks whether
+                                     D
+
+constraint violations remain acceptable or are reduced. Active-set methods may work well when the
+important binding constraints can be identified efficiently. Interior-point methods can be attractive
+                           FI
+
+
+when there are many inequality constraints. Newton-type methods exploit curvature information
+but may need regularisation or line-search safeguards. Scaling matters because badly scaled
+variables and constraints can distort numerical calculations. A stopping rule should examine
+                   N
+
+
+
+
+feasibility and optimality residuals, not just changes in cost. For the factory, success means a lower-
+cost schedule that still meets production and power limits.
+           O
+
+
+
+
+To summarise, search strategies determine how a primal-dual algorithm moves toward a solution.
+The search direction proposes a change and the step size controls its magnitude. Merit functions
+   C
+
+
+
+
+help compare progress in the objective with constraint violations. Active-set methods concentrate on
+constraints that are binding or likely to bind. Newton-type methods use local derivative and
+curvature information. Interior-point methods use slack variables and barriers to manage
+inequalities. Primal-dual methods update decisions and constraint multipliers together. Feasibility,
+stationarity, complementarity, scaling, and step control all matter when assessing a candidate
+solution. The right framework depends on the structure and size of the optimisation problem. In our
+electricity example, the final schedule must be both cost-effective and feasible.
+
+
+
+
+                                          BITS Pilani Digital | 2

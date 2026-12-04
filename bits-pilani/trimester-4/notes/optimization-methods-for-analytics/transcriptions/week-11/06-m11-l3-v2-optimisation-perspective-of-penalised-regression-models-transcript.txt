@@ -1,0 +1,204 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Optimisation Perspective of Penalised Regression
+Models
+
+
+
+
+                                                                                              L
+Video Transcript
+
+
+
+
+                                                                                            A
+Think back to the Python example that classifies images as makeup or no makeup. The model uses a
+
+
+
+
+                                                                        I
+pretrained MobileNetV2 feature extractor. A dense layer maps the extracted features to a probability
+between zero and one. The model is trained by minimising binary cross-entropy loss. The example adds
+an L2 penalty to the dense-layer weights. Dropout is also used, but it operates differently from a
+
+
+
+
+                                                                       T
+coefficient penalty. If the model memorises training images, performance on unseen images may
+deteriorate. An optimisation penalty discourages parameter values that are unnecessarily large. The
+
+
+
+
+                                                                     N
+same principle underlies penalised regression, although the model and loss can differ. Our focus is how
+the optimisation problem shapes the final solution.
+
+
+
+
+                                             E
+Today we look at regularised regression from an optimisation perspective. The central idea is to
+minimise a data-fitting loss while controlling model complexity. These two objectives can conflict
+
+
+
+
+                                            D
+because a more complex model may fit training data more closely. A penalty term makes complexity
+part of the optimisation objective. The regularisation parameter determines the relative importance of
+
+
+
+
+                                          I
+fit and complexity. L1 regularisation is the basis of LASSO regression. L2 regularisation is the basis of
+Ridge regression. The two penalties create different optimisation geometries and coefficient patterns.
+
+
+
+
+                  F
+We will connect these properties to bias, variance, interpretability, and generalisation. The makeup
+image-classification example will provide an applied illustration.
+
+
+
+
+                 N
+This session has three learning objectives. First, we will formulate penalised regression using an
+objective function. We will distinguish the L1 penalty used by LASSO from the L2 penalty used by Ridge.
+
+
+
+
+               O
+Second, we will explain how the penalty changes the optimiser's solution. We will connect the penalty
+parameter with coefficient shrinkage and sparsity. Third, we will evaluate the consequences of the
+
+
+
+
+     C
+selected solution. These consequences include bias, variance, interpretability, and generalisation. The
+makeup example will help us understand why training fit is not enough. We will distinguish the
+optimisation objective from the metrics used to evaluate predictions. The goal is to interpret a solution,
+not merely compute its coefficients.
+
+Begin with the ordinary least-squares objective. It selects coefficients that minimise the sum of squared
+residuals. LASSO adds the sum of absolute coefficient values to this objective. Ridge adds the sum of
+squared coefficient values. Lambda controls how strongly large coefficients are discouraged. When
+lambda is zero, the penalty disappears and the objective becomes ordinary least squares. As lambda
+increases, the optimiser accepts more fitting error in exchange for smaller coefficients. For LASSO, some
+coefficients can become exactly zero. For Ridge, coefficients are generally reduced in magnitude but
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+remain non-zero. In practice, the intercept is usually unpenalised and predictors are commonly
+standardised.
+
+The optimiser minimises the complete objective, not the fitting loss alone. The least-squares gradient
+points in the direction of reducing residual error. Ridge adds a smooth gradient contribution
+
+
+
+
+                                                                                            L
+proportional to the coefficient vector. This additional term pulls coefficients towards zero. LASSO is
+different because the absolute-value penalty has a corner at zero. At zero, an ordinary derivative does
+not exist, so we use a subgradient. Coordinate descent is a common computational method for fitting
+
+
+
+
+                                                                                          A
+LASSO models. Soft-thresholding is the key operation behind coefficient elimination. If the coefficient
+
+
+
+
+                                                                       I
+signal is smaller than the threshold, the updated coefficient becomes zero. Both LASSO and Ridge have
+convex objectives, so a global optimum can be found.
+
+
+
+
+                                                                      T
+The penalty formulation can also be understood as a constrained optimisation problem. In LASSO, the
+sum of absolute coefficients cannot exceed a bound t. In Ridge, the sum of squared coefficients cannot
+
+
+
+
+                                                                    N
+exceed the bound t. The value of lambda and the constraint bound are linked through the optimisation
+problem. A smaller bound leaves the optimiser with fewer feasible coefficient vectors. The L1 constraint
+
+
+
+
+                                            E
+region has sharp corners on the coordinate axes. An optimum at a corner can set one or more
+coefficients exactly to zero. The L2 constraint region is circular in two dimensions and has no such
+corners. This is why L2 typically shrinks coefficients without producing exact zeros. The geometry
+
+
+
+
+                                           D
+provides an intuitive explanation for the different solutions.
+
+
+
+
+                                         I
+An optimisation solution must be judged by what it does beyond the training sample. Regularisation
+introduces bias because coefficients are deliberately pulled towards zero. At the same time, it can
+
+
+
+
+               F
+reduce variance by limiting sensitivity to the training data. If the penalty is too weak, the model may
+overfit. If the penalty is too strong, the model may underfit. In the makeup example, binary
+
+
+
+
+              N
+cross-entropy measures classification error. The L2 term penalises the squared weights in the selected
+dense layer. Validation data can compare alternative regularisation strengths. The final test set should
+remain untouched until model selection is complete. Use several classification metrics to judge
+
+
+
+
+            O
+generalisation rather than relying only on training accuracy.
+
+
+
+
+    C
+Penalised regression is an optimisation framework that combines fit and complexity control. LASSO
+adds an L1 penalty, while Ridge adds an L2 penalty. The regularisation parameter determines the
+strength of the penalty. LASSO's geometry and soft-thresholding can produce exact zero coefficients.
+Ridge generally shrinks coefficients smoothly without eliminating them. The constrained formulation
+offers another way to understand the same trade-off. Regularisation can reduce variance but may
+increase bias. The makeup image-classification example applies L2 regularisation to neural-network
+weights. Model tuning should rely on validation data and final performance on held-out test data. A
+defensible model balances predictive generalisation with complexity and interpretability.
+
+
+
+
+                                          BITS Pilani Digital | 2

@@ -1,0 +1,192 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Implementing Newton's Method for Optimisation
+Video Transcript
+
+
+
+The first step in implementation is to define the optimisation problem clearly. Here the objective
+function is the Rosenbrock function, given by one hundred times the square of y minus x squared,
+plus the square of one minus x. Because there are two decision variables, x and y, they are
+represented together as the vector x. The objective is to find the values of x and y that minimise the
+function. The known global minimum occurs at one, one, where the objective function reaches zero.
+However, the algorithm does not start there. An initial point of minus one point two, one is chosen to
+demonstrate the iterative process. There are no constraints restricting the values of x and y, so this is
+
+
+
+
+                                                                      AL
+an unconstrained optimisation problem. Newton's Method takes this initial point and calculates the
+information required for the first iteration. After every update, the algorithm evaluates the objective
+function at the new point. Implementation therefore begins by translating the mathematical
+
+
+                                                                    TI
+optimisation problem into a form that an iterative algorithm can work with.
+
+Once the objective function has been defined, the next step is to calculate its gradient. The gradient
+                                                     EN
+contains the first-order partial derivatives of the objective function with respect to each decision
+variable. For the Rosenbrock function, the derivative with respect to x is minus four hundred x times
+y minus x squared, minus two times one minus x. The derivative with respect to y is two hundred
+times y minus x squared. These two derivatives are combined into the gradient vector. At the initial
+                                       ID
+
+point of minus one point two, one, the gradient is approximately minus two hundred and fifteen
+point six, and minus eighty-eight. Because the gradient is not equal to zero, the starting point is not a
+stationary point. This indicates that there is still room for improvement in the objective function.
+        NF
+
+
+
+However, the gradient alone does not describe how the narrow valley is curved around the current
+point. That is particularly important for the Rosenbrock function because its geometry is highly
+curved. The next implementation step is therefore to calculate the Hessian matrix.
+      CO
+
+
+
+
+The third step is to calculate the Hessian matrix. The Hessian contains all the second-order partial
+derivatives of the objective function. For the Rosenbrock function, the resulting Hessian has four
+elements arranged in a two-by-two matrix. Its diagonal elements represent curvature associated with
+the individual decision variables, while the off-diagonal elements capture the interaction between x
+and y. At the initial point of minus one point two, one, the Hessian is approximately one thousand
+three hundred and thirty, and four hundred and eighty in the first row, with four hundred and
+eighty, and two hundred in the second row. This matrix gives information about the shape of the
+objective function around the current solution. This is particularly important in the Rosenbrock
+problem, because the valley is narrow and curved rather than being a simple symmetrical bowl.
+Newton's Method uses this curvature information to adjust the direction in which the solution
+should move. Importantly, the Hessian is not calculated only once at the beginning. It is recalculated
+at each iteration, because the local geometry changes as the algorithm moves. Both components
+required for the Newton update are now available: the gradient and the Hessian.
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Now the gradient and the Hessian are combined to calculate the Newton direction. The
+mathematical expression for this direction is the negative inverse Hessian multiplied by the gradient.
+In implementation, however, the linear system H d equals minus the gradient of f is generally solved,
+rather than explicitly calculating the inverse Hessian. At the starting point, the gradient is minus two
+hundred and fifteen point six, and minus eighty-eight, while the Hessian is the matrix calculated in
+the previous step. Solving the resulting system gives a Newton direction of approximately zero point
+zero two four seven, and zero point three eight zero seven. Notice that this direction is not simply the
+negative of the gradient. The Hessian has transformed the gradient according to the local curvature
+of the objective function. This is especially important for the Rosenbrock function, because the valley
+is narrow and its geometry changes rapidly. The resulting direction attempts to account for that
+geometry rather than moving blindly along the steepest descent direction. This curvature adjustment
+is the central computational feature that distinguishes Newton's Method from a basic first-order
+
+
+
+
+                                                           AL
+approach.
+
+Once the Newton direction has been calculated, it is used to update the current solution. The update
+equation is simply the current point plus the calculated Newton direction. The starting point is
+
+                                                         TI
+minus one point two, one, and the Newton direction is approximately zero point zero two four seven,
+and zero point three eight zero seven. Adding these values gives a new point of approximately minus
+one point one seven five three, and one point three eight zero seven. This represents the first iteration
+                                          EN
+of the algorithm. The algorithm should not be expected to reach the global minimum after a single
+calculation. Instead, the new point becomes the starting point for the next iteration. At this new
+location the objective function is evaluated again to determine how the solution has changed. The
+                               ID
+
+gradient is recalculated because the slope is now different, and the Hessian is recalculated because
+the local curvature has changed. A new Newton direction is then calculated using this updated
+information. This iterative process continues until an appropriate convergence condition is satisfied.
+      NF
+
+
+
+After each Newton update, it is necessary to determine whether the algorithm should continue or
+stop. One common convergence criterion is based on the norm of the gradient. When the gradient
+norm becomes smaller than a predefined tolerance, the gradient is effectively close to zero, which
+    CO
+
+
+
+
+indicates that the algorithm is near a stationary point. The change in the objective function between
+successive iterations can also be monitored. If the objective value changes by only a very small
+amount, the solution may have stabilised. A maximum number of iterations can also be imposed to
+prevent the algorithm from running indefinitely. These stopping criteria are particularly important
+in practical implementations, because numerical calculations rarely produce an exact zero. However,
+convergence to a stationary point does not automatically establish global optimality for every
+optimisation problem. For the Rosenbrock function, the global minimum is known to be at one, one.
+The implementation therefore combines numerical convergence with an understanding of the
+objective function.
+
+All the individual calculations can now be combined into one implementation loop. First, an initial
+solution for the decision variables is initialised. Second, the objective function is evaluated to track
+the optimisation process. Third, the gradient is calculated to obtain first-order information. Fourth,
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+the Hessian is calculated to obtain second-order curvature information. Fifth, the Newton system is
+solved to determine the curvature-adjusted search direction. Sixth, the current solution is updated
+using that direction. Seventh, the convergence condition is checked. If convergence has not been
+achieved, the algorithm returns to the evaluation stage using the newly updated solution. The
+gradient and the Hessian are continuously recalculated as the algorithm moves through the
+optimisation landscape. This loop repeats until the solution satisfies the selected stopping criteria,
+and it represents the true computational structure of Newton's Method.
+
+The final implementation point is an important computational consideration. Although the Newton
+formula is commonly written using the inverse Hessian, practical implementations generally avoid
+explicitly calculating that inverse. Instead, the linear system H d equals minus the gradient of f is
+formulated and solved. This is typically more numerically efficient and stable than directly
+
+
+
+
+                                                          AL
+computing a matrix inverse. The algorithm therefore calculates the gradient and the Hessian at the
+current point, and then solves the resulting system for the Newton direction. Once the direction is
+obtained, the decision variables are updated. The objective function is then evaluated again to
+monitor progress, and the convergence criteria are checked before deciding whether another
+
+                                                        TI
+iteration is necessary. This process continues until the algorithm reaches the required level of
+accuracy. The distinction between the mathematical expression and its computational
+implementation is important when moving from theory to actual optimisation software. Newton's
+                                         EN
+Method is therefore not simply a formula, but a complete iterative computational procedure.
+
+Let us summarise the complete implementation of Newton's Method using the Rosenbrock function.
+First, the objective function to be minimised is defined. Second, an initial point is selected from
+                              ID
+
+which the algorithm will begin its search. Third, the gradient is calculated to understand the current
+slope of the objective function. Fourth, the Hessian is calculated to capture the local curvature
+around the current solution. Fifth, the Newton system is solved to obtain a curvature-adjusted search
+      NF
+
+
+
+direction. Sixth, the decision variables are updated and the algorithm moves to the next iteration.
+Seventh, it is evaluated whether the convergence criterion has been satisfied. If it has not, the
+gradient, Hessian, direction and update calculations are repeated. Once convergence is achieved, the
+    CO
+
+
+
+
+resulting solution is examined to verify whether it represents the desired optimum. For the
+Rosenbrock function used throughout this example, the global minimum is located at one, one.
+
+
+
+
+                                         BITS Pilani Digital | 3

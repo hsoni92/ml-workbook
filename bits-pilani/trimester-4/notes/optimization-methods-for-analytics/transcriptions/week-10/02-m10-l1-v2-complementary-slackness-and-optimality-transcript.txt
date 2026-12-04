@@ -1,0 +1,164 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Complementary Slackness and Optimality
+Video Transcript
+
+
+
+Imagine a factory that uses electricity throughout the day. Electricity prices rise during busy hours
+and fall during quieter hours. The factory can shift some tasks to cheaper periods, but it cannot
+ignore its production targets. It must also respect a limit on the amount of power it can draw.
+Suppose the factory finishes its plan without using all the available capacity. That unused capacity
+
+
+
+
+                                                                                L
+may indicate that the limit is not restricting the current optimum. Now suppose the factory uses the
+full capacity available to it. The limit may be important, and more capacity could potentially reduce
+
+
+
+
+                                                                               A
+cost. Complementary slackness formalises the relationship between slack capacity and its dual value.
+This is the practical question we will answer in the lesson.
+
+
+
+
+                                                                            TI
+This lesson on complementary slackness and optimality builds on our earlier discussion of primal
+and dual optimisation problems. The primal problem describes the decisions we want to make. The
+dual problem assigns values to the constraints in that decision problem. Complementary slackness
+                                                          EN
+connects these two views. It links unused capacity with the value assigned to a constraint. This
+connection helps us understand why some limits affect the solution and others do not. We will use
+electricity consumption to make the idea practical. We will then connect the conditions to optimality.
+By the end, you should be able to interpret what the conditions tell us.
+                                                D
+
+This lesson has three learning objectives. First, you will interpret the relationship between primal
+slack and dual variables. Second, you will interpret how complementary slackness helps assess
+                                  FI
+
+
+primal-dual optimality. Third, you will interpret the economic meaning of binding constraints and
+their dual values. These objectives build directly on primal-dual relationships. They focus on
+interpretation rather than memorising symbols. Learners will distinguish binding from non-binding
+                        N
+
+
+
+
+constraints. Learners will connect slack capacity with a zero dual value under optimality conditions.
+Learners will use the conditions to assess candidate solutions. The electricity example will be used
+              O
+
+
+
+
+throughout. We will use a factory's electricity schedule to explain each objective. The key distinction
+is whether a constraint has unused capacity. We will then consider the dual value associated with
+    C
+
+
+
+
+that constraint. These ideas help explain the link between a feasible solution and an optimal one.
+The goal is to interpret the conditions correctly in context. Keep the electricity capacity limit in mind
+as we proceed.
+
+We begin with an inequality constraint in a minimisation problem. The constraint says that a
+function of the decision variables must be no greater than zero. When the constraint is satisfied with
+room to spare, it has positive slack. The dual multiplier represents the value associated with that
+constraint in the dual formulation. Complementary slackness says that the multiplier multiplied by
+the constraint expression equals zero. This is also described as the multiplier times the slack being
+zero. Therefore, positive slack implies that the corresponding multiplier is zero. A positive multiplier,
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+in turn, requires the constraint to be binding. In the electricity example, unused capacity means the
+capacity limit has no marginal value at that solution. This is a statement about the optimal solution
+and its multiplier, not a claim that capacity is never useful.
+
+A binding constraint is exactly met at the solution. A non-binding constraint has some unused room.
+For electricity, let power use be p and available capacity be K. The capacity condition says that power
+use cannot exceed K. The difference between capacity and actual use is the slack. If power use is
+below capacity, slack is positive and the associated dual value must be zero under complementary
+slackness. If the dual value is positive, the capacity constraint must be binding. However, a binding
+constraint can still have a zero dual value, for example when it does not affect the objective at the
+margin. That is why we should not infer economic value from binding status alone. The best
+
+
+
+
+                                                                               L
+interpretation considers both slack and the multiplier.
+
+
+
+
+                                                                   A
+Complementary slackness is not a stand-alone test in isolation. It works together with primal
+feasibility and dual feasibility. Primal feasibility means the factory's schedule obeys its production
+
+
+
+
+                                                                TI
+and capacity constraints. Dual feasibility means the multipliers satisfy the requirements of the dual
+problem. Complementary slackness then links the slack in each primal constraint to its multiplier.
+For linear programming, the corresponding conditions also link primal variables to slack in dual
+constraints. When both solutions are feasible and the complementary slackness conditions hold, the
+                                              EN
+pair is optimal under the standard linear programming framework. The primal and dual objective
+values then meet at the same optimal value. This gives us both a mathematical check and an
+economic interpretation. Always verify feasibility as well as complementary slackness before
+concluding optimality.
+                                      D
+
+Let us put the relationship into the factory example. The factory has a fixed amount of electricity
+                           FI
+
+
+capacity available each day. Its chosen schedule uses some amount of that capacity. The difference
+between available capacity and actual use is the slack. The dual multiplier represents the marginal
+value of the capacity constraint, with interpretation depending on the model's sign convention.
+                   N
+
+
+
+Complementary slackness says the multiplier and slack cannot both be positive. If capacity is left
+unused, the multiplier must be zero. If the multiplier is positive, the capacity limit must be fully
+           O
+
+
+
+
+used. A positive multiplier suggests that a small relaxation of the limit may improve the objective
+locally, subject to the model and sign convention. Managers should use this value together with
+operational and market information.
+   C
+
+
+
+
+Let us summarise the key ideas. Complementary slackness connects unused capacity in the primal
+problem with the corresponding dual multiplier. For a feasible inequality constraint, positive slack
+means the multiplier is zero. A positive multiplier means the constraint is binding. But a binding
+constraint does not always have a positive multiplier. Optimality also requires primal feasibility and
+dual feasibility. Together, these conditions establish optimality for a feasible primal-dual pair in the
+standard linear programming setting. In our electricity example, unused power capacity has zero
+marginal value at the current solution. A positive capacity multiplier signals that relaxing the limit
+may be valuable at the margin. The main lesson is to interpret slack, multipliers, and the
+optimisation objective together.
+
+
+
+                                          BITS Pilani Digital | 2

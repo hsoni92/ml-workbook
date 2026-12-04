@@ -1,0 +1,172 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Convexity and Solution Characteristics
+Video Transcript
+
+
+
+The portfolio story continues. An investor has a fixed amount of money and wants to divide it across
+several assets. The first instinct is simple: choose the assets with the highest expected returns. But
+concentrating the portfolio in one asset can create substantial risk, so the investor balances expected
+return against risk, maximising mu transpose x minus lambda x transpose Sigma x, subject to the
+weights summing to one and being non-negative. The risk term is quadratic, because the covariance
+matrix Sigma captures both individual asset risk and how assets move together. Now imagine
+changing the portfolio weights slightly: will the objective behave predictably? The question at this
+
+
+
+
+                                                                      AL
+stage is not yet how to calculate the exact optimum, but what the shape of the optimization problem
+looks like. If the objective is convex, the solution landscape is well behaved, with no misleading local
+minima separated from a better global solution, and that gives confidence in the structure of the
+
+
+                                                                    TI
+problem. This video develops convexity and what it reveals about uniqueness, multiple solutions and
+broader solution characteristics; the next video builds on this foundation by introducing formal
+optimality conditions.
+                                                     EN
+The discussion now moves from the structure of H to convexity, using the same portfolio story.
+Return and risk portfolio optimization can be written as a quadratic objective: expected return
+minus a risk penalty, where the risk term is x transpose Sigma x. Equivalently, minimising a risk-
+                                       ID
+
+adjusted loss gives a quadratic program. Because a covariance matrix is positive semidefinite, this
+quadratic risk function is convex. Therefore, when the problem is written as the minimisation of
+risk-adjusted loss, it becomes a convex quadratic program.
+        NF
+
+
+
+The important intuition is geometric. Convexity means that the objective has no separate local
+minima that could trap the optimization process while a better global minimum exists elsewhere. A
+convex quadratic objective behaves like a single basin, rather than a landscape of isolated valleys,
+      CO
+
+
+
+
+which makes the optimization problem much more predictable. This is particularly useful in
+portfolio optimization: if an investor finds a locally optimal feasible portfolio in a convex problem,
+that portfolio is also globally optimal. The parameter lambda determines how strongly risk is
+penalised; a lower lambda indicates greater tolerance for risk, while a higher lambda places greater
+emphasis on controlling it. The covariance matrix Sigma therefore does more than measure
+relationships among asset returns. Its curvature shapes the risk component and gives the portfolio
+model a well-structured solution landscape.
+
+The formal definition of convexity supports the geometric picture on the right. A function f is convex
+if, for any x and y and any theta between zero and one, f of theta x plus one minus theta y is less than
+or equal to theta f of x plus one minus theta f of y. In other words, when two points are joined by a
+straight line, the function value along that line does not rise above the weighted average of the
+endpoint values; the line segment between two feasible portfolios lies above the objective surface. For
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+a quadratic objective, the matrix H provides the test: a positive semidefinite H gives convexity, while a
+positive definite H gives strict convexity. Strict convexity implies that the unconstrained quadratic
+objective has at most one minimiser.
+
+With linear constraints, the feasible region remains convex: any weighted combination of two
+feasible portfolios also lies within the feasible region. When the quadratic objective is convex as well,
+the result is a convex quadratic program, in which both the objective and the feasible region have a
+well-structured geometry. This is why convexity is more than a mathematical label. It provides a
+global-solution guarantee: rather than worrying that an algorithm has stopped at a local minimum
+while a better solution exists elsewhere, it can be relied upon that, under the appropriate conditions,
+a local minimum is also a global minimum. In the portfolio example, this gives confidence that the
+portfolio identified by the optimization process is globally meaningful. The next lesson uses this
+
+
+
+
+                                                           AL
+structure to study the conditions that identify the optimum.
+
+What can be inferred before optimality conditions are derived? A positive definite H gives strict
+convexity and, for the unconstrained problem, a unique minimiser, x star equals minus H inverse c,
+
+
+                                                         TI
+when H is nonsingular. Under linear constraints, strict convexity continues to rule out two distinct
+optimal decision vectors, so there can be at most one. A positive semidefinite H that is not positive
+definite allows flat directions, so multiple optimal solutions can occur. An indefinite H creates a non-
+                                          EN
+convex problem, in which local behaviour provides no guarantee of a global minimum. In short,
+definiteness affects uniqueness, while convexity affects the global nature of minima.
+
+Convexity and feasibility answer different questions. A convex objective describes the shape of the
+                               ID
+
+objective, but the constraints still determine whether any feasible portfolio exists; a convex objective
+does not make an infeasible constraint system feasible. In practice, the curvature matrix H is
+examined first, it is used to determine whether the objective is convex, and the implications for
+      NF
+
+
+
+possible solution behaviour are then characterised. For the portfolio problem, the covariance matrix
+Sigma is typically positive semidefinite, so the risk term has a convex structure, giving a well-behaved
+problem and, under the appropriate conditions, a global-solution guarantee. With the shape of the
+problem and the expected solution characteristics established, the natural next step is to ask what
+    CO
+
+
+
+
+mathematical conditions a feasible portfolio must satisfy to be optimal. That leads to the formal
+optimality conditions for quadratic programs.
+
+So, can the portfolio that is found be trusted? Since the portfolio weights may change even slightly,
+convexity matters, because it describes how the objective behaves across those changes. If the
+problem is convex, the optimization landscape is well structured, with no separate local traps where
+the search could stop while a better global solution exists elsewhere. A convex objective behaves like
+a single basin: as the choice moves between feasible portfolios, the objective behaves predictably, so
+local improvement can lead to a global solution. Before determining the exact portfolio weights that
+produce the optimum, therefore, the shape of the objective and the characteristics of its solutions
+must first be understood. This provides the foundation for the formal optimality conditions studied
+next.
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+To summarise: convexity is determined by the curvature matrix H. A positive semidefinite H gives a
+convex quadratic objective, while a positive definite H gives strict convexity and a unique minimiser
+in the unconstrained case. A positive semidefinite but singular matrix can create flat directions and
+multiple solutions. An indefinite H creates a non-convex surface where local behaviour does not
+guarantee a global minimum. Linear equality and inequality constraints define a convex feasible
+region.
+
+A convex quadratic program therefore combines a convex objective with a convex feasible region,
+which makes it particularly well structured. In the portfolio example, the covariance matrix provides
+the quadratic risk structure and is positive semidefinite. Convexity describes the shape and global
+nature of the solution, while definiteness helps characterise uniqueness, and feasibility remains a
+separate question. The shape and possible solution characteristics have now been established
+
+
+
+
+                                                         AL
+without deriving the optimality conditions, which provides the natural foundation for the next video
+on how an optimum is formally identified.
+
+
+
+
+                                                       TI
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 3

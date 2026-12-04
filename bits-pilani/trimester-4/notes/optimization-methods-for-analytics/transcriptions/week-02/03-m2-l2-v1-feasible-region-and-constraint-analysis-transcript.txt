@@ -1,0 +1,163 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Feasible Region and Constraint Analysis
+● ● ● ● ●
+Video Transcript
+
+
+
+Imagine you are the production manager of a manufacturing company. Every day you decide how
+many units of products A and B should be produced. However, your factory operates with limited
+labour hours and limited machine time. Even if producing more units increases profit, you cannot
+exceed the available resources. Some production plans are therefore possible, while others are simply
+impossible. Before maximising profit, we must first identify every production plan that satisfies the
+
+
+
+
+                                                                          L
+operational constraints. In linear programming, this collection of acceptable solutions is called the
+feasible region. Understanding the feasible region is the first step toward finding the optimal solution.
+
+
+
+
+                                                                     IA
+Learning objectives. By the end of this video, learners will be able to formulate real world decision
+problems as linear programming models using objective functions and linear constraints.
+                                                 NT
+Furthermore, learners will convert optimisation problems into a standard form that is suitable for
+analytical and computational solution methods.
+                                   DE
+
+Not every production plan is possible. Consider the position of the production manager of a
+manufacturing company. Every day a decision must be made on how many units of products A and B
+should be produced. However, the factory operates with limited labour hours and limited machine
+time. Even if producing more units increases profit, the available resources cannot be exceeded. Some
+                      I
+
+
+production plans are therefore possible, while others are simply impossible before maximising profit.
+                   NF
+
+
+
+Every production plan that satisfies the operational constraints must first be identified. In linear
+programming, this collection of acceptable solutions is called the feasible region. Understanding the
+feasible region is the first step towards finding the optimal solution from business problem to
+     CO
+
+
+
+
+constraints, building upon the learnings from module one.
+
+The first step is to identify the decision variables. Let X represent the number of units of product A and
+y represent the number of units of product B. Every unit produced consumes labour and machine
+time. Since the factory has only 100 labour hours and 80 machine hours available, these resources
+become the operational constraints of the optimisation problem. These business statements will now
+be translated into mathematical inequalities. Mathematical representation of constraints. Each
+business rule can now be expressed mathematically. The labour constraint states that the total labour
+required by both products cannot exceed 100 hours. Similarly, the machine constraint limits total
+machine usage to 80 hours. Finally, the non negativity constraints ensure that negative production
+quantities are not permitted.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+Together these inequalities define all feasible production plans. Non negativity restricts the solution to
+the quadrant in which both variables are zero or positive. What is the feasible region? The feasible
+region is one of the most important concepts in linear programming. It consists of every combination
+of products A and B that satisfies all the constraints simultaneously. Any point inside this region
+represents a production plan that the factory can actually implement. Points outside the feasible
+region violate one or more resource limitations, and therefore cannot be considered. Optimisation
+always searches for the best solution within this feasible region. What is the feasible region? The
+feasible region for the production planning problem is now visualised.
+
+The gold line represents the labour constraint. Two x plus y less than or equal to 100. While the blue
+dashed line represents the machine constraint x plus two y less than or equal to 80. Since both
+
+
+
+
+                                                                           L
+constraints use the less than or equal to sign, the feasible solutions lie below each of these lines. The
+
+
+
+
+                                                                      IA
+shaded grey region is therefore the feasible region containing every production plan that satisfies both
+labour and machine availability simultaneously. Along with the non negativity constraints, any point
+outside the shaded area violates at least one constraint and is therefore infeasible. For example, points
+                                                  NT
+above the gold line require more labour than is available, while points above the blue line require more
+machine time than the factory possesses.
+
+The Red cross marks the intersection of the two constraint lines at 4020. This point fully utilises both
+                                    DE
+
+labour and machine resources without exceeding either limit. In many linear programming problems,
+particularly maximisation problems with positive objective coefficients. The optimal solution occurs
+at one of the corner points, also called extreme points of the feasible region. In this example, the corner
+                     I
+
+
+point 4020 is the optimal production plan because it yields the maximum profit while satisfying every
+                  NF
+
+
+
+operational constraint. Constraint analysis. Each proposed production plan is now tested for
+feasibility by substituting the values of products A and B into the two constraints. A solution is feasible
+only if it satisfies both the labour and machine constraints.
+     CO
+
+
+
+
+For plan one, producing 20 units of A and 20 units of B requires 60 labour hours and 60 machine hours.
+Both values are within the available limits, so this plan is feasible for plan two, Producing 40 units of A
+and 20 units of B uses exactly 100 labour hours and 80 machine hours. Although all available resources
+are fully utilised, neither constraint is exceeded. Therefore, this is also a feasible solution and a corner
+point of the feasible region for plan three. Producing ten units of A and 30 units of B requires 50 labour
+hours and 70 machine hours. Again, both requirements are within the available resources, making
+this another feasible production plan.
+
+Finally, consider plan for producing 50 units of A and 20 units of B, requires 120 labour hours and 90
+machine hours. Since these exceed the available resources, this plan violates both constraints and is
+therefore infeasible. Constraint analysis enables managers to eliminate impractical alternatives
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+before attempting to maximise profit. Summary. In this video, every linear programming problem was
+shown to begin by identifying its feasible region. Constraints, translate business limitations into
+mathematical inequalities, and together these inequalities define every acceptable solution. Any
+production plan outside this region cannot be implemented regardless of how profitable it appears.
+Therefore, optimisation first identifies the feasible region before searching for the optimal solution.
+
+The next module explains how to determine the best feasible solution graphically. Each constraint
+defines part of the boundary of the feasible region, and any solution that violates even one constraint
+is infeasible. Thank you for watching. The next video covers the graphical determination of optimal
+solutions.
+
+
+
+
+                                                                         L
+                                                                     IA
+                                                 NT
+                     I             DE
+                  NF
+     CO
+
+
+
+
+                                           BITS Pilani Digital | 3

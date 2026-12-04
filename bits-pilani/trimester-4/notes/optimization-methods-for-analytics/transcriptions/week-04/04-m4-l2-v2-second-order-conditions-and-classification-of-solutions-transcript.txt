@@ -1,0 +1,106 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Second-Order Conditions and Classification of
+Solutions
+Video Transcript
+
+
+
+The Second-Order Condition builds directly upon the First-Order Condition. Once a stationary point
+has been identified, the next step is to determine its nature by evaluating the second derivative of the
+objective function. The second derivative measures the curvature of the profit function rather than
+its slope. If the second derivative is negative, the curve bends downward like an inverted bowl,
+indicating that the stationary point is a local maximum. In the start-up example, this means the
+
+
+
+
+                                                                      AL
+chosen marketing expenditure produces the highest possible profit in the neighbourhood of that
+point. If the second derivative is positive, the curve bends upward like a bowl, indicating a local
+minimum. This would represent the least profitable marketing expenditure and is clearly
+undesirable for the business. Occasionally the second derivative equals zero, in which case the test is
+
+                                                                    TI
+inconclusive and further analysis is required. Thus, while the first derivative identifies where to
+investigate, the second derivative indicates whether the solution is actually worth choosing.
+                                                     EN
+Begin with Startup A, an AI-powered fitness application preparing for a nationwide product launch.
+The CEO must determine the optimal marketing budget. After analysing the profit function, the
+finance team discovers that the first derivative becomes zero when the company spends seventy-five
+lakh rupees on marketing. At first glance this appears to be the optimal decision. However, before
+                                       ID
+
+approving such a large investment, the CEO performs a second mathematical test by evaluating the
+second derivative. The result is negative, indicating that the profit curve bends downward like an
+inverted bowl. This means that any increase or decrease in marketing expenditure from seventy-five
+        NF
+
+
+
+lakh rupees would reduce profit. The stationary point is therefore classified as a local maximum.
+Startup A can confidently proceed, because the second-order condition confirms that the chosen
+marketing budget maximises profit.
+      CO
+
+
+
+
+Now consider Startup B, which operates in the online grocery delivery business. Like Startup A, the
+management team develops a profit model and identifies a stationary point where the first derivative
+equals zero. Interestingly, this occurs at exactly the same marketing expenditure of seventy-five lakh
+rupees. If the CEO relied only on the First-Order Condition, the company would immediately approve
+this investment. However, the second derivative tells a completely different story. This time the
+second derivative is positive, meaning the profit curve bends upward like a bowl. Instead of
+representing the highest profit, the stationary point corresponds to the lowest profit. In practical
+terms, any small increase or decrease in marketing expenditure from seventy-five lakh rupees would
+improve profitability. The CEO therefore realises that the identified point is the least desirable
+marketing budget. This example demonstrates that the First-Order Condition alone can lead to an
+expensive managerial mistake.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Finally, consider Startup C, an educational technology company entering a highly competitive
+market. Like the previous two firms, its finance team calculates the first derivative of the profit
+function and discovers that it becomes zero when the marketing expenditure reaches seventy-five
+lakh rupees. Naturally, the CEO expects this to be the optimal budget. However, when the second
+derivative is evaluated, the result is zero. This means the Second-Order Condition cannot classify the
+stationary point as either a maximum or a minimum. Visually, the profit curve simply becomes flat
+for a brief moment before continuing its overall trend. The company therefore cannot conclude that
+seventy-five lakh rupees is the optimal marketing expenditure. Additional mathematical tests, such
+as higher-order derivative tests or a direct examination of the function's behaviour around the
+stationary point, are required. This final example reinforces the central lesson of optimisation: a zero
+first derivative identifies where to investigate, while the second derivative determines whether the
+candidate solution truly deserves to be called an optimum.
+
+
+
+
+                                                           AL
+In this video the analysis was extended beyond simply locating stationary points to understanding
+what they represent. The Second-Order Condition uses the curvature of the objective function to
+distinguish between local maxima, local minima, and inconclusive cases. Returning to the start-up
+
+                                                         TI
+example, a marketing expenditure satisfying the First-Order Condition is not automatically the best
+decision. Only when the second derivative is negative can management confidently conclude that the
+chosen expenditure maximises profit. Conversely, a positive second derivative indicates that the firm
+                                          EN
+has identified the least profitable decision, while a zero second derivative signals that additional
+investigation is needed. Together, the first-order and second-order conditions form the foundation of
+analytical optimisation and prepare us for the next important concept in optimisation, convexity,
+                               ID
+
+which helps determine whether a local optimum is also the global optimum.
+      NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 2

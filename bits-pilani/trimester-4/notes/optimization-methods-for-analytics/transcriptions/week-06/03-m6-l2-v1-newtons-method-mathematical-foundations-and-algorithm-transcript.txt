@@ -1,0 +1,167 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Newton's Method: Mathematical Foundations and
+Algorithm
+Video Transcript
+
+
+
+Newton's Method begins with the same fundamental objective as the earlier optimisation methods.
+The start-up wants to identify the marketing expenditure that maximises its profit. For an
+unconstrained interior optimum, the first-order condition requires the derivative of profit to equal
+zero. The aim is therefore to find the value x star for which P prime of x star equals zero. This means
+that at the optimum there is no first-order direction in which profit can immediately improve.
+
+
+
+
+                                                                      AL
+Newton's Method approaches this problem by treating the first-order condition itself as an equation
+that needs to be solved. Instead of directly searching for the highest point of the profit curve, it
+searches for the point where the slope becomes zero. For problems involving several decision
+variables, the equivalent condition is that the entire gradient vector must equal zero. Newton's
+
+                                                                    TI
+Method is therefore fundamentally a method for solving the stationary-point equation, and the
+second-order information then helps to determine an efficient path towards that stationary point.
+                                                     EN
+The mathematical foundation of Newton's Method comes from a local approximation of the objective
+function. Instead of analysing the entire profit curve at once, the function is examined around the
+CEO's current decision. Using a second-order Taylor approximation, the nearby function is
+represented using three pieces of information. The first piece is the current function value, which
+                                       ID
+
+indicates the present position. The second piece is the first derivative, which describes the local slope.
+The third piece is the second derivative, which describes the local curvature. This approximation
+therefore gives a local mathematical representation of the optimisation landscape. The next question
+        NF
+
+
+
+is where this local approximation would reach a stationary point, and that estimated point becomes
+the basis for the next optimisation step. Newton's Method therefore converts information about local
+slope and curvature into a proposed movement towards the optimum.
+      CO
+
+
+
+
+Now let us derive the actual Newton step in the one-variable case. The starting point is the second-
+order approximation of the objective function around the current point x k. To find the stationary
+point of this approximation, it is differentiated with respect to the proposed movement delta x.
+Setting that derivative equal to zero gives the equation f prime of x k plus f double prime of x k times
+delta x equals zero. Solving this equation gives the Newton step: delta x equals minus f prime of x k
+divided by f double prime of x k. This equation is important because it combines both first-order and
+second-order information. The numerator contains the current slope, while the denominator
+contains the current curvature. The algorithm therefore does not simply respond to the size of the
+gradient. It adjusts the movement according to the curvature of the objective function. The resulting
+next point is x k plus one equals x k minus f prime of x k divided by f double prime of x k.
+
+
+
+
+                                                     BITS Pilani Digital | 1
+
+
+Real optimisation problems usually involve more than one decision variable. For example, the start-
+up could simultaneously optimise marketing expenditure and sales promotion expenditure. The
+decision is then represented by a vector rather than a single number. The gradient becomes a vector
+containing the first derivative with respect to every decision variable. The Hessian becomes a matrix
+containing the second-order partial derivatives. Newton's Method combines these two objects to
+calculate the next point. The Newton update subtracts the inverse Hessian multiplied by the gradient
+from the current solution. The gradient identifies the local slope information across all dimensions,
+while the Hessian modifies this movement according to the curvature and the interaction between
+the decision variables. The multidimensional Newton step is therefore a curvature-adjusted search
+direction rather than a simple gradient-based movement.
+
+Let us interpret the Newton update as a sequence of computational steps. First, the algorithm starts
+
+
+
+
+                                                           AL
+from the current estimate of the decision variables. It then calculates the gradient at that point to
+understand the current slope. Next, it calculates the Hessian to understand the local curvature of the
+objective function. These two pieces of information are combined to calculate the Newton direction,
+which is represented by the negative inverse Hessian multiplied by the gradient. Unlike ordinary
+
+                                                         TI
+gradient descent, this direction is adjusted according to the local geometry of the objective function.
+The algorithm then moves from the current point to the new point using this calculated direction. At
+the new point, the gradient and the Hessian are recalculated, because the local landscape has
+                                          EN
+changed. The process continues until the algorithm is sufficiently close to a stationary point.
+
+The complete Newton algorithm can now be expressed as a simple iterative procedure. An initial
+estimate for the decision variables is chosen first, represented by x zero. At the current iteration, the
+                               ID
+
+gradient and the Hessian are calculated at that point, and are then used to calculate the Newton
+direction. The current solution is updated by moving along this direction. After the update, the
+gradient and the Hessian are evaluated again at the new point. This process is repeated because each
+      NF
+
+
+
+iteration uses fresh local information. A stopping rule is also required to determine when further
+iterations are unnecessary. A common criterion is that the norm of the gradient becomes smaller
+than a specified tolerance. When the convergence condition is satisfied, the algorithm stops and the
+    CO
+
+
+
+
+resulting point is treated as the computed stationary solution.
+
+Let us now bring the complete logic of Newton's Method together in one flow. The starting point is
+the objective function, which defines what is to be optimised, such as the start-up's profit or a
+model's prediction error. From the objective function, the gradient is calculated, which reports the
+slope at the current point and therefore indicates how the objective function is changing. Slope alone
+is not enough, so the Hessian is examined next, which reports how the landscape is curved around
+the current solution. The gradient answers the question, where should we move, while the Hessian
+answers, how is the landscape bending in that direction. These two pieces of information are then
+combined to calculate the Newton direction, given by minus H inverse times the gradient of f. This
+direction adjusts the movement according to the local curvature rather than relying only on the
+gradient. The current solution is then updated using x k plus one equals x k plus d k. After updating,
+the gradient and the Hessian are recalculated, because the algorithm is now at a different location in
+
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+the optimisation landscape. Finally, convergence is checked, and the algorithm stops when the
+solution is sufficiently close to a stationary point.
+
+Newton's Method builds directly on the concepts of gradient and curvature developed in this
+module. The starting point is an objective function that represents what is to be optimised. The
+gradient provides first-order information about the slope of that objective function, and the Hessian
+provides second-order information about its local curvature. Newton's Method combines these two
+forms of information to calculate a curvature-adjusted search direction. The solution is then updated
+using this direction, and the process is repeated iteratively. At every iteration the algorithm re-
+evaluates the local geometry, because the solution has moved to a new location. The process
+continues until a suitable convergence criterion is satisfied. The central mathematical idea is
+therefore to use both slope and curvature rather than relying on slope alone. The next part of the
+
+
+
+
+                                                         AL
+module moves from the mathematical formulation to the actual implementation of Newton's
+Method for an optimisation problem.
+
+
+
+
+                                                       TI
+                                        EN
+                              ID
+      NF
+    CO
+
+
+
+
+                                        BITS Pilani Digital | 3

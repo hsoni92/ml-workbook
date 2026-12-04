@@ -1,0 +1,203 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Step Size Selection and Maintaining Feasibility
+Video Transcript
+
+
+
+Consider a stationary sensor that can reposition itself to improve detection of an evading object. The
+sensor has a restricted operating region because of terrain access or deployment rules. Suppose the
+objective suggests moving diagonally toward a better position that direction may point outside the
+permitted region. If the sensor followed the direction without modification, the new position would
+
+
+
+
+                                                                                L
+be infeasible. Projection instead maps the trial position back into the allowed region. The step size
+determines how far the sensor attempts to move before projection is applied. If the movement
+
+
+
+
+                                                                               A
+reaches a boundary, the feasible path changes direction at that point. The optimisation process can
+then continue along the next feasible segment. This is the intuition behind step size selection and
+
+
+
+
+                                                                            TI
+feasibility maintenance in GBM.
+
+This lesson has three closely related learning objectives. The first is to select step sizes while
+maintaining feasibility. The second is to identify breakpoints and the feasible path segments they
+                                                          EN
+create. The third is to use line search along those segments to locate a suitable corky point. One idea
+runs through all three. A useful step must make progress towards a better objective value, and the
+resulting point must remain feasible. Projection and forces bound feasibility breakpoints show
+where the feasible path changes, and line search identifies the useful step in gradient projection.
+                                                D
+
+Choosing a direction is only part of the optimisation problem. The gradient projection method
+extends gradient based search to constrained problems, but a gradient direction for reducing the
+                                  FI
+
+
+objective may leave the feasible region.
+
+Projection modifies the movement so that the search remains feasible, and the step size determines
+how far the algorithm moves along the projected search path. A step that is too short makes progress
+                        N
+
+
+
+
+unnecessarily slow, while a step that ignores the constraints moves the solution outside the feasible
+region. For bound constraints, projection produces a path that can change direction when a variable
+              O
+
+
+
+
+reaches a bound, and these changes create a piecewise linear search path. Breakpoints identify
+where the path changes because a bound becomes active. Line search then selects the best step along
+    C
+
+
+
+
+each feasible piece of the path, rather than along an unrestricted straight line. The goal is to improve
+the objective without violating the constraints, and this lesson connects step size selection,
+breakpoints, feasibility, and the Cauchy point.
+
+Step size through projection. Consider a bound constrained optimisation problem. The feasible set
+omega is defined by lower and upper bounds on every variable. Let G represent the gradient of the
+quadratic model. G equals g x plus c, which gives the local direction of improvement. The projected
+path is x of t equals p of x minus t g with bounds l and u. So the parameter t controls the length of the
+attempted movement along the negative gradient direction. The trial point is formed by moving from
+the current point along the negative gradient, and projection then operates component by
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+component. Whenever that trial point crosses a bound, a component below its lower bound is set to
+the lower bound.
+
+A component above its upper bound is set to the upper bound, and a component already inside its
+interval is left unchanged, so the projected point remains within the specified bounds. Changing T
+changes how far the search attempts to move before projection. Step size selection therefore occurs
+together with the projection that preserves feasibility breakpoints where the feasible path changes.
+An important consequence of projection is that the projected gradient movement does not always
+follow one straight line. A variable changes its behaviour when it reaches a lower or upper bound,
+and the step value at which that happens is called a breakpoint. For each component, the breakpoint
+is computed from its current value gradient and bound t I equals x I minus ui divided by gi.
+
+
+
+
+                                                                                   L
+When GI is negative and ui is finite. X I minus l I divided by g I. When g is positive and l I is finite and
+
+
+
+
+                                                                     A
+infinity otherwise. After calculation, the break points are ordered from the smallest positive value
+upwards. Zero t one less than t two, and so on, with duplicate and zero values removed between two
+
+
+
+
+                                                                  TI
+consecutive breakpoints. The projected path has a fixed direction when a breakpoint is reached. A
+variable may become fixed at its bound. The active set can change and so can the direction. This
+produces the piecewise linear feasible path that is used for line search. Selecting the step by line
+search.
+                                                EN
+Once the breakpoints have been ordered, the next task is line search along each feasible path
+segment rather than along an unrestricted straight line on each segment. The quadratic objective
+becomes a one dimensional function of the step parameter. Q of x of t equals one half x of t transpose
+                                       D
+
+g x of t plus c transpose x of T. The admissible step values are restricted to the interval between the
+segments two breakpoints, and within that interval. The step that minimises the one dimensional
+                            FI
+
+
+quadratic is determined. If the minimum lies at the right endpoint, the search is not finished. The
+algorithm moves on to the next segment and continues if the minimum lies before the right
+endpoint.
+                    N
+
+
+
+
+The local minimum on the path has been found, and that point is the Cauchy point for the projected
+gradient step. The step size is therefore selected from a feasible interval rather than from an
+           O
+
+
+
+
+unrestricted line, and the process combines objective improvement with continuous feasibility.
+Maintaining feasibility. The GBM step by step, the complete process can now be assembled into a
+   C
+
+
+
+
+simple sequence. It starts from a point that already satisfies the bound constraints first. The gradient
+of the quadratic model is computed. G equals g x plus c second. The projected search path is defined
+by moving along the negative gradient direction and projecting onto the bounds. Third, the
+breakpoints where variables reach their bounds are computed and ordered.
+
+Fourth line search is performed on each feasible segment. Fifth, if the segment minimum is reached
+before the next breakpoint, the Cauchy point is accepted. Otherwise, the search continues to the next
+segment. Sixth, the projection and line search process continues until the convergence or optimality
+conditions are satisfied. The central message of this lesson is that step size and feasibility cannot be
+treated separately. The gradient indicates a direction for improving the objective, and the step size
+
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+determines how far the algorithm attempts to move. Projection keeps the trial point within the
+allowed bounds. Because variables can reach their bounds. The projected path is piecewise linear,
+with breakpoints marking where it changes, and ordering those breakpoints creates feasible
+intervals for line search.
+
+Within each interval, the quadratic objective becomes a one dimensional minimisation problem. If
+the best point lies at the interval end point, the search proceeds to the next segment if it lies inside
+the interval. The Cauchy point has been reached. The gradient projection method therefore selects
+steps by combining objective improvement with feasibility, and its key principle is simple move
+towards improvement, but keep every search step within the feasible region.
+
+
+
+
+                                                                               L
+This concludes the video on step size selection and maintaining feasibility. Thank you.
+
+
+
+
+                                                                   A
+                                                                TI
+                                              EN
+                                      D
+                           FI
+                   N
+           O
+   C
+
+
+
+
+                                          BITS Pilani Digital | 3

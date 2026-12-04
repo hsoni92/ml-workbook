@@ -1,0 +1,356 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Applications of Optimization in Business and
+Industry
+● ● ● ● ●
+Video Transcript
+
+
+
+Optimisation model has been applied to a wide variety of problem situations, ranging from product
+mix decisions to media selection and advertising, to allocation of departmental store space amongst
+products, to petroleum blending in refineries, to portfolio selection and ad infinitum. However, in
+order optimisation models to be used effectively, one must ensure that basic requirements are
+
+
+
+
+                                                                         L
+satisfied by the problem and the problem environment. If you have a situation or a business problem,
+
+
+
+
+                                                                     IA
+how do you know if optimisation methods can be useful for decision making in specific business
+problems?                                        NT
+By the end of this video, we will be able to identify and interpret the key elements of optimisation
+models, as well as understand real world decision problems as structured optimisation models.
+
+Let's look at some real life decision making problems. Let's begin with the animal feed problem. One of
+                                   DE
+
+the earliest and most well-known applications of linear programming, commonly referred to as the
+diet problem. Suppose a feed mill needs to prepare animal feed by mixing two different types of grains.
+Each grain provides different quantities of the required nutrients and contributes a different cost to
+                      I
+
+
+the final mix. The company's objective is to produce a feed that meets all the required nutritional
+                   NF
+
+
+
+standards, while spending as little money as possible. In addition, the firm wants to understand the
+additional cost of exceeding the minimum nutritional requirements, since offering higher nutritional
+value can provide an important advertising advantage.
+     CO
+
+
+
+
+Here, the decision variables are the quantities or proportions of each grain included in the feed
+mixture. These are the values that the decision maker can control. The objective is to minimise the
+total cost of the feed mixture. In mathematical terms, we multiply the quantity of each grain by its unit
+cost and sum these costs across all grains. Hence, using optimisation, we can determine the
+combination of grains that achieves the minimum total cost. This formulation is commonly known as
+the diet problem. A classic cost minimisation model in optimisation. Of course, the solution cannot
+simply choose the cheapest grain. The feed must satisfy minimum requirements for nutrients such as
+protein, fibre, vitamins and minerals, while also respecting the available quantities of each grain.
+
+This example illustrates the essence of optimisation, making the best possible decision by balancing
+cost with nutritional requirements under real world constraints. Let's move to the next application.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+Imagine a confectionery company that produces two different candy mixes using ingredients such as
+raisins, peanuts, almonds, and chocolate coated candies. Each ingredient has a different cost, and each
+candy mix must satisfy certain quality standards. For example, a premium mix may require a
+minimum proportion of raisins and a maximum proportion of peanuts to maintain its advertised
+quality. Given the available quantities of ingredients and their respective prices, in what proportions
+should the ingredients be blended to produce each mix so that specifications will yield the greatest
+possible gross profit?
+
+The company also anticipates a possible increase in ingredient costs, and wants to understand how
+this would affect the optimal product mix. Let's apply the logic of optimisation to this. Here we model
+this scenario as a classic blending problem. The decision variables are the quantities or proportions of
+
+
+
+
+                                                                         L
+each ingredient used in the candy mix. These are the values that the manufacturer can adjust. The
+
+
+
+
+                                                                     IA
+objective function is usually to maximise profit, since the selling price of the candy mix is generally
+fixed. The manufacturer seeks the combination of ingredients that delivers the highest profit while
+maintaining the required quality standards. Alternatively, if the selling price is fixed and production
+                                                 NT
+volume is predetermined, the objective can also be viewed as minimising the ingredient cost.
+
+However, the solution must satisfy several constraints. The proportions of ingredients must remain
+within the specified quality limits. The quantities used cannot exceed the available inventory, and
+                                   DE
+
+production must meet customer demand. It demonstrates how optimisation helps manufacturers
+produce high quality products at the lowest possible cost or highest possible profit, while adhering to
+product specifications. Our third application is the advertising budget allocation problem, also known
+                     I
+
+
+as the media mix problem in linear programming. Suppose a company has a fixed advertising budget
+                  NF
+
+
+
+and wants to promote a new product through multiple channels such as television, radio, newspapers
+and digital media. The allocation must also satisfy specific marketing objectives, such as reaching
+target customer segments based on factors like household demographics, age groups, or education
+     CO
+
+
+
+
+levels.
+
+Each advertising medium differs in terms of cost, audience reach, and effectiveness. The challenge is to
+determine how much of the available budget should be allocated to each medium. Furthermore,
+because some reach criteria may be somewhat arbitrary, the merchandising director wants to
+determine the cost imputed to each constraint. Here, the decision variables are the amounts of money
+allocated to each advertising channel, such as television, radio, newspapers, or digital media. These are
+the choices under the control of the marketing manager. The objective function is typically to
+maximise the overall advertising impact. This may be measured in terms of total audience reached,
+customer impressions, expected sales or return on advertising investment.
+
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+However, the allocation must satisfy several constraints. The total spending across all media cannot
+exceed the available advertising budget. In addition, the company may require minimum exposure to
+specific customer segments such as housewives. Young adults or college graduates, depending on its
+marketing objectives. Because both the objective function and the constraints are linear. This problem
+is formulated as a resource allocation or media mix problem using linear programming. It illustrates
+how optimisation helps organisations distribute limited marketing resources across multiple
+alternatives to achieve the greatest possible impact. Another important application of optimisation is
+the plant space allocation problem. Consider a manufacturing facility with a limited amount of floor
+space.
+
+This space must be shared among different activities such as production, service operations and
+
+
+
+
+                                                                         L
+storage and handling. Since the available space is limited. Allocating more space to one activity means
+
+
+
+
+                                                                      IA
+allocating less space to another. At the same time, the allocation must satisfy constraints such as
+maintenance costs and the minimum area required for each type of use. The engineer's objective is to
+maximise the overall profit contribution of the new plant while respecting these constraints. Here the
+                                                  NT
+decision variables are the number of square metres assigned to each activity within the plant. The
+objective function is typically to maximise the overall productivity or profit generated by the facility.
+In some cases, the objective may instead be to minimise material handling costs or improve workflow
+                                   DE
+
+efficiency.
+
+However, the allocation must satisfy several constraints. The total space assigned to all activities
+cannot exceed the available floor area. In addition, certain activities may require a minimum amount
+                     I
+
+
+of space to operate efficiently, while others may have upper limits due to equipment or safety
+                  NF
+
+
+
+regulations. Because both the objective function and the constraints can be expressed as linear
+equations, this problem is formulated as a linear programming model. It demonstrates how
+optimisation helps organisations make the best use of limited physical resources while improving
+     CO
+
+
+
+
+operational efficiency. Our final application is the accounting computerisation problem, which differs
+slightly from the previous examples. Suppose an organisation wants to modernise its accounting
+department by computerised functions such as payroll, inventory management, accounts receivable,
+accounts payable and financial reporting.
+
+However, due to limited budgets, implementation time and computing resources, it may not be
+possible to automate every function at once. The organisation must therefore decide which accounting
+functions should be computerised. Taking into account both the cost of clerical work and the cost of
+computer time, each accounting function that is computerised saves a certain amount of turnaround
+time in preparing financial statements. Since budgetary limitations prevent full computerisation, the
+goal is to identify the functions whose computerisation provides the greatest reduction in the
+
+
+
+
+                                            BITS Pilani Digital | 3
+
+
+turnaround time for preparing financial statements. Here, the decision variables are binary. For each
+accounting function, there are only two possible decisions. Either the function is computerised,
+represented by one, or it continues to be performed manually, represented by zero.
+
+Unlike production or transportation problems, fractional decisions are not meaningful. You cannot
+computerise only 40% of the payroll system. The objective function is typically to maximise the overall
+benefit, such as total time savings, operational efficiency, or cost reduction achieved through
+computerisation. The solution must satisfy constraints such as the available implementation, budget,
+computing resources, staff training capacity, and project timelines. Because the decision variables can
+take only the values 0 or 1. This problem is formulated as a zero one integer programming model. It
+demonstrates how optimisation supports strategic decision making when choices are discrete rather
+
+
+
+
+                                                                          L
+than continuous. Let's also look at for more practical applications that highlight the diversity of
+
+
+
+
+                                                                     IA
+optimisation problems.
+
+First, a pharmaceutical firm must determine the optimal mix for a new medicine. Regulatory rules
+                                                 NT
+enforce strict volume bounds, such as keeping ingredients see between 6% and 10%, ensuring
+ingredient B makes up at least 10% of the mixture, and keeping ingredient A under 65%. Each
+ingredient has its own cost and is available only in limited quantities, while market demand caps sales
+at 200,000 bottles at $1.29 per bottle. Second, an electric utility must install a certain number of miles
+                                   DE
+
+of new power lines while meeting the required transmission capacity. The company can choose
+between copper and aluminium wire. Copper requires a smaller gauge for the same capacity, whereas
+aluminium requires a larger and heavier gauge.
+                     I
+                  NF
+
+
+
+Although aluminium wire is cheaper than copper, its larger and heavier gauge requires more
+supporting poles and makes installation more expensive. In addition. Long term supplier contracts
+may require minimum purchases of each type of wire. The utility must balance these trade offs against
+the available budget and rigging man hours to determine the most cost effective wire mix. Third. In
+     CO
+
+
+
+
+corporate capital budgeting, project selection requires balancing risk against expected return. In
+general, projects with higher expected returns also involve higher risk, while lower risk projects
+typically offer lower returns. To manage exposure, management enforces maximum limits on high
+risk projects and minimum flows on low risk ones. Maximising return within strict risk boundaries.
+
+Finally, a textile plant filling custom cloth orders faces a waste minimisation challenge. The goal is to
+cut master rolls of fabric into the required order widths, while minimising total trimming loss.
+Different cutting patterns can be used to produce the required widths, but each pattern generates a
+different amount of waste. Optimisation helps determine the combination of cutting patterns that
+fulfils all customer orders, while keeping trimming loss as small as possible. Let us now understand
+why each of these applications qualifies as an optimisation problem. Although they belong to different
+
+
+
+                                           BITS Pilani Digital | 4
+
+
+industries, they all have one thing in common they require selecting the best decision from many
+feasible alternatives while operating under constraints.
+
+First is pharmaceutical mixing. In the pharmaceutical mixing problem, the manufacturer has many
+possible combinations of ingredients that can produce the same medicine. The challenge is to
+determine which combination yields the highest profit or the lowest production cost, while satisfying
+government regulations, quality standards, and raw material availability. Since there are multiple
+feasible formulations but only one best Formulation, this becomes an optimisation problem. Second,
+in the electric utility problem, the company must decide how much copper wire and how much
+aluminium wire to use when constructing a power transmission line. Copper is more expensive but
+requires fewer support structures, whereas aluminium is cheaper but has higher installation
+
+
+
+
+                                                                         L
+requirements.
+
+
+
+
+                                                                     IA
+The objective is to find the combination that minimises the total project cost while satisfying
+engineering specifications, budget limits and contractual obligations. This trade off between
+                                                 NT
+alternatives makes it an optimisation problem. Third, project selection is an optimisation problem
+because the organisation usually has more potential projects than it can afford to undertake. Each
+project offers a different expected return and carries a different level of risk. Management must decide
+which projects to select in order to maximise overall returns, while staying within the available budget
+                                   DE
+
+and maintaining an acceptable risk profile. Since every project is either selected or rejected, the model
+uses binary decisions to identify the best investment portfolio.
+                     I
+
+
+And lastly, the textile cutting problem involves producing customer orders from large rolls of fabric.
+                  NF
+
+
+
+There are many different cutting patterns that can satisfy the required cloth sizes, but each pattern
+generates a different amount of waste. The objective is to determine which cutting patterns to use and
+how many times to use each one, so that customer demand is met, while minimising material wastage.
+Because the manufacturer must choose the most efficient pattern from many feasible alternatives.
+     CO
+
+
+
+
+This is also an optimisation problem. Across all the examples, the optimisation process follows the
+same logical structure. We identify the decision variables, define a measurable objective and impose
+constraints that represent real world limitations.
+
+The optimisation model then searches among all feasible solutions to identify the one that best
+achieves the objective. By the end of this video, you will be able to decision variables that can be
+controlled by an objective to maximise or minimise such as profit, cost, time or waste. Constraints that
+represent limited resources or operational requirements. These examples illustrate that optimisation
+enables organisations to allocate scarce resources efficiently, evaluate trade offs among competing
+alternatives, and identify the best feasible solution in a systematic and quantitative manner.
+Consequently, optimisation supports evidence based decision making, improves operational
+
+
+
+                                           BITS Pilani Digital | 5
+
+
+efficiency, and enhances overall organisational performance across a wide range of real world
+problems.
+
+
+
+
+                                                                 L
+                                                                IA
+                                            NT
+                   I           DE
+                NF
+    CO
+
+
+
+
+                                      BITS Pilani Digital | 6

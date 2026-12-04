@@ -1,0 +1,188 @@
+O P T I M I S AT I O N M E T H O D S F O R A N A LY T I C S
+
+
+Primal and Dual Optimisation Problems
+Video Transcript
+
+
+
+Imagine a very hot evening when many households switch on air conditioners. Electricity demand
+rises, and supplying extra power may become more expensive. As prices change, some consumers
+may choose to reduce or shift their electricity use. They want to keep their bills low and still meet
+their essential needs. At the same time, the grid operator must make sure the network can carry the
+
+
+
+
+                                                                                L
+electricity safely. There may be limits on generation, line capacity, and acceptable voltage levels. A
+plan that looks cheap for consumers may not be practical for the grid. So the challenge is to find a
+
+
+
+
+                                                                               A
+solution that considers costs, consumer choices, and system limits together. The primal problem
+helps decide how much electricity should be used or supplied. The dual problem helps explain the
+
+
+
+
+                                                                            TI
+value of the constraints that shape those decisions.
+
+Welcome to this session on primal and dual optimisation problems. These ideas are central to
+primal-dual optimisation methods. We will consider how a decision problem can be viewed in two
+                                                          EN
+connected ways. The primal problem focuses on the choices we make. The dual problem helps us
+understand the value of the constraints on those choices. Together, they provide a richer view of the
+same optimisation task. We will use electricity consumption and pricing to make the ideas concrete.
+The example involves consumers, electricity suppliers, and the grid operator. Each party has a
+                                                D
+
+different concern, but their decisions affect one another. By the end, you should be able to explain
+how the primal and dual views are related.
+                                  FI
+
+
+This session has three learning objectives. First, you will explain the relationship between a primal
+optimisation problem and its dual. You will see that the dual is not a separate, unrelated model. It is a
+connected formulation built from the structure of the primal problem. Second, you will interpret
+                        N
+
+
+
+
+how primal constraints are represented in the dual problem. This includes understanding why
+constraints can have associated values or multipliers. Third, you will explain how primal and dual
+              O
+
+
+
+
+solutions can be considered together. Their relationship provides useful evidence about whether a
+solution is optimal. We will build these ideas gradually using a simple resource-allocation example.
+    C
+
+
+
+
+Keep the electricity example in mind as we move through the concepts.
+
+The primal problem is the main optimisation problem we want to solve. Its decision variables
+represent the choices available to the decision-maker. In an electricity market, these choices may
+include generation levels and flexible electricity demand. The objective function measures the goal,
+such as minimising total operating cost. The model must also respect practical limits. For example,
+generation cannot exceed capacity, and power flows must satisfy network requirements. Some
+constraints are inequalities, such as staying below a capacity limit. Other constraints are equalities,
+such as balancing electricity entering and leaving a part of the network. The primal solution tells us
+
+
+
+
+                                                      BITS Pilani Digital | 1
+
+
+which feasible decisions achieve the best objective value. However, it does not by itself fully explain
+the economic value of every constraint.
+
+The dual problem offers a second view of the same optimisation structure. Rather than focusing only
+on the decision variables, it focuses on the constraints and their associated values. Each dual variable
+corresponds to a constraint in the primal problem. In many settings, a dual variable can be
+interpreted as a shadow price. It estimates how the optimal objective value may change if a
+constraint limit is relaxed slightly. For example, it can help indicate the value of additional
+generation capacity or network capacity. In a linear program, the primal and dual objectives and
+constraints have a systematic relationship. The coefficient matrix is transposed, and the roles of
+objective coefficients and resource limits are exchanged. The signs and directions of constraints
+
+
+
+
+                                                                               L
+depend on the chosen standard form. The dual therefore helps explain which limits are economically
+important.
+
+
+
+
+                                                                   A
+The key insight is that the primal and dual problems are mathematically connected. Weak duality
+
+
+
+
+                                                                TI
+states that a feasible dual solution provides a bound on the value of a feasible primal minimisation
+solution. This relationship can be used to assess the quality of candidate solutions. Under suitable
+conditions, strong duality states that the optimal primal and dual objective values are equal. That
+equality is an important signal that the two formulations have reached compatible optimal solutions.
+                                              EN
+Complementary slackness adds another link between primal constraints and dual variables. It says
+that a constraint's slack and its associated dual value cannot both be strictly positive. A binding
+constraint may have a positive dual value because relaxing it could improve the objective. A
+constraint with unused capacity has zero dual value under the complementary-slackness conditions.
+                                      D
+
+Together, these relationships help us interpret and verify optimal solutions.
+                           FI
+
+
+Let us return to the electricity example. The primal model determines generation and flexible
+demand while respecting the physical limits of the network. The dual model assigns values to
+constraints such as power balance and capacity limits. These values can help explain why electricity
+                   N
+
+
+
+may cost more at one location or time than another. For example, a heavily used line may become a
+bottleneck during peak demand. The associated dual value can indicate the importance of that
+           O
+
+
+
+
+bottleneck to the overall objective. Consumers may respond to price signals by shifting some
+electricity use to another time. The grid operator must still ensure that the resulting plan respects
+network requirements. Using primal and dual information together helps connect operational
+   C
+
+
+
+
+decisions with economic signals. This is the central motivation for primal-dual optimisation methods
+in complex systems.
+
+To summarise, the primal and dual are two connected formulations of an optimisation problem. The
+primal focuses on the decisions that must be made. The dual focuses on the value associated with the
+constraints governing those decisions. Weak duality provides a bound between feasible primal and
+dual objective values. Strong duality states that the optimal objective values match when the required
+conditions hold. Complementary slackness links the amount of unused capacity to the corresponding
+dual value. In electricity markets, this helps connect generation and consumption choices with price
+signals. The primal tells us what plan to choose, while the dual helps explain the value of the limits.
+
+
+
+                                          BITS Pilani Digital | 2
+
+
+Primal-dual optimisation methods use both perspectives to solve and interpret constrained
+problems. In the next stage, these ideas can be extended to algorithms that update primal and dual
+variables together.
+
+
+
+
+                                                                           L
+                                                                 A
+                                                              TI
+                                            EN
+                                   D
+                         FI
+                  N
+          O
+   C
+
+
+
+
+                                        BITS Pilani Digital | 3

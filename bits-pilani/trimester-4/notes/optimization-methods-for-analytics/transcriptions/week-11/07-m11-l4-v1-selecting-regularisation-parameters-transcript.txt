@@ -1,0 +1,234 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Selecting Regularisation Parameters
+Video Transcript
+
+
+
+
+                                                                                            L
+Imagine that the human resources team of a technology company wants to understand employee
+satisfaction. Employees write short comments about what they like and dislike, and give an overall
+
+
+
+
+                                                                                          A
+rating from one to five. The research case turns these comments into a document-term matrix with
+
+
+
+
+                                                                       I
+1,135 word predictors for 808 reviews. The matrix is highly sparse, with 98.3 percent zero entries. When
+the tuning criterion focuses on prediction, the LASSO model retains an average of 171 words and
+
+
+
+
+                                                                      T
+achieves predictive R-squared of 0.851. When extended BIC uses a stronger complexity adjustment, the
+model retains an average of seven words and predictive R-squared falls to 0.302. Stability selection
+retains about nine words and achieves predictive R-squared of 0.338. The model with the highest
+
+
+
+
+                                                                    N
+predictive R-squared is not the most compact model. The compact model is easier to communicate, but
+it explains less variation in ratings. The practical question is which balance of fit, simplicity, and
+
+
+
+
+                                            E
+repeatability best serves the HR team's purpose.
+
+LASSO does not produce only one model independently of tuning choices. Its solution depends on the
+
+
+
+
+                                           D
+value of the regularisation parameter lambda. Lambda controls the strength of the L1 penalty in the
+
+
+
+
+                                         I
+optimisation objective. When lambda is small, the model can retain more nonzero coefficients. When
+lambda is larger, coefficient shrinkage is stronger and the model often becomes smaller. Selecting
+
+
+
+
+                  F
+lambda is therefore an important model-tuning decision. A value selected only to minimise prediction
+error may retain many predictors. A value selected using a complexity criterion may retain fewer
+predictors. We should evaluate models using more than one measure. The aim is to balance predictive
+
+
+
+
+                 N
+performance, model simplicity, and stability of selected variables.
+
+This session has three learning objectives. First, learners should understand how cross-validation can
+
+
+
+
+               O
+be used to select the regularisation parameter. They should be able to explain how prediction errors are
+compared across validation folds. Second, learners should compare prediction-focused and
+
+
+
+
+     C
+complexity-focused tuning criteria. These include cross-validation error, the Bayesian Information
+Criterion, and the extended BIC. Third, learners should evaluate the models produced by different
+tuning choices. They should consider predictive R-squared as a measure of explanatory performance
+outside the training sample. They should also examine the number of selected variables as an indicator
+of model sparsity. Finally, they should use inclusion frequency to assess whether selected words persist
+across resampled datasets. Together, these objectives support a disciplined choice of lambda for an
+analytical problem.
+
+The starting point is the penalised LASSO objective. The first term measures the squared difference
+between observed ratings and fitted ratings. The second term is the L1 penalty, which adds the absolute
+values of all word coefficients. Lambda determines how strongly this penalty influences the
+
+
+
+                                          BITS Pilani Digital | 1
+
+
+optimisation solution. For a small lambda, the penalty is weaker and more word coefficients may
+remain nonzero. For a larger lambda, the penalty is stronger and more coefficients may be shrunk to
+zero. We can define the selected set as all word features whose estimated coefficients are not zero. The
+size of this set gives a simple measure of model complexity. Different values of lambda therefore
+produce different selected word sets and different predictive fits. The tuning task is to choose a value
+
+
+
+
+                                                                                              L
+that performs appropriately for the analytical purpose.
+
+Cross-validation is a common way to tune a regularised regression model. The study uses ten-fold
+
+
+
+
+                                                                                            A
+cross-validation. The training data are divided into ten parts, called folds. For each round, the model is
+
+
+
+
+                                                                        I
+fitted on nine folds and evaluated on the remaining fold. The process is repeated until every fold has
+been used for validation. The validation errors are combined to calculate cross-validation error for a
+
+
+
+
+                                                                       T
+given lambda. The selected lambda is the value that gives the lowest cross-validation error. This
+procedure focuses on predictive performance rather than directly minimising the number of selected
+words. In the paper, the specification called lasso-min is obtained by minimising cross-validation error.
+
+
+
+
+                                                                     N
+The results show that this prediction-focused choice can retain a relatively large number of word
+predictors.
+
+
+
+
+                                             E
+The paper also selects lambda using information criteria. The Bayesian Information Criterion considers
+model fit and model complexity. Its fit component is based on the residual sum of squares. Its
+
+
+
+
+                                            D
+complexity component increases with the number of nonzero coefficients. The study uses the number
+
+
+
+
+                                          I
+of selected coefficients as the effective degrees of freedom. Extended BIC adds a further adjustment for
+the size of the candidate feature space. The authors consider gamma values of 0.5 and 1.0 for moderate
+
+
+
+
+               F
+and stronger complexity adjustment. These criteria can select a smaller set of words than
+cross-validation. A smaller model may have lower predictive R-squared but can be easier to interpret.
+The tuning criterion should therefore match the purpose of the analysis.
+
+
+
+
+              N
+The case study compares models using predictive R-squared and the number of selected words.
+Lasso-min selects an average of 171 words and has predictive R-squared of 0.851. LASSO tuned by
+
+
+
+
+            O
+extended BIC with gamma equal to one selects an average of seven words and has predictive R-squared
+of 0.302. Stability selection, labelled ssmb, selects an average of 8.8 words and has predictive R-squared
+
+
+
+
+    C
+of 0.338. The study uses 500 bootstrap replications to examine how variable selection changes across
+resampled datasets. Inclusion frequency measures how often a word is selected across those
+replications. For the reported ssmb specification, the selection-probability threshold is 0.7. The authors
+find that the more parsimonious models have higher inclusion frequencies for their selected words.
+These results show that the highest predictive R-squared and the most stable compact model need not
+be the same specification. A sound evaluation therefore considers fit, number of selected words, and
+persistence across resamples together.
+
+Let us summarise the main ideas from this session. The regularisation parameter lambda controls the
+balance between fitting the ratings and shrinking word coefficients. Ten-fold cross-validation selects
+lambda by minimising validation error. BIC and extended BIC add explicit penalties for model
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+complexity. A stronger complexity adjustment generally favours a smaller and sparser word model.
+Bootstrap inclusion frequency helps assess whether selected words are repeatedly identified. In the
+employee-review case, the highest predictive R-squared came from a model retaining many words.
+More compact models had lower predictive R-squared but offered greater parsimony and more
+persistent selections. Stability selection provided a useful balance between model size and selection
+
+
+
+
+                                                                                          L
+reliability in this application. The appropriate lambda is therefore not simply the one that maximises
+fit; it depends on the analytical objective.
+
+
+
+
+                                                                       I                A
+                                                                    N T
+                                          DE
+               F                        I
+            O N
+    C
+                                          BITS Pilani Digital | 3

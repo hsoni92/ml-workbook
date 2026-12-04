@@ -1,0 +1,224 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Overfitting, Underfitting, and the Need for
+Regularisation
+
+
+
+
+                                                                                              L
+Video Transcript
+
+
+
+
+                                                                                            A
+Consider a credit-risk team that wants to predict whether a customer may default. It has collected 500
+
+
+
+
+                                                                        I
+possible predictors, such as transaction patterns, account activity, and customer characteristics.
+However, imagine that it has data for only 80 customers. This is a high-dimensional setting because the
+number of predictors is much larger than the number of observations. A model with so many predictors
+
+
+
+
+                                                                       T
+may fit the available 80 cases very closely, including random variation. That close fit does not guarantee
+that the model will predict the behaviour of future customers accurately. LASSO addresses this by
+
+
+
+
+                                                                     N
+adding a penalty that encourages smaller coefficient values. Under the L1 penalty, some coefficients can
+become exactly zero. A predictor with a zero coefficient no longer contributes to the fitted model. The
+
+
+
+
+                                             E
+result can be a more compact model that is easier to interpret and less prone to overfitting.
+
+In this module, we begin with a basic question: why can a model perform well on the data used to build
+
+
+
+
+                                            D
+it but poorly on new data? A predictive model learns relationships between predictor variables and an
+outcome. The aim is not simply to reproduce the training data. The aim is to identify patterns that are
+
+
+
+
+                                          I
+likely to remain useful for future observations. Overfitting occurs when a model learns noise or
+accidental details in the training data. Underfitting occurs when a model is too simple to capture
+
+
+
+
+                  F
+important relationships. Both situations can reduce predictive accuracy outside the training sample.
+Regularisation addresses this problem by adding a penalty to the optimisation objective. The penalty
+
+
+
+
+                 N
+discourages excessive model complexity. We will use LASSO to see how regularisation can also remove
+less useful predictors.
+
+
+
+
+               O
+This session has three learning objectives. First, learners should be able to distinguish overfitting from
+underfitting. They should understand why a model that is too complex or too simple may not generalise
+
+
+
+
+     C
+well. Second, learners should explain the role of regularisation in optimisation-based predictive
+modelling. In particular, they should recognise that regularisation adds a penalty term to the objective
+function. This penalty changes the solution selected by the optimisation process. Third, learners should
+describe the special role of LASSO. LASSO uses an L1 penalty on the regression coefficients. This penalty
+can shrink coefficients and set some of them exactly to zero. These ideas provide the foundation for
+later work on tuning and evaluating regularised models.
+
+Underfitting and overfitting describe two different failures of predictive modelling. An underfit model
+is too simple to represent important relationships in the data. For example, a straight-line model may
+be inadequate when the underlying relationship is strongly curved. As a result, prediction errors can
+remain high even on the training data. This is commonly associated with high bias. An overfit model is
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+excessively adapted to the training observations. It may capture noise and unusual sample-specific
+patterns along with the genuine relationship. Training error may therefore be very low, while test error
+is substantially higher. This is commonly associated with high variance because the fitted model may
+change considerably across samples. The modelling goal is to find a suitable level of complexity that
+performs well on unseen data.
+
+
+
+
+                                                                                               L
+A dataset is called high-dimensional when the number of predictor variables is much larger than the
+number of observations. For example, we may have 80 observations but 500 possible predictors. With
+
+
+
+
+                                                                                             A
+many predictors, a model has considerable flexibility to match the available observations. That
+
+
+
+
+                                                                         I
+flexibility can make it easier to fit random patterns in the training sample. Such patterns may not be
+repeated in future data. High dimensionality can also make a model difficult to interpret and maintain.
+
+
+
+
+                                                                        T
+Feature selection addresses this by retaining a smaller set of predictors. LASSO combines coefficient
+estimation with feature selection in one optimisation problem. Its penalty can force some estimated
+coefficients to exactly zero. A model with many zero coefficients is described as sparse.
+
+
+
+
+                                                                      N
+Ordinary least squares estimates regression coefficients by minimising the sum of squared residuals. A
+
+
+
+
+                                             E
+residual is the difference between an observed outcome and the model's predicted outcome. LASSO
+modifies this objective by adding a penalty based on the absolute values of the coefficients. The first
+part of the objective rewards a close fit to the observed data. The second part discourages large
+
+
+
+
+                                            D
+coefficient values. The parameter lambda determines how strongly the penalty influences the solution.
+
+
+
+
+                                          I
+When lambda is zero, the penalty disappears and the objective reduces to the ordinary least-squares
+fitting criterion. As lambda increases, the penalty becomes more influential and coefficient estimates
+
+
+
+
+               F
+are more strongly shrunk. The intercept is generally left outside the penalty term. The optimisation
+therefore balances goodness of fit against coefficient size and model complexity.
+
+
+
+
+              N
+LASSO stands for Least Absolute Shrinkage and Selection Operator. Its penalty is the L1 norm, which is
+the sum of the absolute values of the regression coefficients. This penalty has an important effect: it can
+shrink some coefficient estimates all the way to zero. When a coefficient is zero, the corresponding
+
+
+
+
+            O
+predictor is not used in the fitted model. This is why LASSO can perform feature selection as well as
+parameter estimation. If lambda is zero, there is no regularisation penalty and the fitting criterion is
+
+
+
+
+    C
+ordinary least squares. As lambda increases, shrinkage generally becomes stronger and the model often
+retains fewer predictors. The value of lambda should be selected using an appropriate tuning
+procedure, commonly cross-validation on the training data. Predictive performance should then be
+evaluated on data not used to fit or tune the model. The book chapter emphasises that the L1 norm is
+convex but non-smooth, and that it favours sparse vectors.
+
+Let us bring the main ideas together. Underfitting occurs when a model is too simple to capture
+important patterns. Overfitting occurs when a model learns noise or sample-specific details and does
+not generalise well. The risk of overfitting can be especially important when there are many predictors
+but relatively few observations. Regularisation modifies the optimisation objective by adding a penalty
+term. LASSO uses the L1 norm of the coefficient vector as that penalty. This can shrink coefficients and
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+set some of them exactly to zero, producing a sparse model. The regularisation parameter lambda
+controls the strength of this penalty. Model tuning must balance fit, complexity, and predictive
+performance on unseen observations. The central takeaway is that a useful model should generalise,
+not merely fit the training data closely.
+
+
+
+
+                                                                                     A L
+                                                                    TI
+                                         E                        N
+                                      I D
+             NF
+   C       O
+                                        BITS Pilani Digital | 3

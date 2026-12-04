@@ -1,0 +1,307 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Sensitivity Analysis and Managerial Insights
+● ● ● ● ●
+Video Transcript
+
+
+
+Up to this point we have focussed on obtaining the optimal solution. However, optimisation models
+are built using assumptions and estimated parameters. In practice, these assumptions can change due
+to market conditions, customer demand, production costs or operational constraints. A solution that is
+optimal today may no longer be optimal tomorrow. This raises an important managerial question how
+sensitive is our solution to changes in the problem? Sensitivity analysis answers this question by
+
+
+
+
+                                                                          L
+examining how variations in key parameters affect the optimal decision. It allows managers not only
+to trust the model, but also to understand when decisions should be revised.
+
+
+
+
+                                                                     IA
+By the end of this video, you will be able to explain the fundamental concepts and theories of
+optimisation and their applications in diverse business and operational settings.
+                                                 NT
+You will also analyse sensitivity to changing conditions and apply optimisation tools to evaluate
+alternative decisions and support evidence based problem solving. This problem illustrates one of the
+                                   DE
+
+most common optimisation decisions in marketing pricing. Suppose a product is initially priced at
+$1.50, at which price the company expects to sell 5000 items. Market research also indicates that every
+ten cent reduction in price increases sales by 1000 items. In addition, the business incurs fixed costs of
+$2,000 and a production cost of $0.50 per item. Lowering the selling price increases demand, but it also
+                      I
+
+
+reduces the profit earned on each unit sold. Conversely, charging a higher price increases the profit
+                   NF
+
+
+
+margin but reduces sales volume.
+
+The challenge is to determine the optimal selling price, the corresponding number of items sold, and
+     CO
+
+
+
+
+the price that provides the highest overall profit. The optimal price depends on the assumptions used
+in the model. Suppose the production cost increases from $0.50 to $0.70 per unit, and customers
+become less responsive to price reductions. These changes alter the underlying assumptions of our
+optimisation model. If production costs increase, selling a larger quantity at a lower price may no
+longer maximise profit. Higher production costs reduce the profitability of selling additional units. As
+a result, the optimal selling price increases while the optimal demand decreases. Likewise, if
+customers become less responsive to price reductions, lowering prices will generate fewer additional
+sales.
+
+Sensitivity analysis helps managers understand how these changes affect the optimal pricing strategy
+from a managerial perspective. This means that optimal prices should be reviewed whenever
+production costs change. It also highlights that customer demand elasticity plays a significant role in
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+pricing decisions, rather than relying on fixed pricing policies. Optimisation supports dynamic pricing
+based on changing business conditions. Managers should therefore periodically update the model
+using current production costs and market demand data, instead of relying on a fixed selling price.
+Firms can continuously adjust prices based on current production costs and market demand.
+Sensitivity analysis examines what happens when a parameter changes. We begin with the original
+profit function, which is profit equals revenue minus cost.
+
+The original cost function is 2000 plus 0.50 multiplied by q of x. Here, the variable production cost
+increases from $0.50 to $0.70 per unit. As a result, the cost function becomes 2000 plus 0.70 multiplied
+by q of x. Consequently, the new profit function is revenue minus the updated cost function. This
+changes the cost function and lowers the overall profit at every production level. Since the new cost
+
+
+
+
+                                                                         L
+function is greater than the original cost function. The entire profit curve shifts downward as a result.
+
+
+
+
+                                                                     IA
+The original optimal selling price is no longer optimal. Mathematically, the new optimal value x new is
+less than x old is smaller than the old optimal value x star old.
+                                                 NT
+This means fewer ten cent price reductions are now optimal. The company would now reduce the
+number of price discounts and charge a higher selling price to maintain profitability. This illustrates
+how optimisation models must be updated whenever production costs change. Manufacturers
+continuously seek the most economical production level. To model this mathematically, the daily
+                                   DE
+
+average cost of producing Q units is represented by the average cost function shown on the screen,
+where q is greater than zero. Our objective is to determine the value of q that minimises this average
+cost. Producing two few units spreads fixed costs across a small output, resulting in high average costs.
+                     I
+
+
+Producing too many units, however, increases operational inefficiencies.
+                  NF
+
+
+
+Optimisation helps identify the production level that minimises the average cost per unit, as
+illustrated by the cost curve. The lowest point represents the minimum average cost. The goal of
+optimisation is to identify the production quantity corresponding to this point. The production level of
+     CO
+
+
+
+
+500 units per day is optimal only for the current cost structure. Now suppose fixed operating costs
+increase while variable production costs decrease because of automation. These changes modify the
+cost structure used in the optimisation model. If fixed costs increase or automation reduces variable
+costs, the average cost curve changes and a different production level may become optimal. As a result,
+the cost curve changes.
+
+The optimal production quantity shifts and economies of scale become more significant because
+producing larger volumes becomes relatively more cost effective. Sensitivity analysis enables
+managers to evaluate these scenarios before implementing operational changes from a managerial
+perspective. This means production plans should be revised whenever manufacturing costs change. It
+also helps managers evaluate whether investments in automation justify higher production volumes.
+
+
+
+                                           BITS Pilani Digital | 2
+
+
+In addition, sensitivity analysis supports capacity planning and budgeting decisions, allowing
+organisations to allocate resources more effectively. Finally, managers can assess whether technology
+investments genuinely improve operational efficiency before making long term commitments. This
+makes production planning more flexible and data driven. Suppose the company introduces
+automation, reducing the rate at which production costs increase.
+
+In this case, the coefficient of the quadratic term in the average cost function decreases from 0.0001 to
+0.00008. As a result, the original average cost function is replaced by a new average cost function with
+the updated coefficient. This changes the coefficient of the quadratic term in the objective function.
+We then differentiate the new average cost function and set the derivative equal to zero to determine
+the new optimal production quantity. After differentiation, we obtain a new optimal production
+
+
+
+
+                                                                         L
+quantity that is higher than the original 500 units. Mathematically, the new optimal production
+
+
+
+
+                                                                     IA
+quantity q star nu is greater than 500. The mathematical model therefore suggests that automation
+justifies expanding production because the additional units can now be produced more efficiently.
+                                                 NT
+Managers frequently monitor factory utilisation throughout the year. The operating rate over the 365
+day period is represented by the function shown on the screen, where t denotes the day of the period,
+and the operating rate is measured as a percentage. Understanding when the operating rate reaches its
+maximum helps schedule maintenance, allocate labour, and manage production capacity more
+                                   DE
+
+effectively. Our objective is to determine the value of T that maximises this operating rate. As
+illustrated by the graph on the screen. The highest point of the curve represents the peak utilisation
+that we will identify in the next step. The maximum operating rate identified by the optimisation
+                     I
+
+
+model depends on the factory's operating conditions.
+                  NF
+
+
+
+Now suppose additional production lines are introduced. Seasonal demand shifts. The production
+schedule or preventive maintenance is rescheduled. These changes alter the operating conditions
+assumed in the original model. If production schedules change or additional production lines are
+     CO
+
+
+
+
+introduced, the timing of peak utilisation may also change as a result. The peak operating day may
+occur earlier or later, and the maximum utilisation itself may increase or decrease. Sensitivity analysis
+helps managers evaluate these alternative scenarios and adjust maintenance schedules, staffing levels,
+and production plans accordingly. From a managerial perspective, this means maintenance schedules
+should be reviewed whenever production patterns change. Managers can also anticipate potential
+bottlenecks before they occur and evaluate capacity expansion decisions quantitatively using the
+optimisation model.
+
+This ensures that operational resources remain aligned with actual production requirements.
+Sensitivity analysis also reveals when an optimal solution is robust. In this example, production
+improvements increase the numerator in the operating rate function from 800 to 1000. Creating a new
+
+
+
+                                           BITS Pilani Digital | 3
+
+
+objective function. Differentiating the new function and setting the derivative equal to zero. Still gives
+the critical point at t equals 300 days. Here, increasing the production efficiency changes the operating
+rate, but not the day on which the maximum occurs. The peak still occurs on day 300, but the
+operating rate increases from 101.33% to 101.67%. This demonstrates that some parameter changes
+improve performance without changing the optimal decision itself.
+
+In other words, the timing of peak utilisation remains unchanged even though the factory achieves a
+higher maximum operating rate. This is a classical transportation optimisation problem as shown on
+the screen. You begin at point D on the road and want to reach point A, which lies across the sand. You
+can travel along the road at speed V, but once you leave the road at point B, you must continue across
+the sand at the slower speed W. Travelling on the road is faster, while travelling across sand is slower.
+
+
+
+
+                                                                          L
+Leaving the road too early increases travel distance on sand while leaving too late. Increases travel
+
+
+
+
+                                                                     IA
+distance on the road.
+
+The challenge is to determine the best turning point B that balances these two parts of the journey.
+                                                 NT
+Optimisation identifies the point that minimises the total travel time. The optimal turning point
+depends entirely on the travel speeds on the road and across the sand. Suppose that walking speed on
+the sand improves because of better terrain. Road traffic slows. Vehicle speed or changing weather
+conditions affect travel speeds. Each of these changes alters the assumptions used in the optimisation
+                                   DE
+
+model. If the road becomes congested or the sand becomes easier to cross. The best turning point
+changes. As a result, the optimal turning point shifts and the route that minimises travel time may also
+change.
+                     I
+                  NF
+
+
+
+Sensitivity analysis enables decision makers to evaluate these changing conditions without rebuilding
+the entire optimisation model from a managerial perspective. This helps planners account for
+changing travel conditions when selecting routes. Faster off road movement encourages leaving the
+road earlier, while slower road speeds reduce the advantage of remaining on the road. As a result,
+     CO
+
+
+
+
+navigation systems and logistics planners can continuously adapt routes to maintain the shortest
+travel time under changing conditions. Suppose improvements in terrain or equipment increase the
+walking speed on sand from 4km/h to 6km/h. Since the walking speed represented by the parameter
+w changes, the objective function must also be updated to reflect this new travel condition.
+
+Differentiating the revised objective function and setting the derivative equal to zero gives a new
+optimal turning point compared with the original solution. The new optimal value of x is smaller,
+meaning the traveller leaves the road earlier than before. Since crossing the sand becomes less costly
+in terms of travel time, the optimisation model recommends leaving the road earlier than before. The
+mathematical expression changes because the travel speed parameter changes, resulting in a different
+optimal turning point. This illustrates how sensitivity analysis supports adaptive routeing decisions
+
+
+
+                                           BITS Pilani Digital | 4
+
+
+under changing operating conditions. The objective function depends not only on the decision
+variables, but also on a set of parameters that describe the business environment.
+
+Sensitivity analysis investigates how changes in these parameters influence the optimal solution. In
+some cases, the optimal decision changes significantly as we observed in pricing and routeing
+problems. In other cases, the decision remains unchanged while the objective value improves as seen
+in the factory operating rate example. This makes sensitivity analysis an essential tool for managers
+because it helps determine whether an optimal decision is robust or whether it should be revised when
+business conditions change. Ultimately, optimisation is not a one time exercise, but a continuous
+decision support process that adapts to changing environments across all four examples, we observe
+that optimisation does not end once an optimal solution is obtained.
+
+
+
+
+                                                                       L
+Real world decisions are made in environments where costs, demand, resource availability and
+
+
+
+
+                                                                    IA
+operating conditions continuously change. Sensitivity analysis helps us understand how robust our
+optimal solution is under these changing conditions. At the same time, managerial insights bridge the
+                                                NT
+gap between mathematics and practice by explaining what the optimal solution means for business
+decisions. Together, optimisation, sensitivity analysis and interpretation form a complete decision
+support framework that enables organisations to make informed, evidence based and adaptable
+decisions in dynamic environments. Thank you.
+                    I             DE
+                 NF
+    CO
+
+
+
+
+                                          BITS Pilani Digital | 5

@@ -1,0 +1,129 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Fundamentals of Linear Programming (LP)
+● ● ● ● ●
+Video Transcript
+
+
+
+Imagine you're responsible for organising transportation for a school excursion involving 400
+students. At first glance, the problem appears straightforward. You simply need enough buses to
+accommodate everyone. However, the transport company offers two different bus types with different
+seating capacities and rental costs. To make matters more challenging, only nine drivers are available,
+so not every bus can be used. Should you hire more large buses or more small buses? Which option
+
+
+
+
+                                                                         L
+minimises the total transportation cost while ensuring every student gets a seat? Trying every possible
+combination manually would be inefficient and time consuming. This is precisely the type of decision
+
+
+
+
+                                                                     IA
+problem that linear programming is designed to solve.
+
+It provides a structured mathematical framework for allocating limited resources in the most efficient
+                                                 NT
+way. Learning objectives. In this video, the primary learning objective is to formulate real world
+decision problems as linear programming models using objective functions and linear constraints.
+The video also covers analysing the effects of changes in constraints on optimal solutions and
+                                   DE
+
+interpreting the managerial implications of sensitivity analysis, making the best decision with limited
+resources. Linear programming helps decision makers arrive at the best decision with limited
+resources. Linear programming, or LP, is one of the most widely used optimisation techniques in
+                      I
+
+
+decision science. It helps organisations identify the best possible decision when resources are limited.
+                   NF
+
+
+
+Every LP problem consists of a single objective, such as minimising cost or maximising profit, while
+satisfying a number of operational constraints. The relationships between variables are assumed to be
+linear, making the problem mathematically tractable from production planning and transportation to
+     CO
+
+
+
+
+workforce scheduling and investment decisions. LP provides managers with a systematic approach for
+allocating resources efficiently. Throughout this module, the school transportation problem is used to
+illustrate these concepts. It is widely used across business, engineering, logistics, finance and
+operations. Characteristics of an LP nine problem. Building on the concepts of the optimisation
+problem understood in module Acq. Every linear programming model contains the same fundamental
+building blocks.
+
+Decision variables represent the choices available to the decision maker. The objective function
+defines the goal, such as minimising cost or maximising profit. Constraints capture the limitations
+imposed by resources or operational requirements. Parameters provide the numerical values
+describing the problem, while the feasible region contains every solution satisfying the constraints.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+Finally, optimisation searches this feasible region to identify the optimal solution. This components
+work together to transform a real world problem into a mathematical model. LP in the school bus
+problem, the LP framework is now applied to the school transportation example. The first decision is
+determining how many large buses and how many small buses should be hired.
+
+The objective is straightforward to minimise the total rental cost. However, several constraints must
+also be satisfied. The buses must provide enough seats for all 400 students. The number of buses
+rented cannot exceed those available from the transport company. Finally, only nine drivers are
+available, which limits the total number of buses that can be operated. These constraints define the
+feasible set of transportation plans. Why linear programming? The real strength of linear
+programming lies in its ability to evaluate numerous alternatives quickly and objectively. Rather than
+
+
+
+
+                                                                       L
+relying on intuition or trial and error. Managers can identify the best possible solution based on
+
+
+
+
+                                                                    IA
+quantitative analysis. In this example, LP helps determine the least cost combination of buses while
+satisfying seating and operational constraints.
+                                                  NT
+Similar techniques are used in airline scheduling, manufacturing, supply chain optimisation, finance,
+healthcare, and many other industries. Linear programming therefore serves as a foundational tool
+for analytical decision making. Linear programming also allows scarce resources to be allocated
+efficiently and improves the accuracy of planning. Summary. Linear programming. This module
+                                  DE
+
+introduced the fundamentals of linear programming. LP is a mathematical optimisation technique
+used to allocate limited resources efficiently while achieving a specific objective. Every LP model
+consists of decision variables and objective function parameters and constraints that define the
+                    I
+
+
+feasible region. By applying these concepts to the school transportation problem. A practical business
+                 NF
+
+
+
+decision can be systematically structured for optimisation.
+
+The next module transforms this problem into its complete mathematical formulation, using the
+standard form of a linear programming model. In short, linear programming produces the best
+    CO
+
+
+
+
+feasible solution and supports data driven managerial decisions. The next video covers the standard
+form representation of linear programming problems.
+
+
+
+
+                                          BITS Pilani Digital | 2

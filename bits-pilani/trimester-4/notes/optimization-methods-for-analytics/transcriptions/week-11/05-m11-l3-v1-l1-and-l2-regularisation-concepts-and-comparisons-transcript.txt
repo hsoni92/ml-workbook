@@ -1,0 +1,205 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+L1 and L2 Regularisation: Concepts and Comparisons
+Video Transcript
+
+
+
+
+                                                                                               L
+Refer to your experiential learning component on "Model Regularisation and Tuning" and consider the
+image-classification example from our Python exercise. The model receives a photograph and predicts
+
+
+
+
+                                                                                             A
+whether the person is wearing makeup. Images are processed by a pretrained MobileNetV2 network. A
+
+
+
+
+                                                                         I
+dense layer learns task-specific features before the final sigmoid prediction. In the example, L2
+regularisation is applied to the dense layer's weights. Dropout is also used to reduce reliance on
+
+
+
+
+                                                                        T
+particular hidden units during training. If the network overfits, it may perform well on training images
+but poorly on unseen images. Regularisation adds a constraint on how freely model parameters can
+grow. L1 and L2 impose different penalties, so they can produce different parameter patterns. We will
+
+
+
+
+                                                                      N
+now examine these differences and how to evaluate them.
+
+
+
+
+                                             E
+Today we examine two widely used regularisation techniques: L1 and L2. Both methods modify the
+model-fitting objective by adding a penalty term. The purpose is to control model complexity and
+reduce overfitting. L1 regularisation uses the absolute values of model coefficients. L2 regularisation
+
+
+
+
+                                            D
+uses the squared values of model coefficients. These different penalty shapes lead to different
+
+
+
+
+                                          I
+coefficient patterns. L1 can remove predictors by setting selected coefficients exactly to zero. L2 usually
+retains predictors but reduces the magnitude of their coefficients. We will connect these ideas to LASSO
+
+
+
+
+                  F
+and ridge regression. We will also use an image-classification example to make the concepts concrete.
+
+This session has three learning objectives. First, we will explain the mathematical formulations of L1
+
+
+
+
+                 N
+and L2 regularisation. We will see how each penalty can be expressed as a penalised optimisation
+problem. We will also connect the penalty form to an equivalent constrained formulation. Second, we
+will examine how the regularisation parameter affects coefficients. We will distinguish sparsity under
+
+
+
+
+               O
+L1 from coefficient shrinkage under L2. Third, we will compare the methods in terms of predictive
+performance. The makeup-classification example will provide an applied context for this comparison.
+
+
+
+
+     C
+We will emphasise validation and test performance rather than training fit alone. These objectives
+support informed choices about regularisation in analytical models.
+
+Both L1 and L2 begin with the same data-fitting objective. For least squares, the fitting component is the
+residual sum of squares scaled by sample size. Regularisation adds a penalty that discourages large
+coefficient values. LASSO adds the sum of absolute coefficient values. Ridge regression adds the sum of
+squared coefficient values. The parameter lambda determines the relative importance of the penalty.
+When lambda is zero, there is no regularisation penalty. As lambda becomes larger, the optimiser gives
+more weight to controlling coefficients. In practical models, the intercept is commonly excluded from
+the penalty. The same principle can be used with other loss functions, including binary cross-entropy in
+classification.
+
+
+
+                                            BITS Pilani Digital | 1
+
+
+The same regularisation problem can be represented using a constraint. Instead of adding a penalty to
+the loss, we limit the size of the coefficient vector. For L1, the sum of absolute coefficients must remain
+below a bound t. For L2, the sum of squared coefficients must remain below a bound t. The penalty
+parameter lambda and constraint bound t are related through the optimisation problem. A smaller
+feasible region generally imposes stronger regularisation. The geometric difference helps explain why
+
+
+
+
+                                                                                               L
+L1 can produce exact zeros. The corners of the L1 constraint region lie on coefficient axes. An optimum
+can occur at one of these corners, setting one or more coefficients to zero. The smooth L2 constraint
+
+
+
+
+                                                                                             A
+boundary more commonly produces continuous shrinkage.
+
+
+
+
+                                                                         I
+The most important distinction is the pattern of coefficients produced by each penalty. L1 can set some
+coefficients exactly to zero. This makes LASSO useful when a sparse set of predictors is desirable. L2
+
+
+
+
+                                                                        T
+generally reduces coefficient magnitudes without eliminating predictors. Ridge can be useful when
+many predictors contribute and are correlated. LASSO may select one variable from a group of
+correlated variables in a less stable way. Feature scaling matters because the penalty acts on coefficient
+
+
+
+
+                                                                      N
+magnitudes. In the makeup example, the dense layer includes an L2 kernel regulariser. The example
+also uses dropout, but dropout is not an L1 or L2 coefficient penalty. These methods should be compared
+
+
+
+
+                                             E
+through validation performance and model behaviour.
+
+The makeup task is a binary classification problem, not a continuous-outcome regression problem.
+
+
+
+
+                                            D
+Therefore, the model uses binary cross-entropy as its data-fitting loss. The predicted probability is
+
+
+
+
+                                          I
+compared with the true binary class label. An L1 penalty can be added to the trainable weights of a
+neural-network layer. An L2 penalty can be added to the same weights as an alternative. To compare
+
+
+
+
+               F
+the penalties fairly, keep the data split and model architecture consistent. Use validation data to tune
+the regularisation type and its strength. After selecting a configuration, evaluate it once on the held-out
+test set. Accuracy alone may hide class imbalance, so precision, recall, F1, and ROC-AUC are also
+
+
+
+
+              N
+informative. The preferred model is the one that generalises appropriately, not necessarily the one with
+the highest training accuracy.
+
+
+
+
+            O
+To conclude, L1 and L2 are two ways to control model complexity. L1 penalises absolute coefficient
+values and can produce exact zeros. L2 penalises squared coefficient values and generally shrinks
+
+
+
+
+    C
+coefficients continuously. The regularisation parameter controls the strength of either penalty. LASSO
+uses L1 regularisation, while ridge regression uses L2 regularisation. The makeup-classification
+example illustrates how an L2 penalty can be incorporated into a neural network. Dropout is another
+regularisation method, but it is conceptually different from L1 and L2 penalties. Model tuning should
+use validation data rather than the final test set. Predictive performance should be assessed with
+metrics suited to the outcome type. The final choice depends on the desired balance between predictive
+accuracy, sparsity, and model complexity.
+
+
+
+
+                                            BITS Pilani Digital | 2

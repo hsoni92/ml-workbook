@@ -1,0 +1,202 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Decision Variables and Objective Functions
+● ● ● ● ●
+Video Transcript
+
+
+
+Suppose you are the owner of a small business, the Softer Sofa Company, which manufactures sleeper
+sofas at two production plants and distributes them through three metropolitan discount warehouses.
+The company's objective is to determine the optimal number of sofas to manufacture at each plant and
+ship to each warehouse, so that customer demand is satisfied while minimising the total production
+and transportation costs. But wait. Each plant has different production cost and each warehouse has
+
+
+
+
+                                                                         L
+different distribution costs. So how do we decide how many sofas to produce at each plant and ship to
+each warehouse to minimise overall costs and maximise profit?
+
+
+
+
+                                                                     IA
+By the end of this video, we will be able to identify and interpret the key elements of optimisation
+models, specifically decision variables and objective functions, and formulate real world decision
+                                                 NT
+problems as algebraic optimisation models.
+
+Let us understand the predicament of the softer sofa company. Let's assume the company
+                                   DE
+
+manufactures sleeper sofas at two production plants and distributes them through three metropolitan
+discount warehouses A, B, and C. The expected demand at these warehouses is 1200, 1000 601,000
+units, respectively. Plant one has a production capacity of 2000 units, with a manufacturing cost of
+$127 per sofa. While plant two can produce up to 2500 units at a cost of $131 per sofa, in addition to
+                      I
+
+
+production costs, the distribution cost varies depending on the shipping route. Delivering a sofa from
+                   NF
+
+
+
+plant one costs $6 to warehouse A, $12 to warehouse B and $5 to warehouse C, whereas shipping from
+plant two costs $12 to warehouse A, $4 to warehouse B, and $7 to warehouse C.
+     CO
+
+
+
+
+Thus, every plant warehouse pair has a different transportation cost, and both manufacturing and
+distribution costs must be considered when deciding how to meet customer demand. Our decision
+variable is the number of sofas shipped from each manufacturing plant to each warehouse. Our
+objective is to minimise the total production and transportation cost. Hence, two essential components
+of an optimisation problem are first, decision variables, which are controllable choices that determine
+the solution to the problem. They represent the decisions to be made. Second, the objective formulated
+as the objective function, which is a mathematical expression that defines the goal of the optimisation
+problem. In the case of the software sofa company.
+
+The objective function is to minimise the total production and transportation cost. Assume the
+following notation x I, j equals number of sofas shipped from plant I to warehouse j I equals one two
+plants j equals a b c warehouses. Let cij equals total cost per sofa. Production plus transportation s I
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+equals production capacity of plant I j equals demand at warehouse j. Then the controllable choices
+that determine the solution, that is the decision variables are x I, j. The number of sofas shipped from
+plant I to warehouse j. These are X1AX1BX1, c x to a, x to b, and x to c to achieve the objective function,
+minimise z, that is, minimising the total production and transportation cost.
+
+Consider the following. Minimise z equals function to find the smallest possible value. Z equals total
+production and transportation cost. The summation from I equals 1 to 2 equals. Add the costs for both
+plants. Plant one and plant two. The summation from j equals a to c equals for each plant. Add the costs
+for all warehouses a, b and c cij equals cost of producing and shipping one sofa from plant I to
+warehouse j. XIJ equals number of sofas shipped from plant I to warehouse j cij multiplied by x by
+equals total cost incurred for a particular plant warehouse route. The objective function minimises the
+
+
+
+
+                                                                           L
+total cost z of producing and transporting sofas.
+
+
+
+
+                                                                      IA
+By summing the cost of shipping sofas from every plant to every warehouse for each route. The total
+cost is obtained by multiplying the unit cost cij by the number of sofas shipped. X ij. The summation
+                                                  NT
+adds these costs across all plants I equals 1 to 2 and all warehouses j equals A to C to obtain the overall
+cost, which the optimisation model seeks to minimise. The optimisation model then identifies the
+shipment plan that results in the lowest overall cost while satisfying all constraints. Now that we
+understand the business problem, the next step is to convert it into a mathematical optimisation
+                                    DE
+
+model. Let us define these decision variables and objective function for a mathematical model.
+
+A decision variable represents what the decision maker can control. Ask yourself what decisions need
+                     I
+
+
+to be made. In our example, the company must decide how many sofas should be shipped from each
+                  NF
+
+
+
+plant to each warehouse since there are two plants and three warehouses. Every plant warehouse
+combination becomes a separate decision. Notice an important modelling principle here. Decision
+variables should represent decisions, not data production. Costs, capacities and warehouse demands
+are already known. The unknown quantities are the shipment decisions and these become our
+     CO
+
+
+
+
+variables. Once the decision variables are defined, we formulate the objective function. The objective
+function mathematically expresses what the organisation wants to achieve. In these problems, the
+goal may be to minimise the total cost or maximise return or profit.
+
+A useful guideline when building optimisation models is to ask two questions. What decisions am I
+trying to make? Those become the decision variables. What performance measure do I want to
+optimise? That becomes the objective function in the pharmaceutical mixing problem. Our decision
+variables are the quantities of each ingredient to include in the medicine. The objective is typically to
+maximise profit or minimise production cost, while satisfying regulatory and quality requirements.
+Notice that the selling price is fixed, but the manufacturer can control the proportions of the
+ingredients. Therefore, optimisation helps determine the most profitable formulation without
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+violating ingredient composition limits or raw material availability. The objective function is
+maximise Z equals the summation from I equals one to n of open bracket selling price minus c I close
+bracket multiplied by x I.
+
+Here SP denotes the selling price. Here the utility company must decide how many miles of copper
+wire and aluminium wire to use. Copper is more expensive but requires fewer supporting poles, while
+aluminium is cheaper but increases installation costs. The objective function is written as minimise z
+equals c1 multiplied by x1 plus c2 multiplied by x2. Because z represents the total project cost, which
+includes material installation and support costs. Since the company's goal is to build the power line at
+the lowest possible cost while meeting technical and budget constraints, optimisation. Searches for the
+combination of copper and aluminium that minimises Z. In the project selection problem, each project
+
+
+
+
+                                                                         L
+has only two possible outcomes it is either selected or not selected.
+
+
+
+
+                                                                     IA
+There is no concept of choosing half or 30% of a project. Therefore, the decision variable is binary x I
+equals one. If project I is selected and x I equals zero. If the project is rejected, optimisation then
+                                                 NT
+identifies the combination of projects that maximises the expected return while satisfying constraints
+such as budget and acceptable risk. The objective function is maximised. Z equals the summation from
+I equals one to n of r I multiplied by x I. In the textile cutting problem, the decision variable is the
+number of times each cutting pattern is used, not the amount of waste. The symbol y represents the
+                                   DE
+
+waste generated by cutting pattern I, and is a fixed value determined by the geometry of that pattern.
+
+Since the manufacturer cannot directly control the waste produced by a given pattern, w I is a
+                     I
+
+
+parameter, not a decision variable. The optimisation model minimises the total waste by deciding how
+                  NF
+
+
+
+frequently each cutting pattern should be used. The objective function is minimise z equals. The
+summation from I equals one to n of w I multiplied by x I By the end of this video you will be able to.
+Decision variables should represent decisions, not data. Production costs, capacities and warehouse
+demands are already known. The unknown quantities are the shipment decisions and these become
+     CO
+
+
+
+
+our variables. Once the decision variables are defined, we formulate the objective function.
+
+The objective function mathematically expresses what the organisation wants to achieve. In these
+problems, the goal may be to minimise the total cost or maximise return or profit. After understanding
+the problem environment, we need to ask one what decisions am I trying to make? Two what
+performance measure do I want to optimise? Once these two components are correctly defined, the
+remaining task is to incorporate the real world limitations as mathematical constraints which
+together complete the optimisation model.
+
+
+
+
+                                           BITS Pilani Digital | 3

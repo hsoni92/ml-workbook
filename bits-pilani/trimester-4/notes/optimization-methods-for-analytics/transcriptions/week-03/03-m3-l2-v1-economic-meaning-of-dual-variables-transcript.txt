@@ -1,0 +1,134 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+Economic Meaning of Dual Variables
+● ● ● ● ●
+Video Transcript
+
+
+
+How much is an extra kilogram of thread worth? A garment manufacturer has already determined the
+optimal production schedule for two styles of shirts. Using the available inventories of cotton, Dacron
+and linen threads. The production plan achieves the maximum possible profit under the current
+resource constraints. However, the manufacturer now wants to improve production further. Which
+resource would contribute the most to increasing profit if more if it were available? Suppose the
+
+
+
+
+                                                                          L
+supplier offers to sell additional thread. What is the maximum price the company should pay? The
+answer depends on how valuable each resource is to the production process. This value is not obtained
+
+
+
+
+                                                                     IA
+from primal variables, which merely represent production quantities. Instead, it is provided by dual
+variables known as shadow prices. In this video we will learn how dual variables assign an economic
+                                                 NT
+value to scarce resources and support better managerial decisions.
+
+By the end of this video, learners will be able to analyse optimisation solutions using duality theory to
+assess their feasibility, optimality and economic significance. Interpret dual variables and shadow
+                                   DE
+
+prices in the context of resource allocation and managerial decision making, and utilise these insights
+from duality to support data driven decision making.
+
+The garment manufacturer has a production line making two styles of shirts. Style one requires 200g
+                      I
+
+
+of cotton thread, 300g of Dacron thread, and 300g of linen thread style two requires 200g of cotton
+                   NF
+
+
+
+thread, 200g of Dacron thread, and 100g of linen thread. The manufacturer makes a net profit of
+rupees 19.50 on style one and rupees 15.90 on style two. He has in hand an inventory of 24kg of cotton
+thread, 26kg of Dacron thread and 22kg of linen thread. His immediate problem is to determine a
+     CO
+
+
+
+
+production schedule, given the current inventory, to make a maximum profit. He wants to determine
+the optimal number of style one and style two shirts to produce.
+
+Then he would like to know at what price it would be profitable to buy. Thread. Each shirt consumes
+different quantities of cotton, Dacron and linen thread while generating a different profit. Since the
+available inventory of each thread is limited, the production schedule must use these resources
+efficiently. The primary objective is to maximise total profit without exceeding the available
+inventory. This optimisation problem represents the primal linear programming model. The decision
+variables in the primal problem tell us what to produce. The dual variables answer a different
+question. They tell us how valuable each resource is. In this example, one dual variable corresponds to
+cotton thread, another to Dacron thread, and the third to linen thread.
+
+
+
+
+                                           BITS Pilani Digital | 1
+
+
+These variables are called shadow prices because they measure the increase in maximum profit that
+could be achieved if one additional kilogram of a particular resource became available. They therefore
+help managers determine the economic value of scarce resources. A shadow price is best understood
+by comparing two optimisation results. Suppose the manufacturer first solves the production problem
+with 24kg of cotton, and obtains a maximum profit of rupees 10,000. Now imagine increasing only the
+cotton inventory by one kilogram while keeping every other parameter unchanged. The optimisation
+model is solved again and the new maximum profit becomes rupees 10,012. The additional kilogram of
+cotton has therefore increased the maximum profit by rupees 12.
+
+This is called the marginal value of the resource. This increase is called the shadow price or dual value
+of cotton. It represents the marginal contribution of one additional unit of that resource to the
+
+
+
+
+                                                                           L
+objective function. In other words, the shadow price measures how valuable an extra unit of a scarce
+
+
+
+
+                                                                      IA
+resource is to the organisation. Suppose the shadow price of cotton thread is ₹12 per kilogram. This
+means that obtaining one additional kilogram of cotton thread would increase the company's
+maximum profit by approximately ₹12. Provided the current production pattern remains valid.
+                                                  NT
+Therefore, if a supplier offers cotton thread at a price below ₹12 per kilogram, purchasing additional
+inventory is profitable.
+
+If the price exceeds the shadow price, buying more thread would reduce profitability. Shadow prices
+                                    DE
+
+therefore provide an objective basis for procurement decisions along with dual variables. Another
+important concept is the slack variable. A slack variable measures the unused portion of a resource
+after the optimal production plan has been implemented. If the slack value is zero, the resource has
+                     I
+
+
+been fully utilised and the corresponding constraint is said to be binding. If the slack value is positive,
+                  NF
+
+
+
+some amount of the resource remains unused. Understanding slack variables helps managers identify
+which resources are limiting production and which still have spare capacity. In this video, we
+introduce the economic interpretation of dual variables.
+     CO
+
+
+
+
+While the primal variables determine the optimal production quantities, the dual variables measure
+the economic value of the resources used in production. These shadow prices help managers decide
+whether acquiring additional resources is financially worthwhile. We also introduced slack variables,
+which indicate whether resources are fully utilised or remain unused together. Dual variables and
+slack variables provide valuable managerial insights that extend beyond finding an optimal
+production schedule. Thank you.
+
+
+
+
+                                            BITS Pilani Digital | 2

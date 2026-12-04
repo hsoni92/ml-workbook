@@ -1,0 +1,222 @@
+OPTIMISATION METHODS FOR ANALYTICS
+
+
+Interpretation of Nonlinear Optimisation Results
+Video Transcript
+
+
+
+
+                                                                                                 L
+Imagine an investor who asks a computer to allocate money across several financial assets. The
+computer returns a weight for each asset. These weights tell the investor what fraction of the total
+
+
+
+
+                                                                                               A
+investment to place in each asset. But the investor should not accept the output immediately. First, the
+
+
+
+
+                                                                          I
+weights must add up to the full investment amount. Second, the portfolio must remain within the
+specified risk limit. Third, the investor needs to understand how the allocation is distributed across
+
+
+
+
+                                                                         T
+assets. The expected return should be interpreted alongside the risk of the portfolio. The investor also
+needs to know whether the solution is merely a candidate or whether optimality is established. This
+lesson develops a systematic way to answer these questions.
+
+
+
+
+                                                                       N
+Welcome to this lesson on interpreting nonlinear optimisation results. A computational method may
+
+
+
+
+                                              E
+return a set of numerical decision-variable values. Those numbers are not sufficient by themselves to
+support a decision. We must first establish whether the candidate solution satisfies all model
+constraints. We then interpret the objective value and the selected decision-variable values. For
+
+
+
+
+                                             D
+constrained models, it is also useful to identify which constraints are binding and which have slack.
+
+
+
+
+                                           I
+The supplied MIT study material connects convexity with global optimality and presents KKT
+conditions for constrained convex problems. These concepts help us assess what can and cannot be
+
+
+
+
+                  F
+concluded from a computed result. We will use the portfolio optimisation model as the running
+example. The focus is on translating numerical output into a defensible decision interpretation.
+
+
+
+
+                 N
+This lesson has three learning objectives. First, you should be able to explain what the numerical
+decision variables represent in the application. You should also interpret the value of the objective
+function at the computed solution. Second, you should be able to verify whether the solution is feasible.
+
+
+
+
+               O
+This requires checking equality constraints, inequality constraints, and non-negativity restrictions.
+Third, you should be able to assess the characteristics and optimality of the computed solution.
+
+
+
+
+     C
+Constraint activity and slack help explain which restrictions are tight at the solution. Convexity and
+KKT conditions provide an important basis for optimality analysis. The guarantees depend on the
+mathematical structure and the conditions of the problem. We will apply these ideas to the portfolio
+allocation model.
+
+Begin interpretation by identifying what each decision variable represents. In the portfolio model, x sub
+i is the fraction of the investment allocated to asset i. The vector x collects the allocation weights for all
+assets. The vector mu contains the expected annual return of each asset. The modelled expected
+portfolio return is the inner product mu transpose x. After computation, substitute the reported
+allocation vector into this expression. The resulting value is the expected return implied by the model
+and its input estimates. The weights show how the investor's money is distributed across the assets.
+
+
+
+                                             BITS Pilani Digital | 1
+
+
+These values should be interpreted in the units and conventions used to specify the return inputs. The
+objective value is meaningful only when considered together with feasibility and portfolio risk.
+
+The next step is to verify that the computed portfolio is feasible. The full-investment condition requires
+the weights to sum to one. The risk constraint requires portfolio variance to remain below the specified
+
+
+
+
+                                                                                                L
+limit. The covariance matrix Q captures the variances and covariances of asset returns. Portfolio
+variance is calculated as x transpose Q x. Portfolio standard deviation is the square root of that variance.
+The non-negativity constraint requires every allocation weight to be zero or positive. Evaluate each
+
+
+
+
+                                                                                              A
+condition using the computed allocation vector. A solution that violates even one constraint is
+
+
+
+
+                                                                         I
+infeasible, regardless of its expected return. The supplied portfolio study material uses these same
+constraints to formulate the portfolio optimisation problem.
+
+
+
+
+                                                                        T
+After checking feasibility, examine how tightly the solution uses each inequality constraint. Slack
+measures the distance between the constraint limit and the value at the computed solution. If slack is
+
+
+
+
+                                                                      N
+zero, the constraint is binding. If slack is positive, the constraint is nonbinding. For the portfolio model,
+the risk constraint is binding when portfolio variance equals the permitted maximum. If portfolio
+
+
+
+
+                                              E
+variance is below the limit, the risk constraint has positive slack. The KKT complementary slackness
+condition links slack to the associated multiplier. The product of the multiplier and slack must equal
+zero. Therefore, a nonbinding inequality constraint must have a zero multiplier, while a binding
+
+
+
+
+                                             D
+constraint may have a zero or positive multiplier. This interpretation helps explain which constraints
+
+
+
+
+                                           I
+are active in characterising the computed solution.
+
+The final interpretation concerns the optimality status of the computed result. The supplied MIT
+
+
+
+
+                F
+material presents four KKT conditions for constrained convex optimisation. Stationarity describes the
+balance between the objective gradient and the constraint gradients. Primal feasibility checks the
+
+
+
+
+               N
+original constraints. Dual feasibility requires nonnegative inequality multipliers. Complementary
+slackness links multipliers with constraint slack. For a convex objective over a convex feasible region,
+every local minimum is also a global minimum. Under suitable regularity conditions, the KKT
+
+
+
+
+             O
+conditions characterise an optimum for a convex problem. For a non-convex problem, satisfying KKT
+conditions generally does not prove global optimality. The strength of the conclusion must therefore
+
+
+
+
+    C
+match the structure of the model and the conditions that have been verified.
+
+Let us summarise the interpretation process. First, explain what the decision variables represent and
+calculate the objective value at the reported solution. Second, verify every constraint before treating the
+result as an acceptable decision. For the portfolio, this means checking the full-investment condition,
+the quadratic risk limit, and non-negativity. Third, calculate slack to distinguish binding from
+nonbinding inequality constraints. Use complementary slackness to interpret the associated
+multipliers. Fourth, assess optimality in light of convexity and the KKT conditions. A convex objective
+over a convex feasible region supports a global optimality conclusion when the relevant conditions
+hold. For a non-convex problem, do not interpret KKT satisfaction alone as proof of a global optimum. A
+sound interpretation combines numerical output, feasibility checks, mathematical guarantees, and the
+
+
+
+                                            BITS Pilani Digital | 2
+
+
+decision context.
+
+
+
+
+                                                  A L
+                                                TI
+                       E                      N
+                    I D
+              NF
+    C       O
+                    BITS Pilani Digital | 3
