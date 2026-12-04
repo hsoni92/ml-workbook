@@ -1,0 +1,66 @@
+individual weekly anomalies cancel each other out, exposing the smooth underlying demand level
+beneath the noise.
+
+This intuitive technique is called the simple moving average. Mathematically, the forecast for the
+upcoming period, denoted f sub t plus one, is calculated by summing the actual demand values from
+the most recent n periods and dividing by n. Here n defines our window size. The formula treats every
+historical observation within the window with equal importance.
+
+Let us calculate the week five forecast for a bookstore using a four week simple moving average. We
+take the actual demand values from weeks one through four: 100, 110, 95 and 105. Summing these four
+values yields 410. Dividing by four gives a forecast of 102.5 units for week five.
+
+
+
+
+                                                                          L
+Before exploring more advanced techniques, consider the simplest possible benchmark: the naive
+
+
+
+
+                                                                      IA
+forecast. The naive method assumes next period will exactly equal this period, setting the week five
+forecast to week four demand of 105. While instantaneous to compute, the naive forecast reacts
+aggressively to random noise.
+                                                  NT
+In contrast, our four week moving average provides a stable baseline by averaging historical context. A
+key drawback of the simple moving average is that it treats data from four weeks ago identically to last
+week's data. However, recent observations usually carry fresher market information. The weighted
+                                    DE
+
+moving average addresses this by assigning customisable weights to past periods.
+
+For example, assigning weights of 0.5, 0.3 and 0.2 gives two and a half times more importance to last
+                     I
+
+
+week than three weeks ago. Instead of choosing multiple arbitrary weights and storing extensive
+                  NF
+
+
+
+history, exponential smoothing offers an elegant alternative. It updates the prior forecast by adding a
+fraction of the most recent forecasting error, controlled by a single smoothing constant Alpha between
+0 and 1.
+     CO
+
+
+
+
+A higher alpha adapts rapidly to recent shifts, while a lower alpha retains strong historical memory,
+and exponential smoothing requires storing only one data point. To determine which forecasting
+method performs best, we need a standard accuracy metric. Mean absolute percentage error, or
+MAPE, measures the average forecast error as a percentage of actual demand because it scales error
+relative to actual volume.
+
+MAPE allows direct comparison across different products, stores or time scales, providing a clear
+percentage based metric where lower values represent higher accuracy.
+
+Consider a retail bookstore evaluating model performance over an entire year. A simple four week
+moving average achieves a MAPE of 12%, which comfortably satisfies inventory reordering
+
+
+
+
+                                            BITS Pilani Digital | 5

@@ -1,0 +1,68 @@
+within the payload.
+
+The metadata travels alongside the data itself. Downstream analytical tools no longer have to guess
+the structural state of the event. They can query directly to determine which fields are present and
+how they should be interpreted. Let us apply this versioning strategy to our failed checkout analysis.
+
+In schema version one, cart value represents an implicit local currency, which in this case is Indian
+rupees. In schema version two, we explicitly add the currency field when we run our analytics query.
+We no longer blindly aggregate the cart value column. Instead, we use the schema version flag to split
+our data into two distinct cohorts or version one records.
+
+We apply a default conversion rate of Rs. 75 per dollar. For version two records, we read the explicit
+
+
+
+
+                                                                          L
+currency field and convert dynamically. This targeted parsing preserves the integrity of our historical
+
+
+
+
+                                                                      IA
+data and yields a valid, accurate comparison of checkout completion rates. To understand why this is a
+fundamental requirement of modern data architecture, let us compare a versioned pipeline directly
+against an unversioned one. In an unversioned pipeline,
+                                                  NT
+Old events are forced to match the latest schema because the pipeline assumes all events contain the
+new currency field. Older events either fail to load due to missing fields, or they are processed with
+null values, leading to silent data corruption. In contrast, a version pipeline allows multiple structural
+                                   DE
+
+contracts to coexist safely.
+
+The ingestion layer reads the version tab, routes the data to the appropriate processing parser, and
+                     I
+
+
+ensures that downstream analytics remain structurally sound.
+                  NF
+
+
+
+As a product continues to grow, its schema will inevitably undergo multiple iterations. Let us trace
+this evolution across three distinct product phases. We start with version one tracking only cart value
+and item count. In version two, we add the currency field to support international users in version
+     CO
+
+
+
+
+three.
+
+We introduce guest checkout. Requiring a new Boolean field is Guest Checkout. Each of these steps
+expands the schemas capabilities, but also increases its complexity by tracking this progression
+sequentially. We ensure that an analyst looking at historical data years from now can reconstruct
+exactly what fields were available at any given point in time.
+
+A version tag on an event is useless unless it is backed by clear, human readable documentation. This
+is where the schema change log comes in. It serves as an engineering contract that maps schema
+versions
+
+to product timelines and business decisions. For every single schema version. The change log must
+
+
+
+
+                                           BITS Pilani Digital | 17

@@ -1,0 +1,65 @@
+users complete their purchase. This structured funnel gives us our baseline counts across every
+critical stage. When we analyse the drop off rates between individual steps, the hidden pattern
+immediately emerges.
+
+35% abandon before entering shipping info and 19% drop off at payment, but right at the shipping
+cost reveal abandonment spikes to 43%. The aggregates 68% rate masked this huge friction point.
+Nearly half of the total drop off happens at this single moment. Optimising conversion without step
+level clarity leads to wasted resources.
+
+If this retailer blindly redesigned the payment gateway, they would address less than one fifth of their
+lost sales. By pinpointing the shipping fee reveal as the primary point of friction, engineering and
+
+
+
+
+                                                                           L
+business teams can focus directly on the highest leverage issue. Measurement must precede
+optimisation.
+
+
+
+
+                                                                      IA
+We formalise the aggregate calculation using LaTeX notation. The blended cart abandonment rate
+equals cart started minus completed purchases divided by total cart started multiplied by 100%.
+                                                  NT
+Plugging in our retailer data 1000 carts -342. Completed purchases over 1000 yields a 65.8% aggregate
+abandonment rate.
+
+This provides our high level benchmark to pinpoint exact checkout friction. We compute the step level
+                                    DE
+
+abandonment rate for stage N, the formula equals users entering step N minus users proceeding to
+step n plus one divided by users entering step N. For the shipping to payment transition 650 entering
+-422.
+                     I
+                  NF
+
+
+
+Proceeding divided by 650 equals 42.8%. Step abandonment. Aggregate and step rates can still mask
+vital user variations. Segment level analysis applies these formulas separately across specific
+attributes like device type, traffic source, or customer status. The formula evaluates step
+        CO
+
+
+
+
+abandonment restricted to cohort segment X.
+
+This extra layer reveals whether high shipping abandonment affects all users equally, or is
+concentrated within specific technical or demographic groups. Together, these three levels form a
+complete diagnostic hierarchy. Blended rate provides macro monitoring and industry benchmarking.
+Step level analysis locates the specific stage of friction in the user journey.
+
+Segment level analysis identifies who is experiencing that friction moving down. This hierarchy shifts
+our focus from high level observation to precise, actionable root cause engineering.
+
+Let us segment our retailer data by device. Out of 1000 initial carts, 600 originate on desktop, yielding
+408 completed purchases or 32% abandonment. Mobile accounts for 400 carts, with 280 completed,
+
+
+
+
+                                            BITS Pilani Digital | 8

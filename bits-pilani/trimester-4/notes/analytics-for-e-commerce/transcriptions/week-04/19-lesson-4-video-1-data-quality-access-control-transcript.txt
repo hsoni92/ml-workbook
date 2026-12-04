@@ -1,0 +1,66 @@
+parsing logic.
+
+Central services validate incoming events against registered structural definitions. Invalid records are
+rejected before entering the analytical Warehouse.
+
+
+Lesson 4 · Video 1 — Data Quality & Access Control
+A system glitch that records negative transaction values can quietly destroy your financial reports if it
+is not caught immediately. At the same time, giving every employee unrestricted access to sensitive
+financial data creates massive security risks. Balancing accuracy with security is a core operational
+requirement.
+
+
+
+
+                                                                         L
+The data quality failure cascades through reporting pipelines when calculations mismatch line items
+
+
+
+
+                                                                     IA
+against order totals undetected. Meanwhile, access control breaches expose customer data and
+operational pricing to unauthorised team members, forcing regulatory exposure. Let us explore how
+to apply data quality checks and secure access controls.
+                                                 NT
+In this session, we will focus on foundational data quality practices and access governance within
+commercial architectures. First, we will learn how to identify and apply essential checks for
+completeness, consistency and range. Next we will explain how. Imagine two business teams running
+                                      DE
+
+analytics on the exact same underlying e-commerce transaction pipeline.
+
+Yet at the end of the month, they report different total revenue numbers. One team trusts their
+                      I
+
+
+database implicitly. The other team does not. The reality is that both teams are right to be sceptical,
+                   NF
+
+
+
+but they are facing two entirely different systemic issues. When we investigate, we find that the
+discrepancy is caused by two separate failures. Team A is dealing with a data quality failure. Their
+pipeline suffered from a calculation bug that mismatched line items and order totals. Team B,
+     CO
+
+
+
+
+however, is dealing with an access control failure.
+
+Unauthorised users accessed sensitive pricing tables, forcing the team to manually filter out records to
+protect privacy. Trust breaks down through two independent pathways incorrect content and
+uncontrolled visibility. To prevent these failures, we must treat data quality and access control not as
+isolated technical tasks, but as core components of data governance.
+
+Data quality ensures that the data represents physical reality accurately. Access control ensures that
+only authorised roles can view or modify that data. Protecting customer privacy and operational
+integrity. A common misconception is that data quality is solely an engineering issue, and access
+control is solely a security issue.
+
+
+
+
+                                          BITS Pilani Digital | 19

@@ -1,0 +1,66 @@
+Instead, they represent elapsed time since signup starting at month zero, which is the baseline signup
+period, followed by month one, month two, and so on. This time, access consistency is crucial because
+it aligns all groups to the exact same relative stage of their customer life cycle, allowing for a fair side
+by side comparison.
+
+Let us look at how we calculate the values within this grid using a real world market company.
+Suppose the January cohort starts with 100 customers at month zero, our baseline signup period. The
+retention is naturally 100%. By month one, 25 of those original customers make a purchase by month
+two. Only 18 remain active.
+
+To find the retention percentage for month two, we divide the 18 active customers in that period by the
+
+
+
+
+                                                                           L
+original cohort size of 100 and multiply by 100%, giving us 18%. Notice that the denominator, our
+original cohort size of 100, never changes. Once we populate the entire table, we apply a conditional
+
+
+
+
+                                                                      IA
+colour gradient, creating a heat map where darker shades represent higher retention.
+
+Reading this table horizontally along a single row reveals how a specific cohorts engagement decays
+                                                  NT
+over time. Reading vertically down a single column allows us to compare different cohorts at the exact
+same point in their life cycle. For instance, comparing month two vertically, we see January at 18%,
+February at 20%, and March at 24%.
+                                    DE
+
+This steady vertical improvement tells us that our customer quality or early onboarding experience is
+consistently getting better month over month, while grouping by signup month is highly effective. The
+true diagnostic power of cohort analysis is unlocked when we define cohorts by other strategic
+                     I
+
+
+attributes, such as acquisition channel.
+                  NF
+
+
+
+Imagine we group customers who joined in the same month by how they found us a channel cohort.
+Table reveals that customers acquired through referral programs maintain a massive 35% retention
+     CO
+
+
+
+
+in month two, while those from paid social media ads drop to 12%. This disaggregation bypasses the
+limitations of time based cohorts, directly showing you where to allocate your marketing budget to
+maximise long term customer lifetime value.
+
+Let us summarise what we have learned so far to uncover hidden business trends. Cohort tables
+organise customer groups in rows and track their relative lifecycle age in columns. Reading a cohort
+table horizontally shows us how fast customers churn, while reading vertically compares different
+groups at the exact same age.
+
+By grouping cohorts by marketing channels rather than just time. You can easily identify your highest
+value customer segments.
+
+
+
+
+                                           BITS Pilani Digital | 15

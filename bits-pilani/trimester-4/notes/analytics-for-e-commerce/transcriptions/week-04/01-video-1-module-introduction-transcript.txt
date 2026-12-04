@@ -1,0 +1,68 @@
+ANALYTICS FOR E-COMMERCE
+
+Analytics for E-Commerce
+● ● ● ● ●
+Week 4 Video Transcripts
+
+
+
+Video 1 — Module Introduction
+Welcome to module four. So in the previous modules that is 123 we you got the business context the
+value chain and the dashboards. This module is the plumbing underneath all of it. How e-commerce
+data actually gets structured stored and gets trustworthy. Less glamorous than dashboards. But every
+dashboard you will ever build depends on getting this right.
+
+
+
+
+                                                                       L
+We start with facts and dimensions, the building blocks of a star schema. A fact is a measurable event.
+
+
+
+
+                                                                      IA
+Like an order, a dimension is the context around it. Which product? Which customer? One electronic
+retailer built exactly one orders table, then joined it to different dimensions to answer completely
+                                                  NT
+different questions without rebuilding anything.
+
+How core entities connect customers. Products. Orders inventory and what happens when real life
+does not fit the clean model. Returned bundles and variants. A furniture website's inventory
+                                  DE
+
+dashboard once showed 200 more sofas than actually existed because of one small ID mismatch from
+there. Even schemas and versioning are important because business change and tracking has to
+change with them without breaking historical comparisons.
+                      I
+
+
+We'll also cover data governance, completeness checks, access controls, and why a simple data
+                   NF
+
+
+
+dictionary saves a new analyst a week of confused guessing. And finally we close on the platform all.
+Monolithic versus headless and India's own ONDC. And finally, you will know when a number looks
+wrong. You'll know exactly which part of the system to check first.
+     CO
+
+
+
+
+Thank you.
+
+
+Lesson 1 · Video 1 — Facts Vs Dimensions
+Main transaction feed is processing thousands of voucher sales every minute, but the raw numbers
+alone do not tell the whole story. Kiran can see the dollar amounts, but he has no idea which ticket
+tears are buying them to unlock deep business insights. Operational systems must separate the core
+events from their descriptive context.
+
+Facts and dimensions separate measurable events from their context. Let us look at how data teams
+organise this using facts and dimensions.
+
+
+
+
+                                            BITS Pilani Digital | 1

@@ -1,0 +1,63 @@
+A major barrier to successful search conversion is the linguistic gap between customers and catalogue
+managers. Customers describe products in their own words, focusing on problems or specific
+attributes. Catalogue managers, however, often tag inventory using technical, internal or highly
+formal terminology.
+
+For example, a customer might search for shoes for flat feet while the database has those exact items
+tagged under technical terms like maximum pronation control or medial post support. If our search
+engine relies on literal keyword matching rather than synonym mapping and attribute expansion,
+these high intent customers will see a zero result page hiding the inventory we actually have in stock.
+
+To systematically prioritise our engineering and merchandising efforts, we map search terms onto a
+
+
+
+
+                                                                         L
+two by two decision matrix. We plot search frequency on the horizontal axis and conversion rate on
+the vertical axis. High frequency low conversion queries are our highest priority optimisation targets.
+
+
+
+
+                                                                       IA
+We have the traffic, but we are failing to serve it. High frequency, high conversion queries represent
+our core strengths that we must protect.           NT
+Low frequency. Zero result queries can be monitored, but high frequency zero result queries are
+urgent signals of unmet demand that require immediate inventory procurement or synonym tagging.
+
+Let us walk through a practical diagnostic scenario. A major running shoe retailer reviews their
+                                    DE
+
+monthly analytics and flags the search query running shoes flat feet. This search term is entered 180
+times per month, which is a high frequency signal for this catalogue. The search engine successfully
+returns 42 product results, so it is not a zero result failure.
+                     I
+                  NF
+
+
+
+However, the conversion rate for this specific query is only 8%, which is far below the sitewide
+average of 18% for running shoe searches. This gap indicates that while the products exist, they are
+not meeting customer expectations. To understand why this query is underperforming. We must
+     CO
+
+
+
+
+deconstruct its intent.
+
+The search term running shoes flat feet is not a generic category search. It contains two distinct layers
+of intent. First, the product category, which is running shoes. Second, a highly specific physiological
+attribute. Flat feet. When we examine the 42 results currently returned by our system, we discover a
+major mismatch.
+
+The search algorithm is ranking these results purely by overall popularity or recency. The top five
+products displayed on the page are standard neutral running shoes with minimal arch support, which
+are completely unsuitable for runners with flat feet. Why are the correct stability shoes buried when
+we audit our catalogue metadata?
+
+
+
+
+                                            BITS Pilani Digital | 14

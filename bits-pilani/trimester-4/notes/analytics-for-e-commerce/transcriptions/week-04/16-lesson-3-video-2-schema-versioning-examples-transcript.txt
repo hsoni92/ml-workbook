@@ -1,0 +1,68 @@
+Let us summarise what we have learned so far. Raw system logs create analytical failures.
+Standardised event schemas preserve historical facts without relying on fragile database joins. Every
+event captures the explicit action and normalised properties. Dual identifiers link these records to
+individual users and sessions.
+
+Attaching device and software context isolates technical anomalies swiftly. Analysts can diagnose
+conversion drops without modifying the code base.
+
+
+Lesson 3 · Video 2 — Schema Versioning & Examples
+A sudden update to support international currencies accidentally breaks Nexus Con's revenue
+
+
+
+
+                                                                        L
+reporting. Mixing different currencies into a single confusing total. As business needs evolve, the
+structure of your data must change without breaking your historical records. Managing this
+
+
+
+
+                                                                     IA
+transition requires a disciplined approach to system updates.
+
+Let us see how schema versioning keeps your data clean over time. In this session, we will explore the
+                                                 NT
+foundational principles of maintaining reliable and consistent data schemas in e-commerce systems.
+First, we will learn how to design a schema versioning strategy that systematically tracks structural
+changes over time.
+                                  DE
+
+Next, we will explore methods to keep historical and newly introduced event formats clearly
+distinguishable. Finally, we will examine approaches to prevent accidental data corruption during
+analytical processing. Imagine you are a data scientist evaluating a critical product redesign. The
+                    I
+
+
+business has just launched a multi-currency feature, expanding from local transactions to global
+                 NF
+
+
+
+markets.
+
+You run a report on checkout completion rates comparing performance before and after the launch.
+     CO
+
+
+
+
+On paper, the conversion rate looks stable, but when you dig into the absolute transaction values, the
+metrics are completely distorted. Some values are recorded in Indian rupees, while others are in US
+dollars, but they are pooled into the exact same database column because there is no label on the data
+structure to identify when the currency shift occurred.
+
+Your analysis averages these incompatible units together. This is the silent failure of schema evolution
+without explicit structural tracking. Product improvements directly corrupt your historical data. To
+resolve this. We must treat schemas not as static designs, but as living versioned contracts.
+
+We introduce a mandatory metadata field called schema version into every single event record.
+Mathematically, we express the structured event record as event record equals the set containing fees
+f sub one, f sub two through f, sub n, and schema version as an integer. By embedding this tag directly
+
+
+
+
+                                          BITS Pilani Digital | 16

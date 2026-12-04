@@ -1,0 +1,65 @@
+Designing Event Taxonomy
+In this session, we will focus on data governance and tracking design in e-commerce. First, we will
+learn how to design and apply consistent naming conventions for tracking events and properties.
+Next, we will explain why strict event standardisation is critical for maintaining long term data
+integrity.
+
+Imagine trying to answer a simple question how much revenue did our company make this year
+compared to last year? You open your analytics dashboard, but the numbers do not match. The data is
+broken. Why? Because across your website, your iOS app, your Android app, and the legacy backend
+system, a single user action completing a purchase was tracked in four completely different ways.
+Your developers name the exact same action, order, underscore, completed, purchase, underscore
+
+
+
+
+                                                                        L
+made, checkout. Underscore. Success, and transaction. Underscore confirmed. To fix this after the fact.
+
+
+
+
+                                                                      IA
+Your data team cannot simply press a button. Demonstrate complex SQL queries and custom
+transformation pipelines to map all four disparate event names onto a single canonical event.
+                                                  NT
+This retroactive repair Blake's historical continuity delays business decisions and wastes weeks of
+engineering time. The longer bad data accumulates, the more expensive it is to remediate. This failure
+does not happen because developers are careless. It happens because naming is decentralised when
+teams build in silos.
+                                   DE
+
+Each developer invents their own naming logic in the moment. Some use Pascal case. Some use
+hyphens and others use all capital letters without a shared documented dictionary. You do not have a
+                     I
+
+
+data pipeline. You have a collection of independent naming decisions.
+                  NF
+
+
+
+The solution to naming chaos is a formal event. Taxonomy. Think of an event taxonomy as a database
+schema for your product analytics. Just as a database schema defines the structure of every table
+before any data enters it. An event taxonomy defines the structure of every event, name, and its
+     CO
+
+
+
+
+properties before a single line of tracking code is written.
+
+It is a shared agreement that ensures everyone speaks the same language. To make event names
+predictable and machine readable, we use the object action pattern. The rule is simple use lowercase
+letters, separate words with underscores, and always structure the name as an object followed by an
+action.
+
+For example, when a customer adds a product to their cart, the object is cart and the action is added,
+producing the standardised event name. Cart underscore added. We reject add to cart in basket, case,
+cart, hyphen, add and all caps CRT underscore add underscore item. Because they violate this simple
+clean convention, the naming convention must not stop at the event name.
+
+
+
+
+                                           BITS Pilani Digital | 17

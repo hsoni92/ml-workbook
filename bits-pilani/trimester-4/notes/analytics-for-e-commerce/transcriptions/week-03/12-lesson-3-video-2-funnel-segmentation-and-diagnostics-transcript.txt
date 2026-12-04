@@ -1,0 +1,63 @@
+Lesson 3 · Video 2 — Funnel Segmentation and Diagnostics
+BITS_Ecomm_W3_L3_V2.txt English (UK)
+
+A healthy overall conversion rate can easily mask a critical system failure when Mia splits her
+customer data by device. The hidden truth immediately reveals itself. Mobile buyers are hitting a wall.
+Diagnosing a funnel requires looking beneath the surface. Let us explore how to segment and interpret
+your funnels to find and fix hidden drop offs.
+
+The data pointed us to the exact room. Now the device confirms what is broken in the user journey. In
+this session, we will explore advanced funnel diagnostics and segmentation techniques. We will begin
+by exploring how to read a conversion funnel and identify step to step drop off patterns. Next, we will
+
+
+
+
+                                                                         L
+learn how to segment and split these funnels by key dimensions to locate hidden segment level
+performance problems.
+
+
+
+
+                                                                     IA
+Imagine you are reviewing the checkout funnel for an online pharmacy. Looking at the high level
+dashboard, you see a 72% overall conversion rate for most e-commerce businesses. A 72% completion
+                                                 NT
+rate from browsing to purchase is considered highly successful. It is easy to look at this single blended
+number.
+                                   DE
+
+Check it off as healthy and direct your engineering resources as well. But this aggregate metric is a
+dangerous abstraction. What happens when we peel back the surface layer and divide our users by the
+device they use? Let us split this exact same dataset into two distinct segments. Desktop users and
+mobile users.
+                     I
+                  NF
+
+
+
+Suddenly, the single story of 72% breaks into two completely different realities on desktop. We see an
+outstanding 88% conversion rate, but on mobile, conversion plummets to just 45%. The smooth, high
+performing average was hiding a massive leakage point. This is the fundamental limitation of blended
+     CO
+
+
+
+
+metrics.
+
+An overall conversion rate is a weighted average of all user sessions. If one high volume, high
+performing segment dominates the average, or if two segments balance each other out, critical failures
+in smaller or newer segments remain completely invisible. To diagnose a products true too held. We
+must move past aggregate numbers and make segment splitting a core analytical habit.
+
+To systematically find where our users are dropping off. We must calculate the step-to-step
+conversion rate rather than just the overall rate. The step-to-step conversion rate is calculated by
+dividing the number of users who completed a specific step by the number of users who reached it,
+then multiplying by 100.
+
+
+
+
+                                          BITS Pilani Digital | 12

@@ -1,0 +1,68 @@
+will show you how to construct a KPI tree and systematically decompose a high level business metric
+into its primary drivers. Then we will explain how to use this diagnostic framework to isolate the
+specific root causes behind changes in performance.
+
+Imagine your business reports that revenue growth has suddenly dropped from 15% to just 4%
+quarter over quarter. Leadership demands immediate answers. What went wrong without a
+structured diagnostic system? Your team is forced to guess. They scramble, launching parallel,
+uncoordinated investigations into marketing spend, product quality and pricing.
+
+Weeks of valuable engineering and analytical time are wasted chasing false leads. This is the
+diagnostic crisis. Tracking a high level metric tells you that something changed, but it completely fails
+
+
+
+
+                                                                          L
+to explain why. To solve this crisis, we must change how we view our business. Think of revenue not as
+a single number, but as a machine driven by three independent dials.
+
+
+
+
+                                                                     IA
+The first dial is traffic. How many visitors arrive at your storefront? The second dial is conversion rate.
+What fraction of those visitors actually make a purchase. The third dial is average order value. How
+                                                 NT
+much money each buyer spends on average. Mathematically, these three forces do not add up.
+
+They multiply. Revenue equals traffic times. Conversion rate. Times average order value. If you want
+to understand why revenue changed, you must inspect which of these three dials actually moved. Let
+                                   DE
+
+us formalise this machine into a hierarchical KPI tree and validate its diagnostic power with numbers.
+
+Suppose your baseline performance is 100,000 visitors, a 2% conversion rate and a $50 average order
+                     I
+
+
+value. Multiplying these together yields exactly $100,000 in revenue. Now imagine your conversion
+                  NF
+
+
+
+rate drops by 10%, falling from 2% to 1.8%, while traffic and average order value remain completely
+flat.
+
+Because of the multiplicative structure, this 10% drop in a single driver propagates directly, causing a
+        CO
+
+
+
+
+10% drop in total revenue to $90,000. The tree instantly isolates the failure to a single branch.
+Eliminating all other variables.
+
+Let us apply this diagnostic mechanism to a real world case. An online furniture retailer sees its year
+over year revenue growth slow from 15% to just 4%. Instead of guessing, the analytics team pulls the
+metrics for both periods and maps them onto the KPI tree. In the baseline period, they had 500,000
+visitors, a 2.1% conversion rate, and a $100 average order value, generating $1.05 million in revenue in
+the current period.
+
+Traffic actually rose by 10% to 550,000. An average order value remained flat at $100. However, the
+conversion rate collapsed by nearly 24%, falling to 1.6%. Total revenue dropped to $880,000. The tree
+
+
+
+
+                                           BITS Pilani Digital | 6

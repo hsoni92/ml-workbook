@@ -1,0 +1,64 @@
+automatic context fields. To understand why balanced schemas must be self-sufficient. We must look
+at how databases and event stores differ.
+
+Transactional databases are normalised to optimise storage and updates, utilising foreign keys to
+reference external tables. Event stores, however, must be denormalised. An event record represents a
+historical fact that must never change. If a user purchases an item for $12.99, we must write that price
+directly into the event properties, even if that price is already stored in a product stable.
+
+If the product price changes to $14 next month, or if the product table is restructured, our historical
+event record remains accurate and self-sufficient. Analysts can run rapid queries without performing
+complex, slow and brittle database joins across historically volatile tables. Advanced event schemas
+
+
+
+
+                                                                           L
+include a small set of context fields that are automatically attached to every single event.
+
+
+
+
+                                                                       IA
+These fields typically include the app version, device type, and network connection quality. While
+these properties are not specific to any single action, they are incredibly powerful for post-hoc
+debugging. Imagine this real world scenario. Six months after launching your food delivery app, you
+release a major update version 2.3.
+                                                   NT
+Suddenly, your overall add to cart conversion rate drops by 8%. Without automatic context, your
+engineering and product teams would spend days manually investigating the code base. But because
+                                    DE
+
+your schema automatically records the app version and device type on every event, your analyst can
+split the conversion data immediately.
+                     I
+
+
+The visualisation reveals that conversion remains perfectly flat for web and older app versions, but
+                  NF
+
+
+
+plummets exclusively on version 2.3 on mobile devices. Isolating the bug in minutes. To design robust
+future proof event schemas, you should follow a structured five step decision framework. First,
+identify the specific business questions you must answer.
+     CO
+
+
+
+
+Second, map those questions to the minimum required properties. Third, add the non-negotiable
+identity keys, which are the user ID and session ID. Fourth, integrate automatic context fields such as
+app version and device type to support future debugging. Fifth, enforce high precision timestamps in
+the ISO 8601 format.
+
+Let us express this formally. An event record is defined as a structured set containing the event name,
+a nested set of action specific properties, a high precision timestamp, a user identifier, a session
+identifier, and an optional set of automatic context fields. By adding to this mathematical structure,
+you ensured that your data models scale effortlessly to millions of events, enabling reliable self-service
+analytics for years to come.
+
+
+
+
+                                            BITS Pilani Digital | 15

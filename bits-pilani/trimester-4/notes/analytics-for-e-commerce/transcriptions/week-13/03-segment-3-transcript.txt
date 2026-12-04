@@ -1,0 +1,65 @@
+equality between explicit unique keys present across records. The matching condition holds true if
+identifier A from system one exactly equals identifier A from system two, formulated as key matching
+on shared attributes such as email or hashed phone numbers.
+
+This method delivers near zero false positive rates, guaranteeing high confidence. However, its
+coverage is limited strictly to authenticated interactions, where customers explicitly identify
+themselves. When explicit matching keys are missing, we pivot to probabilistic matching. This
+strategy evaluates implicit, behavioural and contextual signals such as temporal proximity,
+geographic overlap and device metadata.
+
+Each signal is assigned a specific weight, yielding an aggregate match score. If the calculated score
+
+
+
+
+                                                                      L
+exceeds a defined confidence threshold, the system links the records. Probabilistic matching
+significantly expands coverage across anonymous interactions, though it introduces a controlled risk
+
+
+
+
+                                                                    IA
+of false positive linkages.
+
+Consider a practical scenario. A customer browses sofas anonymously on an app for two weeks,
+                                                NT
+represented only by a device token. Seven days later, a cash purchase of a $1,200 sofa occurs at a
+nearby physical store. One week after that, the customer logs into the website with an email and
+orders a $150 cushion set.
+                                  DE
+
+By evaluating timeline clustering, geolocation overlap and item complementarity, a probabilistic
+engine calculates an 85% confidence match score linking all three events. Once linked, the fragmented
+records transform into a unified customer profile instead of logging three separate low value
+                     I
+
+
+interactions.
+                  NF
+
+
+
+The enterprise dashboard now reveals a single, high value customer with a total lifetime value of
+$3,350, a 14 day browse to purchase journey and multi-channel engagement. Resolving identity
+     CO
+
+
+
+
+enables precise attribution, accurate audience segmentation and personalised customer experiences
+across all touchpoints.
+
+Let us summarise what we have learned so far. Separate systems record individual touchpoints in
+isolation. Upstream identity resolution connects these records before downstream analysis.
+Deterministic rules match exact shared keys. Probabilistic models evaluate contextual signals when
+unique identifiers are missing.
+
+Unified records reveal the complete customer journey. This accurate profile supports meaningful
+personalisation across every channel.
+
+
+
+
+                                          BITS Pilani Digital | 3

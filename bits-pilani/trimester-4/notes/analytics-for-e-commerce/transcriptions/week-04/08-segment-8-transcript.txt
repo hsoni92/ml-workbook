@@ -1,0 +1,66 @@
+Finally, the inventory table tracks are physical stock levels. These tables do not float in isolation. They
+are bound together by identification keys that act as logical pointers. Let us trace exactly what
+happens when a customer named Alice Chen, with customer identification number 101, laces an order
+for two sofas and one table on January 15th, 2024.
+
+This single business event does not write to one giant spreadsheet. Instead, it writes across our
+database. A row is created in the customer table. Then an order row is generated with order
+identification number 1001 referencing Alice's ID. Next, because Alice bought two different types of
+items, two lines are written to the order items.
+
+Table one for the sofas, referencing product ID 42 and one for the table referencing product ID 88.
+
+
+
+
+                                                                          L
+Finally, our inventory table is updated, documenting the sofa stock from 50 to 48 and the table stocked
+from 20 to 19. To answer a simple business question like what did Alice order? We cannot look at the
+
+
+
+
+                                                                     IA
+order table alone.
+
+We must run a structured query that joins these tables back together by writing joint product on order
+                                                   NT
+items. Dot product id equals product dot product ID. We tell the database to follow the product ID
+pointer. However, if a product ID is deleted or mistyped, say product ID 42 is missing from the product
+catalogue, the database does not crash during a left join.
+                                   DE
+
+It simply returns a null value for the product name the query completes successfully, but your
+dashboard now has a silent hole.
+                     I
+
+
+Why do we go through the trouble of splitting our data into five separate tables, instead of keeping it in
+                  NF
+
+
+
+one flat spreadsheet. The answer lies in data redundancy and consistency in a flat spreadsheet. Every
+single order row duplicates the customer's name, email and the product's price. If a product's price
+changes, you must retroactively update hundreds of historical rows, risking massive errors in a
+     CO
+
+
+
+
+normalised relational model.
+
+Each piece of data is stored exactly once a price update happens in a single cell within the product
+table, and all future orders instantly reference the correct value when linking these tables. We face a
+critical design choice. Do we use natural keys or surrogate keys? A natural key is a real world business
+identifier like a product, stock keeping unit, or SKU code.
+
+A surrogate key is an arbitrary system generated number like product ID 42, which has no business
+meaning. While natural keys seem intuitive, they are incredibly fragile. If your company undergoes a
+rebrand and changes all Sofa SKUs from Sofa 001 to SFW 2020 for every historical order referencing
+the old SKU will break with a surrogate key, the product ID 42 never changes.
+
+
+
+
+                                           BITS Pilani Digital | 8

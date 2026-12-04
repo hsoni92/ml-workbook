@@ -1,0 +1,65 @@
+In this session, we will explore the foundational roles of fact and dimension tables in relational data
+modelling. First, we will learn how to identify fact tables and dimension tables within a
+comprehensive data model. Next, we will explain the distinct characteristics separating quantitative
+fact tables from descriptive dimension tables.
+
+We will then examine the core reasons why maintaining separation between these tables preserves
+data integrity. Finally, we will demonstrate how connecting facts and dimensions enables us to
+answer essential business questions. Imagine you are running a successful online fashion store. After
+five years of trading, your database has accumulated 40 million order records.
+
+Each record tracks basic transactional details like order identifier, customer identifier, product
+
+
+
+
+                                                                         L
+identifier, and transaction amount. Now your business team asks a simple question how much
+revenue did we generate from customers in Paris who signed up in the last year? Broken down by
+
+
+
+
+                                                                     IA
+product category.
+
+To answer this, using your operational database, you must join five highly normalised tables, orders,
+                                                 NT
+customers, products, categories and locations. This complex query must scan millions of rows across
+tangled relationships on a standard transactional system. This query takes three minutes to run,
+leaving your business dashboards frozen.
+                                   DE
+
+Transactional databases are designed for fast, individual updates, not heavy analytical aggregations.
+To solve this bottleneck. We must reorganise our data by separating measurable events from their
+descriptive context. This gives us two distinct types of tables fact tables and dimension tables.
+                     I
+                  NF
+
+
+
+Think of a standard store receipt. The receipt itself represents a single event. A transaction occurred
+and a specific amount of money was exchanged. That numeric value is a fact. But who bought the
+product? What exact item did they purchase and when did this happen? These descriptive attributes
+     CO
+
+
+
+
+provide the context which we call dimensions.
+
+A fact table stores the quantitative measurements of our business events along with foreign keys. A
+dimension table stores the descriptive context used to filter, slice and group those measurements. By
+separating these concerns, we keep our data organised and highly performant. When we connect
+these tables, we create a star schema, which is the foundational design of modern analytical databases.
+
+In a star schema, we place the narrow fact table at the very centre. We then surround it with our
+dimension tables, which radiate outward like the points of a star. Each dimension table connects to
+the central fact table through a direct foreign key relationship. For instance, our central orders table
+contains foreign keys like customer identifier, product identifier, data identifier, and location
+identifier.
+
+
+
+
+                                           BITS Pilani Digital | 2

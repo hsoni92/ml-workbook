@@ -1,0 +1,66 @@
+record the version number, the release date, and a detailed list of structural modifications, Including
+the specific fees added, removed or changed, and the business justification for the change.
+
+We can formalise a changelog entry as a structured record change. Log entry equals the set containing
+version date and changes, which is an array of objects containing field, action and reason. This formal
+record ensures that organisational knowledge is preserved, preventing costly investigations when
+legacy data needs to be analysed.
+
+While manual discipline and documentation are essential starting points. Human error is inevitable
+in large, fast moving organisations. To scale versioning, we must transition from documentation to
+automated system enforcement. This is achieved using a schema registry. A schema registry is a
+
+
+
+
+                                                                         L
+centralised microservice that stores the exact structural definitions for every event version, typically
+defined in formats like Protocol Buffers or Apache Avro.
+
+
+
+
+                                                                     IA
+When an application emits an event, the ingestion pipeline intercepts it and validates its payload
+against the registered schema for that specific version. If the event matches, it is accepted and written
+                                                 NT
+to the data lake. If there is a mismatch, such as a missing required field or an incorrect data type, the
+registry rejects the event immediately at the ingestion boundary.
+
+This shifts data quality control from a reactive process during analysis to a proactive, automated
+                                    DE
+
+preventative measure. Let us address a dangerous misconception that frequently leads to data
+corruption. The belief that adding optional or nullable fields does not require a version increment.
+                     I
+
+
+Teams often think that because a field is optional, older applications can ignore it without
+                  NF
+
+
+
+consequence. However, a missing field and a field with a default value represent fundamentally
+different analytical states. An old event never captured the data, whereas a new event might have
+captured a false or default value without a version tag to distinguish them.
+     CO
+
+
+
+
+An analyst cannot tell if a null value represents a missing field from the past, or an actual blank entry
+from today. To build a robust data strategy, you must implement the three pillars of schema
+versioning. Always embed a schema version tag in every event, maintain a detailed changelog map to
+product milestones, and use automated enforcement via a schema registry.
+
+By planning for evolution, you turn schema changes from a source of analytical failure into a
+structured, reliable record of your products growth.
+
+Let us summarise what we have learned so far. Product evolution alters underlying data structures
+over time. Without version tags, downstream queries aggregate incompatible records. Each event
+record must carry an integer version identifier. This metadata guides ingestion pipelines to the correct
+
+
+
+
+                                          BITS Pilani Digital | 18

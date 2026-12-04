@@ -1,0 +1,65 @@
+Data analysts must adopt a systematic investigation framework. We never assume an unexpected
+pattern is automatically a usability bug to be suppressed. Instead, we evaluate page purpose,
+information architecture and user goals. Context transforms ambiguous statistical anomalies into
+precise, actionable insights for product optimisation.
+
+Consider a shoe retailer. Session data analytics reveal that 23% of all shopping sessions contain an
+intense back and forth loop between the product page and the size guide. Compare this to the baseline
+page pair revisit rate of under 3% on paper. This extreme loop ratio looks like a broken navigation
+flow that frustrates prospective buyers.
+
+Applying our investigation checklist, we map the structural relationship between these pages. The
+
+
+
+
+                                                                          L
+product page serves as the decision hub, while the size guide provides critical information required to
+select a fit. Users are forced to alternate between pages because they are attempting to map
+
+
+
+
+                                                                       IA
+international size conversions against shoe measurements, highlighting a structural information gap.
+
+Closer inspection of the size guide interface reveals the root cause. International sizing tables are
+                                                   NT
+displayed without indicating which country standard is selected by default. Customers recheck the
+page repeatedly out of uncertainty by adding a simple prominent header tag stating sizes shown in UK
+sizes by default.
+                                   DE
+
+The ambiguity was eliminated instantly following the interface update. Analytics tracked a 55%
+reduction in product to size guide revisits. The pattern dropped from eight times baseline to 3.5 times
+baseline. Crucially, the pattern was not completely eliminated because genuine comparison behaviour
+                       I
+
+
+is healthy.
+                    NF
+
+
+
+The investigation resolved information ambiguity while preserving essential user decision making
+pathways.
+     CO
+
+
+
+
+A common misconception assumes that any high revisit rate always indicates a flawed design.
+Consider a SaaS application where users cycle repeatedly between settings and integrations. Is this
+user confusion or is it healthy comparison behaviour when setting up complex API workflows?
+Returning to verify configuration parameters is intentional, diligent behaviour, not a system failure to
+distinguish friction from healthy intent.
+
+Teams utilise a context decision tree. First calculate the page pair. Revisit rate r sub second verify page
+functional dependencies. Third cross reference. Qualitative feedback and session replays. If feedback
+indicates doubt, fix the information design. If feedback reveals active task execution, preserve the flow
+and design for seamless transitions.
+
+
+
+
+                                            BITS Pilani Digital | 10

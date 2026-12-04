@@ -1,0 +1,66 @@
+driven by the placement. The formula is straightforward. We take the sales of Group A, subtract the
+sales of Group B and divide the result by the sales of Group B.
+
+By using the sales of Group B as our baseline, we calculate the percentage increase directly
+attributable to the featured placement. This formula gives us a clean, mathematically rigorous
+measure of impact, entirely free from the seasonal noise that ruins before after comparisons. Let us
+directly compare these two paradigms to understand why the extra operational effort of A/B testing is
+worth it.
+
+A before after comparison is easy to run, but it conflates variables, leading to highly inaccurate
+conclusions that can cause you to waste your marketing budget. In contrast, an A/B test requires
+
+
+
+
+                                                                        L
+technical setup to randomise traffic, but it isolates causation, detects cannibalisation and gives you
+highly accurate, actionable insights.
+
+
+
+
+                                                                     IA
+In professional data science and retail analytics. Simultaneous control is the gold standard.
+                                                 NT
+Let us work through a practical example. A coffee retailer wants to test whether featuring a premium
+espresso machine on their home page drives true incremental sales. They run a two week A/B test
+with a random 50/50 traffic split. After two weeks, they gather the sales data and organise it into a
+structured table Group A, which saw the featured placement, averaged 200 units sold per day.
+                                   DE
+
+Group B, the control group averaged 195 units sold per day. Using our formula, we subtract 195 from
+200 and divide by 195, which reveals a daily sales lift of approximately 2.56%. A 2.56% lift might seem
+                      I
+
+
+like a clear win, but we must perform a category level check to detect cannibalisation. We expand our
+                   NF
+
+
+
+data table to include total coffee appliance category sales, which includes alternative coffee makers
+and accessories.
+
+The data reveals that while the featured espresso machine grew by 2.56%, the overall coffee appliance
+     CO
+
+
+
+
+category grew by only 1%. This tells us that 60% of our espresso machine gains were actually
+cannibalised from other coffee appliances on our website. Only 40% of the sales increase represents
+true brand new growth.
+
+For large scale, long term merchandising strategies, sophisticated retailers use an advanced control
+technique called the holdout group methodology. Instead of running a temporary 50/50 split. The
+retailer maintains a small permanent control group, typically 5 to 10% of all visitors who are
+completely excluded from seeing any featured placements.
+
+This holdout group serves as a continuous clean baseline of natural demand. By comparing the
+shopping behaviour of the 90% who see placements against the 10% holdout group over several
+
+
+
+
+                                           BITS Pilani Digital | 6

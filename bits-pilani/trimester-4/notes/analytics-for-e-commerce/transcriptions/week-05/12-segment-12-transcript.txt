@@ -1,0 +1,65 @@
+weighted model captures perfectly.
+
+This algorithmic approach yields massive real world benefits. In practice, a major homeware retailer
+implemented this exact three signal score to automate their home page curation within just one
+quarter. These data driven product selections converted 18% better than the subjective gut feel
+choices made by merchandisers the previous year.
+
+But as data scientists, we must resist the urge to overengineer. You might think adding 50 more
+signals would make the score better. However, history teaches us otherwise. In the famous Netflix
+Prize competition. A team won $1 million for a 10% more accurate recommendation algorithm. Yet
+Netflix never fully deployed it because the extreme engineering and maintenance costs completely
+
+
+
+
+                                                                        L
+outweighed the marginal real world benefit. An engagement score is not a set and forget formula.
+
+
+
+
+                                                                     IA
+It is a living system that must adapt to changing customer behaviours and platform updates. Suppose
+our platform introduces video reviews and customers stop writing long text reviews. If we leave our
+weights unchanged for 18 months, our scores will become stale and our home page rankings will drift
+away from reality.
+                                                 NT
+To prevent this, we must audit our weights regularly. When customer behaviour shifts, we recalibrate.
+For example, we might lower the weight of text reviews and introduce a heavy weight for video views.
+                                    DE
+
+This ongoing maintenance ensures our predictive model remains tightly aligned with actual business
+outcomes.
+                    I
+
+
+To wrap up our lesson, let us synthesise the four architectural pillars of building an engagement score.
+                 NF
+
+
+
+First, signal identification. Choose 3 to 5 core behavioural metrics that represent clear user intent.
+Second, weight calibration. Assign numerical values based on historical conversion trends, ensuring
+high effort actions carry more weight.
+    CO
+
+
+
+
+Third, maintenance and auditing. Review your weights quarterly to prevent ranking drift. Fourth,
+simplicity and explainability. Keep your formula transparent so that stakeholders can trust and easily
+debug the system. Master these four pillars and you can transform raw behavioural noise into a
+powerful engine of business growth.
+
+Let us summarise what we have learned so far. Raw customer actions cause cognitive overload during
+manual curation. A single scalar score standardises evaluation across large catalogues. High effort
+reviews receive larger mathematical weights than low friction wish lists. This linear aggregation
+reflects genuine purchase intent.
+
+Transparent ranking drives reliable home page merchandising. Regular audits ensure weights adapt
+
+
+
+
+                                          BITS Pilani Digital | 12

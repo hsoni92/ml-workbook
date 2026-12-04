@@ -1,0 +1,67 @@
+The spike was an isolated anomaly driven by unseasonably warm March weather, not a repeating
+seasonal pattern. Let us examine how to detect genuine seasonal patterns across multiyear data. In
+this session, we will examine how to identify and validate seasonal demand patterns across multi-year
+periods.
+
+First, we will plot demand observations across multiple years to inspect recurring cyclical trends.
+Next, we will focus on recognising consistent peaks and troughs that recur at specific times of the year.
+Finally, we will discuss how to distinguish genuine seasonality from isolated spikes and random noise.
+
+Imagine managing inventory for a garden supplies retailer in March of Year one. Fertiliser demand
+suddenly skyrockets to 500 units, vastly exceeding the typical monthly baseline of 120 units.
+
+
+
+
+                                                                         L
+Intuitively, this massive surge looks like a gold mine. Based purely on this single observation, you
+might be tempted to triple your inventory order for next March, expecting the dramatic surge to
+
+
+
+
+                                                                     IA
+repeat automatically.
+
+Before committing valuable working capital to a massive order, let us pull back the view and inspect
+                                                 NT
+prior historical cycles. When we reveal demand data for year minus one and year zero, a strikingly
+different story emerges. March demand in year minus one was only 120 units, and in year zero it was
+110 units. The dramatic surge occurred in exactly one cycle out of three.
+                                   DE
+
+Investigating local records reveals the true driver: year one experienced an exceptionally early warm
+spring, a non-repeating weather event. Had you acted on intuition and ordered 750 units, you would
+have ended up with nearly 400 unsold units sitting in your warehouse. That misjudgement ties up
+                     I
+
+
+working capital, wastes storage space and risks product degradation.
+                  NF
+
+
+
+This scenario illustrates the foundational rule of demand planning. A single observation is merely
+noise until proven otherwise. True seasonality requires consistent, predictable repetition at identical
+     CO
+
+
+
+
+calendar intervals across multiple full cycles. By establishing a strict multi-year diagnostic threshold,
+supply chain managers systematically separate genuine repeating signals from costly random
+fluctuations.
+
+Formally, seasonality is a structural component of a time series that recurs at regular calendar
+intervals due to cyclic external drivers like weather, holidays or business schedules. Conceptually,
+observed demand consists of a baseline level and underlying trend, a recurring seasonal effect and
+random noise.
+
+Detecting seasonality means isolating the true periodic signal from random background fluctuations.
+Why is a two year time horizon the absolute minimum diagnostic threshold? A single year displays 12
+months of data, but only one observation per calendar period. Without a second year, you cannot
+
+
+
+
+                                           BITS Pilani Digital | 7

@@ -1,0 +1,66 @@
+system, data integration is automatic. The platform database instantly maps the customer search.
+
+They click through action, the final purchase and the delivery status to a single customer profile. But
+when you break this monolith apart to allow open competition, you also fracture the data because
+different companies operate the buyer app, the seller app and the logistics system. Transaction data is
+scattered across independent databases.
+
+This is the exact problem that the Open Network for Digital Commerce, or ONDC, is designed to solve.
+It is crucial to understand that ONDC is not a shopping application, nor is it a central government
+database. ONDC is an open technical protocol, a shared set of rules and communication standards. Just
+as the HTTP protocol allows any web browser to communicate with any web server, ONDC allows any
+
+
+
+
+                                                                         L
+compliant buyer app to speak to any compliant seller app, enabling interoperability without
+centralising data. In the ONDC ecosystem,
+
+
+
+
+                                                                     IA
+Every transaction is split among three entirely distinct entities, each operated by different companies.
+First, the buyer application acts as the customer interface, capturing search terms, click through rates,
+                                                 NT
+and consumer payment details. Second, the seller application manages the merchant inventory,
+product catalogues, and order confirmations.
+
+Finally, the logistics provider handles physical fulfilment and delivery tracking. Because each party
+                                   DE
+
+only sees its own step, a single purchase creates three separate isolated records for an e-commerce
+analyst. This separation presents a massive challenge on a proprietary platform like Amazon.
+                      I
+
+
+You login to a single dashboard to see search-to-delivery metrics. On ONDC, complete transaction
+                   NF
+
+
+
+visibility is not given to you; it must be constructed. Mathematically, transaction visibility equals the
+sum of buyer app data. Seller app data and logistics data. If any of these components are missing,
+delayed or restricted, your analytical model is incomplete.
+     CO
+
+
+
+
+Let us look at our real world scenario. A small Bengaluru kirana store joins ONDC through a seller app
+built by a local logistics start-up. Yesterday, the store received eight orders after their products
+appeared in 250 search impressions across various buyer apps. The owner wants to calculate their
+conversion rate.
+
+On Amazon, this is a single dashboard metric. But on ONDC, the seller app dashboard only shows the
+eight orders and 250 impressions. The click through data and buyer details are held by the buyer app,
+which refuses to share granular user behaviour for privacy reasons. Now, consider a larger B2C
+fashion brand that sells on Shopify, but decides to join ONDC to expand its reach.
+
+They receive 50 orders in their first week. However, when their analytics team attempts to reconcile
+
+
+
+
+                                          BITS Pilani Digital | 27

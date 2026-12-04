@@ -1,0 +1,66 @@
+When we map out this entire structure with all of our analytical dimensions, it forms a star. The fact
+table sits at the centre as the hub, and the dimension tables branch out like the points of a star. We
+place our product dimension to the north, our customer dimension to the south, our data dimension to
+the west and our store dimension to the east.
+
+This logical star schema allows us to navigate from our centre transactional events to any
+combination of contextual attributes we need for our analysis.
+
+Let us see how this star schema solves our multi report dilemma. To generate the merchandising
+report, our database engine reads the central orders table and joins it to the product dimension. Using
+the product identifier, it filters for the current quarter and aggregates the sum of the order amounts to
+
+
+
+
+                                                                         L
+generate the regional sales report.
+
+
+
+
+                                                                      IA
+The engine reads the exact same orders table but joins it to the customer dimension instead. Both
+queries run against the same central facts, ensuring perfect consistency without duplicating a single
+transaction row. To appreciate this design, compare it to a flat, completely normalised table where
+                                                  NT
+every single attribute is packed into one giant row in a flat table.
+
+If a customer makes 1000 purchases, then their name, city and country are repeated 1000 times. This
+wastes immense storage. More dangerously, if that customer updates their name or moves to a new
+                                      DE
+
+city. You must find and update all 1000 rows in our star schema. You update exactly one row in the
+customer dimension table, and every historical order instantly reflects the correct context.
+                     I
+
+
+Sometimes database designers attempt to eliminate all duplication by splitting dimensions even
+                  NF
+
+
+
+further. This is called a snowflake schema. For instance, instead of storing the brand name directly in
+the product dimension, the product dimension links to a separate brand table. While this further
+normalisation saves a minor amount of disk space, it forces the database engine to perform multiple
+     CO
+
+
+
+
+complex joins for every single query, which slows down performance.
+
+The star schema deliberately chooses to keep dimension simple and normalised, trading a tiny
+amount of storage for massive gains in query speed and simplicity. Designing a successful star schema
+follows a clear four step framework. First, identify the core business event, such as an order which
+becomes your central fact table.
+
+Second, identify the dimensions across which you want to analyse that event, such as product,
+customer and date. Third, assign quantitative metrics to the fact table and descriptive attributes to
+your dimensions. Finally, link them using surrogate keys. This robust logical design remains the
+industry standard for e-commerce intelligence, balancing simplicity, performance and maintenance.
+
+
+
+
+                                            BITS Pilani Digital | 6

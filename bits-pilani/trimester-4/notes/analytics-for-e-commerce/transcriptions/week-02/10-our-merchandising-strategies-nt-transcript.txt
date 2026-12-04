@@ -1,0 +1,66 @@
+To make smart merchandising decisions, we must look beyond individual sales figures and analyse
+actual customer behaviour at the transaction level. When this retailer actually recommended a laptop
+bag to every single laptop buyer, they were shocked to find that only 54% of those buyers actually
+added the bag to their cart.
+
+This is the reality gap. Even though 60% of all customers buy bags and 80% buy laptops. The actual go
+purchase rate is only 54%. Why? Because popularity and affinity are independent. To discover what
+truly sells. Together we must analyse the overlap in actual customer receipts. This brings us to affinity
+analysis, a data driven technique that automates the discovery of natural product pairings by
+analysing actual customer behaviour at scale, instead of relying on gut feeling.
+
+
+
+
+                                                                          L
+We represent our product catalogue as a network. Products are nodes and the affinity relationships
+between them are weighted connections. The thicker the connection, the higher the purchase
+
+
+
+
+                                                                      IA
+percentage. This visual system allows us to instantly identify genuine product pairings and optimise
+our merchandising strategies.                     NT
+To perform affinity analysis. We rely on three core metrics. The first and most intuitive is the core
+purchase percentage. This metric answers a simple question. Out of every 100 customers who buy
+product A, how many also buy product be in the same order. Mathematically, this is the number of
+                                   DE
+
+orders containing both A and B divided by the total orders containing A multiplied by 100.
+
+This gives us a direct measure of basic affinity, but as we will see, it does not tell the whole story. The
+major danger of relying solely on core purchase percentage is coincidental correlation. Let us look at a
+                     I
+
+
+classic example. Milk and bread, an e-commerce platform, notices that 85% of customers who buy
+                  NF
+
+
+
+milk also buy bread.
+
+They get excited and plan a major bundle. However, milk is purchased in 85% of all orders and bread
+     CO
+
+
+
+
+in 80% of all orders. Because both products are incredibly popular on their own. They would appear
+together frequently, purely by random chance, even if customers had no active desire to pair them. To
+separate genuine affinity from coincidental correlation.
+
+We calculate a metric called Lyft. Lyft compares the actual purchase rate to the expected purchase rate
+by random chance. If two products have no relationship, the probability of them being bought
+together is simply the probability of buying A multiplied by the probability of buying B. Lift is the ratio
+of the actual purchase rate to this expected rate.
+
+A lift greater than one indicates genuine affinity. A lift of exactly one means no relationship, and a lift
+less than one means customers actively avoid bearing them. The final metric we must consider is
+support, which measures how often a product pair appears across all transactions in our dataset.
+
+
+
+
+                                           BITS Pilani Digital | 10

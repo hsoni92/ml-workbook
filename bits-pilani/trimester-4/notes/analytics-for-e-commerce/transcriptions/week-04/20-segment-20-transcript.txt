@@ -1,0 +1,66 @@
+In truth, both our business governance necessities without quality, your decisions are based on
+falsehoods. Without access control, you invite regulatory penalties and competitive leaks. Together,
+they form the bedrock of trustworthy analytics.
+
+Let us formalise data quality into a systematic three pillar framework. Every transaction record must
+satisfy three independent checks to be considered valid. We express this mathematically as quality
+pass equals completeness of the record and consistency of the record and range of the record.
+
+If any check fails, The record is flagged. To see how this works. Consider an online pharmacy
+processing 10,000 orders daily at 2 a.m.. An automated completeness check flags 300 orders where the
+prescription ID field is null. Because prescription ID is mandatory, the system triggers an immediate
+
+
+
+
+                                                                          L
+alert.
+
+
+
+
+                                                                      IA
+Simultaneously, a consistency check verifies that the order total equals the sum of the line items. If a
+rounding error, a discount feature, causes a mismatch of even one cent, the consistency check flags the
+record, preventing silent revenue leakage. The third pillar is the range check, which ensures values
+fall within business sensible bounds.
+                                                  NT
+For instance, an order quantity of negative five or a price of $5,000 is mathematically valid
+                                   DE
+
+but business impossible. While manual audits might catch these errors weeks later during
+reconciliation, automated checks run continuously on every right, flagging anomalies within minutes
+before they corrupt downstream analytics. Once we ensure our data is correct, we must control who
+                     I
+
+
+can see it.
+                  NF
+
+
+
+Role based access control assigns permissions to roles rather than individuals. Mathematically, the
+visible data for a user is the set of rows and columns where the user's role is a member of the
+authorised roles. For example, a regional sales manager querying the orders table has row-level
+     CO
+
+
+
+
+security silently applying a filter, returning only their regions rows.
+
+They use the same database table, but sensitive global pricing and other regional data remain
+completely hidden.
+
+Let us summarise what we have learned so far. Reliable analytics depend on content accuracy and
+permission management. A failure in either pillar breaks organisational trust. Automated gates
+evaluate null values, arithmetic logic and realistic limits. These checks flagged corrupted records
+within minutes.
+
+Role based access control. Rbac filters query results automatically. Rbac protects sensitive records
+without duplicating tables.
+
+
+
+
+                                           BITS Pilani Digital | 20

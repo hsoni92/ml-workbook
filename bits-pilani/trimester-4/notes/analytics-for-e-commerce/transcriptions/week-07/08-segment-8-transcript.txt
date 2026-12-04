@@ -1,0 +1,66 @@
+We convert discrete categorical paths into weighted topological flows. This leads us to the Sankey
+diagram, a flow model where link width directly encodes session volume. Mathematically, the
+bandwidth between node i and node j is proportional to the count of transitions from i to j over total
+stage transitions expressed as w sub i j is proportional to c sub i comma j over c total.
+
+The visual width tells you volume instantly without reading tables. Reading a Sankey diagram
+requires recognising three critical structural shapes. A forward splitting stream represents user
+branching choices. A backward curving link represents a loop back where users re-evaluate earlier
+steps.
+
+A terminating downward stream represents a dead end or exit. Mastering these three visual motifs
+
+
+
+
+                                                                          L
+allows product teams to diagnose navigational health in seconds.
+
+
+
+
+                                                                     IA
+Let us apply these principles to a grocery delivery platform tracking 1000 user sessions. The initial
+funnel indicated a 60% checkout rate. However, mapping the full Sankey flow reveals a major
+structural detour. 15% of users who reach the cart page leave to browse a recipe inspiration page,
+                                                 NT
+returning ten minutes later to checkout a traditional view.
+
+Might misinterpret this exit from the cart as user friction or lost conversion, but path timing and
+sequence prove that users were seeking meal inspiration before finalising purchases. The detour was
+                                   DE
+
+not systemic failure, but unassisted user intent. The interface failed to serve meal planning directly
+inside the cart, forcing users to build their own workaround.
+                     I
+
+
+Guided by this insight, the engineering team embedded contextual recipe suggestions directly into the
+                  NF
+
+
+
+cart interface rather than fighting user navigation. The UI aligned with observed behaviour. A
+post-launch flow analysis confirmed the impact. The recipe detour stream narrowed from 15% to 2%,
+and average cart dwell time drop from 12 minutes down to eight.
+     CO
+
+
+
+
+This intervention elevated overall checkout completion from 60% to 68%, demonstrating the
+prescriptive value of flow techniques by tracking exact user sequences, reading Sankey path widths
+and aligning interface architecture with observed user intent. Data scientists turn raw navigation
+traces into high leverage product decisions.
+
+Always optimise for true user pathways rather than assumed linear models.
+
+Let us summarise what we have learned so far. Linear funnels assume a single rigid path. Directed
+graphs instead reveal actual user loops and detours. Individual session sequences aggregate by
+frequency. Visual link thickness then reflects the exact user volume. Navigation detours often signal
+unfulfilled visitor needs.
+
+
+
+
+                                           BITS Pilani Digital | 8

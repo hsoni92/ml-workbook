@@ -1,0 +1,64 @@
+52,000. We visualise these five numbers directly by constructing a box. Plot. The central box spans
+from the first quartile of Rs. 600 to the third quartile of Rs. 1,500, representing our middle 50% of
+purchases.
+
+This span is our interquartile range. A solid line marks our median at Rs. 850. The whiskers extend
+outward to show the typical typical range of our data. While any data points line beyond these
+whiskers are flagged as individual outliers. By applying the four step workflow and visualising our
+data with two keys tools.
+
+We have transformed the misleading average into an actionable business strategy. We now know that
+our typical retail customer spends Rs. 850, while our corporate segment represents a separate high
+
+
+
+
+                                                                          L
+value opportunity. Never start modelling or testing hypotheses until you have run these essential
+exploratory steps.
+
+
+
+
+                                                                     IA
+Explore your data first, understand its shape and only then make your decisions.
+                                                 NT
+Let us summarise what we have learned so far. Relying only on a high average can be misleading, as a
+few massive orders can easily skew your daily business metrics. To prevent strategic mistakes, always
+trace your data step by step from raw range and shape to categories and relationships by mapping the
+first quartile, median and third quartile box plots.
+                                   DE
+
+Let us see the middle 50% of our transactions at a glance.
+                     I
+
+
+Lesson 1 · Video 2 — Spotting Outliers and Data Issues
+                  NF
+
+
+
+Let us explore methods for identifying and managing data quality issues in commerce data sets. We
+will begin by using sorting pivot tables and statistical summaries to identify outliers and missing
+values in commerce data sets. Next, we will look at why these data anomalies occur and apply a simple
+     CO
+
+
+
+
+pre analysis inspection workflow before relying on any metric.
+
+Imagine you are reviewing your company's quarterly performance, and you see a massive 160% spike
+in the average order value for the fourth quarter. On paper, it looks like a stellar sales season. But
+before you present this to the executive board, can you be absolutely certain this reflects real customer
+behaviour or is there an underlying data issue distorting the truth?
+
+Let us find out to investigate. We must look past the single summary metric of the average and
+examine the distribution of individual transactions. When we plot a histogram of our fourth quarter
+orders, we find that the vast majority of purchases cluster normally between 300 and Rs. 3000.
+However, on the far right of the horizontal axis, completely isolated from the rest of the data, we spot a
+
+
+
+
+                                           BITS Pilani Digital | 3

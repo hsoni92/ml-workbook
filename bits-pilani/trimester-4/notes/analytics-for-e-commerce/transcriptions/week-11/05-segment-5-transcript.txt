@@ -1,0 +1,66 @@
+severe operational backup.
+
+Performance is defined relative to target, not raw duration. Imagine a five lane highway leading into
+five sequential toll booths, where each booth has a two minute processing target. If four booths
+process cars on schedule, but the third booth takes five minutes, traffic accumulates entirely behind
+that single node.
+
+That critical point is your bottleneck. In fulfilment, the bottleneck is the single stage exceeding its
+target by the largest magnitude, constraining total operational throughput. Optimising upstream or
+downstream stages does not cure the backup until this constraining link is resolved. To systematically
+isolate this bottleneck, we compute the SLA gap for each stage.
+
+
+
+
+                                                                          L
+The SLA gap equals actual average time minus SLA target time. A value of zero or less indicates healthy
+
+
+
+
+                                                                     IA
+operation on or ahead of target. A positive value reveals a target overrun. The stage exhibiting the
+maximum positive gap represents the primary bottleneck.
+                                                   NT
+By quantifying performance through this single metric, we convert subjective operational friction into
+an objective, data driven optimisation priority.
+
+Consider a March data set from a fashion retailer during a flash sale. Order processing, warehouse,
+                                   DE
+
+picking, dispatch and delivery all hit their exact SLA targets, yielding zero hour gaps. Packing,
+however, records an eight hour average actual duration against a five hour target. This produces an
+SLA gap of three hours, representing a 60% overrun, despite delivery taking 48 total hours.
+                       I
+
+
+Packing is the true bottleneck. Operations immediately allocate temporary staffing specifically to
+                    NF
+
+
+
+packing. Three months later, following targeted warehouse staffing, performance data is re-evaluated.
+Packing duration drops to five hours, meeting its target with a zero hour gap. However, delivery times
+increased to 50 hours against a 48 hour target.
+     CO
+
+
+
+
+This created a new SLA gap of plus two hours. Resolving the packing bottleneck exposed a regional
+courier constraint. Downstream bottlenecks are dynamic, not static. Continuous monitoring is
+essential, as fixing one operational constraint inevitably reveals the next limiting factor.
+
+Rather than replacing the entire logistics network, the team drills deeper into delivery data.
+Aggregating performance by carrier reveals that four regional carriers operate well within their
+targets. A single courier partner serving one specific geographic zone averages 56 hours against a 48
+hour target. By analysing data at this granular level, the business avoids an expensive, system wide
+overhaul.
+
+Instead, they renegotiate SLA parameters and reallocate delivery volume specifically within that
+
+
+
+
+                                           BITS Pilani Digital | 5

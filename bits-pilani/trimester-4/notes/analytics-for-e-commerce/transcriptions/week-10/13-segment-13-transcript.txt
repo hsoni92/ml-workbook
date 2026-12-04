@@ -1,0 +1,67 @@
+To convert customer loss into an actionable metric. We calculate the churn rate as a percentage. We
+take the number of customers who churned during a specific period, and divided by the total active
+customers at the start of that period, multiplying by 100. Consider a grocery delivery app starting
+quarter two with 10,000 active customers because grocery shopping occurs weekly.
+
+Four weeks of silence indicates true churn. If 500 customers make no purchases in the final 30 days,
+our calculation gives 500 divided by 10,000, resulting in a healthy 5% quarterly churn rate. Different
+business models require vastly different inactivity windows. A 30 day threshold works for weekly
+grocery delivery, but a fashion e-tailer requires 90 days.
+
+Meanwhile, mattress retailers need two years, and auto dealerships look across three years.
+
+
+
+
+                                                                        L
+Borrowing a competitor's threshold without matching purchase frequencies leads to catastrophic
+misdiagnosis. Mathematically, churn and retention are mirror images of the same core phenomenon
+
+
+
+
+                                                                     IA
+in any cohort measured over a given period.
+
+Retention rate plus churn rate equals 100%. If your calibrated threshold reveals an 85% retention
+                                                 NT
+rate, your churn rate is mechanically fixed at 15%.
+
+Instead of guessing thresholds or copying industry conventions, sophisticated data teams derive
+churn boundaries empirically by plotting a histogram of observed gaps between consecutive customer
+                                   DE
+
+purchases. We map real behavioural distributions. Setting the churn threshold at the 95th percentile
+ensures that only truly abnormal inactivity triggers a churn.
+                     I
+
+
+Classification. Consider a fitness membership business tracking user activity setting an arbitrary 60
+                  NF
+
+
+
+day threshold repeatedly flagged sporadic gym goers as churned, only for them to return on day 70.
+Recalibrating the threshold empirically to 90 days smoothed out natural seasonal variation, dropping
+false churn signals from 12% to a true baseline of 4%.
+     CO
+
+
+
+
+Three critical misconceptions plague churn analytics. First, that churn is a universal metric. In truth,
+it is strictly category dependent. Second, that definitions are permanent in reality. Thresholds must
+shift as customer habits evolve, and third, that high churn always signals failure. Often it simply
+reveals a broken definition to execute.
+
+Churn analytics effectively follow the six step decision framework. Define your observation period.
+Identify category purchase cycles. Select an initial inactivity threshold. Validate that threshold
+empirically using inter-purchase distributions, calculate churn rate and continuously recalibrate as
+customer behaviour shifts.
+
+Getting the definition right is the foundational step to sustainable business growth.
+
+
+
+
+                                          BITS Pilani Digital | 13

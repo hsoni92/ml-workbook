@@ -1,0 +1,67 @@
+Formally, our goal is to reconstruct an estimated utility matrix R hat from a highly sparse observed
+matrix R. We calculate predicted preference scores for unobserved user item pairs ranking candidates
+to surface top recommendations. Resolving this mathematical challenge requires two foundational
+filtering strategies, each taking a distinct path through the data.
+
+Collaborative filtering ignores item attributes entirely, relying strictly on crowdsourced customer
+behaviour. The system identifies user neighbourhoods by calculating behavioural similarity across
+shared purchases. If user A and user B share extensive purchase history, the algorithm recommends
+items that user B bought to user A, effectively leveraging collective wisdom to uncover unexpected,
+serendipitous items.
+
+
+
+
+                                                                        L
+Conversely, content based filtering focuses entirely on item attributes and user preference vectors.
+The engine extracts metadata like genre, author and tone from a customer's past selections to build an
+
+
+
+
+                                                                      IA
+explicit preference profile. When a new item enters the catalogue, its feature tags are matched directly
+against this profile, enabling immediate recommendations without needing prior user interactions.
+                                                  NT
+Mathematically, collaborative systems compute similarity metrics like cosine similarity between user
+vectors, while content based systems compute the scalar product of user preference weights and item
+feature values. Notice the key operational divide. Collaborative filtering relies on shared customer
+                                   DE
+
+interaction vectors, whereas content based matching relies strictly on item feature alignment.
+
+Comparing both paradigms reveals clear trade offs. Content based systems solve item cold start
+instantly, but risk creating narrow filter bubbles by only recommending familiar genres. Collaborative
+                      I
+
+
+systems uncover surprising, diverse connections, but fail completely on brand new items and cold
+                   NF
+
+
+
+users.
+
+Understanding these complementary strengths motivates why production systems never rely on a
+     CO
+
+
+
+
+single approach.
+
+In practice, hybrid recommendation engines dynamically transition between approaches over time.
+On day one of a new book release, zero purchase history exists, so the system operates entirely on
+content based attribute matching. As readers purchase and read the book over subsequent weeks,
+collaborative interaction edges form, gradually shifting the recommendation weight towards rich
+community signals.
+
+Production architectures blend these signals through a weighted hybrid pipeline. The final score
+equals alpha times the collaborative score plus beta times the content based score. For cold items,
+alpha drops to zero and beta reaches maximum. As interaction density increases, alpha scales up
+continuously, optimising the recommendation ranking for both coverage and precision.
+
+
+
+
+                                           BITS Pilani Digital | 17

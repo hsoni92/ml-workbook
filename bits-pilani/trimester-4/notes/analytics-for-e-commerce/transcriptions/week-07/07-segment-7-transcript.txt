@@ -1,0 +1,64 @@
+In this session, we will explore path and flow analysis techniques to trace and enhance digital user
+experiences. First, we will learn how to construct and apply flow analysis to trace granular user
+navigation sequences. Next, we will explore the fundamental differences between exploratory user
+flows and linear conversion funnels.
+
+Then we will examine how to interpret Sankey diagrams to visualise customer pathways through a
+platform. Finally, we will discuss how to formulate actionable recommendations based on observed
+detours and dead ends when we examine a traditional conversion funnel. Aggregate drop offs seem
+straightforward here.
+
+60% of users reach checkout, leaving 40% unaccounted for. But where did those users actually go? A
+
+
+
+
+                                                                         L
+linear funnel forces a single predetermined sequence, masking whether people abandoned entirely,
+looped back to search or took an unexpected detour. Aggregate numbers hide the true user narrative.
+
+
+
+
+                                                                     IA
+Let us split that single drop off point at the cart stage into its actual behavioural roots, instead of a
+single wall. We observe distinct streams branching outward 8% exit the session completely, 4% loop
+                                                 NT
+back to search and 3% detour to external pages before returning. The data did not change, but our
+visual lens shifted from rigid assumptions to real user journeys.
+
+This distinction defines the core power of path analysis. A funnel enforces a single hypothetical
+                                   DE
+
+sequence measuring volume at isolated steps. A flow visualisation models a directed graph of all active
+sequences, capturing loops, detours and dead ends simultaneously. Funnels answer how many
+reached a milestone, whereas flows answer what sequence users actually experienced.
+                     I
+                  NF
+
+
+
+Why does this behavioural clarity matter? Because every nonlinear path reveals distinct user intent
+and friction points. A loop signals hesitation or missing information. A detour indicates an unfulfilled
+user need along the journey. An abrupt exit marks hard usability friction. Flow analysis transforms
+     CO
+
+
+
+
+vague drop off metrics into targeted, actionable opportunities for design optimisation.
+
+To construct a flow visualisation. We begin at the atomic level an individual user session. Consider a
+single user entering through the home page. Moving to search. Viewing a product, jumping to a recipe
+inspiration page, returning to cart, and finally completing checkout. We record this exact temporal
+sequence step by step without aggregating or forcing pre assigned paths.
+
+Now consider scaling this tracking across 1000 distinct user sessions. While some users follow
+identical routes, others branch at key decisions by stacking these temporal sequences together and
+grouping identical paths by frequency. Structural patterns emerge. High density routes grow naturally
+thicker, while rare sequences remain narrow threads.
+
+
+
+
+                                           BITS Pilani Digital | 7

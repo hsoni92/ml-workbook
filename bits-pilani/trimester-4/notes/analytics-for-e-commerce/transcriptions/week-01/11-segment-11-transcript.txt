@@ -1,0 +1,65 @@
+flagged, colour coded alert.
+
+Five stages, one single search and every link had to work perfectly for that business insight to exist.
+
+Now let us return to our Monday morning crisis. Your dashboard shows zero conversion data for
+Android searches. How do we find the broken link? We do not guess. We use the backward diagnostic
+algorithm. We start at the very end. Stage five the report is the dashboard empty? Yes. So we step back
+to stage four.
+
+We run the SQL query manually in the data warehouse. Does the query return zero rows? Yes. So the
+analysis is not the issue. We step back to stage three. We check the overnight batch processing logs.
+Did the job fail? If the logs show the job completed with zero input rows, we step back to stage two. We
+
+
+
+
+                                                                         L
+query the ingestion system.
+
+
+
+
+                                                                      IA
+Our raw Android search events are arriving. If we see zero events arriving, we step back to stage one. Is
+the mobile app code actually firing the search event by working backward? We isolate the exact point
+                                                  NT
+where data stops flowing in the real world. These five stages are rarely handled by a single monolithic
+system.
+
+Instead, organisations assemble a modular pipeline using specialised tools. Let us map our five
+                                    DE
+
+abstract stages to the actual software systems of the modern data stack. Data creation happens
+directly in your iOS or Android app. Code collection is managed by a customer data platform like
+segment or M particle, which routes raw events.
+                     I
+
+
+Processing and modelling occur inside a cloud data warehouse like BigQuery, snowflake or redshift
+                  NF
+
+
+
+orchestrated by a transformation tool such as DB2 analysis is executed by a SQL queries inside that
+same warehouse. Finally, reporting Libs in business intelligence tools like looker, Tableau, or Power
+BI. Knowing this tool mapping allows you to translate an abstract pipeline failure into a specific
+     CO
+
+
+
+
+technical ticket or the correct thing.
+
+Let us summarise what we have learned so far. To understand data flow, we trace its journey through
+five distinct stages created, collected, processed, analysed and reported. Due to sequential dependency,
+a failure at an early stage completely halts data delivery to all downstream metrics and dashboards.
+
+Our pipelines must systematically unify three distinct inlets high volume web events, high precision
+transactions, and static catalogue data. Instead of guessing, your dashboard is empty. We work
+backward from the visual report to isolate the exact stage where data stopped flowing.
+
+
+
+
+                                           BITS Pilani Digital | 11

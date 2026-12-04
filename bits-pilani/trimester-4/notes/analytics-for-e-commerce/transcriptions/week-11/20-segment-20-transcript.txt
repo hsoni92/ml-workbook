@@ -1,0 +1,65 @@
+Because each channel relies on different authentication protocols, third party bank gateways and
+network rails. Each channel exhibits unique throughput capacity and distinct failure mechanisms. To
+evaluate these lanes scientifically. We formalise the payment method success rate for any given
+method X.
+
+The success rate equals total successful transactions divided by total attempted transactions
+expressed as a percentage. Evaluating each channel independently removes volume bias. A low
+volume channel with severe failure rates can destroy overall customer trust, while high volume
+channels might disguise underlying platform degradation.
+
+Isolating success rates across all five channels provides an objective, side by side performance
+
+
+
+
+                                                                       L
+baseline. Let us analyse a monthly volume of 100,000 checkout attempts. Segmenting this volume
+reveals 40,000 UPI attempts, 30,000 card attempts, 15,000 net banking attempts, 10,000 wallet
+
+
+
+
+                                                                    IA
+attempts and 5000 cash on delivery attempts.
+
+Applying our channel success rates yields 38,400 UPI successes, but only 11,700 net banking
+                                                NT
+completions. Net banking alone accounts for 3300 lost transactions. This quantitative breakdown
+confirms that net banking is a primary revenue leak requiring immediate root cause diagnosis.
+
+Having isolated net banking as the primary friction point, we must look inside its 22% failure rate.
+                                  DE
+
+Categorising these failures by log signatures reveals four distinct root causes. 60% of all net banking
+failures stem from portal timeouts, where users get stuck on external bank redirect pages. 20% result
+from bank declines, 15% from network connection errors and 5% from miscellaneous issues.
+                    I
+                 NF
+
+
+
+Because 60% of failures are timeouts, the root cause is clear: a clunky redirect user experience, not
+customer fraud or account balances. Payment dynamics also vary significantly by region and device
+type. In urban tier one cities, mobile first users lean heavily on UPI, driving over 60% of checkout
+    CO
+
+
+
+
+volume with high success.
+
+Conversely, in rural tier three areas, cash on delivery accounts for 63% of transactions due to trust
+factors, while mobile infrastructure constraints impact network reliability. Crucially, net banking
+success remains consistently low between 78 and 88% across all regions and devices. This proves that
+while payment mixes are location dependent.
+
+Net banking failure is a structural platform problem everywhere. While user experience redesigns
+address front end friction, back end infrastructure can be optimised using Smart routeing: large
+payment gateways process transactions through multiple partner bank routes. Smart routeing
+engines dynamically analyse real time success telemetry across all processing paths.
+
+
+
+
+                                         BITS Pilani Digital | 20

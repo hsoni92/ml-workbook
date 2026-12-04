@@ -1,0 +1,66 @@
+we must build inspection directly into our daily pipelines. In Python, we can call the dot describe
+method on a pandas data frame. This instantly returns a summary table containing the count, mean,
+standard deviation, minimum and maximum values of our data set.
+
+If the maximum value is vastly larger than the mean. Our system can automatically trigger an alert
+using our interquartile range threshold. Flagging the anomaly for manual review before the
+dashboard updates, let us summarise what we have learned so far. A sudden spike in your average
+metrics might actually be caused by a few extreme outliers, rather than real customer growth.
+
+To avoid guessing, we use the interquartile range method to set objective boundaries and flag extreme
+data points. By adding automated checks and statistical thresholds to your data pipelines, you catch
+
+
+
+
+                                                                            L
+and resolve errors before they reach business reports.
+
+
+
+
+                                                                      IA
+Lesson 2 · Video 1 — Structured E-Commerce Data
+In this session, we will study the characteristics and organisation of structured data in e-commerce.
+                                                  NT
+First, we will define structured data, identify its key characteristics and recognise it in common
+contexts like orders, transactions, catalogues and inventory. Next, we will explain why structured data
+is easier to query and analyse than unstructured data, and examine how its organisation connects
+                                    DE
+
+directly to SQL querying.
+
+Every single time you place an order online, a digital footprint is created. Think about your last
+purchase you chose an item, clicked buy, and completed the checkout. Behind the scenes. The
+                     I
+
+
+e-commerce platform did not write a free form story about your purchase. Instead, it recorded your
+                  NF
+
+
+
+transaction in a highly specific, standardised format and ordered identification number in one slot,
+your name in another, and the exact amount paid in a third.
+     CO
+
+
+
+
+If you buy something else tomorrow, or if a shopper on the other side of the country makes a purchase
+at the exact same moment, their transaction is logged in this identical format. Why does this rigid,
+repetitive structure exist, and why is it the starting point for all retail intelligence? This pattern is not
+just for a handful of purchases.
+
+When we scale this up to hundreds, thousands or even millions of transactions daily, the format
+remains completely unchanged. Whether it is a small direct to consumer brand or a massive global
+retailer processing millions of orders a day, the skeleton of this table is identical. The data does not
+bend or change shape as the business grows.
+
+This absolute consistency across millions of rows is what prevents operational systems from
+collapsing under the weight of massive scale. But scale is only half the story. The real power of this
+
+
+
+
+                                            BITS Pilani Digital | 5

@@ -1,0 +1,65 @@
+established the operational baseline for natural friction. Then, in week 13, the drop off at the payment
+step suddenly jumps from 30% to 55% because the analytics team established a clear baseline.
+
+They did not dismiss this jump as routine variance. A 25 percentage point surge above historical
+norms signals immediate system failure rather than normal browsing friction. Investigating the
+timeline immediately revealed the underlying cause a technical outage at a third party payment
+gateway was silently declining transactions for a specific card network.
+
+The baseline did not just highlight an abstract metric shift, it localised a critical engineering incident
+within 24 hours, preventing severe revenue loss. This case reveals the core distinction every data
+scientist must make. Natural drop off is expected, predictable and structurally stable.
+
+
+
+
+                                                                          L
+Leakage is an unexpected, abnormal shift away from that baseline. Confusing the two causes
+
+
+
+
+                                                                      IA
+engineering teams to waste resources trying to fix routine user exit patterns, while missing
+catastrophic operational failures.                NT
+To formalise this concept, let us mathematically define natural drop off. Natural drop off represents
+the baseline exit rate of users under steady state operating conditions. We compute this baseline as the
+historical sample mean mu over a stable window, such as 90 days, excluding known technical
+incidents or major promotional distortions.
+                                     DE
+
+Leakage is not defined by raw drop off percentage, but by deviation from the established baseline. A
+50% drop off rate might be completely healthy for a high friction sign up step, but alarming for a
+                     I
+
+
+simple confirmation button. Leakage exists. If and only if the current rate x current minus baseline
+                  NF
+
+
+
+mu is significantly greater than zero.
+
+A classic physical mental model clarifies this mechanics. Think of a conversion funnel as a water
+bucket. Every bucket naturally loses some water to evaporation over time. This is expected loss or
+     CO
+
+
+
+
+natural drop off. Leakage occurs when a structural crack appears in the side. You do not re-engineer
+the bucket because water evaporates, but you must fix the structural crack immediately.
+
+Crucially, every individual step within a funnel possesses its own unique natural baseline. Comparing
+a 25% drop off at account activation against a 10% drop off at email verification is meaningless. Each
+stage must be evaluated strictly against its own historical baseline, ensuring distinct alert parameters
+across the entire conversion architecture.
+
+To automate leakage detection without relying on subjective human observation. We construct
+statistical control thresholds by calculating the sample standard deviation sigma of historical drop off
+rates. We establish an upper alert limit set at baseline mean plus two sigma. Any data point reaching
+
+
+
+
+                                           BITS Pilani Digital | 12

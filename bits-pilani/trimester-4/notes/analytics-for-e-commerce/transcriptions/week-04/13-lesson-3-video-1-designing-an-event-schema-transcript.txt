@@ -1,0 +1,66 @@
+updates across distinct product variants.
+
+
+Lesson 3 · Video 1 — Designing an Event Schema
+When hundreds of hungry fans abandon their digital carts at once. Kiran needs to know exactly what
+went wrong, when and to whom. Raw sales figures will not help. He needs every tap and delay.
+Capturing this behaviour requires understanding the exact sequence of every action. The data shows
+abandonment volume, but not the precise step, the millisecond trigger, or the user frustration points.
+
+Every tap, every loading delay, every form field interaction must be recorded as a discrete time
+stamped event. Let us look at how to design a robust event schema. In this session, we will explore the
+
+
+
+
+                                                                        L
+design principles behind effective user behaviour event schemas. First, we will design the four core
+schema components Event name, properties, timestamp and user or session identifier attributes.
+
+
+
+
+                                                                       IA
+Next we will justify how capturing detailed attributes at the point of action preserves vital analytical
+context. Finally, we will examine how a robust event schema supports new analytical queries without
+                                                   NT
+requiring system re instrumentation. Imagine managing an e-commerce platform where millions of
+user actions occur every second without a formal structure to record what happened, when it
+happened and who did it.
+                                   DE
+
+You cannot answer even the most basic business questions. If three different software engineers
+record the same. Add to cart action in three different formats. Your analytical pipeline collapses. One
+engineer might omit the timestamp, another might use a vague item description, and a third might
+                     I
+
+
+format the user identifier differently.
+                  NF
+
+
+
+When an analyst attempts to calculate the most popular items at dinner time, the query fails. Raw
+data is completely useless without structure. A single poorly designed record cascades into broken
+     CO
+
+
+
+
+dashboards, wasted engineering hours, and lost business insights. To build scalable analytics, we must
+transition from unstructured chaos to a standardised, machine readable event schema to build a
+standardised schema.
+
+We must dissect an event into its mandatory components. The very first component is the event name.
+This is the explicit label that identifies what action occurred in our food delivery application. When a
+user adds a pizza to their basket. We assign the event name card underscore added without this
+explicit label.
+
+Downstream systems cannot filter or group actions. The second component is the properties block,
+which contains the nested contextual details of that action. Rather than storing a flat string. We
+structure these properties as key value pairs to answer critical business questions. We must
+
+
+
+
+                                            BITS Pilani Digital | 13

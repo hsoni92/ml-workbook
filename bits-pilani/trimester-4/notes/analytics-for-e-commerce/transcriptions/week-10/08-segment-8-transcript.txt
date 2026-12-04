@@ -1,0 +1,67 @@
+customer survival by stripping out acquisition bias, while the denominator establishes our fixed
+baseline cohort.
+
+This formula serves as our core foundational benchmark for evaluating customer health when
+tracking retention over extended horizons, we utilise cohort based retention. A cohort defines a fixed
+group of users who signed up during the exact same time frame, such as January. They monitor this
+specific group across sequential months without adding new users.
+
+This creates a decay matrix that isolates long term product stickiness from changing acquisition
+volumes. Alternatively, rolling retention offers a rapid, ongoing operational snapshot instead of
+tracking fixed historical cohorts. Rolling retention measures the percentage of users active during an
+
+
+
+
+                                                                         L
+initial time window who remain active within a subsequent target window.
+
+
+
+
+                                                                     IA
+It provides immediate platform health signals without requiring months of historical tracking data or
+complex individual user lineage mapping. Choosing between these methods depends on your
+analytical objective. Cohort based retention acts as a precise diagnostic engine, answering whether
+                                                 NT
+product updates improve long term engagement for new user groups.
+
+Rolling retention acts as a real time monitor evaluating continuous overall user activity. Mastering
+both tools allows data science teams to balance high level monitoring with deep causal diagnostics.
+                                   DE
+
+Consider a real world dilemma from a meal kit service. Their executive dashboard reported a stable,
+rolling 90 day retention rate of 55% for three consecutive quarters. Leadership assume product
+                      I
+
+
+stability. However, a granular cohort analysis revealed a hidden crisis retention for new customers
+                   NF
+
+
+
+joining over the past three months had collapsed to 45%.
+
+Why did rolling retention fail to register this drop? Rolling retention acts as a weighted average across
+all active platform cohorts. A massive, highly loyal legacy cohort from a year ago retained at 85%.
+     CO
+
+
+
+
+Their strong volume weighted the rolling average upward, completely masking the steep engagement
+drop within younger, highly vulnerable customer segments.
+
+Data scientists tracked the divergence gap between rolling retention and recent cohort retention as a
+vital early warning signal when rolling figures remain flat while recent cohorts degrade. Legacy
+stability is masking modern product friction As legacy cohorts naturally shrink over time, overall
+retention will eventually plummet unless the team intervenes to fix recent cohort retention.
+
+Fascinatingly, this mathematical framework originates long before digital software. Over a century
+ago, actuarial scientists modelled policyholder survival curves to predict insurance premium
+longevity across starting cohorts. Today, whether analysing life insurance policies or subscription
+
+
+
+
+                                           BITS Pilani Digital | 8

@@ -1,0 +1,66 @@
+consistently across commercial decisions. When a customer purchases a product, they rarely interact
+with just one marketing channel.
+
+Consider a typical buyer first seeing a social media ad, receiving a nurture email three days later,
+conducting a brand search on day five, clicking a retargeting ad on day eight and finally completing a
+$200 purchase on day 14. Which channel actually drove that conversion? Single touch models attempt
+to solve this by awarding all credit to one single interaction.
+
+A last click model assigns 100% weight to the retargeting ad on day eight, giving zero credit to earlier
+channels. Conversely, a first click model assigns 100% weight to the initial social ad. Both rules use the
+exact same data, yet yield completely opposing conclusions about channel value. Multi-Touch models
+
+
+
+
+                                                                            L
+attempt a fairer distribution by splitting credit across all touchpoints.
+
+
+
+
+                                                                      IA
+A linear model assigns equal weight, giving 25% or $50 to each channel. A time decay model uses an
+exponential decay function, weighting touchpoints higher as they approach conversion. Day eight
+receives maximum weight, while day one receives the least, balancing awareness with final
+conversion impact.
+                                                  NT
+These structural credit differences directly dictate marketing budget decisions. Under a last click
+model, the executive team allocates 70% of the budget to retargeting ads, defunding social media.
+                                   DE
+
+Under a time decay model, social media receives 20% of the budget to sustain top funnel awareness.
+
+Neither model is objectively correct. Choosing an attribution model is a strategic decision, not a
+                     I
+
+
+discovery of objective truth.
+                  NF
+
+
+
+To select the appropriate attribution strategy, we must formalise the mathematical rules governing
+credit assignment. Single touch models, including last click and first click, concentrate total credit into
+a single binary weight vector. Multi-Touch models, including linear and time decay, apply continuous
+     CO
+
+
+
+
+probability distributions across all n interactions.
+
+Each mathematical rule makes a distinct assumption about how channels influence customer
+decisions over time. Consider a mobile food delivery app. Data analysis reveals that 85% of orders
+occur within a single app session, lasting under ten minutes. A customer receives a push notification,
+opens the app, browses options and checks out immediately.
+
+Here, the customer journey is virtually instantaneous. Implementing a complex multi-touch model
+adds technical overhead without changing credit distribution. Last click attribution is genuinely
+optimal. Now examine an enterprise software product. The buyer journey spans three weeks and six
+distinct channels: Google search, technical blog, email nurture series, product demo, sales call and
+
+
+
+
+                                           BITS Pilani Digital | 14

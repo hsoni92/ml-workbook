@@ -1,0 +1,68 @@
+These keys are linked directly to the primary keys of our customer, product date, and location
+dimension tables. This creates a simple one to many relationship. One customer can place many
+orders, but each order row points directly to a single customer record. This clean, single hop joint path
+is incredibly easy for analytical engines to navigate.
+
+The secret to the star schemas incredible speed lies in its structural asymmetry. Fact tables are narrow
+and extremely tall. They contain only a few columns, mostly numeric identifiers and measurements,
+but they grow to hold millions or billions of rows because they are narrow. Database engines can scan
+them at lightning speed.
+
+Dimension tables, on the other hand, are wide and short. They contain many descriptive columns such
+
+
+
+
+                                                                         L
+as customer names, cities, product categories, and brand details, but they have far fewer rows. A
+retailer might have 40 million orders, but only 600,000 customers. By keeping the massive event table
+
+
+
+
+                                                                     IA
+narrow and storing the heavy descriptive text in smaller dimension tables.
+
+We optimise both storage efficiency and query performance.
+                                                 NT
+Let us see how this structural design answers our original business question about Paris customers to
+calculate our revenue. The database engine starts at the central Orders fact table, which contains the
+raw numeric transaction amounts. It then performs highly efficient joins to the customer and product
+                                   DE
+
+dimension tables using their respective identifiers.
+
+First, it applies a filter to the Customer dimension table, looking only for rows where the city is Paris
+                     I
+
+
+and the sign up date is within the last year because the customer table is small. This filtering happens
+                  NF
+
+
+
+almost instantly. Next, the database groups the remaining records using the product category column
+from the product dimension table.
+
+Finally, it sums the transaction amounts from the fact table. Because the engine only had to scan a
+     CO
+
+
+
+
+narrow fact table and join it to small dimension tables. The entire process takes just two seconds. A
+common mistake made by beginners is treating facts and dimensions as interchangeable, or trying to
+keep dimension tables as narrow as possible.
+
+Some think that adding columns to a dimension table will slow down the system. In reality, dimension
+tables should be kept as wide as possible, packed with rich descriptive attributes. Adding ten new
+descriptive columns to a customer dimension. Table of 600,000 rows increases its storage size from
+300MB to 600MB.
+
+This has a negligible impact on query speed, taking only a few extra milliseconds to scan. However, if
+you make the mistake of adding those same ten descriptive columns directly to the 40 million row
+
+
+
+
+                                           BITS Pilani Digital | 3

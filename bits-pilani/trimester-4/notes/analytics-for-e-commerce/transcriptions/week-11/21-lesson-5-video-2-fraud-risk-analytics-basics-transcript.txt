@@ -1,0 +1,66 @@
+If gateway A experiences elevated latency or failure spikes on specific cards or accounts, the router
+automatically redirects incoming traffic to gateway B or gateway C. This dynamic rerouting happens
+invisibly in milliseconds, lifting overall completion rates without requiring any change from the
+customer at checkout.
+
+To solve net banking 60% timeout problem directly, product teams integrate an in-app OTP
+aggregation flow, bypassing clunky third party bank redirects, replacing external redirects with
+seamless native authentication. This drops portal timeouts from 60% down to 20% of failures.
+Consequently, net banking success jumps from 78% to 87% on our 15,000 monthly attempts.
+
+Recovering 9% recovers 1350 lost orders every month. Data segmentation directly drives targeted
+
+
+
+
+                                                                       L
+engineering, delivering measurable revenue recovery. Let us summarise what we have learned so far.
+Overall metrics often hide deep friction within individual checkout channels. Segmenting data by
+
+
+
+
+                                                                    IA
+payment method reveals these hidden revenue losses.
+
+Each payment method operates on distinct technical rails with unique failure mechanisms.
+                                                NT
+Calculating success rates per channel isolates specific operational bottlenecks without volume bias.
+Resolving portal timeouts with native authentication workflows recovers abandoned orders.
+Intelligent Payment Routeing protects transaction volume without adding customer friction.
+                                  DE
+
+Lesson 5 · Video 2 — Fraud & Risk Analytics Basics
+Overnight, automated security rules successfully blocked fraudulent stolen card transactions, but
+                    I
+
+
+Rowan discovers the rigid filter also rejected major bulk orders from verified fleet clients preparing
+                 NF
+
+
+
+for seasonal demand. Over blocking legitimate purchases damages customer trust and burns real
+revenue.
+    CO
+
+
+
+
+Balancing security with customer experience requires nuanced risk scoring. Every legitimate
+customer blocked represents future sales loss to competitors, not fraud prevented. Let us analyse basic
+fraud analytics principles to manage risk without hurting sales. In this session, we will examine how
+to detect online payment fraud while safeguarding legitimate customer transactions.
+
+First, we will review critical fraud warning signs including billing address discrepancies, unusual
+ordering behaviours and new account risks. Next, we will examine why excessively aggressive fraud
+screening can harm revenue by rejecting legitimate purchasers. Finally, we will discuss how layered
+analytical frameworks balance fraud mitigation with a smooth customer journey.
+
+When an e-commerce platform tightens security to stop stolen card abuse, a hidden crisis often
+emerges. On the left, an established repeat customer tries buying gifts, but a rigid filter flags their
+
+
+
+
+                                         BITS Pilani Digital | 21

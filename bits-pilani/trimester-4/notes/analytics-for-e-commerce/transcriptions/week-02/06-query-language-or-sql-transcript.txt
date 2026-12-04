@@ -1,0 +1,66 @@
+rigid structure becomes clear when you want to ask questions about our business. If your data was
+scattered randomly in freeform text, finding out how much revenue you made today would require
+reading every single transaction record one by one.
+
+But because every transaction is forced into this exact same grid, we can target specific columns
+instantly. This intentional design is what makes data variable, turning a massive list of individual
+orders into an automated engine for business decisions.
+
+Let us formally define what we are seeing. This is structured data information organised into a highly
+predictable framework of rows and columns. In this environment, every single row represents a
+unique record such as one individual order. Every column represents a specific attribute or field of
+
+
+
+
+                                                                            L
+that record, like the customer name or the order date.
+
+
+
+
+                                                                       IA
+Crucially, each column is bound to a strict data type. The ordered identification column must only
+contain integers. The customer column only text and the amount column only currency. This set of
+rules is called a schema, and it acts as the unbreakable blueprint for the entire table. To appreciate
+                                                   NT
+why this structure is so valuable, we must compare it to its opposite unstructured data.
+
+Imagine a customer writing a detailed review of their shopping experience. They might write, I bought
+a beautiful leather bag for my sister's birthday on Tuesday. It cost me about Rs. 2,700 and she
+                                    DE
+
+absolutely loved it. This paragraph contains the exact same information as our structure table, the
+item, the date, and the transaction value.
+                     I
+
+
+But because it is freeform text, a computer cannot easily sort it, filter it, or calculate a total. Structured
+                  NF
+
+
+
+data is designed for machines to process instantly, while unstructured data requires complex text
+parsing just to extract a single number. Because structured data is so predictable, we can store it in
+relational databases or cloud data warehouses like MySQL, PostgreSQL, BigQuery or snowflake.
+     CO
+
+
+
+
+These systems do not just store single tables. They organise data into multiple related tables, such as
+one table for orders, one for product catalogues, and another for customer profiles, all connected by
+shared keys like a customer identification number. To talk to these databases, we use Structured
+Query Language or SQL.
+
+SQL can instantly scan millions of rows, filter for a specific customer, and sum up their total spending
+in milliseconds. It is only because the data has a rigid schema that SQL can perform these operations
+so reliably. A common misconception is that this structural rigidity is a limitation and that collecting
+more raw data is always better.
+
+You might think that a table with 50 inconsistent columns is more powerful than one with ten
+
+
+
+
+                                             BITS Pilani Digital | 6

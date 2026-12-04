@@ -1,0 +1,64 @@
+shrinks at every transition by structuring our raw numbers into a sequential proportional flow. We
+transition from blind guessing to targeted diagnostics. Let us see how to construct this visualisation
+and calculate the exact drop off at each stage.
+
+To analyse a funnel. We must calculate the step-to-step conversion rate. This rate measures the
+proportion of users who progress from one stage to the very next. The formula is straightforward. The
+conversion rate from step n to step n plus one is equal to the number of users at step n plus one divided
+by the number of users at step n multiplied by 100%.
+
+This normalises our data, allowing us to compare transitions of completely different magnitudes. Let
+us apply this formula to our entire cosmetics app data set for the first transition. App opens to product
+
+
+
+
+                                                                          L
+view 22,000 divided by 50,000 gives a 44% conversion rate. Next product views to add to cart 6000
+divided by 22,000 gives 27% or add to cart to checkout 3800 divided by 6000 gives 63%.
+
+
+
+
+                                                                      IA
+Finally, checkout to orders 3100 divided by 3800 gives 82%. By calculating these step-to-step rates, we
+expose the exact efficiency of every single transition. Now the power of the funnel is fully revealed.
+                                                  NT
+Look at the transition from product view to add to cart. It has a conversion rate of only 27%. This
+means that a massive 73% of users who looked at a product left without adding it to their cart.
+
+This is our bottleneck. If we only looked at the overall conversion rate of 6.2%, we might have wasted
+                                   DE
+
+time redesigning the checkout page, which already converts at a highly efficient 82%. The final points
+is exactly where to focus our product improvements. In the real world, user journeys are rarely
+perfectly linear.
+                       I
+                    NF
+
+
+
+Customers might add items to their cart from a product page, a search results page, or a personalised
+recommendation carousel. Advanced analytics teams build multi-part funnels to track these
+branching paths as they merge into shared checkout steps. Remember, a funnel is a diagnostic tool. It
+     CO
+
+
+
+
+identifies where the leaks are, but it is up to us to investigate user behaviour.
+
+Run A/B tests and fix the underlying friction.
+
+Let us summarise what we have learned so far to understand your customer's journey. We must look
+past single overall conversion rates and map how user volume narrows across each step. By dividing
+the users at one step by those who reach the previous one. We can measure the exact efficiency of
+every single transition.
+
+Identifying the exact step with the lowest conversion rate ensures you focus your engineering efforts
+on the highest impact problem.
+
+
+
+
+                                           BITS Pilani Digital | 11

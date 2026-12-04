@@ -1,0 +1,66 @@
+data scientists express attribution mathematically. Total conversion credit C equals 1, or 100% of
+revenue. Each touchpoint i receives a specific weight c sub i such that the sum of all weights across n
+touchpoints strictly equals one.
+
+The fundamental challenge is defining the transformation function that assigns these individual
+weights. Why does this mathematical choice matter? Because marketing platforms auto optimise
+based on assigned credit. If a model assigns zero credit to early touchpoints, algorithms cut their ad
+spend over time.
+
+Top of funnel awareness collapses, shrinking the pool of future buyers. Misattributed models directly
+lead to misallocated capital and systemic revenue decline.
+
+
+
+
+                                                                          L
+Single touch models simplify attribution by allocating complete credit to one node. Last click
+
+
+
+
+                                                                      IA
+attribution sets c sub n to one and all preceding weights to zero. It favours high intent late stage
+channels like paid search. Conversely, first click attribution sets c sub 1 to one, crediting top of funnel
+awareness channels like influencers while ignoring closing touch points entirely.
+                                                  NT
+Multi-Touch models remove single point bias by spreading credit across the path. The simplest
+multi-touch framework is linear attribution, also called even split. Here, every touch point receives
+identical weight. For n touchpoints, c sub i equals one over n. In our four node path, each channel
+                                   DE
+
+receives exactly 25% credit, recognising every interaction's presence. While linear models treat all
+interactions equally, recency often correlates with purchase intent. Time decay attribution applies an
+exponential decay function. Credit weight w sub i equals e raised to negative lambda times delta t sub
+                      I
+
+
+i, where delta t represents time elapsed before conversion.
+                   NF
+
+
+
+Touchpoints closer to purchase receive exponentially higher credit while preserving early stage
+visibility. Comparing these four models reveals clear analytical trade offs. Last click favours paid
+     CO
+
+
+
+
+search, ignoring awareness. First click favours influencers, ignoring conversion. Linear balances
+visibility but oversimplifies impact.
+
+Time decay models recency accuracy but introduces arbitrary decay assumptions. No model
+represents absolute truth. Each answers a distinct strategic question.
+
+Let us examine a real world data set from a direct to consumer skincare brand evaluating its
+influencer channel. Under standard Last Click reporting, influencer campaigns drove under 2% of
+direct sales, and management prepared to terminate the programme. However, path analysis showed
+influencer touches occurred within 40% of all converting customer paths.
+
+The model was obscuring top of funnel contribution. Re-evaluating the exact same customer journey
+
+
+
+
+                                           BITS Pilani Digital | 12

@@ -13,6 +13,7 @@ PAGE_FOOTER_RE = re.compile(
     r"^Deep Learning\s*\|\s*Class Notes\s+\d+\s*$",
     re.IGNORECASE,
 )
+ECOM_PAGE_FOOTER_RE = re.compile(r"^BITS Pilani Digital.*$", re.IGNORECASE)
 MODULE_HDR_RE = re.compile(r"^MODULE\s+(\d+)\s*·\s*(.+?)\s*$", re.IGNORECASE)
 PART_RE = re.compile(
     r"^PART\s+([A-Z])\s*·\s*(.+?)\s*$",
@@ -335,6 +336,8 @@ def format_class_notes(raw: str, module_num: int | None = None) -> str:
 
         line = collapse_spaced_letters(stripped)
         line = PAGE_FOOTER_RE.sub("", line).strip()
+        if ECOM_PAGE_FOOTER_RE.match(line):
+            continue
         if not line:
             continue
         if line.upper() == "CLASS NOTES":

@@ -1,0 +1,65 @@
+This decouples user experience from back end operations, but our skin care brand tracking the
+ingredient filter is now trivial because the developer owns the front end codebase.
+
+They can write three lines of tracking code and deploy it in hours. You retain the security of a
+managed backend while gaining the measurement flexibility of a custom system. This is why headless
+has become the dominant graduation path for scaling brands. The final tier is a fully custom built
+system, where your engineering team owns and maintains every single line of code, from the user
+interface to the database.
+
+While this gives you absolute measurement flexibility, it introduces a massive operational burden.
+Consider an enterprise bank launching a digital wallet. They choose a custom built architecture for
+
+
+
+
+                                                                        L
+security and regulatory compliance. The secondary benefit is that their analytics team can track
+anything they want.
+
+
+
+
+                                                                     IA
+However, every analytics feature must be built from scratch and maintained indefinitely by in-house
+developers. The marginal cost of tracking is zero, but the baseline infrastructure cost is exceptionally
+                                                 NT
+high. Let us look at a complex enterprise scenario. A retailer operates a web store, a custom mobile
+application, and physical in-store checkout kiosks.
+
+They want to unify these three channels under a single customer identification model on a monolithic
+                                  DE
+
+SaaS platform. This is highly complex because the platform only manages the web storefront. You
+must extract web data. Combine it with mobile and kiosk databases, and perform intensive post hoc
+data engineering in an external warehouse on a headless or custom system.
+                     I
+                  NF
+
+
+
+All three channels are designed as custom front ends that feed into a unified event collector from day
+one. Architectural alignment determines measurement alignment. How do you choose the right path?
+If we plot business growth against measurement complexity, we see a distinct inflection point in the
+     CO
+
+
+
+
+early stages from 0 to $10 million in annual recurring revenue.
+
+A standard SaaS platform is highly efficient. However, as the brand scales towards 50 million. The cost
+of SARS workarounds, app subscriptions, and data silos begins to exceed the cost of migrating to a
+headless configuration. Use this decision framework. Evaluate your current revenue, your in-house
+engineering capacity, and the complexity of your core metrics.
+
+Choose the architecture that minimises your total cost of measurement.
+
+Let us summarise what we have learned so far. Platform choice is an analytical constraint rather than
+an operational detail. Learn speed always trades off against customisation freedom. Monolithic
+systems restrict code access by bundling components. Decoupling the storefront allows you to track
+
+
+
+
+                                          BITS Pilani Digital | 25

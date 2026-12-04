@@ -1,0 +1,62 @@
+You simply update the skew text column and your table relationships remain completely intact. In
+production environments, tables are rarely updated in a single synchronous moment when a
+customer confirms an order. The order table is updated immediately. However, the physical inventory
+is updated asynchronously.
+
+An event is emitted to a message queue, which a downstream fulfilment system processes to
+decrement the stock. If this fulfilment system crashes or the event is lost, your order table will show
+the transaction is completed, but your inventory table will remain unchanged. To catch these
+discrepancies before they corrupt your business decisions, data engineers must build automated
+reconciliation jobs that compare total order quantities against physical inventory changes.
+
+
+
+
+                                                                          L
+As data architects. Our goal is to build systems that do not fail silently. We achieve this by enforcing
+three key principles. First. Always normalise your core entities to establish a single source of truth.
+
+
+
+
+                                                                       IA
+Second, utilise stable surrogate keys to safeguard your table relationships against shifting business
+definitions.                                       NT
+And third, treat operational data as asynchronous, implementing continuous reconciliation pipelines
+to catch silent mismatches. By mastering these relational dynamics, you ensure that your dashboards
+always reflect the absolute reality of your business. Let us summarise what we have learned so far.
+                                    DE
+
+Storing commerce data across distinct tables prevents redundancy. This structure ensures that
+transactions do not corrupt records silently. Immutable surrogate keys decouple records from volatile
+business rules. They keep relationships intact when external labels change. Asynchronous fulfilment
+                     I
+
+
+pipelines can fail without raising alerts.
+                  NF
+
+
+
+Automated reconciliation queries uncover these silent stock discrepancies.
+     CO
+
+
+
+
+Lesson 2 · Video 2 — Modeling Challenges: Returns, Bundles, Variants
+When an attendee returns a single item from a multi-product bundle, the point of sale system often
+panics without a tier data structure. Calculating a fair partial refund or updating stock levels is nearly
+impossible. Real world commerce is full of these messy operational edge cases. The system recognises
+the bundle only as a single, indivisible product with no mapped component structure.
+
+There is no formula to calculate a fair proportional refund from incomplete bundle data. Let us
+explore how to model complex scenarios like returns, product bundles, and variants. In this session,
+we will address practical data modelling challenges encountered in e-commerce architectures. First,
+we will identify real world modelling challenges associated with customer returns, bundled products
+and item variants.
+
+
+
+
+                                             BITS Pilani Digital | 9

@@ -1,0 +1,66 @@
+perfectly consistent ones. In reality, consistency is far more valuable than sheer volume. While
+structured data requires careful upfront planning to design the schema. This strictness is actually its
+greatest feature.
+
+It prevents corrupt or missing information from entering your system, and it provides the team
+reliable foundation needed to automate business alerts, like triggering a reorder when warehouse
+stock drops below a set threshold.
+
+Let us summarise what we have learned so far. Every online purchase creates a structured transaction
+record, organising customer data into consistent, scalable grids. Unlike freeform text, structured
+databases use predefined rules to ensure that every row and column is instantly variable. A consistent
+
+
+
+
+                                                                          L
+data schema is the foundation for relational SQL databases, allowing systems to automate business
+tasks with absolute precision.
+
+
+
+
+                                                                     IA
+Lesson 2 · Video 2 — Unstructured E-Commerce Data & When to Use It
+                                                 NT
+In this session, we will focus on the unique insights and analytical approaches associated with
+unstructured e-commerce data. First, we will identify the common types of unstructured data
+generated within e-commerce environments. Then, we will explain why unstructured data is uniquely
+                                     DE
+
+positioned to reveal causal customer insights that structured data cannot.
+
+Finally, we will learn how to choose between manual sampling and NLP based analysis based on the
+scale and urgency of your project. Imagine running an e-commerce platform where everything seems
+                       I
+
+
+perfect until a sudden crisis hits overnight. Your product return rates spikes from 5% to 18%. Your
+                    NF
+
+
+
+structured database registers this anomaly instantly, plotting a steep upward curve on your
+dashboard.
+     CO
+
+
+
+
+You know exactly what happened and you know the exact financial scale of the damage. Yet as you
+stare at the chart, you realise the database is completely silent on the most critical question of all. Why
+is this happening? The numbers show the symptom, but they cannot diagnose the disease. To
+understand why our database is silent.
+
+We must look at how structured data is designed. Structured data is organised around a rigid,
+predefined schema of rows and columns in our database. Every return is logged with fixed fields, the
+date, the product identifier and a standardised return region category. Because the system requires
+clean, predictable inputs.
+
+Customers are forced to choose from a limited dropdown menu when the true reason does not fit.
+They select other. The database records hundreds of entries categorised as other. Stripping away the
+
+
+
+
+                                           BITS Pilani Digital | 7

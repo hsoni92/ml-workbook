@@ -1,0 +1,67 @@
+storage room with frozen capital. Uniform replenishment fails because it ignores the physical reality
+of demand velocity.
+
+To fix this mismatch, we measure sales velocity and demand predictability by mapping average
+weekly sales against demand variability. Inventory separates naturally into distinct velocity tiers. Fast
+movers cluster in the high volume, low variability zone with steady, rapid turnover. Slow movers
+occupy the low volume, high variability region with sporadic sales bursts.
+
+Recognising these distinct clusters prevents us from treating high frequency necessities like rare long
+tail accessories, laying the foundation for tailored ordering strategies. Think of inventory as a water
+basin with a bottom drain and an inflow faucet. For fast movers, the drain is wide open, pulling liquid
+
+
+
+
+                                                                         L
+out continuously.
+
+
+
+
+                                                                     IA
+To maintain water levels, the faucet must open frequently with a strong, predictable flow. For slow
+movers, the drain is a mere trickle, turning the replenishment faucet on with full force overflows the
+basin and wastes valuable capital. Cadence and batch size must precisely balance the drainage rate.
+                                                  NT
+This velocity logic underpins classic ABC Pareto analysis. We rank products by cumulative sales value
+to establish structured management tiers. Class A items generate 80% of revenue from 20% of
+inventory demanding tight continuous tracking and automated reordering. Class B items represent
+                                   DE
+
+moderate turnover, requiring periodic reviews.
+
+Class C items comprise low volume slow movers managed with lightweight controls. ABC classification
+                     I
+
+
+prioritises analytical effort where revenue impact is highest while keeping holding overhead low.
+                  NF
+
+
+
+Translating demand metrics into action requires two core calculations. Reorder point and safety stock.
+
+The reorder point identifies the exact inventory threshold that triggers a purchase order during
+supplier lead time. For fast movers with steady daily consumption, lead time demand is large,
+     CO
+
+
+
+
+requiring a high reorder point with a compact safety buffer. For slow movers with sporadic demand,
+expected lead time consumption is near zero, but high demand variance requires a proportionally
+sized safety buffer.
+
+To determine how much to order, we balance fixed ordering costs against annual inventory holding
+costs using the economic order quantity model. Ordering in massive batches lowers per unit shipping
+overhead, but inflates storage costs and ties up working capital. Ordering tiny batches minimises
+holding expenses, but spikes transaction costs.
+
+The optimal order size sits right at the minimum point of the total cost curve, balancing shipping
+efficiency against capital lockup. Let us contrast our chargers and speciality adaptors under these
+
+
+
+
+                                           BITS Pilani Digital | 9

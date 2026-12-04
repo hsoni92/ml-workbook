@@ -1,0 +1,66 @@
+how this contract is structured in practice.
+
+We organise our plan into a highly structured three column table. The first column is the event name
+represented by a gear icon. It identifies the system action and must follow a strict lowercase past tense
+convention such as product underscore viewed. The second column is the trigger represented by a
+lightning bolt.
+
+This defines the exact unambiguous moment the event fires. The third column is properties marked
+with a tag icon which capture the critical context. For example, our product underscore viewed event
+captures the product identifier, the price, and the category. Without this rigid structure, teams suffer
+from tracking sprawl, where duplicate events accumulate and data quality degrades.
+
+
+
+
+                                                                         L
+Let us build a tracking plan row step by step for a fashion application, launching a new save for later
+
+
+
+
+                                                                     IA
+feature. First, we identify the core user action. The user taps the bookmark icon on a product card.
+Second, we name the event using our clear past tense convention item underscore saved. Third, we
+define the trigger with absolute precision.
+                                                 NT
+The event fires exactly when the user taps the bookmark icon, not when the item eventually loads in a
+saved list. Fourth, we list the properties that answer our critical business questions. The product
+identifier to see which items are saved most. The category to analyse fashion segments and the screen
+                                   DE
+
+source to understand where the user journey began.
+
+A dangerous misconception is that a tracking plan is a retrospective document created after
+                      I
+
+
+development is complete in reality. Writing a plan after coding defeats its entire purpose. Let us
+                   NF
+
+
+
+compare two development timelines in the incorrect approach. Development happens first, followed
+by testing, launch and the inevitable post-launch discovery of missing data, leading to an expensive
+cycle of rework.
+     CO
+
+
+
+
+In the correct approach, the tracking plan is finalised first. Development and testing are executed
+directly against this blueprint, ensuring clean, complete data from the very first day of launch.
+Advance teams take the tracking plan a step further by implementing automated schema validation.
+
+Instead of waiting weeks for an analyst to notice a mistake. A validation gate is placed directly inside
+the data pipeline when an event is fired from the application. The validation engine checks it against
+the tracking plan in real time. If an event is missing, a required property, contains an incorrect data
+type, or introduces an undocumented field.
+
+The system flags or rejects it immediately. This turns a multi-week data disaster into a bug that is
+caught and resolved within hours of a release.
+
+
+
+
+                                          BITS Pilani Digital | 19

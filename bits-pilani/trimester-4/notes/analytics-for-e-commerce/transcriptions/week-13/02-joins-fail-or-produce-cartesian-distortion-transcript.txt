@@ -1,0 +1,65 @@
+Three customer codes exist in isolation: app device token, cash receipt ID and email account login.
+Each database captures customer activity using its own isolated local identifier. Let us explore how
+disconnected channel data undermines unified customer intelligence.
+
+Welcome to this session, where we will explore how customer data integration supports omnichannel
+commerce. First, we will examine the structural reasons why omnichannel commerce frequently
+leads to fragmented data. Next, we will explain how inconsistent customer identifiers generate
+isolated data silos across systems.
+
+Finally, we will discuss why establishing a unified customer identifier is foundational to omnichannel
+success. In modern retail, a customer rarely stays in one lane. A single individual might research sofas
+
+
+
+
+                                                                         L
+on a mobile app on Monday, walk into a physical store to test the sofa on Thursday and finalise an
+order for matching accessories on their laptop on Sunday.
+
+
+
+
+                                                                        IA
+To the customer, this is one continuous natural relationship with a brand. They move fluidly across
+digital and physical touchpoints without thinking about backend systems or channel boundaries.
+                                                    NT
+Beneath the surface, however, corporate data systems were built incrementally over decades. The
+mobile app tracks engagement through a device token.
+
+The store system logs an isolated cash transaction tied only to a receipt number. The website registers
+                                      DE
+
+an email address upon account login. Because these databases operate in isolation, each system
+generates its own localised record instead of seeing one cohesive individual. Your enterprise
+infrastructure records three independent, disconnected interactions.
+                     I
+                  NF
+
+
+
+This structural mismatch creates data fragmentation. Quantitatively, fragmentation occurs when a
+single real world entity is represented by multiple disjoint sets of attribute tuples across distinct
+schemas. When we query customer behaviour across these tables without a binding key, relational
+     CO
+
+
+
+
+joins fail or produce Cartesian distortion.
+
+From an analytical perspective, your system sees three low value strangers rather than one highly
+engaged, high lifetime value customer. Connecting databases through basic data pipelines does not
+resolve this issue. If you aggregate fragmented records into a central data warehouse without
+resolving identity, you simply stack disconnected rows into a single table.
+
+True omnichannel capability requires a foundational identity resolution layer. We must construct a
+systematic mechanism that accurately evaluates channel specific identifiers, resolves ambiguity and
+binds isolated touchpoints into a unified customer graph.
+
+To solve fragmentation, we first apply deterministic matching. Deterministic resolution relies on exact
+
+
+
+
+                                              BITS Pilani Digital | 2

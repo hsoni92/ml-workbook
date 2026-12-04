@@ -20,13 +20,14 @@ check-node:
 
 setup: check-uv check-node
 	cd scripts && uv sync
-	uv tool install pre-commit
-	uv tool run pre-commit install
+	$(MAKE) precommit-install
 	$(MAKE) mermaid-setup
 
 precommit-install: check-uv check-node
 	uv tool install pre-commit
 	uv tool run pre-commit install
+	@install -m 0755 scripts/git-hooks/pre-push .git/hooks/pre-push
+	@echo "Installed .git/hooks/pre-push (auto-fix + verify before push)"
 
 precommit-run: check-uv
 	uv tool run pre-commit run --all-files

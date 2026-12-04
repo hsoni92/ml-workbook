@@ -1,0 +1,67 @@
+understand this variation, we must position e-commerce systems on a systematic continuum.
+
+We define this using two fundamental relationships first. Speed to launch is inversely proportional to
+customisation freedom. Second, engineering effort is directly proportional to customisation freedom.
+Let us write this mathematically. Speed to launch is proportional to one divided by customisation
+freedom, while engineering effort is proportional to customisation freedom.
+
+There is no single best platform. Every organisation must choose where to sit on this spectrum based
+on their current scale. Engineering resources and measurement needs. To understand why these
+platforms behave differently, we must look at their technical anatomy. Think of any online store as a
+system with two primary components.
+
+
+
+
+                                                                          L
+First, the storefront which represents everything the customer sees, clicks and interacts with. Second,
+
+
+
+
+                                                                     IA
+the back end warehouse, which manages products, inventory, orders and payments in some
+architectures. These two parts are tightly coupled together as a single unit. In other architectures, they
+are completely decoupled and communicate through a translator called an application programming
+interface or API.
+                                                 NT
+The tighter these components are coupled, the simpler the setup, but the harder it becomes to extract
+custom behavioural data. This structural difference directly dictates your data collection boundaries.
+                                   DE
+
+A common misconception among data analysts is that all platforms provide identical data.
+
+In reality, the platform architecture determines what events are tracked out of the box, which events
+                       I
+
+
+require custom engineering, and what structural barriers you will face when you choose a platform,
+                    NF
+
+
+
+you are choosing your measurement agility. Let us look at how this impacts real world
+implementations.
+
+Let us begin with monolithic software as a service such as standard Shopify. Here, the front end and
+     CO
+
+
+
+
+back end are bundled to understand the analytics implications, consider a growing direct to consumer
+skin care brand that wants to track which ingredient filters, such as sensitive skin versus oily skin.
+
+Customers select this specific event is not standard because the storefront code is managed by the
+platform provider, you cannot easily inject custom tracking scripts. Your options are limited. You
+must either pay $500 a month for a third party analytics application, or accept that you cannot track
+this behaviour.
+
+The financial cost of staying on a rigid platform scales rapidly as your measurement needs grow. To
+escape these limits, many businesses migrate to a headless architecture in a headless setup. The
+storefront is completely custom, while the back end remains on a managed service like Shopify Plus.
+
+
+
+
+                                          BITS Pilani Digital | 24

@@ -1,0 +1,65 @@
+examine the visual anatomy of a highly effective metric tile.
+
+It is designed to minimise cognitive load. At the top left, we place the specific unit identifier. In the
+centre, we display the current metric value in a large, bold font. The background colour acts as a status
+indicator, changing from green to red when a threshold is crossed. Crucially, we input the target
+threshold and secondary operational metrics such as pending orders and active riders, so the manager
+has the immediate context needed to diagnose the root cause.
+
+Achieving a five minute refresh rate is not just a UI design choice, it requires a fundamentally
+different technical architecture. Traditional reports rely on daily batch processing, but operational
+dashboards require live streaming data pipelines. Furthermore, because operators are busy running
+
+
+
+
+                                                                         L
+physical sites, we must layer automated alerts on top of the visuals.
+
+
+
+
+                                                                     IA
+This ensures that when a threshold is breached, a notification is pushed directly to slack or WhatsApp,
+bringing the human back into the loop immediately. This infrastructure complexity is why
+operational dashboards are built by data engineers, not just business analysts.
+                                                 NT
+Let us summarise what we have learned so far. Operational dashboards provide real time data,
+allowing managers to fix bottlenecks before they turn into major service failures to minimise
+cognitive load. Every metric card should display the current status, the target threshold and the
+                                   DE
+
+supporting details to support rapid decision making.
+
+Data engineers build continuous streaming pipelines that push instant alerts directly to operations
+                     I
+
+
+teams.
+                  NF
+
+
+
+Lesson 2 · Video 1 — KPI Trees and Metric Decomposition
+BITS_Ecomm_W3_L2_V1.txt English (UK)
+     CO
+
+
+
+
+When revenue suddenly drops, it is easy to panic and blame the wrong department. Maya and Liam
+need a structured way to trace the problem to its actual root cause, by breaking their main goal down
+into its mathematical drivers. They can stop guessing and start solving comparing the tablet to the
+glass board.
+
+She uses a vibrant red marker to firmly circle conversion rate, underscoring a sharp 24% drop. The
+chaotic room suddenly goes still as the team instantly sees that traffic and pricing are fine. The
+checkout funnel is the sole culprit. Let us look at how to build a KPI framework that maps your
+business metrics perfectly.
+
+In this session, we will introduce KPI trees as a diagnostic framework for metric decomposition. We
+
+
+
+
+                                           BITS Pilani Digital | 5

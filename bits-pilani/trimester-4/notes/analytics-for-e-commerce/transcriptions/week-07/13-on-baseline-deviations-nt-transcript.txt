@@ -1,0 +1,64 @@
+this upper bound is flagged automatically as statistically significant leakage.
+
+Let us calculate this for our subscription funnel. Example. Given a 90 day historical baseline mean of
+30% and a calculated standard deviation of 1.5%. Our two sigma upper limit is 30 plus two times 1.5,
+yielding 33%. Because week 13 hit 55%, it exceeded 33%, triggering an automated alert. When an
+automated statistical alert fires, data teams follow a systematic diagnostic workflow.
+
+First, verify data integrity to eliminate reporting errors. Second, check system logs for technical
+disruptions like gateway outages. Third, assess recent user experience changes or deployments.
+Finally, confirm postfix recovery by watching drop off return safely below the two sigma threshold.
+
+To summarise, never evaluate drop off against zero. Evaluate it against historical baselines for
+
+
+
+
+                                                                         L
+evolving systems, deploy rolling baselines that automatically adjust to seasonal trends and organic
+
+
+
+
+                                                                     IA
+product growth by automating detection using statistical thresholds and focusing engineering strictly
+on baseline deviations.                          NT
+You transform a raw conversion noise into precise, actionable operational intelligence.
+
+Let us summarise what we have learned so far. Stable drop off reflects normal user friction. True
+leakage occurs only when drop off rises significantly above that historical baseline. Alert thresholds
+                                   DE
+
+are calculated using the historical mean plus two standard deviations. Any breach signals statistically
+significant leakage. When alerts fire, teams systematically audit logs and verify technical systems.
+
+This focus process isolates root causes without wasted effort.
+                     I
+                  NF
+
+
+
+Lesson 3 · Video 2 — Root-Causing Funnel Leakage
+A major entry leak persists at the express terminal gates, leaving hundreds of travellers stranded on
+     CO
+
+
+
+
+the concourse. Maya organises manual ticket verifications while Julian isolates recent device updates,
+discovering that the failure strikes only users on older smartphone operating systems. Resolving
+critical drop offs demands structured investigation rather than guessing.
+
+Cross segment checks reveal the failure isolates entirely to older phone models running outdated
+operating systems on legacy infrastructure. Let us analyse how to root cause funnel leakage through
+systematic diagnostic techniques. In this session, we will explore a systematic framework for
+diagnosing and resolving confirmed funnel leakage.
+
+First, we will examine how to identify recent changes across your platform that may have triggered
+funnel leakage. Next we will look at analytical approaches to isolate precisely which customer
+segments are experiencing friction. Then we will discuss how to combine numerical data and
+
+
+
+
+                                          BITS Pilani Digital | 13

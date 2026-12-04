@@ -1,0 +1,68 @@
+Act of 2023, with formal rules notified in November 2025.
+
+Enterprises must navigate a structured, phased rollout concluding in 2027 globally. This framework
+mirrors the core principles of Europe's General Data Protection Regulation, while tailoring
+enforcement to India's digital economy. For data science professionals, compliance is no longer a legal
+afterthought.
+
+It is an architectural constraint that dictates how data pipelines, models and analytics platforms must
+be constructed.
+
+Purpose limitation dictates that data collected for one explicit reason cannot be repurposed without
+fresh, specific consent. In an e-commerce platform, information gathered for delivery fulfilment
+
+
+
+
+                                                                        L
+cannot automatically bleed into marketing lists or analytics engines. Architecturally, we enforce this
+
+
+
+
+                                                                       IA
+by isolating data into dedicated, purpose bound storage silos.
+
+If a service attempts to query delivery addresses for targeted ad campaigns without explicit consent,
+                                                   NT
+system boundaries block the access. Purpose limitation converts legal rules into deterministic
+backend access controls. The data minimisation principle mandates collecting only the exact
+attributes required for a stated purpose.
+                                  DE
+
+Consider a typical checkout interface requesting name, address, payment details, birth date, income
+level and social preferences. By applying a mathematical minimisation filter, non-essential fields like
+income and hobbies are stripped away. Reducing the collected data set to its minimal required
+                     I
+
+
+intersection dramatically shrinks your attack surface, lowers storage overhead and ensures that a
+                  NF
+
+
+
+potential security breach yields minimal exposed customer data.
+
+Collecting personal data creates an immediate obligation to deploy robust technical safeguards.
+Fiduciaries must implement end to end encryption, strict role based access control and continuous
+    CO
+
+
+
+
+audit logging. When a security breach occurs, privacy regulations mandate strict transparency under
+the statutory framework.
+
+Any personal data breach must be formally reported to the Data Protection Board within 72 hours of
+discovery. Rapid incident response and mandatory regulatory reporting ensure that security lapses
+are contained before causing irreparable financial or reputational harm. As an e-commerce platform
+scales its user base and processing volume, statutory obligations automatically escalate. When data
+volume, sensitivity and systemic risk cross critical thresholds, the entity enters the significant data
+fiduciary category.
+
+This classification triggers mandatory governance requirements, appointing a dedicated data
+
+
+
+
+                                            BITS Pilani Digital | 12

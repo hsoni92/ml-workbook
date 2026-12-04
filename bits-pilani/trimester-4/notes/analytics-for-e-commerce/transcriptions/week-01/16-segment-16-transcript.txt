@@ -1,0 +1,63 @@
+driven, meaning the inactivity clock resets with every new event, not from the initial page load. Let us
+trace a timeline. A user triggers event one at 2:00 pm. The session is active. The trigger. Event two at
+2:15 p.m..
+
+The 30 minute countdown resets, extending the session boundary to 2:45 p.m. if no action occurs, the
+session expires at 2:45 p.m. when the user scrolls the page at 2:46 p.m., this event falls outside the
+window, automatically triggering the creation of session two to link these sessions across different
+devices.
+
+Analysts use two primary identity resolution methodologies deterministic matching and probabilistic
+matching. Deterministic matching relies on absolute first party identifiers, such as a verified login ID
+
+
+
+
+                                                                           L
+or an email address. It offers 100% accuracy with zero false positives, but it can only link sessions
+where the user actively authenticates. Missing anonymous pre login behaviour. Probabilistic
+
+
+
+
+                                                                      IA
+matching, on the other hand, uses machine learning models to analyse signals like shared IP
+addresses, device types and browsing patterns. This method works on anonymous traffic but
+                                                  NT
+introduces statistical uncertainty and significant privacy concerns.
+
+How do you evaluate if your identity resolution is working? You use the sessions or use a ratio.
+Calculated as total sessions divided by total unique users. This metric acts as a critical diagnostic
+                                    DE
+
+health check for your data pipeline. In a healthy e-commerce ecosystem, this ratio typically ranges
+between 2 and 5 sessions per user, indicating healthy repeat visits.
+
+If your calculated ratio drops below 1.5, your identity resolution is likely broken, meaning you are
+                     I
+
+
+failing to link returning visitors. Conversely, if the ratio spikes above ten, you are likely suffering from
+                  NF
+
+
+
+automated bot traffic or severe tracking implementation errors.
+
+Let us summarise what we have learned so far. Failing to link a single user's devices splits their
+     CO
+
+
+
+
+identity, causing your database to double count users and distort key financial metrics. E-commerce
+data maps individual events into sessions which close automatically after 30 minutes of inactivity to
+resolve user identities.
+
+Analysts balance highly accurate login based matching with broad but less certain behavioural
+models.
+
+
+
+
+                                           BITS Pilani Digital | 16

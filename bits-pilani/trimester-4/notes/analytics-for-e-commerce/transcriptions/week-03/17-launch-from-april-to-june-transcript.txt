@@ -1,0 +1,67 @@
+find them, we use a two step scanning method. First, we scan horizontally along each row to see if a
+cohort decays faster or slower than expected.
+
+Second, we scan vertically down each column to compare different cohorts at the exact same relative
+stage of their customer life cycle. Let us apply this framework to a real world scenario. A food delivery
+app launched a customer loyalty program in April to evaluate its impact. We separate our cohorts into
+two groups those acquired before the launch from January to March and those acquired after the
+launch from April to June.
+
+When we scanned down the columns for month one and month two. We see a dramatic shift. The sales
+for the April, May and June cohorts are significantly darker than those for the earlier cohorts. This
+
+
+
+
+                                                                         L
+visual contrast provides immediate, powerful evidence because the post-launch cohorts show
+consistently higher retention at the exact same customer age.
+
+
+
+
+                                                                     IA
+We can formulate a pure hypothesis the loyalty program successfully improved early customer
+retention. However, remember that the heatmap reveals the visual pattern, but business context
+                                                 NT
+determines the true meaning. We must still verify if this increased retention justifies the acquisition
+cost and program expenses.
+
+Finally, let us consider how we colour our heatmap. Some teams use auto scaling, which stretches
+                                   DE
+
+colours to fit only the current data, making a mediocre cohort look dark blue simply because it is the
+best of a poor set. Others use fixed scaling, where 0% is always white and 100% is always deep blue.
+Fix scaling ensures every heatmap remains directly comparable over time, preventing visual
+                     I
+
+
+distortions when comparing different reports.
+                  NF
+
+
+
+Let us summarise what we have learned so far. To analyse customer life cycles, cohort heatmaps
+arrange acquired groups in rows and relative time in columns showing normal attrition as a left to
+     CO
+
+
+
+
+right fade. By scanning across rows and down columns, we can quickly spot abnormal colour shifts
+that remains successful business changes or hidden problems.
+
+While auto scaling highlights minor internal differences, fixed scaling ensures your heatmaps remain
+directly comparable across different business reports.
+
+
+Lesson 5 · Video 1 — Visual Hierarchy in Dashboard Design
+BITS_Ecomm_W3_L5_V1.txt English (UK)
+
+If everything on your dashboard screams for attention, nothing gets heard. Liam's original design left
+Maya confused because it lacked a clear visual path by organising elements by size, colour and natural
+
+
+
+
+                                          BITS Pilani Digital | 17

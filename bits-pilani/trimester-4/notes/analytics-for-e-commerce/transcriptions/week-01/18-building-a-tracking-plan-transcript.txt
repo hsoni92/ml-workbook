@@ -1,0 +1,66 @@
+It must extend to event properties, which are the metadata that describes the event. If your event
+name is standardised but your property names are inconsistent, your downstream data remains
+fragmented. We must apply the exact same lowercase and underscore discipline to properties,
+ensuring we use product underscore ID instead of camel case product capital ID, or other variations.
+
+Finally, a taxonomy is only as good as its enforcement. High performing organisations treat taxonomy
+compliance as a hard release gate before developers write tracking code. They propose new events in a
+shared repository or a specialised governance tool like above or iteratively. The proposal is reviewed
+against the taxonomy and tracking code is validated during code reviews. Catching a naming error
+before launch costs almost nothing. Catching it a year later is catastrophic.
+
+
+
+
+                                                                         L
+Let us summarise what we have learned so far when different platforms use different names for the
+same action. Your Central analytics dashboard cannot aggregate your revenue data. We prevent
+
+
+
+
+                                                                      IA
+naming chaos by using a strict lowercase and underscore convention, structuring names as objects
+followed by actions by validating your event names before deployment.
+                                                  NT
+You prevent bad data from ever entering your database.
+
+
+Building a Tracking Plan
+                                    DE
+
+In this session, we will focus on designing and implementing collaborative tracking plans. We will first
+learn how to create a structured tracking plan document that specifies event names, triggers and
+properties before development starts. We will then discuss how to align business stakeholders,
+                     I
+
+
+analysts and developers to ensure a shared agreement on what data to collect.
+                  NF
+
+
+
+Imagine launching a highly anticipated feature in your e-commerce application. Three weeks later, an
+analyst opens the database to build a critical performance dashboard, only to discover that a vital
+     CO
+
+
+
+
+property was never captured. The development team must now halt their current sprint, write a
+patch, and wait for the next release cycle.
+
+Meanwhile, your business dashboards display incomplete, untrustworthy numbers. This is the real
+costly consequence of unplanned tracking. A cycle of launch, discovery of gaps and delayed rework to
+prevent this chaos. We implement a tracking plan. Think of a tracking plan not as passive post
+development documentation, but as an active binding contract signed by three essential stakeholders
+before a single line of code is written.
+
+The business team defines the strategic goals, the analyst outlines the required data structure and the
+developer implements the code. Mathematically, we can express a tracking plan as a structured set
+containing an event name, a trigger, and properties scaled across n distinct user actions. Let us look at
+
+
+
+
+                                           BITS Pilani Digital | 18

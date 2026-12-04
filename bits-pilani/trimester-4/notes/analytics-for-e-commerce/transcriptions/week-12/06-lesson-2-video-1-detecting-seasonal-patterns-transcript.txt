@@ -1,0 +1,66 @@
+requirements. A complex machine learning model was tested on the same title, reducing MAPE to
+10%. However, gaining those two percentage points required six weeks of custom engineering,
+infrastructure overhead and continuous retraining.
+
+Accuracy alone does not tell the whole story. We must also check for forecast bias, which measures
+whether errors systematically lean in one direction while MAPE averages absolute magnitudes. Bias
+averages signed errors. A forecast with a reasonable 12% MAPE might consistently predict 5% below
+actual demand, leading to chronic stock outs.
+
+Unlike random noise, systematic bias is easily corrected by adding a constant offset. To select and
+maintain forecasting methods systematically, follow this four step decision framework. First, define
+
+
+
+
+                                                                         L
+the acceptable error threshold required by our operational business context. Second, deploy the
+simplest applicable method such as a simple moving average.
+
+
+
+
+                                                                     IA
+Third, evaluate both MAPE and forecast bias. Fourth, only if MAPE exceeds acceptable limits, evaluate
+complex models and adopt them only if accuracy gains outweigh implementation costs. The enduring
+                                                 NT
+power of simple forecasting lies in its fundamental balance of clarity, speed and reliability.
+
+Long before modern computing, weather forecasters and inventory planners calculated moving
+averages by hand on paper. Today, that exact same core statistical principle drives automated supply
+                                   DE
+
+chains around the globe. Master simple methods first, track accuracy alongside bias and expand
+model complexity only when business impact demands it.
+                     I
+
+
+Let us summarise what we have learned so far. Demand figures fluctuate because of random weekly
+                  NF
+
+
+
+noise. Calculating an average reveals the stable underlying sales trend. This metric expresses absolute
+prediction errors as percentages of actual demand. It enables objective performance comparisons
+across different products.
+     CO
+
+
+
+
+Simple methods frequently satisfy operational inventory requirements at low cost. Complex models
+should only be deployed when substantial benefits exist.
+
+
+Lesson 2 · Video 1 — Detecting Seasonal Patterns
+A massive surge in March sales looks like an exciting new seasonal trend at first glance, but when
+Lena compares three consecutive years of transaction history on her terminal, she discovers the spike
+was just a one off warm weather event. Earlier years maintained flat demand through March, showing
+the spike was isolated.
+
+Ordering early based on a single spike will leave warehouse bays overflowing with unsold inventory.
+
+
+
+
+                                           BITS Pilani Digital | 6

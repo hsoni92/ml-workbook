@@ -1,0 +1,66 @@
+decisions are now based on inaccurate numbers.
+
+To solve this problem, we use a standardised data structure called an event. An event is a structured
+snapshot of a single moment in time. It consists of three essential parts. First, the action which is the
+underlying physical behaviour. Second, the name, which is a consistent variable category, and third,
+the properties which are key value pairs containing the specific details of that action.
+
+Let us look at a real world example from the beauty platform. When a shopper taps add to bag on a
+lipstick, we do not just save a generic log. We record a structured event. The event name is cart
+underscore added inside its properties. We capture the product identification as NY k 4471, the price
+as Rs. 649, the quantity as one, and the category as makeup.
+
+
+
+
+                                                                         L
+This single structured record is the exact building block that aggregates into reliable dashboard
+
+
+
+
+                                                                      IA
+metrics in the real world, especially across mobile networks with patchy connectivity. Data
+transmission is unreliable. A user taps add to bag once on a slow connection. The request goes
+through, but the network drops before the phone receives a confirmation. The application
+                                                  NT
+automatically retrieves and sends the exact same request a second time without a safeguard. Your
+database records two distinct events for a single user. action. Artificially inflating your metrics. To
+prevent this metric inflation, we use a safeguard called an idempotent key. This is a unique identifier
+                                     DE
+
+assigned to the user's intent at the exact millisecond of the task.
+
+When the server receives the first request with the key, it records the event when the duplicate retry
+arrives with the exact same key. The server recognises it, discards the duplicate, and counts the action
+                     I
+
+
+only once. This simple technical safeguard ensures your business metrics remain completely accurate.
+                  NF
+
+
+
+Let us summarise what we have learned so far. When different teams use different names for the same
+action, databases fail to aggregate your metrics correctly. To make your actions variable. We save each
+     CO
+
+
+
+
+interaction as a structured record with a tiered category and descriptive details using unique keys
+assigned at the moment of a click.
+
+Prevents low mobile networks from logging duplicate transactions.
+
+
+User and Session Explained
+Today we will examine session architectures and identity matching in e-commerce analytics. We will
+begin by identifying the user session event hierarchy and explaining why sessions are central to
+calculating conversion. Next, we will analyse when cross-device identity resolution is required in data
+collection processes.
+
+
+
+
+                                           BITS Pilani Digital | 14

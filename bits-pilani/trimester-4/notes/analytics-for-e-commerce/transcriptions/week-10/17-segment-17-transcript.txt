@@ -1,0 +1,65 @@
+uplift models. Next, we will determine the specific circumstances in which each modelling approach
+should be deployed.
+
+Finally, we will examine why uplift modelling achieves stronger retention outcomes despite
+demanding greater data requirements. Imagine spending $50,000 to target your 1000 highest risk
+customers with a discount, only to watch retention barely budge. Historical data rank these users by
+churn probability, showing a scary 65% risk.
+
+Yet post campaign analysis revealed churn dropped to just 62%. Why did focusing exclusively on high
+risk customers fail so dramatically? Propensity models accurately measure risk, but risk does not
+equal responsiveness. When we dissect those 1000 high risk customers, a hidden pattern emerges.
+
+
+
+
+                                                                          L
+600 of them were lost causes, leaving due to poor product fit or moving away. No discount could save
+
+
+
+
+                                                                      IA
+them. Their risk score was high but their response potential was zero. Worse yet, propensity
+modelling completely ignored. Medium risk customers outside our target list sacked 300 highly
+responsive customers would have renewed immediately if offered that same discount because their
+churn propensity score was only moderate.
+                                                  NT
+They received nothing. We wasted budget on unpersuadable, high risk users while neglecting prime
+candidates for retention. Evaluating retention targets purely by churn likelihood creates a structural
+                                   DE
+
+flaw. High churn risk measures how sick a customer is, but it cannot predict if your intervention acts
+as effective medicine to stop wasting retention capital.
+                        I
+
+
+We must transition from predicting static outcomes to estimating individual treatment response.
+                     NF
+
+
+
+Propensity modelling estimates the conditional probability that a customer churns given their feature
+vector. It is observational and predictive. Uplift modelling estimates the conditional average
+treatment effect. Calculating the delta in churn probability between receiving an intervention and
+     CO
+
+
+
+
+receiving control.
+
+Uplift answers what changes specifically because of our action? Think of clinical trials in medicine. A
+patient with severe terminal illness has a high propensity for a bad outcome, but a new drug might
+offer zero therapeutic uplift. Conversely, a moderately ill patient might experience massive recovery
+uplift from the exact same medication.
+
+Retention campaigns function identically. Treat patients who respond to treatment, not just those
+who are sickest. Plotting customer propensity against uplift yields a two by two decision framework.
+The upper right contains persuadables with high risk and high uplift. Our primary target, the lower
+right, contains lost causes with high risk but low uplift do not target the upper left holds.
+
+
+
+
+                                           BITS Pilani Digital | 17

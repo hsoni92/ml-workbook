@@ -1,0 +1,63 @@
+Modern systems advance this hybrid concept, using vector embeddings by mapping users and items
+into a continuous, high dimensional latent space. Proximity directly reflects mathematical similarity.
+Deep learning models compress complex behavioural and attribute signals into dense vectors,
+allowing the system to discover subtle, non-obvious relationships that traditional rules fail to uncover.
+
+Yet recommendation engines remain statistical pattern matchers, not intelligent entities. They lack
+real world context, like distinguishing a gift purchase from personal preference and can amplify
+historical demographic biases present in training data. Building durable systems requires continuous
+bias mitigation, robust data pipelines and a clear understanding of these underlying mathematical
+trade offs.
+
+
+
+
+                                                                        L
+Let us summarise what we have learned so far. Massive catalogues leave most customer interactions
+unrecorded. Algorithms predict these missing links by completing the sparse utility matrix.
+
+
+
+
+                                                                     IA
+Collaborative filtering tracks shared user actions. In contrast, content filtering matches explicit item
+attributes.                                      NT
+Production pipelines blend scores to resolve cold start periods. They also require careful monitoring to
+mitigate algorithmic bias.
+                                   DE
+
+Lesson 4 · Video 2 — AI Beyond Recommendations
+An automated dynamic pricing algorithm detects slowing GPS watch sales and cuts prices sharply.
+Mitchell spots the runaway price drop on his inventory tablet before margins collapse. Lena joins to
+                     I
+
+
+analyse the anomaly log and isolate the model's blind spot during supply disruption. The AI model
+                  NF
+
+
+
+lacked real world supply chain context, automatically executing its trained rule. Vishal inputs a
+manual price floor guardrail to halt the erosion.
+     CO
+
+
+
+
+Automated machine learning models are powerful, but they still require human guardrails. Let us look
+at how AI applies to commerce beyond recommendations and why human judgement remains
+essential. In this session, we will examine the operational role, requirements and supervision of
+artificial intelligence in e-commerce.
+
+First, we will identify and evaluate key AI applications, including forecasting, fraud detection,
+dynamic pricing and inventory optimisation. Next, we will discuss the core requirements for these
+systems, including reliable data, well-defined questions and human judgement. Finally, we will
+examine the conditions under which AI systems fail when human supervision is absent.
+
+An electronics retailer deploys an AI dynamic pricing tool across high margin accessories. Initial
+tracking shows smooth, automated price optimisation, matching competitor shifts and inventory
+
+
+
+
+                                          BITS Pilani Digital | 18

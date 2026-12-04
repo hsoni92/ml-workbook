@@ -1,0 +1,67 @@
+If we want to understand why our Monday morning dashboard is empty, we must trace our data's
+journey through these five exact links. The defining characteristic of this value chain is sequential
+dependency. Each stage's input is strictly the output of the preceding stage. If a failure occurs at any
+point.
+
+The chain is broken and every single downstream stage ceases to function. Let us visualise our failure.
+If the collection stage fails, meaning our ingestion servers go offline, then no data can be processed. No
+queries can be analysed and the final dashboard will report zero. The error propagates forward.
+
+A broken link at stage two guarantees a complete blackout at stage five.
+
+Before any data can be processed, analysed or reported, it must first be created and collected in
+
+
+
+
+                                                                          L
+e-commerce analytics. All raw data originates from three distinct fundamental sources that feed
+
+
+
+
+                                                                      IA
+directly into the collection stage. First, web and app events. These are high volume, low latency lobes
+of user actions such as clicks, scrolls and searches.
+                                                    NT
+Second transactions low volume, highly accurate database records of completed purchases. Third, the
+product catalogue structural relatively static reference data containing product names, Categories and
+prices. Understanding these three inlets is critical because they have vastly different characteristics
+and failure modes.
+                                    DE
+
+Let us trace a real world scenario on the Myntra platform to see how these sources operate. A user
+opens the Android app and searches for wireless earbuds. This physical tap on the screen is where
+                     I
+
+
+data is created. Stage one instantly, the app's internal code triggers an instrumentation event. This
+                  NF
+
+
+
+event is sent to the ingestion service.
+
+Entering stage two, the collection server lobs not just the search term wireless earbuds, but also
+critical metadata. The device OS is Android. The timestamp is exactly zero 8:15 a.m.. The user ID is
+     CO
+
+
+
+
+logged and subsequent actions like scrolling and product hovers are appended. These raw,
+unstructured JSON payloads are now securely stored in our raw storage.
+
+Raw collected data is noisy, full of duplicate logs, and contaminated with test accounts. This is why we
+need stage three processed overnight. A batch processing job takes this raw event data. Duplicates it.
+Filters out test transactions from our own developers and joins it with a static product catalogue to
+verify that wireless earbuds is a valid category.
+
+Now we have clean, structured tables. Next in stage for the group, the clean search events by operating
+system and find that search to purchase conversion is 40% lower on Android than iOS. Finally, in
+stage five reported, this aggregated metric is pushed to the Monday morning dashboard as a red
+
+
+
+
+                                           BITS Pilani Digital | 10

@@ -1,0 +1,67 @@
+small handful of extreme spikes in the 50 lakh rupees range.
+
+These isolated points are outliers, values that lie an abnormal distance from other observations. Even
+a tiny number of these extreme values can heavily pull the average upward, creating a false narrative
+of growth. This demonstrates a vital rule for any data scientist. A report running without errors does
+not mean the data is correct.
+
+We must inspect our data before trusting any metric.
+
+To clean our data sets effectively. We must first understand the two primary types of data anomalies
+outliers and missing data. An outlier is a visible extreme value that distorts our statistical averages.
+Missing data, on the other hand, is completely invisible. It represents absent values that silently
+
+
+
+
+                                                                          L
+reduce our sample size and can introduce severe bias into our calculations.
+
+
+
+
+                                                                      IA
+Messy data is an inevitable reality of real world systems. Outliers often stem from test transactions
+run by developers, system glitches, or manual data entry mistakes. Missing data typically occurs due
+                                                    NT
+to failed database integration steps, lost connection packets during checkout, or incomplete user
+profiles.
+
+Knowing these sources helps us decide how to handle each anomaly. While sorting is useful for
+                                    DE
+
+manual checks, we need an objective statistical framework to detect outliers at scale. The interquartile
+range method divides our sorted data into four equal parts. The middle 50% of our data lies between
+the first quartile, Q1 and the third quartile Q3.
+                     I
+
+
+The interquartile range is calculated by subtracting Q1 from Q3. Any data point that falls below Q1 -1.5
+                  NF
+
+
+
+times the interquartile range, or above Q3, plus 1.5 times the interquartile range is flagged as an
+outlier. Let us return to our fourth quarter data set. To investigate that large jump. Step one is to sort
+our order value column in descending order.
+     CO
+
+
+
+
+When we do this, the largest transactions rise to the top. We immediately observe five transactions,
+three of them valued at 50 lakh rupees, one at 48 lakh rupees and one at 45 lakh rupees. In step two,
+we look at the metadata. The customer names for these records are dev team 001 and QA test 002. This
+confirms they are internal test accounts created during a system rollout.
+
+In step three, we cross reference these records with our development labs to confirm they are indeed
+test data. In step four, we remove these test records from our analysis. Finally, in step five, we
+recalculate our fourth quarter average. The average order value drops from Rs. 4,000 back to Rs. 1,550,
+which perfectly aligns with our historical quarters.
+
+Our metric is now clean, accurate and trustworthy. To prevent bad data from reaching stakeholders,
+
+
+
+
+                                            BITS Pilani Digital | 4

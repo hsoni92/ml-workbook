@@ -1,0 +1,63 @@
+orders fact table, its size explodes from 40GB to 90GB. This doubles your scan time, slowing down
+every single query.
+
+Keep your dimensions wide and descriptive, but keep your facts narrow and focussed as your
+e-commerce business continues to grow. Your analytical queries will face even larger data sets.
+Imagine you are building an executive dashboard that needs to display daily revenue by city and
+product category.
+
+If this dashboard queries the granular Orders fact table directly, it must scan 40 million rows every
+time a user refreshes the page, which takes several seconds to achieve instant load times. We can
+leverage our keen separation of facts and dimensions to build an aggregate fact table. We call this table
+
+
+
+
+                                                                         L
+daily order summary.
+
+
+
+
+                                                                     IA
+Instead of storing every individual transaction, this table stores pre summarise totals grouped by day,
+city and product category. This reduces our active data set from 40 million rows to just 500,000 rows.
+When the dashboard queries this aggregate table. The execution time drops from eight seconds to just
+200 milliseconds.
+                                                 NT
+This advanced optimisation is only possible because we separated our facts from our dimensions in
+the first place. In summary, mastering the distinction between facts and dimensions is the key to
+                                   DE
+
+designing scalable analytical systems. Remember, facts are the quantitative measurements of
+business events which always live in narrow, tall tables at the centre of your schema.
+                       I
+
+
+Dimensions are the rich descriptive contexts that surround those events. Living in wide, short tables.
+                    NF
+
+
+
+By keeping them separate. You enable rapid scans, efficient joints and advanced pre aggregation
+strategies that keep your analytical dashboards fast and responsive, even at massive scale. In our next
+lesson, we will dive deeper into the mechanics of star schema design, exploring how to choose your
+     CO
+
+
+
+
+dimensions and handle real world challenges like slowly changing dimensional data.
+
+Let us summarise what we have learned so far. Transactional databases slow down under complex
+tables. Dividing numeric measurements from descriptive context restores query performance. Fact
+tables stay narrow to ensure rapid sequential scans. In contrast, wide dimension tables provide rich
+contextual filtering.
+
+Grouping core metrics into summary tables reduces scanned rows. This structure delivers responsive
+reporting across large enterprise data sets.
+
+
+
+
+                                           BITS Pilani Digital | 4

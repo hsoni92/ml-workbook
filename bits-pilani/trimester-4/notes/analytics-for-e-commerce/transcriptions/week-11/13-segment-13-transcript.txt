@@ -1,0 +1,67 @@
+We will then explore how to calculate accurate reorder points based on supplier lead times to
+maintain optimal stock levels. Finally, we will discuss the practical limitations of relying on static
+forecasts in dynamic retail environments. Inventory stock outs devastate revenue and alienate
+customers.
+
+Four primary root causes drive these failures: demand spikes, supplier delays, poor replenishment
+timing and forecast errors. While supplier delays and timing are operational issues, unpredictable
+demand spikes cause the most sudden collapses when a stationery retailer relies on static historical
+averages.
+
+A sudden influx of shoppers drains shelf stock before an order can even be placed. To prevent this, we
+
+
+
+
+                                                                          L
+must transform how we predict customer demand to anticipate demand spikes. We build a two factor
+forecasting model combining recent sales trends with seasonal multipliers. Consider a stationery
+
+
+
+
+                                                                      IA
+retailer whose baseline sales hover at 15 notebooks per day.
+
+However, historical data reveals that back to school season carries a seasonal factor of 1.67.
+                                                  NT
+Multiplying the 15 unit baseline by 1.67 yields an updated forecast of 25 units per day. This simple
+multiplication turns static history into a dynamic, forward looking projection. A forecast alone cannot
+trigger inventory replenishment.
+                                   DE
+
+We must link it to supplier lead time. Reorder point defines the stock threshold that triggers a new
+order. If our supplier requires seven days for delivery, baseline demand of 15 units per day requires a
+reorder point of 105 units. But during peak school season, demand jumps to 25 units per day.
+                     I
+
+
+Multiplying 25 by seven days demands an adjusted reorder point of 175 units.
+                  NF
+
+
+
+Here is why static thresholds fail in this 14 day stock trace. The retailer maintains a fixed reorder point
+of 105 units. On day eight, back to school season hits and demand surges to 25 units per day. The stock
+     CO
+
+
+
+
+line plunges steeply because the order triggers at 105 units instead of 175. The seven day delivery lag
+causes inventory to hit zero.
+
+On day 20, the store suffers two full days of stock outs when a stationery retailer relies on static
+historical averages. With a sudden influx of shoppers, even accurate forecasts cannot eliminate
+random demand fluctuations. Unpredictable consumer behaviour requires a safety stock buffer.
+Graphically, daily demand follows a bell curve distribution centred around our expected average of 25
+units.
+
+While the forecast covers central expected demand, rare spikes fall into the upper tail. Safety stock
+acts as a protective inventory cushion above baseline reorder points, absorbing variability so
+unexpected demand surges do not cause stock outs. Setting safety stock involves a critical financial
+
+
+
+
+                                           BITS Pilani Digital | 13

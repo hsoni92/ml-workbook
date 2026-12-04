@@ -1,0 +1,65 @@
+or operations team's own act. When an insight is passed from team to team, critical context can easily
+get lost. To mitigate this risk, we must document our hypotheses and success metrics clearly at every
+handoff and assign a single owner to track the entire loop from start to finish.
+
+As your analytics capabilities grow, you will find more opportunities than your team has capacity to
+execute to prevent chaos. Mature teams formalise their insights into a structured experimentation
+backlog. We prioritise these opportunities using scoring frameworks like I.C.E. or P, i.e. the IC score is
+calculated by multiplying impact and confidence, then dividing by effort.
+
+The Pi score uses potential and importance divided by ease. These frameworks ensure we focus our
+limited resources on the highest value actions first.
+
+
+
+
+                                                                           L
+Let us summarise what we have learned so far. While basic reports only tell us what happened. The
+
+
+
+
+                                                                       IA
+action loop ensures we actually deploy and measure real world improvements to prevent critical
+information from being lost between analysts, product managers and developers. We must document
+clear success metrics using scoring metrics like impact, confidence, and effort helps teams identify
+and execute the highest value changes first.
+                                                   NT
+What Is an Event? The Building Block of Analytics
+                                    DE
+
+In this session, we will explore the core concepts of event tracking in e-commerce. We will first define
+what an event is and identify its three core components the action, the name, and the properties. Next,
+we will identify common e-commerce event types and understand why consistent naming
+                     I
+
+
+conventions are critical to data reliability.
+                  NF
+
+
+
+Every single day, millions of users interact with digital platforms. A shopper finds a product they love
+and taps a button to the user. This is a simple, seamless action, but to a data scientist, this is the exact
+     CO
+
+
+
+
+moment we must capture a clean, standardised unit of data to measure business health. If different
+engineering teams build different parts of the system without a unified standard, a major problem
+occurs.
+
+The front end web might record this action as add underscore to underscore cart. The mobile team
+might save it as cart underscore added. Meanwhile, the backend inventory team logs it as item
+underscore added. One physical action has now generated three completely different records in your
+database.
+
+When you try to calculate your daily add to cart rate on a dashboard, the system looks for a specific
+name. If your query only counts, add underscore to underscore cart. You miss all the actions logged
+under the other names. Your metrics break silently, the data is fragmented, and your business
+
+
+
+
+                                            BITS Pilani Digital | 13

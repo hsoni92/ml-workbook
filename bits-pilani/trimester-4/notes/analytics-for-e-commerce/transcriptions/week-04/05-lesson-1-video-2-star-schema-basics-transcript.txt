@@ -1,0 +1,66 @@
+Lesson 1 · Video 2 — Star Schema Basics
+The security team needs real time entry volumes by gate. Meanwhile, the finance desk demands
+instant transaction updates by payment type. Instead of building two separate slow systems. Maya
+feeds both dashboards from a single centralised transaction hub. This clean hub and spoke setup is
+the foundation of modern data warehousing.
+
+A single transactional hub serves multiple analytical dimensions. Each dimension captures only the
+descriptive context needed for its specific report. Security analyst traverse one dimensional branch.
+Finance analysts traverse another, all querying the identical central fact source. Let us see how a star
+schema connects a central event to multiple descriptive dimensions.
+
+
+
+
+                                                                          L
+In this session, we will examine the structure and strategic advantages of the star schema design. First,
+we will identify and label central fact tables alongside their surrounding dimension tables. Next, we
+
+
+
+
+                                                                     IA
+will examine why dimension tables connect directly to a single fact table within this architecture.
+
+Finally, we will evaluate when a star schema is preferable to storing information across disconnected
+                                                 NT
+tables. Imagine running a rapidly growing e-commerce platform. Your merchandising team needs a
+report showing total revenue by product category, while your regional sales team demands a report of
+total revenue by Customer City.
+                                   DE
+
+Both teams are analysing the exact same transactional history of millions of orders. If you build two
+separate customised data sets to feed these reports, you duplicate millions of rows, waste expensive
+storage and risk creating conflicting versions of the truth. We need a unified data architecture that
+                     I
+
+
+can serve both analytical perspectives from a single, consistent source of truth.
+                  NF
+
+
+
+To solve this, we must recognise that transactional data has two distinct personalities. Facts and
+dimensions. Facts are the quantitative events we measure, such as an order amount or item quantity.
+     CO
+
+
+
+
+Dimensions are the descriptive context surrounding those events, such as who bought the product,
+what category it belongs to, and when the purchase occurred.
+
+By separating quantitative measurements from the descriptive attributes, we can store each piece of
+information exactly once. This logical separation is physically implemented using primary keys and
+foreign keys. In the centre of our model, we place a lean fast fact table. This table contains only our
+numeric metrics and a set of foreign keys.
+
+Surrounding the fact table are our dimension tables. Each dimension table is built around a primary
+key that uniquely identifies a descriptive entity like a specific product. The foreign keys in our central
+fact table point directly to these primary keys, creating a robust referential link that enables seamless
+joins.
+
+
+
+
+                                           BITS Pilani Digital | 5

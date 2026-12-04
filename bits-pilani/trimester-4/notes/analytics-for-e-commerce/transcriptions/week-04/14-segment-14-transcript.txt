@@ -1,0 +1,66 @@
+deliberately include the item identifier, the restaurant identifier, the unit price, and the quantity.
+
+This structured properties block ensures that we can query exactly what was added and how much it
+cost. Converting a raw action into rich, structured intelligence. The third mandatory component is the
+timestamp. A timestamp does not merely record the date. It captures the exact millisecond an action
+occurred.
+
+We write timestamps using the standardised ISO 8601 format, which includes the year, month, day,
+hour, minute, second and explicit time zone designator, typically represented by the letter Z or
+Coordinated Universal Time. Precision is non-negotiable if you record only the date, you lose the
+ability to analyse hourly trends, or you construct the precise sequence of user actions.
+
+
+
+
+                                                                          L
+For example, knowing an item was added on January 14th is insufficient. Knowing it was added at 1932
+
+
+
+
+                                                                         IA
+and eight seconds allows us to identify peak dinner time traffic and determine if a user added an item
+before or after viewing a promotional banner. The fourth and final code component consists of the
+user identifier and the session identifier.
+                                                     NT
+These two fields connect isolated events back to an individual person and a specific visit. The user ID is
+a persistent, unique key that tracks an individual across days, weeks and multiple devices. The session
+ID, however, is a transient key that groups all actions perform during a single continuous visit.
+                                    DE
+
+One user will generate many sessions over their lifetime. We need both. If you only record the user ID,
+you cannot calculate session level metrics such as session duration or determine the conversion
+                     I
+
+
+funnel within a single visit by combining the event name, properties, timestamp and these dual
+                  NF
+
+
+
+identity keys.
+
+We create a self-sufficient record that reconstructs exactly what happened, when and to whom.
+     CO
+
+
+
+
+When designing schemas, beginners often fall into one of two extremes extreme minimalism or
+extreme bloat. Let us evaluate three different approaches to tracking a purchase event on an
+e-commerce platform. A minimal schema might capture only the event name, timestamp and user
+identifier. Assuming that all transaction details can be joined later from a transactional database.
+
+This approach is highly fragile. If the production database schema changes. Historical analytical
+queries will break. At the other extreme is a bloated schema, which crams every conceivable property
+from device orientation to battery level, into every single event. This creates immense data storage
+overhead and confuses analysts.
+
+The optimal approach is a balanced, clean schema. It captures the event name. The code business
+property is unique to that action. The precise timestamp, the identity keys, and a highly selective set of
+
+
+
+
+                                              BITS Pilani Digital | 14

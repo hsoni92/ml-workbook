@@ -1,0 +1,66 @@
+these orders with their main Shopify database, they hit a database schema mismatch. The ONDC seller
+app does not capture customer emails, uses a different order identification scheme, and lists product
+stock keeping units under completely different codes than their internal Shopify system.
+
+To put this in perspective, ONDC is modelled directly on the success of the Unified Payments Interface,
+or UPI, just as UPI unified payments across separate banks and fintech apps using a single protocol in
+2016. ONDC is unifying digital commerce. For analysts, this means adopting a new mindset. You must
+accept that there is no single source of truth when evaluating ONDC.
+
+You must weigh the massive benefit of open customer discovery against the increased cost of complex
+multi source data orchestration.
+
+
+
+
+                                                                         L
+Let us summarise what we have learned so far. Traditional platforms centralise operations within
+
+
+
+
+                                                                     IA
+closed sites. Open networks connect independent applications through a shared technical protocol.
+Transactions fragment across separate buyer, seller and delivery databases. Analysts must actively
+aggregate these distinct sources to track performance.
+                                                 NT
+Decentralised commerce expands merchant reach across external applications. However, teams must
+build custom pipelines to reconcile mismatched records.
+                                   DE
+
+Video 3 — Module Summary
+So that is all we had for module four. You learned facts and dimensions, and how a single orders table
+                     I
+
+
+joined to different dimension tables could answer completely different business questions without
+                  NF
+
+
+
+ever being rebuilt. You saw how customers, products, orders and inventory connect, and how a
+mismatched product ID quietly costs a retailer 200 phantom servers in their inventory count.
+
+That is the kind of bug that does not announce itself. It just sits there while producing wrong numbers.
+     CO
+
+
+
+
+You designed event schemas and learned why versioning matters so old and new tracking data do not
+get silently mixed together. You picked up real data governance habits, consistency checks, access
+controls, and why a data dictionary can save a new hire.
+
+Days of confused guessing. And you looked at the platform underneath it all monolithic versus
+headless and India's own ONDC, an open network built more like UPI than like a single company's
+app. The ability to trace a wrong number back to its source, instead of just staring at a dashboard
+wondering what happened.
+
+So this is the quality which you are now going to pick up. Since this close is complete.
+
+Thank you very much.
+
+
+
+
+                                          BITS Pilani Digital | 28

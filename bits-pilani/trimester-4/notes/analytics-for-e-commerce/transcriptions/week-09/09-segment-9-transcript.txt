@@ -1,0 +1,66 @@
+exact behavioural trajectories over time. Looking closely at week eight, the April cohort maintains a
+distinct 3% retention advantage over the February cohort. It seems like clear proof that the simplified
+flow retained more users.
+
+However, in late March, a major competitor unexpectedly shut down operations, flooding the market
+with stranded subscribers. This external shock occurred simultaneously with our product rollout.
+Suddenly, our clean trajectory gap becomes deeply ambiguous. Did our product change retain users, or
+did competitor refugees boost our numbers?
+
+This scenario reveals the fundamental weakness of standard before and after cohort analysis.
+Correlation does not equal causation when an external market event coincides with an internal
+
+
+
+
+                                                                       L
+product update. Observed retention gains cannot be attributed to either driver with certainty. The
+cohort comparison succeeded in isolating customer lifecycle trajectories, but failed to decouple
+
+
+
+
+                                                                    IA
+product impact from environmental noise.
+
+To resolve this ambiguity, we need a method that measures background market forces directly
+alongside our product changes.
+                                                NT
+To separate external market forces from our product change. We introduce a control cohort. Imagine
+our cancellation update was deployed only to web users, leaving mobile app users on the legacy
+                                  DE
+
+system because both groups operate in the same market. Mobile users experience the competitor exit
+but remain unexposed to the product update.
+                     I
+
+
+If mobile retention rises by 3% over the same window background market growth explains the entire
+                  NF
+
+
+
+gain. Proving our cancellation update had zero incremental impact when a parallel user group is
+unavailable. We apply difference in differences using an unaffected internal baseline metric. Consider
+tracking retention alongside referral rate for the same user population before and after March.
+     CO
+
+
+
+
+The referral rate is unaffected by cancellation flows, yet responds equally to competitor influxes. We
+construct a two by two grid displaying pre change and post change values for both metrics by
+subtracting the baseline shift from the primary metric shift. We isolate the true unconfounded
+product effect.
+
+Let us evaluate a second scenario where an e-commerce platform launches a new onboarding tutorial
+in June. First purchase conversion jumps from 8% in May to 16% in July, an apparent 8% gain.
+However, a summer ad campaign also ran in July by analysing home page bounce rate as an
+unaffected baseline, which improved by 7% due to ad traffic quality.
+
+The Difference in differences formula reveals that external marketing drove 7% of the growth, leaving
+
+
+
+
+                                          BITS Pilani Digital | 9

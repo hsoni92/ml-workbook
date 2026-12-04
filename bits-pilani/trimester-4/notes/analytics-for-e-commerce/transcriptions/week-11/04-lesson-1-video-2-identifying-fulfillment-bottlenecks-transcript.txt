@@ -1,0 +1,67 @@
+Let us summarise what we have learned so far. Orders move across a linked service level agreement
+pipeline. A minor early delay quickly cascades into late customer delivery. Tracking SLA adherence
+rates reveals emerging operational bottlenecks. This measurement alerts teams before final customer
+delivery promises fail.
+
+Tracing failures backward reveals the true source of delay. Managers then adjust SLA buffers to
+protect fixed courier handoffs.
+
+
+Lesson 1 · Video 2 — Identifying Fulfillment Bottlenecks
+Rowan watches shipment queues build across the distribution centre floor while technicians wait for
+
+
+
+
+                                                                       L
+critical motor components, though transit routes run perfectly on time. Unit testing in Bay four is
+running double its expected duration. Resolving overall delay requires pinpointing the exact stage
+
+
+
+
+                                                                     IA
+slowing down the pipeline. Analysis reveals unit testing in Bay four exceeds target by over six hours
+across three distinct diagnostic phases.         NT
+Across all operational stages, only Bay four exhibits a positive SLA gap, positioning it as the sole
+constraining bottleneck. Let us see how analysing stage by stage SLA data uncovers the true fulfilment
+bottleneck. In this session, we will explore how to evaluate fulfilment stage performance and identify
+                                   DE
+
+operational bottlenecks.
+
+First, we will analyse performance data across fulfilment stages and compare actual completion times
+against SLA targets. Next, we will investigate how to pinpoint which individual stage contributes most
+                     I
+
+
+significantly to delays. Finally, we will explore why bottlenecks are dynamic and how they shift across
+                  NF
+
+
+
+operations over time.
+
+An e-commerce brand processes 1000 orders daily through five sequential operations: order
+     CO
+
+
+
+
+processing, picking, packing, shipping and delivery. While delivery tracking shows widespread delay
+complaints, operations teams cannot immediately determine where time is being lost. Fixing delays
+requires looking inside the pipeline.
+
+However, optimising random operations without clear evidence risks spending time and capital on
+stages that are already operating effectively. We need a structured framework to reveal where delays
+actually build up. To evaluate each stage, we establish service level agreements or SLAs representing
+target completion times.
+
+Absolute duration alone is misleading. For example, a 48 hour delivery phase might seem like the
+obvious problem because it takes the longest block time. But if its SLA target is 48 hours, it is
+performing perfectly. Conversely, a packing stage taking eight hours against a five hour SLA creates
+
+
+
+
+                                           BITS Pilani Digital | 4

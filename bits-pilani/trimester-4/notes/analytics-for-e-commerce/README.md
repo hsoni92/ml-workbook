@@ -1,49 +1,40 @@
-# Analytics For E Commerce
+# Analytics for E-Commerce
 
-Lecture and deck notes grouped by teaching week. File names match the
-topic in each note's title. Jump by week below or use the
-[topic index](#topic-index) for alphabetical lookup.
+Crisp Feynman-style notes per teaching week, built from official class notes
+and video transcript PDFs.
 
-**Revision:** [Mind map](mind-map.md) — acronyms and one-liners for the whole course.
+**Revision:** [Mind map](mind-map.md).
 
-## Week 1
+**Sources:** [transcriptions/raw/](transcriptions/raw/) (weekly transcript PDFs
+and `ECOM_WeekN` / `Ecommerce Week N` class-note PDFs). Organized output:
+[transcriptions/week-NN/](transcriptions/).
 
-1. [E-Commerce Models and Digital Footprint Analytics](week-01/01-e-commerce-models-and-digital-footprint-analytics-transcript.md)
+Regenerate transcriptions and formatted class notes:
 
-## Week 2
+```bash
+python3 scripts/organize-ecommerce-transcription-raw.py
+```
 
-1. [Exploratory Data Analysis for E-Commerce Data](week-02/01-exploratory-data-analysis-for-e-commerce-data-transcript.md)
+Reformat class notes only:
 
-## Week 3
+```bash
+PYTHONPATH=scripts python3 scripts/ecom_class_notes_md.py
+```
 
-1. [Dashboards, KPIs, Funnels and Quick EDA](week-03/01-dashboards-kpis-funnels-and-quick-eda-transcript.md)
+## Weekly notes
 
-## Week 4
-
-1. [E-Commerce Data Foundations: Schemas, Events, Governance](week-04/01-e-commerce-data-foundations-schemas-events-governance-transcript.md)
-
-## Week 6
-
-1. [Product Analytics: Views, Search and KPIs](week-06/01-product-analytics-views-search-and-kpis-transcript.md)
-1. [Merchandising Analytics: Placement to Portfolio](week-06/02-merchandising-analytics-placement-to-portfolio-makeup-transcript.md)
-
-## Week 7
-
-1. [Behavioral Analytics: Journeys, Paths, Leakage, Segments](week-07/01-behavioral-analytics-journeys-paths-leakage-segments-transcript.md)
-
-## Week 8
-
-1. [Conversion Rate Optimization for E-Commerce](week-08/01-conversion-rate-optimization-for-e-commerce-transcript.md)
-
-## Topic index
-
-| Topic | Week |
+| Week | Note |
 | --- | --- |
-| [Behavioral Analytics: Journeys, Paths, Leakage, Segments](week-07/01-behavioral-analytics-journeys-paths-leakage-segments-transcript.md) | 7 |
-| [Conversion Rate Optimization for E-Commerce](week-08/01-conversion-rate-optimization-for-e-commerce-transcript.md) | 8 |
-| [Dashboards, KPIs, Funnels and Quick EDA](week-03/01-dashboards-kpis-funnels-and-quick-eda-transcript.md) | 3 |
-| [E-Commerce Data Foundations: Schemas, Events, Governance](week-04/01-e-commerce-data-foundations-schemas-events-governance-transcript.md) | 4 |
-| [E-Commerce Models and Digital Footprint Analytics](week-01/01-e-commerce-models-and-digital-footprint-analytics-transcript.md) | 1 |
-| [Exploratory Data Analysis for E-Commerce Data](week-02/01-exploratory-data-analysis-for-e-commerce-data-transcript.md) | 2 |
-| [Merchandising Analytics: Placement to Portfolio](week-06/02-merchandising-analytics-placement-to-portfolio-makeup-transcript.md) | 6 |
-| [Product Analytics: Views, Search and KPIs](week-06/01-product-analytics-views-search-and-kpis-transcript.md) | 6 |
+| 1 | [E-Commerce Analytics Value Chain](week-01/01-e-commerce-analytics-value-chain-notes.md) |
+| 2 | [Exploratory Analysis and Data Storytelling](week-02/01-exploratory-analysis-and-data-storytelling-notes.md) |
+| 3 | [Dashboards, KPIs and Funnels](week-03/01-dashboards-kpis-and-funnels-notes.md) |
+| 4 | [Data Modeling and Governance](week-04/01-data-modeling-and-governance-notes.md) |
+| 5 | [Product Detail Page Analytics](week-05/01-product-detail-page-analytics-notes.md) |
+| 6 | [Merchandising Analytics](week-06/01-merchandising-analytics-notes.md) |
+| 7 | [Behavioral Analytics](week-07/01-behavioral-analytics-notes.md) |
+| 8 | [Conversion Rate Optimization](week-08/01-conversion-rate-optimization-notes.md) |
+| 9 | [Customer Lifecycle and CLV](week-09/01-customer-lifecycle-and-clv-notes.md) |
+| 10 | [Retention, RFM and Profitability](week-10/01-retention-rfm-profitability-notes.md) |
+| 11 | [Operations, Fulfillment and Inventory](week-11/01-operations-fulfillment-inventory-notes.md) |
+| 12 | [Forecasting, Attribution and Recommendations](week-12/01-forecasting-attribution-recommendations-notes.md) |
+| 13 | [Analytics Strategy and Course Recap](week-13/01-analytics-strategy-course-recap-notes.md) |

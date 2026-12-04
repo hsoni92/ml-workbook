@@ -1,0 +1,66 @@
+Lift adjusts for random chance to reveal the true strength of a pairing. Placing highly related products
+together on your website removes irrelevant recommendations and directly increases your average
+transaction value.
+
+
+Lesson 3 · Video 2 — Anomaly Detection in Commerce Data
+Today, we will study anomaly detection and pattern based reasoning in commerce data sets. First, we
+will explore how to identify anomalies in commerce data using pattern based reasoning, and learn to
+distinguish genuine signals from noise. Next, we will show you how to apply simple threshold rules
+and statistical methods to systematically flag unusual activity for further investigation.
+
+
+
+
+                                                                         L
+As a data scientist monitoring an e-commerce platform, you will watch data streams constantly
+fluctuate. Most of this movement is normal expected variation, but occasionally a sudden change
+
+
+
+
+                                                                     IA
+occurs. Imagine looking at your hourly order, volume or most of the day it remains steady, but
+suddenly a single hour spikes far above everything else.
+                                                 NT
+Is this spike a critical system problem? You need to fix a massive business opportunity you should
+capitalise on, or simply random noise to make sense of these fluctuations. We must separate signal
+from noise. A signal is a real significant event that requires an immediate operational response, such
+                                   DE
+
+as a security breach, a payment gateway failure, or a sudden viral demand surge.
+
+Noise, on the other hand, is random or expected variation that does not require any action like a brief,
+harmless network stutter. If we do not have a systematic way to separate the two operations, teams
+                     I
+
+
+will either waste valuable time chasing false alarms or miss critical system failures entirely.
+                  NF
+
+
+
+This is why we use anomaly detection. It is the automated process of identifying patterns in data that
+do not conform to expected behaviour. Instead of relying on manual monitoring, which is impossible
+     CO
+
+
+
+
+at scale. Anomaly detection uses mathematical rules to flag unusual events instantly by automating
+this process.
+
+We turn raw, chaotic data streams into clear, actionable alerts, allowing teams to respond to critical
+events within minutes.
+
+To identify what is abnormal, we must first establish a rigorous definition of what is normal. Normal
+is almost never a single static value in commerce. Normal is a dynamic range of expected variation.
+For example, if your platform average is $500 per hour, individual hours will naturally fluctuate
+between 450 and 550.
+
+Any data point falling within this band is normal. Variation. An anomaly is defined specifically as a
+
+
+
+
+                                          BITS Pilani Digital | 12

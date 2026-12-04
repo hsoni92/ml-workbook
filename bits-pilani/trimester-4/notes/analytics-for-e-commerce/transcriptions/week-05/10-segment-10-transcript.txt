@@ -1,0 +1,67 @@
+metrics.
+
+Imagine you are managing an e-commerce platform with 2000 products in your catalogue every single
+day. Your customers generate thousands of digital footprints. They add items to their wishlists, write
+reviews, return for repeat visits, and spend minutes scrolling through product details. As a data
+scientist, you are flooded with these disparate data points.
+
+If you look at any single product, you do not see a clear picture of popularity. Instead, you see a chaotic
+scatter of conflicting metrics. This raw, unstructured behavioural data is noisy, uncoordinated and
+impossible to interpret at a glance. Now let us bring this problem to the decision table. Suppose your
+marketing team needs to select exactly five products to feature on the application's homepage.
+
+
+
+
+                                                                          L
+Carousel next Monday. How do you decide? If you attempt to compare products using these five
+
+
+
+
+                                                                      IA
+separate metrics, you immediately hit a wall of cognitive overload. Product A might have high wishlist
+counts, but zero reviews. Product B might have low wishlist counts, but exceptional repeat visits.
+Without a systematic framework, human curators inevitably fall back on subjective gut feel.
+                                                  NT
+This manual selection process is slow, impossible to scale, and heavily prone to human bias. To
+eliminate subjective bias and scale our decision making, we need a single source of truth. We need to
+compress these multiple behavioural signals into one unified metric, an engagement score. This score
+                                   DE
+
+acts as a mathematical aggregator, reducing a multidimensional problem down to a single dimension.
+
+By calculating one scalar value for every product in our catalogue, we can instantly sort and rank our
+                     I
+
+
+entire inventory of 2000 items. This objective score removes human guesswork and ensures that every
+                  NF
+
+
+
+product is evaluated under the exact same behavioural rules. This unified score is not just a
+mathematical convenience, it is a powerful operational tool.
+
+Once computed, the engagement score serves as the engine for multiple downstream business
+     CO
+
+
+
+
+decisions. For instance, our home page carousel can automatically query and display the top five
+scoring products every Monday morning. Beyond merchandising, inventory managers can use
+engagement score spikes to spot early trends and allocate stock before a product sells out.
+
+It also establishes a clean quantitative baseline for A/B testing, allowing us to measure whether
+algorithm updates genuinely improve user interaction over time.
+
+To build an effective engagement score. We must first establish a core mental model. Think of an
+engagement score as a weighted voting system. Every action a customer takes on our platform is a vote
+of interest, but not all votes are created equal. A casual wishlist add is a low friction action that
+requires very little commitment.
+
+
+
+
+                                           BITS Pilani Digital | 10

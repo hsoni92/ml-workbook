@@ -1,0 +1,68 @@
+protecting our business margins while maintaining logical consistency.
+
+Now let us address our third challenge. Product variance customers browse products at a high level.
+Thinking of a classic t shirt as a single item, but our warehouse cannot ship a generic classic t shirt. It
+must ship a specific size and colour. Therefore, we must implement a parent child SKU architecture.
+
+We model this as a hierarchy. The parent product table contains high level catalogue information like
+the product name, description and marketing images. The child product variant table contains the
+actual inventory units, each with its own unique stock keeping unit or SKU specific attributes like size
+and colour and its own distinct stock count.
+
+When a customer orders a blue medium shirt, the system decrements the inventory for that specific
+
+
+
+
+                                                                          L
+child SKU, not the parent product. Conversely, when a variant is returned, the system increments the
+
+
+
+
+                                                                      IA
+stock count of that specific variant SKU. This hierarchy ensures that we never oversell a specific size
+while still presenting a clean, unified catalogue to the customer on our front end website.
+                                                  NT
+In production systems, these three challenges do not exist in isolation. They collide. Let us trace a
+complete, unified execution of our database model, handling a complex real world transaction. A
+customer purchases our kit bundle inside this bundle. The moisturiser is a variant with a specific
+lavender scent tracked under the unique SKU Moy sleeve.
+                                   DE
+
+Three two weeks later, the customer returns just this lavender moisturiser. To handle this, our system
+executes a five step database transaction. First, we look up the original order using our return records
+                     I
+
+
+foreign key. Second, we consult our bundle mapping table to identify that the returned item is a
+                  NF
+
+
+
+component of the blue kit.
+
+Third, we retrieve the moisturisers proportional value and calculate the exact $18 refund. Fourth, we
+write a new immutable return record to our ledger. Finally, we update our inventory, incrementing
+     CO
+
+
+
+
+the stock count of the specific child SKU. Moist lab 30 ML by one. By designing our schema to handle
+these interactions.
+
+Our system processes the return flawlessly, maintaining perfect financial accuracy and real time
+inventory precision.
+
+Let us summarise what we have learned so far. Production retail disrupts static database tables with
+complex order modifications. We must treat returns as unique historical events rather than simple
+subtractions. Mapping tables divide bundle prices proportionally across individual components.
+
+This formula ensures balanced refunds, while parent child hierarchies protect inventory counts.
+Connecting sales tables to return records protects financial audit trails. It also enables accurate stock
+
+
+
+
+                                           BITS Pilani Digital | 12

@@ -1,0 +1,66 @@
+Financial reconciliation failures and lost customer trust. Let us address a major misconception that
+often traps database designers the belief that a return is just a negative order. In a naive database,
+when a customer returns an item. The developer might simply insert a negative quantity into the
+original order row, or create a new order with a negative total.
+
+This approach is highly dangerous. It destroys the historical integrity of your data. If an auditor looks
+at your sales ledger, they need to see the exact unmodified record of the original sale, followed by a
+separate, distinct return event. A true return record must exist as its own entity, containing its own
+unique identifier, referencing the original order ID, listing only the specific items returned and
+documenting the precise refund amount and return reason.
+
+
+
+
+                                                                          L
+Treating a return as a simple negation discards critical metadata, such as whether the returned item is
+damaged or can be restocked completely, breaking both your accounting and your inventory logic.
+
+
+
+
+                                                                      IA
+To implement a robust e-commerce data model. We must establish explicit relational patterns for
+each of our three challenges. Let us begin with the returns pattern. We define a dedicated return
+                                                  NT
+record entity. This table does not stand alone. It is anchored to our sales history through a relational
+foreign key.
+
+The schema for our return record contains a unique return ID, the original order ID as a foreign key
+                                   DE
+
+and array or sub table of the specific items. Return the actual refund amount. The return reason and
+the return date by using the original order ID as our relational bridge. We create a one to many
+relationship where a single order can have multiple partial returns over time, while the original
+                     I
+
+
+purchase ledger remains completely immutable.
+                  NF
+
+
+
+This structure provides a flawless audit train for financial reconciliation and fraud detection. Next, let
+us solve the bundle challenge. A bundle is a single product in your catalogue, but it is composed of
+     CO
+
+
+
+
+other physical products. To model this, we introduce a bundle mapping table. This table acts as a
+bridge defining exactly which component products make up each bundle, their quantities, and their
+individual catalogue prices.
+
+This mapping is critical for calculating proportional refunds when a customer returns a single item
+from a bundle. We cannot simply guess the refund. We use a precise formula. The component refund
+is equal to the individual component price, divided by the sum of all individual component prices,
+multiplied by the original bundle price paid by the customer.
+
+In our bundle example, the moisturisers component price is $20 and the sum of all components is $90.
+Dividing 20 by 90 and multiplying by the $81 bundle price gives us a mathematically perfect refund of
+exactly $18. This formula ensures that discounts are distributed proportionally across all items,
+
+
+
+
+                                           BITS Pilani Digital | 11

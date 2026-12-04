@@ -1,0 +1,66 @@
+Finally, we will discuss the technical and strategic trade offs between deterministic and probabilistic
+matching methods. Imagine a student browsing a textbook website on their phone during a lunch
+break. They trigger three separate events, all captured within a single session. They close the app
+without buying.
+
+That evening, they return on their laptop and complete the purchase, triggering five more events in
+the raw database. These two visits look like two completely different people, because the physical user
+did not log in immediately on both devices. Your analytics system tracks them as two distinct
+anonymous entities.
+
+This tracking failure directly corrupts your metrics. Let us calculate the conversion rate. Session based
+
+
+
+
+                                                                          L
+conversion rate is calculated as sessions with a purchase event divided by total sessions multiplied by
+100%. In this scenario, we have one purchase across two total sessions, yielding a 50% conversion
+
+
+
+
+                                                                      IA
+rate.
+
+If we calculate user based conversion rate without identity linking, we divide one purchasing user by
+                                                  NT
+two reported users, which falsely is 50%. However, the true user based conversion rate is 100%
+because our single actual customer did make a purchase. The consequences of this error extend far
+beyond reporting.
+                                   DE
+
+When your user count is artificially inflated, your calculated customer acquisition cost is distorted. If
+you believe you acquired two customers instead of one, your acquisition cost calculations are halved.
+Making your marketing campaigns loop deceptively cheap. Conversely, your customer lifetime value
+                     I
+
+
+is cut in half because the purchase value is split across two separate profiles.
+                  NF
+
+
+
+This double counting error leads to poor strategic decisions, causing you to mis allocate marketing
+budgets and overvalue ineffective acquisition channels.
+        CO
+
+
+
+
+To build a reliable analytics tracking system, we must establish a strict structural hierarchy. At the
+foundation of digital analytics is a three tier nested model. Users, sessions and events A user
+represents a persistent identity which can be anonymous, tracked via browser cookies, or known
+verified by a login account.
+
+A user container holds one or more sessions which represent bounded individual visits. Finally, each
+session contains a sequence of atomic actions called events such as page views, clicks, or purchases.
+Events must belong to a session and sessions must belong to a user. How does an analytic system
+determine when one session ends and a new one begins?
+
+Platforms like Google Analytics four use a default 30 minute idle timeout room. This timeout is event
+
+
+
+
+                                           BITS Pilani Digital | 15

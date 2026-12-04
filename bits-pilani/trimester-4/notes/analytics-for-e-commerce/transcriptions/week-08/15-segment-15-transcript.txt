@@ -1,0 +1,67 @@
+Is this a critical usability bug or just one person's quirk? Relying on a single session recording creates
+a dangerous trap.
+
+Treating an isolated anomaly as fact leads to wasted engineering hours. To turn raw user observations
+into high impact fixes, we need a disciplined, repeatable process. We bridge this gap using a structured
+four stage workflow. Observe, confirm, specify and prioritise. We start by noticing a behaviour in one
+recording.
+
+Next, we validate its frequency with quantitative data. Then we translate the issue into a concrete
+testable UI change. Finally, we rank the fix against competing priorities based on business impact
+before writing a single line of code. This workflow hinges on the hypothesis to evidence threshold.
+
+
+
+
+                                                                          L
+A pattern appearing in only 1 to 5% of session recordings is merely a hypothesis, not proof. However,
+
+
+
+
+                                                                      IA
+when quantitative metrics confirm that 30 to 40% of users exhibit the exact same friction, you have
+undeniable evidence of a real problem. Setting this statistical threshold prevents your team from
+chasing noisy anomalies.
+                                                   NT
+Once confirmed, a problem requires precise specification, saying make the size guide clearer is too
+vague to build or evaluate. Instead, we specify exact structural changes like replacing text links with
+labelled buttons. We then plot this fix on a business impact scale, comparing user volume against
+                                   DE
+
+revenue risk to ensure our engineering effort targets high value friction.
+
+Let us examine this workflow in action in an e-commerce case study. During a routine review, a
+                       I
+
+
+product designer watches a user hover over a small text link labelled size guide four times within 20s.
+                    NF
+
+
+
+The user never clicks the link and abandons their shopping cart. This qualitative observation initiates
+our workflow, acting as our initial diagnostic trigger.
+
+Moving to stage two, we test if this hover behaviour is widespread. Querying heatmap data and event
+     CO
+
+
+
+
+logs across thousands of product page sessions reveals that 38% of users hover repeatedly over the
+text link without clicking. Because 38% comfortably exceeds our 30% evidence threshold, we officially
+confirm this friction point as a systemic issue.
+
+Next, stage three demands a concrete specification. Rather than filing a vague ticket to improve size
+guide visibility, we design a specific UI transformation. We replace the understated underlying text
+link with a high contrast fully labelled button featuring a visual ruler icon. This precise specification
+makes the proposed solution directly testable and instantly actionable for developers.
+
+Finally, we evaluate priority and measure results. Analysing funnel metrics shows 760 users per week
+hit this point, making it a top tier business priority. We deploy the button design and track
+
+
+
+
+                                           BITS Pilani Digital | 15

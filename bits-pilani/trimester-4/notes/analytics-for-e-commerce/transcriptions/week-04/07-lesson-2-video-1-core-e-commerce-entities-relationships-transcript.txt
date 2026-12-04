@@ -1,0 +1,66 @@
+Let us summarise what we have learned so far. Dividing events from descriptive attributes prevents
+redundant data storage. This foundational separation provides a single source of truth or foreign keys
+in the central hub. Reference dimension. Primary keys. This star topology enables keen and reliable
+relational joins.
+
+Denormalised dimensions reduce join complexity for business reporting. This structure ensures rapid
+analytical queries across the enterprise.
+
+
+Lesson 2 · Video 1 — Core E-Commerce Entities & Relationships
+A fan steps up with their wristband, ready to redeem their merchandise. The wristband tag confirms a
+
+
+
+
+                                                                          L
+valid purchase. One premium Legendary Merch pack, but the booth locker scanner flashes red. Zero
+inventory of the included collectable hoodie. Even though the racks are full, Kiran Taps established,
+
+
+
+
+                                                                      IA
+searching the central system for the same product ID.
+
+The central system reports 50 units in stock, but the booth's local scanner sees zero to keep operations
+                                                  NT
+running smoothly. Let us examine how every e-commerce system can share a unified map of
+relationships. In this session, we will examine the core data entities that support modern e-commerce
+systems.
+                                   DE
+
+First, we will describe the specific roles of core entities such as customer, product, order, order items,
+and inventory. Next, we will explore how relational entities linked together through primary and
+foreign identifier keys. Finally, we will examine how broken relational links can lead to undetected
+                       I
+
+
+and silent data corruption.
+                    NF
+
+
+
+Imagine running an online furniture store, and your digital dashboard confidently reports that you
+have 200 sofas sitting in stock, but when your warehouse team walks the floor, they count only 150
+     CO
+
+
+
+
+physical boxes. What went wrong? The system did not crash and no error codes were thrown. Instead,
+a catalogue refresh silently broke the logical link between your products and your inventory.
+
+This is the danger of silent data corruption in e-commerce systems. To understand why this happens.
+We must look beneath the surface of a single order and explore the web of interconnected tables that
+power modern commerce at its heart. An e-commerce transaction is not a single massive block of data.
+
+It is an intersection of five core entities, each with a distinct operational purpose. First, we have the
+customer, which tells us who is buying. Second, the product table acts as our catalogues single source
+of truth. Third, the order records the financial transaction itself. Fourth, because an order can contain
+multiple items, we use a separate order items table to bridge orders and products.
+
+
+
+
+                                            BITS Pilani Digital | 7

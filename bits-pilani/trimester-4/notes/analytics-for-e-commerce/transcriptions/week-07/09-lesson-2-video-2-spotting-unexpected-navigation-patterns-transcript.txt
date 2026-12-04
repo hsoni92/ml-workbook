@@ -1,0 +1,64 @@
+Redesigning layouts around observed behaviour improves overall task completion.
+
+
+Lesson 2 · Video 2 — Spotting Unexpected Navigation Patterns
+Passengers move repeatedly between automated check in kiosks and an offline informational display,
+creating an anxious loop. Maya examines the kiosk interface, while Julian loves the unusual back and
+forth pattern appearing across system monitors. Distinguishing genuine confusion from standard
+comparison behaviour requires careful contextual investigation.
+
+The system captures recurring scan sequences and visitor pause intervals. Yet raw metrics alone
+cannot distinguish usability friction from deliberate cross-referencing behaviour. The pattern persists
+
+
+
+
+                                                                         L
+across multiple passenger sessions, and context becomes the essential diagnostic tool.
+
+
+
+
+                                                                     IA
+Let us examine how to spot and interpret unexpected navigation patterns in customer journeys. In
+this session, we will examine unexpected user navigation patterns and methods for contextual
+investigation. First, we will learn how to identify atypical patterns such as loops, back and forth
+movement and unexpected entry points.
+                                                  NT
+Next, we will analyse how identical behavioural patterns can stem from very different root causes.
+Finally, we will establish a structured framework to investigate contextual evidence before concluding
+                                   DE
+
+that a pattern indicates a problem. When analysing website sessions, we map how users transition
+between pages.
+                     I
+
+
+Most page revisit counts remain low and uniform. Occasionally, a single page generates a massive
+                  NF
+
+
+
+spike in revisit frequency, standing far above the baseline. This statistical outlier immediately catches
+our attention, but raw metrics alone do not reveal whether this spike represents a friction point or
+user engagement from this single outlier spike.
+     CO
+
+
+
+
+Two opposing hypotheses emerge. A user returning to a page six times might be trapped in a state of
+confusion, frantically searching for missing information. Alternatively, that exact same movement
+could represent a deliberate shopper carefully comparing product attributes before buying. The raw
+frequency graph is identical in both scenarios.
+
+Only context provides the answer. Web navigation is rarely a clean linear sequence. Users follow
+complex trails, looping backward and forward across nodes by constructing a session state diagram.
+We visualise phase transitions as directed graphs. An unexpected navigation pattern manifests as a
+tight bidirectional loop between two specific nodes, highlighting a focal point in the user journey that
+demands structured investigation to avoid making costly misdiagnoses.
+
+
+
+
+                                           BITS Pilani Digital | 9

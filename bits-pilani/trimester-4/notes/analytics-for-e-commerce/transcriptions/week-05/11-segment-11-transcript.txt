@@ -1,0 +1,68 @@
+A detailed written product review, however, requires significant time and effort. Therefore, a review
+should count as a far more powerful vote than a wishlist add. By assigning different mathematical
+weights to different actions. We ensure our score reflects the true depth of customer engagement.
+
+Let us formalise this relationship. We select our core engagement signals based on how strongly they
+predict our ultimate business goal, which is customer conversion through historical data analysis. We
+can determine these weights objectively for our homeware catalogue. We will define three primary
+signals.
+
+Wishlist adds will receive a baseline weight of one. Repeat visits, which signal ongoing consideration
+will receive a weight of two. Written reviews representing deep, post-purchase or highly active
+
+
+
+
+                                                                            L
+engagement will receive a weight of three. This structured hierarchy forms the foundation of our
+predictive scoring model, with our signals and weights defined, we can now construct a mathematical
+
+
+
+
+                                                                       IA
+formula.
+
+The engagement score is calculated as a weighted linear combination of our behavioural signals.
+                                                   NT
+Algebraically, for any given product, the engagement score is equal to the number of wishlist adds
+times one, plus the number of reviews written times three, plus the number of repeat visits times two.
+This linear formulation is clean, computationally efficient and highly explainable, making it easy to
+                                    DE
+
+run across thousands of products every single week.
+
+Let us put this formula into practice by comparing two actual products from our catalogue. Product A
+has ten wishlist adds, one review, and three repeat visits. Product B has fewer wishlist adds with only
+                     I
+
+
+four, but it has four reviews and two repeat visits. Which product has stronger overall engagement?
+                  NF
+
+
+
+By applying our formula? We multiply product A is ten wishlists by one. It is one review by three, and
+its three repeat visits by two. This gives us ten plus three plus six, resulting in a score of 19. For product
+     CO
+
+
+
+
+B, the calculation is four times one plus four times three plus two times two, yielding a score of 20.
+
+Product B wins, proving that deeper engagement signals can outweigh raw popularity.
+
+Let us expand our analysis to a three way ranking scenario by introducing product C. Product C enters
+our catalogue with six wishlist adds, two reviews, and nine repeat visits to determine where it fits in
+our homepage hierarchy. We calculate its engagement score. We multiply six by one, two by three, and
+nine by two.
+
+This gives us six plus six plus 18, resulting in a final score of 30. When we rank all three products,
+product C takes the lead with 30 points, followed by product B at 20 and product A at 19. Product C
+wins because its high frequency of repeat visits signals highly sustained customer interest, which our
+
+
+
+
+                                            BITS Pilani Digital | 11

@@ -1,0 +1,66 @@
+data point that falls entirely outside this expected range of variation for its given context. How do we
+draw the line between normal and abnormal? We use thresholds. A threshold is the boundary that
+separates normal variation from anomalies.
+
+The simplest approach is a fixed threshold rule. For example, we can set a rule that flags an anomaly if
+the current value exceeds three times the historical daily average. If a baseline average is $500, our
+upper threshold is 1500. If we record 1800 orders, the system flags it. While simple rules are fast and
+easy to explain, they are rigid and fail to account for natural cycles like daily or weekly patterns.
+
+To handle natural cycles, we use adaptive statistical thresholds such as the rolling Z-score. Instead of
+comparing a data point to a single static average, a rolling Z-score compares the current value to the
+
+
+
+
+                                                                          L
+average and standard deviation of similar recent periods. The Z-score measures how many standard
+deviations a data point is away from this local average.
+
+
+
+
+                                                                      IA
+If the absolute Z-score is greater than a chosen threshold, typically 2 or 3 be flag it. This allows the
+threshold to dynamically widen during high variation periods like Saturday nights, and narrow
+                                                  NT
+during quiet periods like Tuesday mornings, drastically reducing false alarms.
+
+Let us look at a real world application. Imagine you are running operations for a grocery delivery act.
+It is 2 a.m. and the system suddenly triggers a high severity alert. Orders in a single neighbourhood
+                                   DE
+
+have spiked to four times the normal overnight average. Under a simple threshold rule, this massive
+spike is immediately flagged as a critical anomaly.
+                     I
+
+
+But what does this alert actually mean? Is it a fraudulent attack by bot accounts, a system error in the
+                  NF
+
+
+
+ordering pipeline, or something else entirely? This brings us to a critical misconception. Learners
+often assume that every detected anomaly is a problem that needs to be fixed. In reality, an anomaly is
+simply an unusual event.
+     CO
+
+
+
+
+To determine the correct response, we must investigate. In our grocery scenario, the team investigates
+and discovers that a major cricket match went into a dramatic final over at 2 a.m., driving a massive,
+genuine surge in snack orders. This is not a problem or a fraudulent attack. It is a highly profitable
+demand opportunity because the system flagged this anomaly immediately.
+
+At 2 a.m., the operations team had a crucial 15 minute window to act. They proactively routed extra
+delivery partners to sector four before the delivery. Wait times could blow up. The Swift data driven
+response kept customer satisfaction high and maximised revenue. This is the true value of anomaly
+detection in commerce.
+
+It acts as an early warning system, giving you the lead time needed to turn a chaotic, unexpected event
+
+
+
+
+                                           BITS Pilani Digital | 13

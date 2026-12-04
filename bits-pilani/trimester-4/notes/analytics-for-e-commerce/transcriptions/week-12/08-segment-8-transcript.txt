@@ -1,0 +1,66 @@
+determine if a December peak is an annual holiday cycle or a one off promotional flash.
+
+Adding year two provides the mandatory second data point to confirm recurring alignment.
+Seasonality operates across multiple time scales. Not just annual calendars. Businesses experience
+weekly cycles driven by weekend behaviour. Monthly cycles tied to paydays. Annual cycles are driven
+by weather, and festive cycles like Diwali or Easter that shift calendar dates annually. Identifying
+which specific cycle types are active allows planners to build multi-layered forecasting models.
+Detecting seasonal patterns is not merely an academic exercise. It drives core supply chain execution.
+When seasonality is confirmed, planners translate timing and magnitude into concrete actions,
+prepositioning inventory ahead of peak periods, securing logistics capacity, adjusting pricing
+strategies and timing marketing campaigns.
+
+
+
+
+                                                                       L
+Timely detection transforms reactive firefighting into proactive operational alignment.
+
+
+
+
+                                                                    IA
+Let us examine how seasonal detection applies across three contrasting retail categories. Electronics
+shows clear, strong annual seasonality, with December sales consistently surging to 2.5 times the
+                                                  NT
+baseline. Apparel exhibits dual seasonal peaks in spring and autumn, but irregular July surges reveal
+one off promotional noise.
+
+Meanwhile, grocery staples display virtually no annual seasonality but exhibit strong weekly
+                                  DE
+
+rhythms. While visual inspection works well for obvious surges, subtle or noisy patterns require
+mathematical rigour. Statisticians use autocorrelation to measure how strongly a demand series
+correlates with itself, shifted by a fixed time lag L. An autocorrelation coefficient at the annual lag
+                    I
+
+
+close to 0.8 confirms strong annual seasonality with high statistical confidence, removing subjective
+                 NF
+
+
+
+eyeballing bias. Mastering seasonality requires unlearning four widespread industry misconceptions.
+First, a single large spike is not seasonality. It is an anomaly until repeated. Second, a high overall
+average can be skewed by a single outlier year.
+    CO
+
+
+
+
+Consistency across cycles is mandatory. Third, visual eyeballing fails on weak signals. Always verify
+with autocorrelation. Finally, never assume seasonality in one category applies to another. To execute
+seasonal detection systematically, follow this ten step decision framework. Gather at least two full
+years of clean demand history.
+
+Plot data on an aligned calendar grid to inspect annual, monthly or weekly recurrence. Isolate one off
+promotional anomalies, confirm subtle patterns using autocorrelation and translate verified timing
+directly into procurement lead time buffers. Review your historical baselines annually to adapt as
+consumer patterns evolve.
+
+Let us summarise what we have learned so far. Isolated demand surges often mislead planners. You
+
+
+
+
+                                          BITS Pilani Digital | 8

@@ -1,0 +1,65 @@
+Next, we will discuss why simple product order models fail when handling multifaceted commercial
+transactions. Finally, we will describe dedicated data structures including separate written records,
+bundle mapping tables, and parent child hierarchies. When we build our first e-commerce database,
+we naturally envision a keen, linear world in this simple model.
+
+A customer places an order. The order contains a specific product, and we decrement the inventory
+count by the quantity purchased. This assumes every sale is final. Every product in the catalogue is a
+single distinct item, and inventory is just a single number per product. But real world retail is far more
+complex.
+
+Customers return products, businesses package items together as discounted bundles, and single
+
+
+
+
+                                                                          L
+products exist in multiple colours and sizes. If we build our database on these naive assumptions, the
+very first return of bundle sale will corrupt our inventory counts and break a financial ledger.
+
+
+
+
+                                                                      IA
+Let us look at a concrete example of this failure in action. Imagine a beauty brand that sells a curated
+glow kit. This kit is a bundle containing three individual items a cleanser normally priced at $30, a
+                                                  NT
+serum at $40, and a moisturiser at $20. Purchase. Individually, these items cost a total of $90.
+However, the brand sells the kit as a single bundle product for $81, which represents a 15% discount.
+
+Now imagine a customer purchases this kit, but two weeks later they decide to return just the
+                                   DE
+
+moisturiser. The customer expects a refund and your system must record the transaction. But how
+much do you refund if you refund the full individual price of $20? You over refund the customer
+because they bought it at a discount.
+                     I
+                  NF
+
+
+
+If you refund a simple one third of the bundle price, which is $27, you pay back more than the
+moisturiser was ever worth. Without an explicit data structure to map this bundle. Your accounting
+system is completely blind. This single scenario exposes three distinct data modelling challenges that
+     CO
+
+
+
+
+every production e-commerce system must solve.
+
+First, returns A return is not simply a negative order or a deletion from your sales table. It is a unique
+historical event that must preserve the original transaction while recording exactly what came back,
+when it came back, and why. Second bundles A bundle is marketed as a single product, but the
+warehouse needs to track and ship its physical components, and the financial ledger must calculate
+proportional values or partial returns.
+
+Third variance. A customer thinks they are buying a classic blue t shirt, but your inventory system
+must track blue shirt size small blue shirt size medium, and blue shirt size large is completely separate
+stock keeping units or SKUs. If we do not design explicit database relationships for these three
+concepts, our system will suffer from inventory corruption.
+
+
+
+
+                                           BITS Pilani Digital | 10

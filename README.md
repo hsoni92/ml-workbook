@@ -71,7 +71,7 @@ This installs project dependencies with `uv sync`, installs `pre-commit`, config
 
 Useful commands:
 
-- `make precommit-install` — (re)install the Git hook
+- `make precommit-install` — (re)install pre-commit and **pre-push** hooks (push auto-applies eof/whitespace fixes, amends a single local commit, then runs all checks)
 - `make precommit-run` — run all hooks on all files
 - `make mermaid-validate` — validate Mermaid diagrams in Markdown
 - `make notes-pdf-setup` — install Chromium for PDF generation

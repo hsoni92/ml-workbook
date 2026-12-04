@@ -1,0 +1,65 @@
+Let us apply this to our pharmacy funnel. Browse to add. Prescription is 95%. Add to upload is 95%.
+But look at the step from upload prescription to checkout. Out of 900 users who uploaded, only 800
+proceeded, that is an 89% step conversion, representing a first noticeable drop of an 89% step.
+Conversion is slightly low, but it does not seem catastrophic, however.
+
+We must now apply our second diagnostic rule. Split by segment. Let us calculate the step-to-step
+conversion rates for desktop and mobile separately on desktop. The transition from upload
+prescription to checkout is a highly efficient 95%. But on mobile, the step-to-step conversion for
+upload prescription drops to a staggering 63%.
+
+We have isolated the exact location and the exact cohort where our funnel is failing now. We move
+
+
+
+
+                                                                          L
+from quantitative data to qualitative investigation. Why is the upload prescription step converting at
+only 63% on mobile? When the engineering team investigates, they discover that the file picker
+
+
+
+
+                                                                     IA
+component used to upload prescriptions is incompatible with major mobile web browsers, causing
+frequent crashes.                                NT
+The data pointed us to the exact room. Our technical investigation found the broken light bulb by
+fixing this mobile specific file picker issue. We can expect mobile step conversion to rise to 85%, which
+would lift our overall mobile conversion from 45% to 52%. This translates directly to a two percentage
+                                   DE
+
+point lift in overall pharmacy revenue.
+
+This is how modern data driven teams operate. Instead of waiting for a crisis, they practice proactive
+funnel segmentation testing the systematically run this diagnostic framework across all core
+                       I
+
+
+dimensions, device traffic, source geography and user type. To build your own practice, follow these
+                    NF
+
+
+
+steps.
+
+First, calculate overall conversion, second split by primary segments. Third, calculate step-to-step
+     CO
+
+
+
+
+rates to isolate the bottleneck. Fourth, investigate the root cause and finally prioritise the fix by
+calculating its overall revenue impact.
+
+Let us summarise what we have learned so far. A healthy overall conversion rate can easily hide a
+massive leak in a specific channel, like mobile web browsers. To find out exactly where users are
+dropping off, we must calculate completion rates between consecutive steps rather than just the
+overall average.
+
+Splitting your data by key dimensions, like device type, lets you pinpoint specific bugs and prioritise
+high impact operational upgrades.
+
+
+
+
+                                          BITS Pilani Digital | 13

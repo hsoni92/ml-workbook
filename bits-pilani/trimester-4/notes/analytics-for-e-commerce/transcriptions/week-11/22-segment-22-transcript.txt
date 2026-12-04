@@ -1,0 +1,64 @@
+order as suspicious and blocks it. On the right, a fraudster using a stolen card bypasses basic checks
+and gets approved. Blocking fraud is essential, but over blocking genuine shoppers destroys customer
+trust and sacrifices real revenue.
+
+How do we protect revenue without alienating our most valuable customers? To solve this, we must
+first recognise common e-commerce attack vectors. Stolen card fraud occurs when compromised
+credentials make unauthorised purchases. Chargebacks happen when stolen cards lead to forced bank
+refunds and merchant penalties.
+
+Friendly fraud occurs when legitimate buyers fraudulently claim they never received their order to
+keep the product. Finally, cash on delivery abuse involves fake orders rejected upon arrival. Each
+
+
+
+
+                                                                         L
+pattern leaves distinct digital footprints, but catching them requires identifying observable warning
+signals across every transaction.
+
+
+
+
+                                                                       IA
+Fraud analysts rely on three foundational warning signals. First, billing and shipping mismatches
+occur when delivery locations deviate from card registered addresses. Second, unusual order patterns
+                                                   NT
+highlight sudden spikes in purchase magnitude or rapid checkout velocity. Third, account age risk
+flags brand new accounts making high value purchases within minutes of creation.
+
+While each signal indicates potential risk, treating any single flag as definitive proof creates massive
+                                      DE
+
+false positives. Every signal must be interpreted within its broader customer context. Consider two
+identical orders triggering a billing mismatch signal. On the left, a new account created two hours ago
+orders Rs. 80,000 in electronics with mismatched addresses and no account history.
+                     I
+                  NF
+
+
+
+The mismatch signal carries maximum weight, signalling severe risk. On the right, a two year old
+account places the same order during festival season. Here, historical tenure and normal velocity act
+as a contextual filter, heavily discounting the mismatch. Context transforms raw warning signals into
+     CO
+
+
+
+
+probabilistic risk, preventing costly false positives.
+
+Rather than relying on rigid binary rules, modern platforms calculate a probabilistic risk score from 0
+to 100. Multiple transaction signals, such as address match, order size ratio, account age, card velocity
+and geographic location, are weighted and aggregated through a scoring function. Instead of asking
+whether an order is strictly fraud.
+
+The model quantifies exact fraud likelihood. A score of 15 represents high confidence legitimate
+activity, while 85 indicates probable fraud. This numerical foundation enables proportional
+automated decision making across all transactions. Risk scores power a three tiered decision
+architecture.
+
+
+
+
+                                            BITS Pilani Digital | 22

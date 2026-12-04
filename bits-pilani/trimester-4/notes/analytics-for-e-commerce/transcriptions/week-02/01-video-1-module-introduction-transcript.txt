@@ -1,0 +1,66 @@
+ANALYTICS FOR E-COMMERCE
+
+Analytics for E-Commerce
+● ● ● ● ●
+Week 2 Video Transcripts
+
+
+
+Video 1 — Module Introduction
+Hello, everyone. Welcome to module two. Okay. In the last module, we build the foundation business
+models and the analytics value chain. This module we are going to talk about something different the
+actual habits of a working analyst. We start with exploratory data analysis. EDA for short a habit that
+traces back to a statistician named John Tukey.
+
+
+
+
+                                                                        L
+The idea is simple look at your data before you trust it. Take a fashion e-commerce team that pulls up
+
+
+
+
+                                                                      IA
+their order data and sees an average order value of Rs. 2,150. Sounds healthy except the median. The
+middle value is only 850. A handful of massive bulk orders were dragging that average up. That is
+                                                  NT
+exactly the kind of thing EDA catches before it fills you, then structure versus unstructured data.
+
+The difference between a tidy spreadsheet and a pile of messy customer reviews, and why the messy
+stuff happens often holds the real while behind the number. The skin care brands return suddenly
+                                    DE
+
+spike to 18%, and the answer is not in the spreadsheet. It is sitting in the reviews from there. Finding
+patterns, spotting which products genuinely get bought together, and catching something that looks
+off like a grocery app.
+                      I
+
+
+Getting a spike that turns out to be a wedding function. Not from. And we close with something. A lot
+                   NF
+
+
+
+of allyship. How to actually tell people what you found. You will see how one analyst turned a flat
+statistic into something that actually got a room to act. Here is what is in it for you. You will know
+when to distrust a number and how to make sure people listen when you are right.
+     CO
+
+
+
+
+Lesson 1 · Video 1 — EDA Workflow for E-Commerce Data
+Today, we will examine a systematic four step workflow for exploring e-commerce data sets. We will
+first walk through a systematic four step workflow. Moving from range to shape, categories and
+finally relationships to explore any data set. We will then identify hidden patterns and outliers and
+explain why a single metric is never sufficient to trust a data set.
+
+Imagine you are the lead analyst for an e-commerce fashion brand. Your team proudly reports that
+the average order value is Rs. 2,150. On the surface, this looks like a highly successful metric,
+suggesting a premium customer base. But is this single number giving you the ground truth, or is it
+setting you up for a costly strategic failure?
+
+
+
+                                            BITS Pilani Digital | 1

@@ -1,0 +1,68 @@
+maintenance costs, the simpler model remains the superior business decision.
+
+Let us summarise what we have learned so far. Operational decisions must rely on historical patterns
+rather than intuition. This evidence prevents severe stock surpluses across sales cycles. Demand
+forecasts operate as probability distributions rather than single numbers. This range balances stock
+out risks against surplus inventory carrying costs.
+
+Forecast value added measures improvements against simple baselines. The FVA must exceed total
+model maintenance costs.
+
+
+Lesson 1 · Video 2 — Simple Forecasting Methods and Accuracy
+
+
+
+
+                                                                        L
+Engineering wants weeks to deploy a complex predictive algorithm for reordering waterproof jackets
+
+
+
+
+                                                                    IA
+across five hubs. Vishal checks the existing four week moving average display and notices its error
+rate is already remarkably low. Spending massive resources to gain a tiny fraction of accuracy is not
+always worth the operational cost.
+                                                NT
+To make the right call, we must compare forecasting methods and measure their real accuracy. Simple
+methods like moving averages deliver stable, interpretable forecasts by smoothing noisy demand into
+actionable insight. Let us see how simple forecasting methods work and how we measure their real
+                                  DE
+
+accuracy.
+
+In this session, we will focus on core forecasting techniques and methods for assessing their predictive
+                    I
+
+
+accuracy. First, we will learn how to select and apply straightforward methods such as moving
+                 NF
+
+
+
+averages, weighted averages and exponential smoothing. Next we will calculate forecast accuracy
+using mean absolute percentage error and related evaluation metrics.
+
+Finally, we will establish criteria to determine when simple models suffice and when additional
+    CO
+
+
+
+
+analytical complexity is warranted. Every business faces a fundamental operational challenge: how to
+predict future demand before orders arrive. Imagine running a retail bookstore trying to determine
+stock for next week.
+
+Ordering too few copies leaves customers disappointed and damages revenue, while ordering too
+many locks up capital in idle inventory. To make an informed decision, we begin by examining our
+recorded historical demand across the past four weeks. Looking closely at the historical data, weekly
+demand bounces between 95 and 110 units.
+
+This fluctuation represents random noise. To see past the short term bumps, we can apply a sliding
+observation window across the recent past. By calculating the arithmetic mean of these past periods,
+
+
+
+
+                                          BITS Pilani Digital | 4
