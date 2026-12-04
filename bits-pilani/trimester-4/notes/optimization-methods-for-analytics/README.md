@@ -5,6 +5,9 @@ class notes and video transcript PDFs.
 
 **Revision:** [Mind map](mind-map.md) — course arc, method picker, formula sheet.
 
+**Exam prep:** [Formula sheet](FORMULA.md), [Story-based learning](stories/Story-Based-Learning.md), sample papers
+[01 (weeks 1-4)](sample-paper-01.md), [02 (weeks 5-8)](sample-paper-02.md), [03 (weeks 9-12)](sample-paper-03.md).
+
 **Sources**
 
 - Raw downloads: [raw/](raw/) (`Week N.zip`, `Optimization_Methods_for_Analytics_ModuleN_Class_Notes.pdf`)
