@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img">
 <style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
-<rect width="900" height="430" fill="#fff"/>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
+<rect width="900" height="430" fill="#fff" />
 <text x="450" y="28" class="t c">Forward diffusion: signal fades, noise takes over</text>
 <text x="30" y="62" class="t">Step by step (Markov chain)</text>
-<rect x="30" y="76" width="90" height="44" class="g" rx="6"/><text x="75" y="104" class="c">x0</text>
-<rect x="190" y="76" width="90" height="44" class="g" rx="6"/><text x="235" y="104" class="c">x1</text>
-<rect x="350" y="76" width="90" height="44" class="g" rx="6"/><text x="395" y="104" class="c">...</text>
-<rect x="510" y="76" width="90" height="44" class="g" rx="6"/><text x="555" y="104" class="c">x(T-1)</text>
-<rect x="670" y="76" width="90" height="44" class="g" rx="6"/><text x="715" y="104" class="c">xT</text>
-<path d="M120,98 H188" class="a"/><path d="M280,98 H348" class="a"/><path d="M440,98 H508" class="a"/><path d="M600,98 H668" class="a"/>
-<text x="450" y="146" class="c">q(x_t | x_t-1) = N( sqrt(1 - beta_t) x_t-1 , beta_t I )   mean shrinks signal, variance adds noise</text>
-<text x="450" y="170" class="c s">beta_t small and increasing: 0.0001 to 0.02 over about 1000 steps. End state xT is about N(0, I).</text>
-<text x="30" y="215" class="t">Closed-form shortcut: jump from x0 to any x_t in one operation</text>
-<text x="450" y="245" class="c" font-weight="bold">x_t = sqrt(abar_t) x0 + sqrt(1 - abar_t) eps,   eps ~ N(0, I)</text>
-<g stroke="#444" stroke-width="1.5" fill="none"><path d="M120,390 V270 M120,390 H520"/></g>
-<text x="320" y="414" class="c s">timestep t (0 to T).  Blue: signal sqrt(abar_t) falls to 0.  Red: noise coefficient rises to 1.</text>
-<path d="M120,285 C250,290 330,360 510,386" fill="none" stroke="#3b82f6" stroke-width="3"/>
-<path d="M120,388 C250,383 330,310 510,288" fill="none" stroke="#ef4444" stroke-width="3"/>
+<rect x="30" y="76" width="90" height="44" class="g" rx="6" /><text x="75" y="104" class="c">x0</text>
+<rect x="190" y="76" width="90" height="44" class="g" rx="6" /><text x="235" y="104" class="c">x1</text>
+<rect x="350" y="76" width="90" height="44" class="g" rx="6" /><text x="395" y="104" class="c">...</text>
+<rect x="510" y="76" width="90" height="44" class="g" rx="6" /><text x="555" y="104" class="c">x(T-1)</text>
+<rect x="670" y="76" width="90" height="44" class="g" rx="6" /><text x="715" y="104" class="c">xT</text>
+<path d="M120,98 H188" class="a" /><path d="M280,98 H348" class="a" /><path d="M440,98 H508" class="a" /><path d="M600,98 H668" class="a" />
+<text x="450" y="146" class="c">q(x<tspan baseline-shift="sub" font-size="75%">t</tspan> | x<tspan baseline-shift="sub" font-size="75%">t</tspan>-1) = N( sqrt(1 - beta<tspan baseline-shift="sub" font-size="75%">t</tspan>) x<tspan baseline-shift="sub" font-size="75%">t</tspan>-1 , beta<tspan baseline-shift="sub" font-size="75%">t</tspan> I )   mean shrinks signal, variance adds noise</text>
+<text x="450" y="170" class="c s">beta<tspan baseline-shift="sub" font-size="75%">t</tspan> small and increasing: 0.0001 to 0.02 over about 1000 steps. End state xT is about N(0, I).</text>
+<text x="30" y="215" class="t">Closed-form shortcut: jump from x0 to any x<tspan baseline-shift="sub" font-size="75%">t</tspan> in one operation</text>
+<text x="450" y="245" class="c" font-weight="bold">x<tspan baseline-shift="sub" font-size="75%">t</tspan> = sqrt(abar<tspan baseline-shift="sub" font-size="75%">t</tspan>) x0 + sqrt(1 - abar<tspan baseline-shift="sub" font-size="75%">t</tspan>) eps,   eps ~ N(0, I)</text>
+<g stroke="#444" stroke-width="1.5" fill="none"><path d="M120,390 V270 M120,390 H520" /></g>
+<text x="320" y="414" class="c s">timestep t (0 to T).  Blue: signal sqrt(abar<tspan baseline-shift="sub" font-size="75%">t</tspan>) falls to 0.  Red: noise coefficient rises to 1.</text>
+<path d="M120,285 C250,290 330,360 510,386" fill="none" stroke="#3b82f6" stroke-width="3" />
+<path d="M120,388 C250,383 330,310 510,288" fill="none" stroke="#ef4444" stroke-width="3" />
 <text x="522" y="392" style="fill:#1d4ed8">signal</text>
 <text x="522" y="292" style="fill:#b91c1c">noise</text>
-<rect x="580" y="285" width="290" height="95" class="o" rx="8"/>
-<text x="725" y="312" class="c">abar_t = product of alpha_s</text><text x="725" y="334" class="c">alpha_t = 1 - beta_t</text><text x="725" y="362" class="c s">t = 500 costs 1 step, not 499</text>
+<rect x="580" y="285" width="290" height="95" class="o" rx="8" />
+<text x="725" y="312" class="c">abar<tspan baseline-shift="sub" font-size="75%">t</tspan> = product of alpha<tspan baseline-shift="sub" font-size="75%">s</tspan></text><text x="725" y="334" class="c">alpha<tspan baseline-shift="sub" font-size="75%">t</tspan> = 1 - beta<tspan baseline-shift="sub" font-size="75%">t</tspan></text><text x="725" y="362" class="c s">t = 500 costs 1 step, not 499</text>
 </svg>

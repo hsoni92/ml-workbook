@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
 <style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
-<linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#9ca3af"/></linearGradient></defs>
-<rect width="900" height="400" fill="#fff"/>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker>
+<linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#bfdbfe" /><stop offset="1" stop-color="#9ca3af" /></linearGradient></defs>
+<rect width="900" height="400" fill="#fff" />
 <text x="450" y="28" class="t c">Diffusion: add noise slowly, learn to remove it</text>
 <g stroke="#3b82f6" stroke-width="1.5">
-<rect x="40" y="90" width="110" height="80" fill="#bfdbfe"/><rect x="215" y="90" width="110" height="80" fill="#b4c4dc"/><rect x="390" y="90" width="110" height="80" fill="#a8b2c2"/><rect x="565" y="90" width="110" height="80" fill="#a0a7b3"/><rect x="740" y="90" width="110" height="80" fill="#9ca3af"/></g>
+<rect x="40" y="90" width="110" height="80" fill="#bfdbfe" /><rect x="215" y="90" width="110" height="80" fill="#b4c4dc" /><rect x="390" y="90" width="110" height="80" fill="#a8b2c2" /><rect x="565" y="90" width="110" height="80" fill="#a0a7b3" /><rect x="740" y="90" width="110" height="80" fill="#9ca3af" /></g>
 <text x="95" y="135" class="c">x0</text><text x="270" y="135" class="c">x1</text><text x="445" y="135" class="c">...</text><text x="620" y="135" class="c">x(T-1)</text><text x="795" y="135" class="c">xT noise</text>
 <text x="95" y="188" class="c s">clean data</text><text x="795" y="188" class="c s">pure Gaussian</text>
-<path d="M152,130 H213" class="a"/><path d="M327,130 H388" class="a"/><path d="M502,130 H563" class="a"/><path d="M677,130 H738" class="a"/>
+<path d="M152,130 H213" class="a" /><path d="M327,130 H388" class="a" /><path d="M502,130 H563" class="a" /><path d="M677,130 H738" class="a" />
 <text x="450" y="70" class="c">Forward: fixed, no parameters, add noise over T steps</text>
 <g stroke="#22c55e" stroke-width="1.5">
-<rect x="40" y="270" width="110" height="80" fill="#bfdbfe"/><rect x="215" y="270" width="110" height="80" fill="#b4c4dc"/><rect x="390" y="270" width="110" height="80" fill="#a8b2c2"/><rect x="565" y="270" width="110" height="80" fill="#a0a7b3"/><rect x="740" y="270" width="110" height="80" fill="#9ca3af"/></g>
+<rect x="40" y="270" width="110" height="80" fill="#bfdbfe" /><rect x="215" y="270" width="110" height="80" fill="#b4c4dc" /><rect x="390" y="270" width="110" height="80" fill="#a8b2c2" /><rect x="565" y="270" width="110" height="80" fill="#a0a7b3" /><rect x="740" y="270" width="110" height="80" fill="#9ca3af" /></g>
 <text x="95" y="315" class="c">new image</text><text x="270" y="315" class="c">x1</text><text x="445" y="315" class="c">...</text><text x="620" y="315" class="c">x(T-1)</text><text x="795" y="315" class="c">start: xT</text>
-<path d="M738,310 H677" class="a"/><path d="M563,310 H502" class="a"/><path d="M388,310 H327" class="a"/><path d="M213,310 H152" class="a"/>
-<rect x="320" y="212" width="260" height="40" class="o" rx="8"/><text x="450" y="238" class="c">U-Net(x_t, t) predicts the noise</text>
+<path d="M738,310 H677" class="a" /><path d="M563,310 H502" class="a" /><path d="M388,310 H327" class="a" /><path d="M213,310 H152" class="a" />
+<rect x="320" y="212" width="260" height="40" class="o" rx="8" /><text x="450" y="238" class="c">U-Net(x<tspan baseline-shift="sub" font-size="75%">t</tspan>, t) predicts the noise</text>
 <text x="450" y="385" class="c">Reverse: the only learned part, one small denoising step at a time</text>
 </svg>

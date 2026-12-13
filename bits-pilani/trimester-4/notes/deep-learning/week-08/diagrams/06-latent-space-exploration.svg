@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="440" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="440" fill="#fff" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Exploring the latent space: interpolation and disentanglement</text>
 <text x="20" y="62" font-weight="bold" fill="#1e293b">Interpolation between two codes</text>
-<rect x="30" y="76" width="420" height="190" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M80,230 C130,110 330,100 400,220" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
-<line x1="80" y1="230" x2="400" y2="220" stroke="#16a34a" stroke-width="3"/>
-<g fill="#3b82f6"><circle cx="80" cy="230" r="9"/><circle cx="400" cy="220" r="9"/></g>
-<g fill="#16a34a"><circle cx="160" cy="228" r="5"/><circle cx="240" cy="226" r="5"/><circle cx="320" cy="223" r="5"/></g>
-<text x="80" y="256" text-anchor="middle" fill="#1e293b" font-size="14">z_A</text><text x="400" y="246" text-anchor="middle" fill="#1e293b" font-size="14">z_B</text>
-<text x="240" y="208" text-anchor="middle" fill="#15803d" font-size="14">linear: z(t) = (1-t) z_A + t z_B</text>
+<rect x="30" y="76" width="420" height="190" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+<path d="M80,230 C130,110 330,100 400,220" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4" />
+<line x1="80" y1="230" x2="400" y2="220" stroke="#16a34a" stroke-width="3" />
+<g fill="#3b82f6"><circle cx="80" cy="230" r="9" /><circle cx="400" cy="220" r="9" /></g>
+<g fill="#16a34a"><circle cx="160" cy="228" r="5" /><circle cx="240" cy="226" r="5" /><circle cx="320" cy="223" r="5" /></g>
+<text x="80" y="256" text-anchor="middle" fill="#1e293b" font-size="14">z<tspan baseline-shift="sub" font-size="75%">A</tspan></text><text x="400" y="246" text-anchor="middle" fill="#1e293b" font-size="14">z<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
+<text x="240" y="208" text-anchor="middle" fill="#15803d" font-size="14">linear: z(t) = (1-t) z<tspan baseline-shift="sub" font-size="75%">A</tspan> + t z<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
 <text x="240" y="126" text-anchor="middle" fill="#7c3aed" font-size="14">spherical (slerp): follows curvature</text>
 <text x="240" y="290" text-anchor="middle" fill="#1e293b" font-size="14">smooth latent space → gradual, meaningful changes</text>
-<line x1="470" y1="55" x2="470" y2="305" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="470" y1="55" x2="470" y2="305" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" />
 <text x="490" y="62" font-weight="bold" fill="#1e293b">Moving one latent dimension</text>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="490" y="80" width="190" height="108" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<rect x="490" y="80" width="190" height="108" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
 <text x="585" y="104" font-weight="bold" font-size="15">Entangled</text><text x="585" y="128">dimension z₃ moves →</text><text x="585" y="148">age, lighting AND pose</text><text x="585" y="168">all shift together</text>
-<rect x="700" y="80" width="170" height="108" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<rect x="700" y="80" width="170" height="108" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
 <text x="785" y="104" font-weight="bold" font-size="15">Disentangled</text><text x="785" y="128">one dimension →</text><text x="785" y="148">one factor changes</text><text x="785" y="168">(e.g. lighting only)</text>
-<rect x="490" y="206" width="380" height="82" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<rect x="490" y="206" width="380" height="82" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
 <text x="680" y="230" font-weight="bold" font-size="15">β-VAE: heavier KL weight β</text><text x="680" y="252">encourages disentanglement</text><text x="680" y="272" fill="#b91c1c">but lowers reconstruction quality</text></g>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="30" y="330" width="840" height="86" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<rect x="30" y="330" width="840" height="86" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
 <text x="450" y="356" font-weight="bold" font-size="15">Why it pays</text>
 <text x="450" y="380">controllability (edit age, lighting, pose cleanly) · better classification, clustering, transfer</text>
 <text x="450" y="402">interpretability: each dimension has a statable meaning</text></g>

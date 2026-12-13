@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Encoder-decoder sequence to sequence">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="400" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="400" fill="#ffffff" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Seq2seq: encoder summarises, decoder writes</text>
-<rect x="40" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<rect x="40" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="75.0" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="75" y1="250" x2="75" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="75" y1="250" x2="75" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
 <text x="75" y="272" font-size="14" text-anchor="middle" fill="#1e293b">the</text>
-<line x1="110" y1="183" x2="140" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="140" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="110" y1="183" x2="140" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="140" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="175.0" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="175" y1="250" x2="175" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="175" y1="250" x2="175" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
 <text x="175" y="272" font-size="14" text-anchor="middle" fill="#1e293b">bank</text>
-<line x1="210" y1="183" x2="240" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="240" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="210" y1="183" x2="240" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="240" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="275.0" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="275" y1="250" x2="275" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="275" y1="250" x2="275" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
 <text x="275" y="272" font-size="14" text-anchor="middle" fill="#1e293b">was</text>
-<line x1="310" y1="183" x2="340" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="340" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="310" y1="183" x2="340" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="340" y="160" width="70" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="375.0" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="375" y1="250" x2="375" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="375" y1="250" x2="375" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
 <text x="375" y="272" font-size="14" text-anchor="middle" fill="#1e293b">muddy</text>
-<line x1="410" y1="183" x2="475" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="480" y="150" width="100" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<line x1="410" y1="183" x2="475" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="480" y="150" width="100" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
 <text x="530.0" y="178.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">Context</text>
 <text x="530.0" y="196.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">vector</text>
-<line x1="580" y1="183" x2="625" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="630" y="160" width="65" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="580" y1="183" x2="625" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="630" y="160" width="65" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="662.5" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="663" y1="160" x2="663" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="663" y="108" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">w_1</text>
-<line x1="695" y1="183" x2="720" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="663" y1="160" x2="663" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<text x="663" y="108" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">w<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+<line x1="695" y1="183" x2="720" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
 <text x="663" y="232" font-size="13" text-anchor="middle" fill="#475569">&lt;s&gt;</text>
-<rect x="720" y="160" width="65" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="720" y="160" width="65" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="752.5" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="753" y1="160" x2="753" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="753" y="108" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">w_2</text>
-<line x1="785" y1="183" x2="810" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="753" y="232" font-size="13" text-anchor="middle" fill="#475569">w_1</text>
-<rect x="810" y="160" width="65" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="753" y1="160" x2="753" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<text x="753" y="108" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">w<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+<line x1="785" y1="183" x2="810" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<text x="753" y="232" font-size="13" text-anchor="middle" fill="#475569">w<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+<rect x="810" y="160" width="65" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="842.5" y="187.9" font-size="14" text-anchor="middle" fill="#1e293b">RNN</text>
-<line x1="843" y1="160" x2="843" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="843" y="108" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">w_3</text>
-<text x="843" y="232" font-size="13" text-anchor="middle" fill="#475569">w_2</text>
+<line x1="843" y1="160" x2="843" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<text x="843" y="108" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">w<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+<text x="843" y="232" font-size="13" text-anchor="middle" fill="#475569">w<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
 <text x="250" y="130" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Encoder (reads tokens)</text>
 <text x="760" y="80" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Decoder (autoregressive)</text>
 <text x="450" y="300" font-size="14" text-anchor="middle" fill="#475569">Each predicted word is fed back as the next input, until the end-of-sequence token.</text>

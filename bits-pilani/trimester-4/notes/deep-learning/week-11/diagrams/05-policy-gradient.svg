@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img">
 <style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
-<rect width="900" height="420" fill="#fff"/>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
+<rect width="900" height="420" fill="#fff" />
 <text x="450" y="28" class="t c">Policy gradient: tune the policy directly</text>
-<rect x="30" y="60" width="150" height="56" class="b" rx="8"/><text x="105" y="84" class="c">Policy pi_theta</text><text x="105" y="104" class="c s">state to actions</text>
-<rect x="230" y="60" width="170" height="56" class="g" rx="8"/><text x="315" y="84" class="c">Run full episode</text><text x="315" y="104" class="c s">Monte Carlo samples</text>
-<rect x="450" y="60" width="150" height="56" class="o" rx="8"/><text x="525" y="84" class="c">Return G_t</text><text x="525" y="104" class="c s">per step</text>
-<rect x="650" y="60" width="220" height="56" class="b" rx="8"/><text x="760" y="84" class="c">Ascent on J(theta)</text><text x="760" y="104" class="c s">raise prob. of good actions</text>
-<path d="M180,88 H228" class="a"/><path d="M400,88 H448" class="a"/><path d="M600,88 H648" class="a"/>
-<path d="M760,118 V150 H105 V118" class="d"/>
+<rect x="30" y="60" width="150" height="56" class="b" rx="8" /><text x="105" y="84" class="c">Policy pi<tspan baseline-shift="sub" font-size="75%">theta</tspan></text><text x="105" y="104" class="c s">state to actions</text>
+<rect x="230" y="60" width="170" height="56" class="g" rx="8" /><text x="315" y="84" class="c">Run full episode</text><text x="315" y="104" class="c s">Monte Carlo samples</text>
+<rect x="450" y="60" width="150" height="56" class="o" rx="8" /><text x="525" y="84" class="c">Return G<tspan baseline-shift="sub" font-size="75%">t</tspan></text><text x="525" y="104" class="c s">per step</text>
+<rect x="650" y="60" width="220" height="56" class="b" rx="8" /><text x="760" y="84" class="c">Ascent on J(theta)</text><text x="760" y="104" class="c s">raise prob. of good actions</text>
+<path d="M180,88 H228" class="a" /><path d="M400,88 H448" class="a" /><path d="M600,88 H648" class="a" />
+<path d="M760,118 V150 H105 V118" class="d" />
 <text x="450" y="170" class="c s">unbiased, but one episode per estimate: very noisy, and no update until the episode ends</text>
 <text x="450" y="212" class="t c">Three variance fixes (none adds bias)</text>
-<rect x="30" y="226" width="270" height="110" class="o" rx="8"/><text x="165" y="252" class="c" font-weight="bold">Causality</text><text x="165" y="276" class="c s">drop rewards before the action:</text><text x="165" y="296" class="c s">it cannot have caused them</text><text x="165" y="320" class="c s">keeps return that followed</text>
-<rect x="315" y="226" width="270" height="110" class="o" rx="8"/><text x="450" y="252" class="c" font-weight="bold">Baseline</text><text x="450" y="276" class="c s">subtract the part of return</text><text x="450" y="296" class="c s">common to all actions in a state</text><text x="450" y="320" class="c s">centred signal</text>
-<rect x="600" y="226" width="270" height="110" class="g" rx="8"/><text x="735" y="252" class="c" font-weight="bold">Advantage A = Q - V</text><text x="735" y="276" class="c s">how much better than typical?</text><text x="735" y="296" class="c s">positive: reinforce</text><text x="735" y="316" class="c s">negative: suppress</text>
+<rect x="30" y="226" width="270" height="110" class="o" rx="8" /><text x="165" y="252" class="c" font-weight="bold">Causality</text><text x="165" y="276" class="c s">drop rewards before the action:</text><text x="165" y="296" class="c s">it cannot have caused them</text><text x="165" y="320" class="c s">keeps return that followed</text>
+<rect x="315" y="226" width="270" height="110" class="o" rx="8" /><text x="450" y="252" class="c" font-weight="bold">Baseline</text><text x="450" y="276" class="c s">subtract the part of return</text><text x="450" y="296" class="c s">common to all actions in a state</text><text x="450" y="320" class="c s">centred signal</text>
+<rect x="600" y="226" width="270" height="110" class="g" rx="8" /><text x="735" y="252" class="c" font-weight="bold">Advantage A = Q - V</text><text x="735" y="276" class="c s">how much better than typical?</text><text x="735" y="296" class="c s">positive: reinforce</text><text x="735" y="316" class="c s">negative: suppress</text>
 <text x="450" y="375" class="c">Unbiased does not mean usable: REINFORCE is unbiased and very noisy.</text>
 </svg>

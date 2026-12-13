@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 495" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
-<g id="grid"><rect width="96" height="96" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M24,0V96M48,0V96M72,0V96M0,24H96M0,48H96M0,72H96" stroke="#94a3b8" stroke-width="1.5"/></g></defs>
-<rect width="900" height="495" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" viewBox="0 0 900 495" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker>
+<g id="grid"><rect width="96" height="96" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5" />
+<path d="M24,0V96M48,0V96M72,0V96M0,24H96M0,48H96M0,72H96" stroke="#94a3b8" stroke-width="1.5" /></g></defs>
+<rect width="900" height="495" fill="#fff" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Scaled dot-product attention in five steps</text>
-<rect x="20" y="150" width="80" height="60" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<rect x="20" y="150" width="80" height="60" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
 <text x="60" y="186" text-anchor="middle" fill="#1e293b" font-weight="bold">X</text>
-<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2"><rect x="150" y="70" width="80" height="44" rx="8"/><rect x="150" y="158" width="80" height="44" rx="8"/><rect x="150" y="246" width="80" height="44" rx="8"/></g>
+<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2"><rect x="150" y="70" width="80" height="44" rx="8" /><rect x="150" y="158" width="80" height="44" rx="8" /><rect x="150" y="246" width="80" height="44" rx="8" /></g>
 <g text-anchor="middle" fill="#1e293b" font-weight="bold"><text x="190" y="98">Q</text><text x="190" y="186">K</text><text x="190" y="274">V</text></g>
-<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="100" y1="170" x2="148" y2="100"/><line x1="100" y1="180" x2="148" y2="180"/><line x1="100" y1="190" x2="148" y2="262"/></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="100" y1="170" x2="148" y2="100" /><line x1="100" y1="180" x2="148" y2="180" /><line x1="100" y1="190" x2="148" y2="262" /></g>
 <text x="125" y="320" text-anchor="middle" fill="#1e293b" font-size="14">1 Project: XWq, XWk, XWv</text>
-<rect x="280" y="110" width="130" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-<text x="345" y="136" text-anchor="middle" fill="#1e293b">2 Score QK^T</text><text x="345" y="158" text-anchor="middle" fill="#1e293b">3 divide by √dk</text>
-<rect x="450" y="110" width="130" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<rect x="280" y="110" width="130" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+<text x="345" y="136" text-anchor="middle" fill="#1e293b">2 Score QK<tspan baseline-shift="super" font-size="75%">T</tspan></text><text x="345" y="158" text-anchor="middle" fill="#1e293b">3 divide by √dk</text>
+<rect x="450" y="110" width="130" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
 <text x="515" y="136" text-anchor="middle" fill="#1e293b">4 Softmax</text><text x="515" y="158" text-anchor="middle" fill="#1e293b">rows sum to 1</text>
-<rect x="620" y="110" width="130" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<rect x="620" y="110" width="130" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
 <text x="685" y="136" text-anchor="middle" fill="#1e293b">5 Weights x V</text><text x="685" y="158" text-anchor="middle" fill="#1e293b">context vectors</text>
-<g stroke="#475569" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M230,92 C255,92 255,130 278,130"/><path d="M230,180 C255,180 255,150 278,150"/><line x1="410" y1="140" x2="448" y2="140"/><line x1="580" y1="140" x2="618" y2="140"/><path d="M230,268 C500,320 640,260 685,172"/></g>
-<line x1="750" y1="140" x2="772" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M230,92 C255,92 255,130 278,130" /><path d="M230,180 C255,180 255,150 278,150" /><line x1="410" y1="140" x2="448" y2="140" /><line x1="580" y1="140" x2="618" y2="140" /><path d="M230,268 C500,320 640,260 685,172" /></g>
+<line x1="750" y1="140" x2="772" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)" />
 <text x="780" y="145" fill="#1e293b" font-size="14">output</text>
 <text x="450" y="356" text-anchor="middle" font-weight="bold" fill="#1e293b">Masked self-attention: the mask is added to the scores BEFORE the softmax</text>
-<g transform="translate(100,390)"><use xlink:href="#grid"/></g>
+<g transform="translate(100,390)"><use ns1:href="#grid" /></g>
 <text x="148" y="382" text-anchor="middle" fill="#1e293b" font-size="14">scores</text>
 <text x="222" y="444" fill="#1e293b" font-size="22">+</text>
-<g transform="translate(270,390)"><use xlink:href="#grid"/>
-<g fill="#fecaca" stroke="#94a3b8" stroke-width="1.5"><rect x="24" y="0" width="24" height="24"/><rect x="48" y="0" width="24" height="24"/><rect x="72" y="0" width="24" height="24"/><rect x="48" y="24" width="24" height="24"/><rect x="72" y="24" width="24" height="24"/><rect x="72" y="48" width="24" height="24"/></g></g>
+<g transform="translate(270,390)"><use ns1:href="#grid" />
+<g fill="#fecaca" stroke="#94a3b8" stroke-width="1.5"><rect x="24" y="0" width="24" height="24" /><rect x="48" y="0" width="24" height="24" /><rect x="72" y="0" width="24" height="24" /><rect x="48" y="24" width="24" height="24" /><rect x="72" y="24" width="24" height="24" /><rect x="72" y="48" width="24" height="24" /></g></g>
 <text x="318" y="382" text-anchor="middle" fill="#1e293b" font-size="14">mask</text>
 <text x="380" y="431" fill="#dc2626" font-size="14">red = -∞</text><text x="380" y="451" fill="#dc2626" font-size="14">(future)</text>
 <text x="470" y="444" fill="#1e293b" font-size="22">→ softmax →</text>
-<g transform="translate(620,390)"><use xlink:href="#grid"/>
-<g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"><rect x="24" y="0" width="24" height="24"/><rect x="48" y="0" width="24" height="24"/><rect x="72" y="0" width="24" height="24"/><rect x="48" y="24" width="24" height="24"/><rect x="72" y="24" width="24" height="24"/><rect x="72" y="48" width="24" height="24"/></g></g>
+<g transform="translate(620,390)"><use ns1:href="#grid" />
+<g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"><rect x="24" y="0" width="24" height="24" /><rect x="48" y="0" width="24" height="24" /><rect x="72" y="0" width="24" height="24" /><rect x="48" y="24" width="24" height="24" /><rect x="72" y="24" width="24" height="24" /><rect x="72" y="48" width="24" height="24" /></g></g>
 <text x="668" y="382" text-anchor="middle" fill="#1e293b" font-size="14">weights</text>
 <text x="735" y="431" fill="#1e293b" font-size="14">future weight = 0;</text><text x="735" y="451" fill="#1e293b" font-size="14">row i sees 0..i only</text>
 </svg>

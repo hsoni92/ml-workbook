@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
 <style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
-<rect width="900" height="400" fill="#fff"/>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
+<rect width="900" height="400" fill="#fff" />
 <text x="450" y="28" class="t c">CycleGAN: translate there and back, no pairs needed</text>
-<rect x="40" y="100" width="150" height="80" class="b" rx="10"/><text x="115" y="132" class="c">x in X</text><text x="115" y="154" class="c s">horse (unpaired set)</text>
-<rect x="375" y="100" width="150" height="80" class="g" rx="10"/><text x="450" y="132" class="c">G(x) in Y</text><text x="450" y="154" class="c s">zebra-looking</text>
-<rect x="710" y="100" width="150" height="80" class="b" rx="10"/><text x="785" y="132" class="c">F(G(x))</text><text x="785" y="154" class="c s">should equal x</text>
-<path d="M190,140 H373" class="a"/><text x="282" y="130" class="c">G: X to Y</text>
-<path d="M525,140 H708" class="a"/><text x="617" y="130" class="c">F: Y to X</text>
-<path d="M785,182 V240 H115 V182" class="d"/>
-<rect x="265" y="222" width="370" height="36" class="o" rx="8"/><text x="450" y="246" class="c">cycle-consistency loss: F(G(x)) is about x</text>
-<rect x="375" y="290" width="150" height="50" class="r" rx="8"/><text x="450" y="312" class="c">D_Y judges G(x):</text><text x="450" y="330" class="c">real zebra?</text>
-<rect x="40" y="290" width="150" height="50" class="r" rx="8"/><text x="115" y="312" class="c">D_X judges F(y):</text><text x="115" y="330" class="c">real horse?</text>
+<rect x="40" y="100" width="150" height="80" class="b" rx="10" /><text x="115" y="132" class="c">x in X</text><text x="115" y="154" class="c s">horse (unpaired set)</text>
+<rect x="375" y="100" width="150" height="80" class="g" rx="10" /><text x="450" y="132" class="c">G(x) in Y</text><text x="450" y="154" class="c s">zebra-looking</text>
+<rect x="710" y="100" width="150" height="80" class="b" rx="10" /><text x="785" y="132" class="c">F(G(x))</text><text x="785" y="154" class="c s">should equal x</text>
+<path d="M190,140 H373" class="a" /><text x="282" y="130" class="c">G: X to Y</text>
+<path d="M525,140 H708" class="a" /><text x="617" y="130" class="c">F: Y to X</text>
+<path d="M785,182 V240 H115 V182" class="d" />
+<rect x="265" y="222" width="370" height="36" class="o" rx="8" /><text x="450" y="246" class="c">cycle-consistency loss: F(G(x)) is about x</text>
+<rect x="375" y="290" width="150" height="50" class="r" rx="8" /><text x="450" y="312" class="c">D<tspan baseline-shift="sub" font-size="75%">Y</tspan> judges G(x):</text><text x="450" y="330" class="c">real zebra?</text>
+<rect x="40" y="290" width="150" height="50" class="r" rx="8" /><text x="115" y="312" class="c">D<tspan baseline-shift="sub" font-size="75%">X</tspan> judges F(y):</text><text x="115" y="330" class="c">real horse?</text>
 <text x="450" y="375" class="c s">Two generators (G, F) and two discriminators, one per direction. Without the cycle loss, images could map arbitrarily.</text>
 </svg>
