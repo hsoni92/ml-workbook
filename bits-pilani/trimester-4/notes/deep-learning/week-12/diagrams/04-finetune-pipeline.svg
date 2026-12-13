@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
-<rect width="900" height="440" fill="none" />
+<rect width="900" height="440" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">The fine-tuning pipeline</text>
 <rect x="20" y="70" width="150" height="90" class="b" rx="8" /><text x="95" y="96" class="c">1. Curate</text><text x="95" y="118" class="c s">instruction, context,</text><text x="95" y="138" class="c s">output; JSONL</text>
 <rect x="190" y="70" width="150" height="90" class="g" rx="8" /><text x="265" y="96" class="c">2. Format</text><text x="265" y="118" class="c s">tokenise, prompt</text><text x="265" y="138" class="c s">template, batch</text>

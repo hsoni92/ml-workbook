@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
-<rect width="900" height="380" fill="none" />
+<rect width="900" height="380" fill="#ffffff" rx="12" />
 <text x="450" y="30" class="t c">GAN: generator vs discriminator</text>
 <rect x="30" y="90" width="120" height="60" class="b" rx="8" /><text x="90" y="116" class="c">Noise z</text><text x="90" y="136" class="c s">simple prior</text>
 <rect x="215" y="90" width="150" height="60" class="o" rx="8" /><text x="290" y="116" class="c">Generator G</text><text x="290" y="136" class="c s">one forward pass</text>

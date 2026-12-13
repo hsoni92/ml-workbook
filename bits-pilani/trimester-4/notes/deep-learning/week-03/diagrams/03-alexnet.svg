@@ -16,7 +16,7 @@
   [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
-<rect width="900" height="400" fill="none" />
+<rect width="900" height="400" fill="#ffffff" rx="12" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">AlexNet: 5 conv layers, 2 FC layers of 4096, 1000-way softmax</text>
 <rect x="20" y="165.0" width="78" height="70" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
 <text x="59.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">Input</text>

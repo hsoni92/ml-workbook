@@ -17,7 +17,7 @@
   [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
-<rect width="900" height="400" fill="none" />
+<rect width="900" height="400" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">Full fine-tuning vs PEFT</text>
 <text x="225" y="62" class="t c">Full fine-tuning</text><text x="675" y="62" class="t c">PEFT (frozen backbone)</text>
 <g class="r"><rect x="60" y="80" width="330" height="36" /><rect x="60" y="120" width="330" height="36" /><rect x="60" y="160" width="330" height="36" /><rect x="60" y="200" width="330" height="36" /></g>

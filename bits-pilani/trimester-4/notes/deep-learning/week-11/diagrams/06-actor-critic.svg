@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
-<rect width="900" height="440" fill="none" />
+<rect width="900" height="440" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">Actor-critic: one plays, one judges</text>
 <rect x="30" y="90" width="150" height="70" class="g" rx="8" /><text x="105" y="120" class="c">Environment</text><text x="105" y="142" class="c s">state s, reward r</text>
 <rect x="290" y="60" width="180" height="60" class="o" rx="8" /><text x="380" y="86" class="c">Actor pi(a | s)</text><text x="380" y="106" class="c s">the policy</text>

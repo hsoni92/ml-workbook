@@ -16,7 +16,7 @@
   [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
-<rect width="900" height="270" fill="none" />
+<rect width="900" height="270" fill="#ffffff" rx="12" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Typical CNN block repeats, then a dense head</text>
 <rect x="25" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
 <text x="66.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Image</text>

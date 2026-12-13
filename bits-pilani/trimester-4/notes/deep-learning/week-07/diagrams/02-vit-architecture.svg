@@ -16,7 +16,7 @@
   [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
-<rect width="900" height="420" fill="none" />
+<rect width="900" height="420" fill="#ffffff" rx="12" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">ViT pipeline: 224x224 image to 197 tokens to class</text>
 <g stroke="#3b82f6" stroke-width="1.5" fill="#dbeafe"><rect x="20" y="70" width="120" height="120" /></g>
 <g stroke="#3b82f6" stroke-width="1"><path d="M50,70V190M80,70V190M110,70V190M20,100H140M20,130H140M20,160H140" /></g>

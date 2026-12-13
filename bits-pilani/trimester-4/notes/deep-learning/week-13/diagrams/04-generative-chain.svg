@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
-<rect width="900" height="400" fill="none" />
+<rect width="900" height="400" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">The generative chain: each family fixes the last one's flaw</text>
 <rect x="20" y="70" width="180" height="90" class="b" rx="10" /><text x="110" y="98" class="c" font-weight="bold">Autoencoder</text><text x="110" y="122" class="c s">stable, fast</text><text x="110" y="142" class="c s" style="fill:#b91c1c">cannot sample (gaps)</text>
 <rect x="250" y="70" width="190" height="90" class="g" rx="10" /><text x="345" y="98" class="c" font-weight="bold">VAE</text><text x="345" y="122" class="c s">samples; ELBO</text><text x="345" y="142" class="c s" style="fill:#b91c1c">blurry output</text>

@@ -16,7 +16,7 @@
   [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
-<rect width="900" height="430" fill="none" />
+<rect width="900" height="430" fill="#ffffff" rx="12" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Self-attention on patches: cost grows with N², so restrict who attends</text>
 <text x="20" y="62" font-weight="bold" fill="#1e293b">Global attention</text>
 <g fill="#dbeafe" stroke="#3b82f6" stroke-width="2"><circle cx="60" cy="90" r="9" /><circle cx="100" cy="90" r="9" /><circle cx="140" cy="90" r="9" /><circle cx="180" cy="90" r="9" /></g>

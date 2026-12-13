@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
-<rect width="900" height="400" fill="none" />
+<rect width="900" height="400" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">Reverse diffusion: small steps make the reverse Gaussian</text>
 <text x="225" y="68" class="t c">Large forward step</text><text x="675" y="68" class="t c">Small forward step (small beta<tspan baseline-shift="sub" font-size="75%">t</tspan>)</text>
 <rect x="30" y="82" width="390" height="120" class="r" rx="8" />

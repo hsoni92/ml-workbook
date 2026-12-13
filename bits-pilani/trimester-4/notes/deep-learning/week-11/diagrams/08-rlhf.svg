@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
-<rect width="900" height="420" fill="none" />
+<rect width="900" height="420" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">RLHF: behave, learn taste, practise on a leash</text>
 <rect x="20" y="80" width="120" height="70" class="b" rx="8" /><text x="80" y="110" class="c">Base LM</text><text x="80" y="132" class="c s">next token</text>
 <rect x="190" y="80" width="170" height="70" class="g" rx="8" /><text x="275" y="104" class="c">1. SFT</text><text x="275" y="126" class="c s">instruction and</text><text x="275" y="144" class="c s">response pairs</text>

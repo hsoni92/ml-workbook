@@ -16,7 +16,7 @@
   [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
-<rect width="900" height="450" fill="none" />
+<rect width="900" height="450" fill="#ffffff" rx="12" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">From raw boxes to final detections</text>
 <rect x="20" y="75" width="150" height="62" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="95.0" y="102.05" font-size="13" text-anchor="middle" fill="#1e293b">CNN: 7x7x30</text>

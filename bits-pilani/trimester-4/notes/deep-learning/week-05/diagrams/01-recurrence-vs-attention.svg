@@ -17,7 +17,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker>
 <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed" /></marker></defs>
-<rect width="900" height="400" fill="none" />
+<rect width="900" height="400" fill="#ffffff" rx="12" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Recurrence vs self-attention</text>
 <text x="225" y="62" text-anchor="middle" font-weight="bold" fill="#b91c1c">RNN / LSTM / GRU: one step at a time</text>
 <g fill="#fee2e2" stroke="#dc2626" stroke-width="2">

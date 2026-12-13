@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
-<rect width="900" height="580" fill="none" />
+<rect width="900" height="580" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">Decision guide: which model for which problem</text>
 <g>
 <rect x="20" y="72" width="130" height="150" class="b" rx="8" /><text x="85" y="140" class="c" font-weight="bold">Perception</text><text x="85" y="160" class="c">images and</text><text x="85" y="178" class="c">sequences</text>

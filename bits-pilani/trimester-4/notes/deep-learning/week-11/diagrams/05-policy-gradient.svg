@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
-<rect width="900" height="420" fill="none" />
+<rect width="900" height="420" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">Policy gradient: tune the policy directly</text>
 <rect x="30" y="60" width="150" height="56" class="b" rx="8" /><text x="105" y="84" class="c">Policy pi<tspan baseline-shift="sub" font-size="75%">theta</tspan></text><text x="105" y="104" class="c s">state to actions</text>
 <rect x="230" y="60" width="170" height="56" class="g" rx="8" /><text x="315" y="84" class="c">Run full episode</text><text x="315" y="104" class="c s">Monte Carlo samples</text>

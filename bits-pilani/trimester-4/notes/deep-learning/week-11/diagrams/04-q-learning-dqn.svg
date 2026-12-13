@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
-<rect width="900" height="480" fill="none" />
+<rect width="900" height="480" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">Q-table to Deep Q-Network</text>
 <text x="30" y="62" class="t">Q-table (small state spaces)</text>
 <rect x="30" y="76" width="120" height="30" class="b" /><rect x="150" y="76" width="90" height="30" class="b" /><rect x="240" y="76" width="90" height="30" class="b" /><rect x="330" y="76" width="90" height="30" class="b" />

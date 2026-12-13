@@ -18,7 +18,7 @@
   [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
 }</style>
 <defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
-<rect width="900" height="400" fill="none" />
+<rect width="900" height="400" fill="#ffffff" rx="12" />
 <text x="450" y="28" class="t c">InfoGAN: the code c must leave a readable trace</text>
 <rect x="30" y="70" width="150" height="56" class="b" rx="8" /><text x="105" y="94" class="c">noise z</text><text x="105" y="114" class="c s">incompressible</text>
 <rect x="30" y="150" width="150" height="56" class="p" rx="8" /><text x="105" y="174" class="c">structured code c</text><text x="105" y="194" class="c s">e.g. rotation, thickness</text>

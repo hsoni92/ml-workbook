@@ -18,7 +18,7 @@
 }</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a" /></marker>
 <g id="g"><rect width="100" height="100" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5" /><path d="M25,0V100M50,0V100M75,0V100M0,25H100M0,50H100M0,75H100" stroke="#94a3b8" stroke-width="1.5" /></g>
 <g id="m"><g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"><rect x="25" width="25" height="25" /><rect x="50" width="25" height="25" /><rect x="75" width="25" height="25" /><rect x="50" y="25" width="25" height="25" /><rect x="75" y="25" width="25" height="25" /><rect x="75" y="50" width="25" height="25" /></g></g></defs>
-<rect width="900" height="420" fill="none" />
+<rect width="900" height="420" fill="#ffffff" rx="12" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Same blocks, different masks: what may each token see?</text>
 <g text-anchor="middle" fill="#1e293b" font-weight="bold"><text x="150" y="64" fill="#1d4ed8">Encoder-only</text><text x="450" y="64" fill="#b45309">Decoder-only</text><text x="750" y="64" fill="#6d28d9">Encoder-decoder</text></g>
 <g transform="translate(100,80)"><use ns1:href="#g" /></g>
