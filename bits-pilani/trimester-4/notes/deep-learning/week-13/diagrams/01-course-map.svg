@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="900" height="380" fill="#fff"/>
+<text x="450" y="28" class="t c">The course in one map: from built-in structure to action</text>
+<path d="M30,150 H870" class="a"/>
+<g stroke="#444" stroke-width="1.5"><rect x="30" y="80" width="90" height="50" fill="#dbeafe"/><rect x="140" y="80" width="140" height="50" fill="#dcfce7"/><rect x="300" y="80" width="190" height="50" fill="#ede9fe"/><rect x="510" y="80" width="170" height="50" fill="#ffedd5"/><rect x="700" y="80" width="170" height="50" fill="#fee2e2"/></g>
+<text x="75" y="102" class="c">Week 1</text><text x="75" y="120" class="c s">Foundations</text>
+<text x="210" y="102" class="c">Weeks 2-3</text><text x="210" y="120" class="c s">Vision</text>
+<text x="395" y="102" class="c">Weeks 4-7</text><text x="395" y="120" class="c s">Sequence, attention</text>
+<text x="595" y="102" class="c">Weeks 8-10</text><text x="595" y="120" class="c s">Generation</text>
+<text x="785" y="102" class="c">Weeks 11-12</text><text x="785" y="120" class="c s">Adaptive AI</text>
+<text x="75" y="190" class="c s">backprop,</text><text x="75" y="208" class="c s">loss, GPUs</text>
+<text x="210" y="190" class="c s">CNN, YOLO,</text><text x="210" y="208" class="c s">U-Net</text>
+<text x="395" y="190" class="c s">RNN, LSTM, attention,</text><text x="395" y="208" class="c s">transformer, ViT</text>
+<text x="595" y="190" class="c s">AE, VAE, GAN,</text><text x="595" y="208" class="c s">diffusion</text>
+<text x="785" y="190" class="c s">RL, RLHF, LoRA,</text><text x="785" y="208" class="c s">RAG, agents</text>
+<path d="M395,225 V250" stroke="#8b5cf6" stroke-width="3"/>
+<text x="395" y="272" class="c" font-weight="bold" style="fill:#6d28d9">Hinge 1 (Week 5)</text>
+<text x="395" y="292" class="c s">before: structure built in; after: data supplies it</text>
+<path d="M740,225 V250" stroke="#ef4444" stroke-width="3"/>
+<text x="740" y="272" class="c" font-weight="bold" style="fill:#b91c1c">Hinge 2 (Week 11)</text>
+<text x="740" y="292" class="c s">before: describe / generate; after: act</text>
+<text x="450" y="340" class="c">A deep network is a large parameterised function optimised by backprop.</text>
+<text x="450" y="362" class="c s">Later weeks decide how to constrain it. Every week had a PyTorch lab.</text>
+</svg>

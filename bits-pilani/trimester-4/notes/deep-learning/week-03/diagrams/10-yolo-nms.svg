@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="YOLO post-processing and NMS">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="450" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">From raw boxes to final detections</text>
+<rect x="20" y="75" width="150" height="62" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="95.0" y="102.05" font-size="13" text-anchor="middle" fill="#1e293b">CNN: 7x7x30</text>
+<text x="95.0" y="119.05" font-size="13" text-anchor="middle" fill="#1e293b">tensor</text>
+<line x1="170" y1="106" x2="198" y2="106" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="198" y="75" width="150" height="62" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="273.0" y="102.05" font-size="13" text-anchor="middle" fill="#1e293b">Drop boxes below</text>
+<text x="273.0" y="119.05" font-size="13" text-anchor="middle" fill="#1e293b">confidence threshold</text>
+<line x1="348" y1="106" x2="376" y2="106" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="376" y="75" width="150" height="62" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="451.0" y="102.05" font-size="13" text-anchor="middle" fill="#1e293b">Sort by</text>
+<text x="451.0" y="119.05" font-size="13" text-anchor="middle" fill="#1e293b">confidence</text>
+<line x1="526" y1="106" x2="554" y2="106" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="554" y="75" width="150" height="62" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="629.0" y="102.05" font-size="13" text-anchor="middle" fill="#1e293b">NMS: remove IoU &gt; 0.5</text>
+<text x="629.0" y="119.05" font-size="13" text-anchor="middle" fill="#1e293b">with a better box</text>
+<line x1="704" y1="106" x2="732" y2="106" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="732" y="75" width="150" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="807.0" y="102.05" font-size="13" text-anchor="middle" fill="#1e293b">Final</text>
+<text x="807.0" y="119.05" font-size="13" text-anchor="middle" fill="#1e293b">detections</text>
+<text x="220" y="185" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Before NMS</text>
+<text x="680" y="185" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">After NMS</text>
+<rect x="100" y="205" width="240" height="190" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<rect x="110" y="245" width="120" height="120" rx="2" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="114" y="239" font-size="13" text-anchor="start" fill="#1e293b" font-weight="bold">0.92</text>
+<rect x="150" y="270" width="120" height="110" rx="2" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="154" y="264" font-size="13" text-anchor="start" fill="#1e293b" font-weight="bold">0.78</text>
+<rect x="190" y="225" width="120" height="125" rx="2" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="194" y="219" font-size="13" text-anchor="start" fill="#1e293b" font-weight="bold">0.64</text>
+<rect x="560" y="205" width="240" height="190" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<rect x="585" y="240" width="120" height="120" rx="2" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="589" y="234" font-size="13" text-anchor="start" fill="#1e293b" font-weight="bold">0.92</text>
+<text x="450" y="300" font-size="14" text-anchor="middle" fill="#475569">keep best,</text>
+<text x="450" y="320" font-size="14" text-anchor="middle" fill="#475569">drop duplicates</text>
+<line x1="350" y1="345" x2="550" y2="345" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="450" y="430" font-size="14" text-anchor="middle" fill="#475569">Many cells shout the same answer: keep the most confident, ignore the rest.</text>
+</svg>

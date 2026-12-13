@@ -8,6 +8,10 @@
 - How U-Net does pixel-level segmentation with an encoder-decoder and skip connections.
 
 ## Evolution of CNN architectures
+![Timeline from LeNet-5 to EfficientNet](diagrams/01-cnn-evolution.svg)
+
+![Inception, residual skip and dense block connection patterns](diagrams/02-structural-ideas.svg)
+
 **Simple idea:** Each famous network fixed the problem the previous one exposed: not just faster computers, but smarter wiring.
 
 **Analogy:** A relay race where each runner fixes the stumble of the last one.
@@ -27,6 +31,8 @@
 **Gotcha:** ResNet's skip connections fix degradation (and gradients) in very deep nets; they are not about adding more filters.
 
 ## AlexNet
+![AlexNet layer stack: 5 conv layers, two 4096 FC layers and softmax](diagrams/03-alexnet.svg)
+
 **Simple idea:** AlexNet showed that a big CNN trained on lots of images with GPUs beats hand-made features by a huge margin.
 
 **Analogy:** Swapping a hand-drawn map for satellite imagery.
@@ -44,6 +50,12 @@
 **Gotcha:** The 10.8-point gap is top-5 error (15.3% vs about 26%), not top-1.
 
 ## VGG
+![One 7x7 filter versus three stacked 3x3 filters](diagrams/04-vgg-stacked-filters.svg)
+
+![VGG-16 five conv stages and three FC layers](diagrams/05-vgg-architecture.svg)
+
+![Top-5 error of AlexNet, VGG and ResNet](diagrams/06-top5-error-timeline.svg)
+
 **Simple idea:** Instead of big filters, stack many tiny 3x3 filters: same view, fewer weights, more thinking steps.
 
 **Analogy:** Reading a page through three small windows in sequence instead of one huge window, with a decision after each.
@@ -67,6 +79,10 @@
 **Gotcha:** Fewer parameters from stacking 3x3 holds per channel comparison; VGG overall is still huge because of its FC layers.
 
 ## Introduction to YOLO
+![Two-stage detector pipeline versus single-pass YOLO](diagrams/07-two-stage-vs-yolo.svg)
+
+![YOLO 7x7 grid with the responsible cell for an object centre](diagrams/08-yolo-grid.svg)
+
 **Simple idea:** Older detectors propose thousands of boxes and check each. YOLO looks at the whole picture once and outputs all boxes and labels together.
 
 **Analogy:** Glancing at a room and naming everything at once instead of inspecting one corner at a time.
@@ -81,6 +97,10 @@
 **Gotcha:** YOLO confidence mixes objectness and box quality, not class correctness.
 
 ## YOLO architecture and working mechanism
+![YOLOv1 output tensor 7x7x30 broken into boxes and class probabilities](diagrams/09-yolo-output-tensor.svg)
+
+![Confidence filtering and non-maximum suppression keep the best box](diagrams/10-yolo-nms.svg)
+
 **Simple idea:** The network fills a fixed-size grid of numbers; reading it gives every box. Then we throw away weak and duplicate boxes.
 
 **Analogy:** Many people shout the same answer; keep the most confident and ignore those who say the same thing.
@@ -100,6 +120,8 @@ flowchart LR
 **Gotcha:** NMS removes boxes with IoU above 0.5 relative to a higher-confidence box, after confidence filtering.
 
 ## YOLO applications and evaluation
+![Intersection over union worked example and mAP thresholds](diagrams/11-iou-and-map.svg)
+
 **Simple idea:** A box counts as right only if it overlaps the truth enough; IoU measures that overlap.
 
 **Analogy:** Two overlapping sticky notes: overlap area divided by total covered area.
@@ -113,6 +135,10 @@ flowchart LR
 **Gotcha:** A higher mAP50-95 than mAP50 is impossible in practice; mAP50-95 is stricter and normally lower.
 
 ## U-Net
+![U-Net encoder, bottleneck, decoder and skip connections](diagrams/12-unet.svg)
+
+![Classification, detection and segmentation outputs compared](diagrams/13-task-comparison.svg)
+
 **Simple idea:** Instead of saying "tumour somewhere", U-Net colours every pixel as tumour or healthy, by squeezing the image to understand it, then expanding to place things exactly.
 
 **Analogy:** Zoom out to recognise the building, then zoom in with the original photo as a guide to trace its outline.

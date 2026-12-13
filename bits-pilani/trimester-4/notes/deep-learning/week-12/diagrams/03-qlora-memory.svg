@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}</style>
+<rect width="900" height="400" fill="#fff"/>
+<text x="450" y="28" class="t c">QLoRA: 70B model memory (GPU)</text>
+<text x="40" y="80" class="s">Full fine-tuning</text>
+<rect x="40" y="90" width="780" height="50" class="r" rx="6"/><text x="430" y="121" class="c">about 840 GB</text>
+<text x="40" y="190" class="s">QLoRA</text>
+<rect x="40" y="200" width="43" height="50" class="g" rx="6"/><text x="100" y="231">about 46 GB (one RTX 4090-class card per the module)</text>
+<text x="450" y="300" class="t c">Why so small</text>
+<rect x="40" y="315" width="400" height="60" class="b" rx="8"/><text x="240" y="340" class="c">Frozen base in 4-bit NF4 (not 16-bit)</text><text x="240" y="360" class="c s">cuts the dominant memory term</text>
+<rect x="460" y="315" width="400" height="60" class="o" rx="8"/><text x="660" y="340" class="c">Under 0.1% trainable, 16-bit adapters</text><text x="660" y="360" class="c s">gradients and optimiser states negligible</text>
+<text x="450" y="394" class="c s" style="display:none">x</text>
+</svg>

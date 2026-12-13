@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 565" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="RNN application configurations">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="565" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Same cell, different wiring</text>
+<text x="30" y="106" font-size="15" text-anchor="start" fill="#1e293b" font-weight="bold">Many to one</text>
+<text x="30" y="128" font-size="13" text-anchor="start" fill="#475569">sentiment analysis</text>
+<rect x="330" y="110" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="358.0" y="132.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="358" y1="178" x2="358" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="386" y1="128" x2="430" y2="128" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="430" y="110" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="458.0" y="132.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="458" y1="178" x2="458" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="486" y1="128" x2="530" y2="128" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="530" y="110" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="558.0" y="132.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="558" y1="178" x2="558" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="586" y1="128" x2="630" y2="128" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="630" y="110" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="658.0" y="132.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="658" y1="178" x2="658" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="686" y1="128" x2="730" y2="128" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="730" y="110" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="758.0" y="132.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="758" y1="178" x2="758" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="758" y1="110" x2="758" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="758" y="72" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<text x="30" y="251" font-size="15" text-anchor="start" fill="#1e293b" font-weight="bold">Many to many</text>
+<text x="30" y="273" font-size="13" text-anchor="start" fill="#475569">text generation (autoregressive)</text>
+<rect x="330" y="255" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="358.0" y="277.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="358" y1="323" x2="358" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="386" y1="273" x2="430" y2="273" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="358" y1="255" x2="358" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="358" y="217" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="430" y="255" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="458.0" y="277.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="458" y1="323" x2="458" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="486" y1="273" x2="530" y2="273" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="458" y1="255" x2="458" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="458" y="217" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="530" y="255" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="558.0" y="277.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="558" y1="323" x2="558" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="586" y1="273" x2="630" y2="273" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="558" y1="255" x2="558" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="558" y="217" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="630" y="255" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="658.0" y="277.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="658" y1="323" x2="658" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="686" y1="273" x2="730" y2="273" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="658" y1="255" x2="658" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="658" y="217" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="730" y="255" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="758.0" y="277.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="758" y1="323" x2="758" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="758" y1="255" x2="758" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="758" y="217" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<text x="30" y="396" font-size="15" text-anchor="start" fill="#1e293b" font-weight="bold">Many to many</text>
+<text x="30" y="418" font-size="13" text-anchor="start" fill="#475569">time series forecasting (next value)</text>
+<rect x="330" y="400" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="358.0" y="422.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="358" y1="468" x2="358" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="386" y1="418" x2="430" y2="418" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="358" y1="400" x2="358" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="358" y="362" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="430" y="400" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="458.0" y="422.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="458" y1="468" x2="458" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="486" y1="418" x2="530" y2="418" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="458" y1="400" x2="458" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="458" y="362" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="530" y="400" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="558.0" y="422.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="558" y1="468" x2="558" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="586" y1="418" x2="630" y2="418" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="558" y1="400" x2="558" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="558" y="362" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="630" y="400" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="658.0" y="422.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="658" y1="468" x2="658" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="686" y1="418" x2="730" y2="418" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="658" y1="400" x2="658" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="658" y="362" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<rect x="730" y="400" width="56" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="758.0" y="422.55" font-size="13" text-anchor="middle" fill="#1e293b">RNN</text>
+<line x1="758" y1="468" x2="758" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="758" y1="400" x2="758" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="758" y="362" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">y</text>
+<text x="450" y="500" font-size="13" text-anchor="middle" fill="#475569">Many to one: no output until the end; the final hidden state scores the whole text.</text>
+<text x="450" y="522" font-size="13" text-anchor="middle" fill="#475569">Autoregressive: each predicted token is the next input. Time-series forecasting uses the same many-to-many idea (history -&gt; future values).</text>
+<text x="450" y="544" font-size="13" text-anchor="middle" fill="#475569">Production: gated cells, LSTM (3 gates + cell state) or GRU (2 gates).</text>
+</svg>

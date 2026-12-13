@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="400" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Transfer learning: pre-train once, adapt many times</text>
+<text x="20" y="62" fill="#1e293b" font-weight="bold">Phase 1: pre-training (billions of unlabelled tokens, costly, once)</text>
+<g text-anchor="middle" fill="#1e293b">
+<rect x="20" y="80" width="200" height="70" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="120" y="108">Unlabelled text</text><text x="120" y="130" font-size="14">no labels needed</text>
+<rect x="290" y="80" width="300" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="440" y="108">Transformer base model</text><text x="440" y="130" font-size="14">context-sensitive token representations</text>
+<rect x="660" y="80" width="210" height="70" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="765" y="108">BERT, GPT, T5</text><text x="765" y="130" font-size="14">weights saved</text></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="220" y1="115" x2="288" y2="115"/><line x1="590" y1="115" x2="658" y2="115"/></g>
+<text x="20" y="200" fill="#1e293b" font-weight="bold">Phase 2: fine-tuning (small labelled set, minutes on one GPU)</text>
+<g text-anchor="middle" fill="#1e293b">
+<rect x="290" y="270" width="300" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="440" y="300">Pre-trained base (reused)</text>
+<rect x="30" y="215" width="200" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="130" y="240" font-size="14">+ classification head</text>
+<rect x="30" y="275" width="200" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="130" y="300" font-size="14">+ translation head</text>
+<rect x="30" y="335" width="200" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="130" y="360" font-size="14">+ QA head</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M290,285 C260,285 260,240 232,236"/><line x1="290" y1="295" x2="232" y2="295"/><path d="M290,305 C260,305 260,350 232,355"/></g>
+<g fill="#1e293b" font-size="14"><text x="620" y="240" font-weight="bold">Before: static embeddings</text><text x="620" y="260">"bank" got one vector in any context;</text><text x="620" y="280">RNNs could not parallelise.</text>
+<text x="620" y="320" font-weight="bold">Now: context rebuilt every layer</text><text x="620" y="340">one base serves many tasks, needing</text><text x="620" y="360">little labelled data.</text></g>
+<line x1="540" y1="152" x2="540" y2="268" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+</svg>

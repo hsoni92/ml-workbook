@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="900" height="400" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Recurrence vs self-attention</text>
+<text x="225" y="62" text-anchor="middle" font-weight="bold" fill="#b91c1c">RNN / LSTM / GRU: one step at a time</text>
+<g fill="#fee2e2" stroke="#dc2626" stroke-width="2">
+<rect x="30" y="100" width="70" height="44" rx="8"/><rect x="130" y="100" width="70" height="44" rx="8"/><rect x="230" y="100" width="70" height="44" rx="8"/><rect x="330" y="100" width="70" height="44" rx="8"/></g>
+<g fill="#1e293b" text-anchor="middle"><text x="65" y="128">t=1</text><text x="165" y="128">t=2</text><text x="265" y="128">t=3</text><text x="365" y="128">t=4</text></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="100" y1="122" x2="128" y2="122"/><line x1="200" y1="122" x2="228" y2="122"/><line x1="300" y1="122" x2="328" y2="122"/></g>
+<text x="225" y="180" text-anchor="middle" fill="#1e293b">step t needs step t-1: serial, no parallelism</text>
+<text x="225" y="204" text-anchor="middle" fill="#1e293b">path from token 1 to token 4 = 3 hops</text>
+<text x="225" y="228" text-anchor="middle" fill="#1e293b">early information fades; gradients decay</text>
+<line x1="450" y1="50" x2="450" y2="260" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="675" y="62" text-anchor="middle" font-weight="bold" fill="#15803d">Self-attention: every token sees every token</text>
+<g fill="#dcfce7" stroke="#16a34a" stroke-width="2">
+<rect x="490" y="100" width="70" height="44" rx="8"/><rect x="590" y="100" width="70" height="44" rx="8"/><rect x="690" y="100" width="70" height="44" rx="8"/><rect x="790" y="100" width="70" height="44" rx="8"/></g>
+<g fill="#1e293b" text-anchor="middle"><text x="525" y="128">t=1</text><text x="625" y="128">t=2</text><text x="725" y="128">t=3</text><text x="825" y="128">t=4</text></g>
+<g fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#b)">
+<path d="M525,100 C560,60 790,60 825,100"/><path d="M825,144 C790,184 560,184 525,144"/>
+<path d="M625,100 C650,75 700,75 725,100"/><path d="M725,144 C700,169 650,169 625,144"/></g>
+<text x="675" y="214" text-anchor="middle" fill="#1e293b">path length of order 1, all computed at once</text>
+<text x="675" y="238" text-anchor="middle" fill="#1e293b">fully parallel; one operation spans the sequence</text>
+<text x="450" y="296" text-anchor="middle" font-weight="bold" fill="#1e293b">Timeline</text>
+<line x1="60" y1="330" x2="840" y2="330" stroke="#94a3b8" stroke-width="3"/>
+<g fill="#dbeafe" stroke="#3b82f6" stroke-width="2"><circle cx="100" cy="330" r="7"/><circle cx="300" cy="330" r="7"/><circle cx="560" cy="330" r="7"/><circle cx="800" cy="330" r="7"/></g>
+<g text-anchor="middle" fill="#1e293b"><text x="100" y="360">2017</text><text x="100" y="382" font-size="14">Attention Is All You Need</text>
+<text x="300" y="360">2018</text><text x="300" y="382" font-size="14">BERT</text>
+<text x="560" y="360">2019-2021</text><text x="560" y="382" font-size="14">GPT-2, GPT-3, ViT, AlphaFold 2</text>
+<text x="800" y="360">later</text><text x="800" y="382" font-size="14">scaled Transformers</text></g>
+</svg>

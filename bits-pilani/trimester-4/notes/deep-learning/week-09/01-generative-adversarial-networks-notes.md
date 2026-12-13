@@ -7,6 +7,8 @@
 - Design variants: DCGAN, conditional GAN, CycleGAN, InfoGAN and BiGAN, and the control each one buys.
 
 ## Mathematical preliminaries
+![Payoff matrix of a zero-sum game showing maximin, minimax and the saddle point](diagrams/01-minimax-game.svg)
+
 **Simple idea:** A GAN is a contest between two players where one's win is exactly the other's loss. Game theory tells us what a stable ending to such a contest looks like.
 
 **Analogy:** A forger and a detective: every trick the forger learns is a lesson the detective must answer.
@@ -27,6 +29,8 @@
 **Gotcha:** Maximin and minimax are different strategies; the theorem says their values coincide, not that they are the same thing.
 
 ## GAN algorithms
+![GAN training loop: noise to generator, fake and real samples to discriminator, with update paths](diagrams/02-gan-loop.svg)
+
 **Simple idea:** One network (Generator) makes fake samples from random noise. Another (Discriminator) guesses real or fake. As the guesser improves, the maker must improve; nobody is told what "realistic" means.
 
 **Analogy:** A counterfeiter and a detective locked in an arms race.
@@ -58,6 +62,8 @@ S -.->|update G via frozen D| G
 **Gotcha:** Only one network is trained at a time; the other is frozen so it acts as a stable loss.
 
 ## Issues in training GANs
+![Vanishing gradients, mode collapse and oscillation with their fixes](diagrams/03-training-failures.svg)
+
 **Simple idea:** Because the two networks have completely opposed goals, any imbalance can wreck learning. These failures come from the objective, not from coding mistakes.
 
 **Analogy:** A teacher so harsh that the student gets zero feedback, or a student who learns one trick that always passes the teacher.
@@ -75,6 +81,8 @@ S -.->|update G via frozen D| G
 **Gotcha:** The fix that matters most is a change of objective (distance), not better code.
 
 ## Wasserstein GANs
+![JS divergence flattens while Earth Mover distance keeps a gradient as two distributions move apart](diagrams/04-wasserstein.svg)
+
 **Simple idea:** The usual GAN measures how much two distributions overlap, which gives no signal when they do not overlap at all. Wasserstein measures how far you must move one pile to match the other, which always gives a direction to improve.
 
 **Analogy:** Two piles of earth far apart: overlap says "zero" no matter how close you get, but "cost to move earth" shrinks the closer they are.
@@ -95,6 +103,8 @@ S -.->|update G via frozen D| G
 **Gotcha:** The Critic outputs a score, not a probability, and is only valid under the 1-Lipschitz constraint.
 
 ## Conditional GANs and DCGANs
+![DCGAN generator and discriminator pipelines with the class label conditioning](diagrams/05-dcgan-cgan.svg)
+
 **Simple idea:** DCGAN is a recipe for building a generator that draws good images. Conditioning lets you ask for a particular kind of image, such as "a 7".
 
 **Analogy:** DCGAN is a well-built printing press; the condition label is the order form telling it what to print.
@@ -118,6 +128,9 @@ S -.->|update G via frozen D| G
 **Gotcha:** Without conditioning, even a good DCGAN is fully random; the user has no control.
 
 ## CycleGANs and InfoGANs
+![CycleGAN with two generators, two discriminators and the cycle-consistency loop](diagrams/06-cyclegan.svg)
+![InfoGAN with structured code c, shared D and Q layers and the mutual information objective](diagrams/07-infogan.svg)
+
 **Simple idea:** CycleGAN translates images between two styles without matching pairs, by insisting you can go there and back and get the original. InfoGAN finds controllable attributes by itself by forcing a code to leave a readable trace in the image.
 
 **Analogy:** CycleGAN: translate English to French and back; you should recover your sentence. InfoGAN: a hidden message must be recoverable from the picture.
@@ -138,6 +151,8 @@ S -.->|update G via frozen D| G
 **Gotcha:** Without cycle-consistency, nothing stops CycleGAN mapping images arbitrarily.
 
 ## Adversarial encoders
+![BiGAN generator, encoder and joint-pair discriminator](diagrams/08-bigan.svg)
+
 **Simple idea:** A normal GAN can turn noise into a picture but cannot turn a picture back into noise. Add a third network, an Encoder, that learns the way back.
 
 **Analogy:** A one-way street versus a road with a return lane.

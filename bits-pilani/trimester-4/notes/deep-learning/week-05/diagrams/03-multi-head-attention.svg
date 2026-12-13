@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="380" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Multi-head attention: h spotlights, then combine</text>
+<rect x="20" y="150" width="90" height="60" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="65" y="176" text-anchor="middle" fill="#1e293b">Input X</text><text x="65" y="196" text-anchor="middle" fill="#1e293b" font-size="14">d_model</text>
+<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2">
+<rect x="170" y="60" width="250" height="56" rx="8"/><rect x="170" y="152" width="250" height="56" rx="8"/><rect x="170" y="244" width="250" height="56" rx="8"/></g>
+<g fill="#1e293b" text-anchor="middle">
+<text x="295" y="84">Head 1: W1Q, W1K, W1V</text><text x="295" y="104" font-size="14">e.g. syntax (subject-verb)</text>
+<text x="295" y="176">Head 2: W2Q, W2K, W2V</text><text x="295" y="196" font-size="14">e.g. coreference (pronoun)</text>
+<text x="295" y="268">Head h: WhQ, WhK, WhV</text><text x="295" y="288" font-size="14">e.g. semantic similarity</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M110,170 C140,170 140,88 168,88"/><line x1="110" y1="180" x2="168" y2="180"/><path d="M110,190 C140,190 140,272 168,272"/>
+<line x1="420" y1="88" x2="478" y2="170"/><line x1="420" y1="180" x2="478" y2="180"/><line x1="420" y1="272" x2="478" y2="190"/></g>
+<text x="295" y="228" text-anchor="middle" fill="#475569" font-size="20">⋮</text>
+<text x="295" y="330" text-anchor="middle" fill="#1e293b" font-size="14">each head: attention in a lower-dimensional subspace, run in parallel</text>
+<rect x="480" y="150" width="140" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="550" y="176" text-anchor="middle" fill="#1e293b">Concatenate</text><text x="550" y="196" text-anchor="middle" fill="#1e293b" font-size="14">width h x d_v</text>
+<rect x="670" y="150" width="90" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="715" y="176" text-anchor="middle" fill="#1e293b">x W_o</text><text x="715" y="196" text-anchor="middle" fill="#1e293b" font-size="14">project</text>
+<rect x="800" y="150" width="80" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="840" y="176" text-anchor="middle" fill="#1e293b">Output</text><text x="840" y="196" text-anchor="middle" fill="#1e293b" font-size="14">d_model</text>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="620" y1="180" x2="668" y2="180"/><line x1="760" y1="180" x2="798" y2="180"/></g>
+<text x="650" y="260" text-anchor="middle" fill="#1e293b" font-size="14">Heads add width (capacity),</text>
+<text x="650" y="280" text-anchor="middle" fill="#1e293b" font-size="14">not depth.</text>
+</svg>

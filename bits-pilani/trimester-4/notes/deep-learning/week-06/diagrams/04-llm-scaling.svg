@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="420" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">LLM scaling: smooth loss, jumpy abilities</text>
+<g transform="translate(0,0)">
+<text x="215" y="62" text-anchor="middle" font-weight="bold" fill="#15803d">Predictable: loss is a power law</text>
+<line x1="70" y1="80" x2="70" y2="300" stroke="#475569" stroke-width="2" marker-start="url(#a)"/>
+<line x1="70" y1="300" x2="380" y2="300" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<g stroke="#e2e8f0" stroke-width="1"><line x1="70" y1="140" x2="380" y2="140"/><line x1="70" y1="220" x2="380" y2="220"/><line x1="150" y1="80" x2="150" y2="300"/><line x1="270" y1="80" x2="270" y2="300"/></g>
+<line x1="85" y1="110" x2="370" y2="270" stroke="#16a34a" stroke-width="3"/>
+<g fill="#16a34a"><circle cx="100" cy="118" r="5"/><circle cx="160" cy="152" r="5"/><circle cx="230" cy="191" r="5"/><circle cx="300" cy="231" r="5"/></g>
+<line x1="300" y1="231" x2="370" y2="270" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="225" y="330" text-anchor="middle" fill="#1e293b" font-size="14">parameters N, data D or compute C (log scale)</text>
+<text x="30" y="190" fill="#1e293b" font-size="14" transform="rotate(-90 30 190)" text-anchor="middle">test loss (log scale)</text>
+<text x="215" y="355" text-anchor="middle" fill="#1e293b" font-size="14">straight line on log-log: small runs extrapolate</text></g>
+<text x="665" y="62" text-anchor="middle" font-weight="bold" fill="#b91c1c">Not predictable: emergent abilities</text>
+<line x1="500" y1="80" x2="500" y2="300" stroke="#475569" stroke-width="2" marker-start="url(#a)"/>
+<line x1="500" y1="300" x2="850" y2="300" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500,290 L640,288 L700,282 C720,230 735,130 760,115 L840,112" fill="none" stroke="#dc2626" stroke-width="3"/>
+<line x1="715" y1="90" x2="715" y2="300" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="715" y="326" text-anchor="middle" fill="#1e293b" font-size="14">scale threshold</text>
+<text x="570" y="270" fill="#1e293b" font-size="14">flat near zero</text>
+<text x="725" y="104" fill="#1e293b" font-size="14">jump: in-context</text><text x="725" y="124" fill="#1e293b" font-size="14" dy="0"></text>
+<text x="675" y="355" text-anchor="middle" fill="#1e293b" font-size="14">e.g. multi-step arithmetic, in-context learning</text>
+<text x="450" y="392" text-anchor="middle" fill="#1e293b" font-size="14">Chinchilla: scale data with parameters, compute C ≈ 6ND. Scaling laws predict loss, not capability.</text>
+</svg>

@@ -8,6 +8,9 @@
 - How pre-train then fine-tune makes transfer learning cheap.
 
 ## Transformer design variants
+
+![Attention masks for encoder-only, decoder-only and encoder-decoder models](diagrams/01-transformer-variants.svg)
+
 **Simple idea:** The three model families use the same building blocks; they differ only in what each word is allowed to see.
 
 **Analogy:** Reading an exam question with the whole page visible (encoder), writing an essay one word at a time without peeking ahead (decoder), or reading a passage then writing a summary (both).
@@ -25,6 +28,9 @@
 **Gotcha:** The families differ in masking and layout, not in the underlying attention or feed-forward layers.
 
 ## BERT and encoder-only models
+
+![BERT masked language modelling pre-training then fine-tuning](diagrams/02-bert-mlm-and-finetuning.svg)
+
 **Simple idea:** Hide some words and make the model guess them from both sides; this teaches it language without needing labels.
 
 **Analogy:** A fill-in-the-blank exercise where you can read the words both before and after the gap.
@@ -45,6 +51,9 @@
 **Gotcha:** BERT does not do open-ended generation; it is for comprehension.
 
 ## GPT and decoder-only models
+
+![GPT autoregressive generation loop](diagrams/03-gpt-generation-loop.svg)
+
 **Simple idea:** Treat every task as "continue this text": predict the next word, add it, repeat.
 
 **Analogy:** Autocomplete on your phone, run over and over on its own output.
@@ -63,6 +72,9 @@ flowchart LR
 **Gotcha:** The mask goes on raw scores before softmax; masking after would not renormalise correctly.
 
 ## Introduction to LLMs
+
+![Power-law loss scaling versus emergent abilities](diagrams/04-llm-scaling.svg)
+
 **Simple idea:** Train a huge model to guess the next word over a huge amount of text; syntax, facts and reasoning pile up as a side effect.
 
 **Analogy:** Reading a whole library and getting very good at finishing sentences, then being coached to be a polite assistant.
@@ -80,6 +92,9 @@ flowchart LR
 **Gotcha:** Scaling laws predict loss, not capability.
 
 ## Advanced topics in transformers
+
+![Quadratic attention cost, FlashAttention tiling and other efficiency techniques](diagrams/05-efficient-attention.svg)
+
 **Simple idea:** Attention gets expensive on long inputs, mostly because moving data is slow, so clever tricks cut memory traffic or the work done.
 
 **Analogy:** A cook who is limited by walking to the pantry, not by chopping speed: keep ingredients on the counter and fetch less.
@@ -98,6 +113,9 @@ flowchart LR
 **Gotcha:** FlashAttention is exact, not an approximation.
 
 ## Tokenisation and vocabulary
+
+![Word, subword and character tokenisation with BPE, WordPiece and SentencePiece](diagrams/06-tokenisation.svg)
+
 **Simple idea:** Models need numbers, so text is cut into pieces: not whole words (too many) and not single letters (too long), but word fragments.
 
 **Analogy:** LEGO bricks: a small set of bricks can build any word, including ones never seen.
@@ -115,6 +133,9 @@ flowchart LR
 **Gotcha:** BPE and WordPiece rely on spaces for word boundaries, which fails in Chinese, Japanese and Thai; SentencePiece avoids this.
 
 ## Inference and decoding strategies
+
+![Greedy, top-k, top-p, temperature and beam search decoding](diagrams/07-decoding-strategies.svg)
+
 **Simple idea:** The model gives a probability for every possible next word; decoding is the rule for choosing one.
 
 **Analogy:** Always ordering the top dish on the menu (greedy) versus rolling a loaded die weighted by how good each dish looks (sampling).
@@ -135,6 +156,9 @@ flowchart LR
 **Gotcha:** Temperature changes the logits before softmax; it does not filter tokens (top-$k$ and top-$p$ do).
 
 ## Transfer learning using transformers
+
+![Pre-train once then fine-tune with small task heads](diagrams/08-transfer-learning.svg)
+
 **Simple idea:** Train once on a mountain of unlabelled text, then adapt cheaply to many tasks.
 
 **Analogy:** A graduate who studied widely, then picks up a specific job in a few days of training.

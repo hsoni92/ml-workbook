@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="900" height="380" fill="#fff"/>
+<text x="450" y="28" class="t c">Same RL loop; the reward source changes the difficulty</text>
+<rect x="30" y="50" width="840" height="50" class="b" rx="8"/><text x="450" y="82" class="c">agent acts, environment returns state and reward, agent learns</text>
+<path d="M150,102 V140" class="a"/><path d="M450,102 V140" class="a"/><path d="M750,102 V140" class="a"/>
+<rect x="30" y="142" width="240" height="40" class="g" rx="8"/><text x="150" y="168" class="c" font-weight="bold">Games (AlphaGo, Atari)</text>
+<rect x="330" y="142" width="240" height="40" class="o" rx="8"/><text x="450" y="168" class="c" font-weight="bold">Robotics</text>
+<rect x="630" y="142" width="240" height="40" class="p" rx="8"/><text x="750" y="168" class="c" font-weight="bold">Language models</text>
+<text x="150" y="212" class="c s">Reward: explicit game score</text><text x="450" y="212" class="c s">Reward: designed by an engineer</text><text x="750" y="212" class="c s">Reward: model fit to human rankings</text>
+<text x="150" y="250" class="c">Billions of free</text><text x="150" y="272" class="c">simulated steps</text><text x="150" y="294" class="c s">failure costs nothing</text>
+<text x="450" y="250" class="c">Each trial costs</text><text x="450" y="272" class="c">time and wear</text><text x="450" y="294" class="c s">sample efficiency dominates</text>
+<text x="750" y="250" class="c">Optimising an</text><text x="750" y="272" class="c">imperfect learned proxy</text><text x="750" y="294" class="c s">GRPO/GSPO verifiers cut cost</text>
+<text x="450" y="350" class="c s">Safe, funny or ethical cannot be written as a function, so RLHF learns the reward from rankings.</text>
+</svg>

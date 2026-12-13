@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#222}.t{font-size:19px;font-weight:bold}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="900" height="580" fill="#fff"/>
+<text x="450" y="28" class="t c">Decision guide: which model for which problem</text>
+<g>
+<rect x="20" y="72" width="130" height="150" class="b" rx="8"/><text x="85" y="140" class="c" font-weight="bold">Perception</text><text x="85" y="160" class="c">images and</text><text x="85" y="178" class="c">sequences</text>
+<rect x="20" y="236" width="130" height="90" class="g" rx="8"/><text x="85" y="276" class="c" font-weight="bold">Generation</text><text x="85" y="294" class="c">and compression</text>
+<rect x="20" y="340" width="130" height="160" class="p" rx="8"/><text x="85" y="416" class="c" font-weight="bold">Acting and</text><text x="85" y="434" class="c" font-weight="bold">adapting</text>
+</g>
+<g class="o">
+<rect x="180" y="72" width="330" height="26" rx="5"/><rect x="180" y="102" width="330" height="26" rx="5"/><rect x="180" y="132" width="330" height="26" rx="5"/><rect x="180" y="162" width="330" height="26" rx="5"/><rect x="180" y="192" width="330" height="26" rx="5"/>
+</g>
+<text x="190" y="90">Small/medium image data</text><text x="190" y="120">Real-time detect / segment</text><text x="190" y="150">Large corpus, long range</text><text x="190" y="180">Short ordered, low resource</text><text x="190" y="210">Language at scale</text>
+<g class="g"><rect x="180" y="236" width="330" height="26" rx="5"/><rect x="180" y="266" width="330" height="26" rx="5"/><rect x="180" y="296" width="330" height="26" rx="5"/></g>
+<text x="190" y="254">Compress, interpolate, anomaly</text><text x="190" y="284">Fast photorealistic sampling</text><text x="190" y="314">Best quality and coverage</text>
+<g class="o"><rect x="180" y="340" width="330" height="26" rx="5"/><rect x="180" y="372" width="330" height="26" rx="5"/><rect x="180" y="404" width="330" height="26" rx="5"/><rect x="180" y="436" width="330" height="26" rx="5"/><rect x="180" y="468" width="330" height="26" rx="5"/></g>
+<text x="190" y="358">Sequential decisions, delayed reward</text><text x="190" y="390">Align an LLM to preferences</text><text x="190" y="422">Adapt an LLM cheaply</text><text x="190" y="454">Private or current knowledge</text><text x="190" y="486">Multi-step tool workflows</text>
+<g class="a"><path d="M512,85 H540"/><path d="M512,115 H540"/><path d="M512,145 H540"/><path d="M512,175 H540"/><path d="M512,205 H540"/><path d="M512,249 H540"/><path d="M512,279 H540"/><path d="M512,309 H540"/><path d="M512,353 H540"/><path d="M512,385 H540"/><path d="M512,417 H540"/><path d="M512,449 H540"/><path d="M512,481 H540"/></g>
+<g class="b"><rect x="545" y="72" width="340" height="26" rx="5"/><rect x="545" y="102" width="340" height="26" rx="5"/><rect x="545" y="132" width="340" height="26" rx="5"/><rect x="545" y="162" width="340" height="26" rx="5"/><rect x="545" y="192" width="340" height="26" rx="5"/></g>
+<text x="555" y="90">CNN or transfer learning</text><text x="555" y="120">YOLO / U-Net</text><text x="555" y="150">ViT (Swin for data efficiency)</text><text x="555" y="180">RNN (LSTM / GRU)</text><text x="555" y="210">Transformer (enc: embed, dec: generate)</text>
+<g class="b"><rect x="545" y="236" width="340" height="26" rx="5"/><rect x="545" y="266" width="340" height="26" rx="5"/><rect x="545" y="296" width="340" height="26" rx="5"/></g>
+<text x="555" y="254">VAE (smooth latent space)</text><text x="555" y="284">GAN (one pass, accept instability)</text><text x="555" y="314">Diffusion (latent, guidance, ControlNet)</text>
+<g class="b"><rect x="545" y="340" width="340" height="26" rx="5"/><rect x="545" y="372" width="340" height="26" rx="5"/><rect x="545" y="404" width="340" height="26" rx="5"/><rect x="545" y="436" width="340" height="26" rx="5"/><rect x="545" y="468" width="340" height="26" rx="5"/></g>
+<text x="555" y="358">RL (DQN discrete, PPO general)</text><text x="555" y="390">RLHF: SFT, reward model, PPO + KL</text><text x="555" y="422">LoRA (QLoRA if hardware-bound)</text><text x="555" y="454">RAG (agentic RAG for multi-hop)</text><text x="555" y="486">Agents + orchestration (chain first)</text>
+<text x="450" y="566" class="c">Pick the least structure your data volume supports, then match the objective to the task.</text>
+</svg>

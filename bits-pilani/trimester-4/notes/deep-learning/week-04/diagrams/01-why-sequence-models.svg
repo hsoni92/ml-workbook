@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="MLP limits versus recurrent feedback loop">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Why order matters: MLP walls and the recurrent fix</text>
+<text x="225" y="80" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">MLP: three walls</text>
+<rect x="30" y="100" width="390" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="225" y="126" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Fixed input width</text>
+<text x="225" y="148" font-size="13" text-anchor="middle" fill="#475569">pad = wasted compute, crop = lost info</text>
+<rect x="30" y="180" width="390" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="225" y="206" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">No memory</text>
+<text x="225" y="228" font-size="13" text-anchor="middle" fill="#475569">every sample processed alone</text>
+<rect x="30" y="260" width="390" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="225" y="286" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">No parameter sharing</text>
+<text x="225" y="308" font-size="13" text-anchor="middle" fill="#475569">pattern at position 1 not reused at 5</text>
+<line x1="450" y1="80" x2="450" y2="340" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="675" y="80" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">RNN: feedback loop</text>
+<rect x="620" y="190" width="110" height="56" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="675.0" y="213.9" font-size="14" text-anchor="middle" fill="#1e293b">hidden state</text>
+<text x="675.0" y="231.9" font-size="14" text-anchor="middle" fill="#1e293b">h_t</text>
+<path d="M675,190 C675,130 745,130 745,160 C745,185 735,205 730,215" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+<text x="790" y="140" font-size="13" text-anchor="middle" fill="#2563eb" font-weight="bold">carries history</text>
+<line x1="675" y1="310" x2="675" y2="248" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="675" y="330" font-size="14" text-anchor="middle" fill="#1e293b">input x_t</text>
+<text x="675" y="265" font-size="13" text-anchor="middle" fill="#1e293b"></text>
+<text x="675" y="372" font-size="14" text-anchor="middle" fill="#475569">one weight set reused at every step; any sequence length</text>
+<text x="450" y="400" font-size="14" text-anchor="middle" fill="#475569">"bank" means different things depending on its neighbours: order carries meaning.</text>
+</svg>

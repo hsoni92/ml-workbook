@@ -8,6 +8,8 @@
 - How RLHF aligns language models with a reward model and a KL penalty.
 
 ## Introduction to RL
+![Agent and environment loop exchanging actions, rewards and states](diagrams/01-agent-environment-loop.svg)
+
 **Simple idea:** An agent tries things, the world replies with a score and a new situation, and the agent learns to do more of what scored well. Nobody ever tells it the right move.
 
 **Analogy:** Teaching a dog tricks with treats: no instructions, only consequences, often delayed.
@@ -27,6 +29,8 @@
 **Gotcha:** Reward and return are different; the agent optimises return, not reward.
 
 ## Markov decision processes
+![MDP with stochastic transitions, discounted return example, and plan versus policy](diagrams/02-mdp.svg)
+
 **Simple idea:** Write any decision problem as four lists: situations, moves, how moves change situations (with luck involved), and scores. The present situation is all you need to remember.
 
 **Analogy:** A board game where only the current board matters, not how the pieces got there, and dice make outcomes uncertain.
@@ -48,6 +52,8 @@
 **Gotcha:** Because transitions are random, the learned object must be a policy, not a plan.
 
 ## Value functions and the Bellman equation
+![Bellman backup tree showing values flowing up from successor states](diagrams/03-bellman-backup.svg)
+
 **Simple idea:** Give every situation a "how good is it to be here" number, and every move a "how good is this move" number. A situation is worth its reward now plus the discounted worth of where you land.
 
 **Analogy:** A chess position's value equals what you win this move plus what the next position is worth.
@@ -67,6 +73,8 @@
 **Gotcha:** All three need the transition function, rarely available outside a simulator. That gap is why Q-learning exists.
 
 ## Q-learning and deep Q-networks
+![Q-table compared with a DQN using experience replay and a target network](diagrams/04-q-learning-dqn.svg)
+
 **Simple idea:** Keep a cheat sheet scoring every move in every situation, and fix entries as you play. When there are too many situations, let a neural network fill in the sheet.
 
 **Analogy:** A restaurant rating book you update after each meal; for a city too large for a book, you train a critic who guesses ratings.
@@ -83,6 +91,8 @@
 **Gotcha:** Replay and target networks are about stability, not accuracy. Removing either breaks training.
 
 ## Policy gradient methods
+![REINFORCE loop and the three variance-reduction fixes](diagrams/05-policy-gradient.svg)
+
 **Simple idea:** Skip scoring situations; tune the decision rule directly, nudging it toward behaviour that earned more return.
 
 **Analogy:** A basketball player adjusting their shot after each attempt, instead of first building a table of how good every court position is.
@@ -103,6 +113,8 @@
 **Gotcha:** Unbiased does not mean usable. REINFORCE is unbiased and very noisy.
 
 ## Actor-critic methods
+![Actor and critic exchanging advantage signals, and the REINFORCE to PPO progression](diagrams/06-actor-critic.svg)
+
 **Simple idea:** One network plays (the actor), another judges how good the situation was (the critic). The judge's feedback tells the player how much better a move was than average.
 
 **Analogy:** An athlete and a coach: the athlete acts, the coach scores the position, and the athlete adjusts.
@@ -123,6 +135,8 @@
 **Gotcha:** The whole REINFORCE-to-PPO arc is about limiting how much damage one bad gradient estimate can do.
 
 ## RL applications
+![Reward sources and consequences for games, robotics and language models](diagrams/07-rl-applications.svg)
+
 **Simple idea:** The same loop everywhere; only where the reward comes from changes, and that decides how hard the job is.
 
 **Analogy:** Practising in a free video game versus practising on a real, breakable robot.
@@ -138,6 +152,8 @@
 - Field trend: automated verifiers (GRPO, GSPO) to reduce costly human annotation.
 
 ## RLHF
+![RLHF pipeline: SFT, reward model, PPO with KL penalty](diagrams/08-rlhf.svg)
+
 **Simple idea:** Teach a model to behave, then teach a judge what people prefer, then let the model practise against the judge on a leash so it cannot cheat.
 
 **Analogy:** An apprentice copies a master (SFT), a critic learns taste from rankings (reward model), then the apprentice improves under supervision tied to their starting style (KL penalty).

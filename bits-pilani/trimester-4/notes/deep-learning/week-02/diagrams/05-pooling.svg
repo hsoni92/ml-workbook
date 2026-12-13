@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 435" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Max and average pooling on a 4x4 map">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="435" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Pooling: 2 x 2 window, stride 2</text>
+<text x="450.0" y="52" font-size="14" text-anchor="middle" fill="#475569">No learnable weights; it only downsamples</text>
+<text x="130" y="90" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Input 4 x 4</text>
+<rect x="50" y="105" width="52" height="52" rx="0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="76.0" y="136.95" font-size="17" text-anchor="middle" fill="#1e293b">1</text>
+<rect x="102" y="105" width="52" height="52" rx="0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="128.0" y="136.95" font-size="17" text-anchor="middle" fill="#1e293b">1</text>
+<rect x="154" y="105" width="52" height="52" rx="0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="180.0" y="136.95" font-size="17" text-anchor="middle" fill="#1e293b">2</text>
+<rect x="206" y="105" width="52" height="52" rx="0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="232.0" y="136.95" font-size="17" text-anchor="middle" fill="#1e293b">4</text>
+<rect x="50" y="157" width="52" height="52" rx="0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="76.0" y="188.95" font-size="17" text-anchor="middle" fill="#1e293b">5</text>
+<rect x="102" y="157" width="52" height="52" rx="0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="128.0" y="188.95" font-size="17" text-anchor="middle" fill="#1e293b">6</text>
+<rect x="154" y="157" width="52" height="52" rx="0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="180.0" y="188.95" font-size="17" text-anchor="middle" fill="#1e293b">7</text>
+<rect x="206" y="157" width="52" height="52" rx="0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="232.0" y="188.95" font-size="17" text-anchor="middle" fill="#1e293b">8</text>
+<rect x="50" y="209" width="52" height="52" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="76.0" y="240.95" font-size="17" text-anchor="middle" fill="#1e293b">2</text>
+<rect x="102" y="209" width="52" height="52" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="128.0" y="240.95" font-size="17" text-anchor="middle" fill="#1e293b">1</text>
+<rect x="154" y="209" width="52" height="52" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="180.0" y="240.95" font-size="17" text-anchor="middle" fill="#1e293b">3</text>
+<rect x="206" y="209" width="52" height="52" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="232.0" y="240.95" font-size="17" text-anchor="middle" fill="#1e293b">2</text>
+<rect x="50" y="261" width="52" height="52" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="76.0" y="292.95" font-size="17" text-anchor="middle" fill="#1e293b">0</text>
+<rect x="102" y="261" width="52" height="52" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="128.0" y="292.95" font-size="17" text-anchor="middle" fill="#1e293b">3</text>
+<rect x="154" y="261" width="52" height="52" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="180.0" y="292.95" font-size="17" text-anchor="middle" fill="#1e293b">1</text>
+<rect x="206" y="261" width="52" height="52" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="232.0" y="292.95" font-size="17" text-anchor="middle" fill="#1e293b">4</text>
+<text x="435" y="138" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Max pool</text>
+<text x="435" y="183" font-size="13" text-anchor="middle" fill="#475569">largest value in window</text>
+<line x1="270" y1="157" x2="600" y2="157" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="435" y="285" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Average pool</text>
+<text x="435" y="330" font-size="13" text-anchor="middle" fill="#475569">mean of window</text>
+<line x1="270" y1="307" x2="600" y2="307" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="680" y="90" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Max: 2 x 2</text>
+<rect x="620" y="105" width="52" height="52" rx="0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="646.0" y="137.3" font-size="18" text-anchor="middle" fill="#1e293b">6</text>
+<rect x="672" y="105" width="52" height="52" rx="0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="698.0" y="137.3" font-size="18" text-anchor="middle" fill="#1e293b">8</text>
+<rect x="620" y="157" width="52" height="52" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="646.0" y="189.3" font-size="18" text-anchor="middle" fill="#1e293b">3</text>
+<rect x="672" y="157" width="52" height="52" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="698.0" y="189.3" font-size="18" text-anchor="middle" fill="#1e293b">4</text>
+<text x="680" y="240" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Average: 2 x 2</text>
+<rect x="620" y="255" width="52" height="52" rx="0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="646.0" y="286.25" font-size="15" text-anchor="middle" fill="#1e293b">3.25</text>
+<rect x="672" y="255" width="52" height="52" rx="0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="698.0" y="286.25" font-size="15" text-anchor="middle" fill="#1e293b">5.25</text>
+<rect x="620" y="307" width="52" height="52" rx="0" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+<text x="646.0" y="338.25" font-size="15" text-anchor="middle" fill="#1e293b">1.50</text>
+<rect x="672" y="307" width="52" height="52" rx="0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="698.0" y="338.25" font-size="15" text-anchor="middle" fill="#1e293b">2.50</text>
+<text x="450" y="410" font-size="14" text-anchor="middle" fill="#475569">Max keeps the strongest signal (default in AlexNet, VGG, ResNet); average keeps diffuse signal.</text>
+</svg>

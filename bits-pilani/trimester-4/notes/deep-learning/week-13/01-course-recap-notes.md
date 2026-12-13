@@ -7,6 +7,8 @@
 - Where the two hinges fall (Week 5 and Week 11) and how to choose a model for a problem.
 
 ## The course in one map
+![Timeline of course weeks with the two hinges](diagrams/01-course-map.svg)
+
 **Simple idea:** Every week is a step along one line: first we tell the model how the world is shaped, later we let it work that out from data, finally we let it act.
 
 **Analogy:** Learning to cook from a strict recipe, then from taste, then running a kitchen.
@@ -25,6 +27,8 @@
 - Every week had a PyTorch lab (for example DQN in CartPole at Week 11, LoRA with Hugging Face PEFT at Week 12).
 
 ## Structure built in: CNN and RNN
+![CNN shared kernel versus RNN recurrent hidden state](diagrams/02-cnn-rnn.svg)
+
 **Simple idea:** Tell the model up front what pictures or sentences are like, and it learns from far less data.
 
 **Analogy:** Giving a student a worked template; fast to learn, but limited to what the template allows.
@@ -40,6 +44,8 @@
 **Gotcha:** The RNN's fatal limit is not gradient decay; LSTM and GRU fixed that. It is that step $t$ waits for $t-1$, so it cannot parallelise on a GPU.
 
 ## Structure learned: Transformer and ViT
+![Self-attention connections and ViT patch tokenisation of a 224 by 224 image](diagrams/03-transformer-vit.svg)
+
 **Simple idea:** Let every piece look at every other piece and learn which matters, instead of assuming neighbours matter.
 
 **Analogy:** A meeting where everyone hears everyone, versus a game of telephone down a line.
@@ -61,6 +67,8 @@
 - Swin and DeiT reintroduce some locality or efficiency to recover data efficiency.
 
 ## The generative chain
+![Chain from autoencoder to VAE to GAN to diffusion with strengths and flaws](diagrams/04-generative-chain.svg)
+
 **Simple idea:** Each generative family fixes the main flaw of the previous one, and brings a new flaw.
 
 **Analogy:** A relay where each runner fixes the last runner's stumble but has their own.
@@ -86,6 +94,8 @@ flowchart LR
 - Read the last two rows together: quality and stability run one way, sampling speed the other.
 
 ## Decision guide: which model for which problem
+![Mapping of problem types to recommended models](diagrams/05-decision-guide.svg)
+
 **Simple idea:** Pick the least structure that your data volume can support, then match the objective to the task.
 
 **Analogy:** Choosing a tool by the job and the materials on hand.

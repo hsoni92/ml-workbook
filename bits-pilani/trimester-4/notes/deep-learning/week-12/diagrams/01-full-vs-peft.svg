@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}</style>
+<rect width="900" height="400" fill="#fff"/>
+<text x="450" y="28" class="t c">Full fine-tuning vs PEFT</text>
+<text x="225" y="62" class="t c">Full fine-tuning</text><text x="675" y="62" class="t c">PEFT (frozen backbone)</text>
+<g class="r"><rect x="60" y="80" width="330" height="36"/><rect x="60" y="120" width="330" height="36"/><rect x="60" y="160" width="330" height="36"/><rect x="60" y="200" width="330" height="36"/></g>
+<text x="225" y="104" class="c">layer: all weights trained</text><text x="225" y="144" class="c">layer: all weights trained</text><text x="225" y="184" class="c">layer: all weights trained</text><text x="225" y="224" class="c">layer: all weights trained</text>
+<g class="b"><rect x="510" y="80" width="330" height="36"/><rect x="510" y="120" width="330" height="36"/><rect x="510" y="160" width="330" height="36"/><rect x="510" y="200" width="330" height="36"/></g>
+<text x="675" y="104" class="c">frozen layer</text><text x="675" y="144" class="c">frozen layer</text><text x="675" y="184" class="c">frozen layer</text><text x="675" y="224" class="c">frozen layer</text>
+<g class="o"><rect x="850" y="124" width="36" height="28" rx="6"/><rect x="850" y="204" width="36" height="28" rx="6"/></g>
+<text x="868" y="270" class="c s">small</text><text x="868" y="288" class="c s">add-on</text>
+<text x="225" y="266" class="c">Updates every weight</text><text x="225" y="288" class="c s">pre-training-scale memory, forgetting risk</text>
+<text x="675" y="266" class="c">Trains about 0.1 to 1% of parameters</text><text x="675" y="288" class="c s">fits a 16 GB consumer GPU</text>
+<rect x="30" y="315" width="840" height="60" class="g" rx="8"/>
+<text x="450" y="340" class="c">PEFT families: LoRA (low-rank matrices in attention), adapters (bottleneck layers),</text><text x="450" y="362" class="c">prompt / prefix tuning (learnable tokens). Over 95% of performance at a fraction of cost.</text>
+</svg>

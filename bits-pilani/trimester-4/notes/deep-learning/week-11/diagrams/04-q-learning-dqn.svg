@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="480" fill="#fff"/>
+<text x="450" y="28" class="t c">Q-table to Deep Q-Network</text>
+<text x="30" y="62" class="t">Q-table (small state spaces)</text>
+<rect x="30" y="76" width="120" height="30" class="b"/><rect x="150" y="76" width="90" height="30" class="b"/><rect x="240" y="76" width="90" height="30" class="b"/><rect x="330" y="76" width="90" height="30" class="b"/>
+<text x="90" y="97" class="c s">state</text><text x="195" y="97" class="c s">left</text><text x="285" y="97" class="c s">right</text><text x="375" y="97" class="c s">jump</text>
+<rect x="30" y="106" width="120" height="30" class="g"/><rect x="150" y="106" width="90" height="30" fill="#fff" stroke="#3b82f6"/><rect x="240" y="106" width="90" height="30" fill="#fde68a" stroke="#3b82f6"/><rect x="330" y="106" width="90" height="30" fill="#fff" stroke="#3b82f6"/>
+<text x="90" y="127" class="c">s1</text><text x="195" y="127" class="c s">Q(s1,left)</text><text x="285" y="127" class="c s">best Q</text><text x="375" y="127" class="c s">Q(s1,jump)</text>
+<rect x="30" y="136" width="120" height="30" class="g"/><rect x="150" y="136" width="90" height="30" fill="#fff" stroke="#3b82f6"/><rect x="240" y="136" width="90" height="30" fill="#fff" stroke="#3b82f6"/><rect x="330" y="136" width="90" height="30" fill="#fff" stroke="#3b82f6"/>
+<text x="90" y="157" class="c">s2</text><text x="285" y="157" class="c s">...</text>
+<text x="460" y="97" class="s">each cell = estimated discounted</text><text x="460" y="117" class="s">future reward, no model needed</text><text x="460" y="145" class="s">epsilon-greedy: mostly best action,</text><text x="460" y="165" class="s">sometimes random (explore)</text>
+<g transform="translate(0,20)"><text x="30" y="215" class="t">DQN (pixels: too many states for a table)</text>
+<rect x="30" y="240" width="130" height="70" class="g" rx="8"/><text x="95" y="270" class="c">state (frames)</text>
+<rect x="210" y="240" width="170" height="70" class="o" rx="8"/><text x="295" y="268" class="c">Online Q-network</text><text x="295" y="290" class="c s">outputs Q for all actions</text>
+<rect x="430" y="240" width="130" height="70" class="b" rx="8"/><text x="495" y="268" class="c">Q(s,a1)</text><text x="495" y="288" class="c">Q(s,a2) ...</text>
+<path d="M160,275 H208" class="a"/><path d="M380,275 H428" class="a"/>
+<rect x="620" y="225" width="250" height="55" class="p" rx="8"/><text x="745" y="248" class="c">Experience replay buffer</text><text x="745" y="268" class="c s">last N (s, a, r, s'), random batches</text>
+<rect x="620" y="305" width="250" height="55" class="p" rx="8"/><text x="745" y="328" class="c">Target network (frozen copy)</text><text x="745" y="348" class="c s">refreshed every C steps (e.g. 1000)</text>
+<path d="M620,252 H590 V225 H295 V238" class="d"/><path d="M620,332 H295 V312" class="d"/></g>
+<text x="450" y="420" class="c">Replay breaks correlation between near-identical frames. Target network stops the target moving each update.</text>
+<text x="450" y="444" class="c s">Both are about stability, not accuracy: removing either breaks training.</text>
+</svg>

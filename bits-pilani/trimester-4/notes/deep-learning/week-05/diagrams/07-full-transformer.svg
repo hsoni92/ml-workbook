@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs>
+<rect width="900" height="460" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">The complete Transformer: encoder reads, decoder writes</text>
+<g text-anchor="middle" fill="#1e293b">
+<rect x="60" y="390" width="220" height="40" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="170" y="415">Source tokens + PE</text>
+<rect x="60" y="180" width="220" height="170" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="170" y="212" font-weight="bold">Encoder x N</text><text x="170" y="240" font-size="14">self-attention</text><text x="170" y="262" font-size="14">feed-forward</text><text x="170" y="284" font-size="14">(Add &amp; Norm each)</text><text x="170" y="320" font-size="14">all tokens at once</text>
+<rect x="600" y="390" width="240" height="40" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="720" y="415">Target so far + PE</text>
+<rect x="600" y="150" width="240" height="200" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="720" y="182" font-weight="bold">Decoder x N</text><text x="720" y="210" font-size="14">masked self-attention</text><text x="720" y="232" font-size="14">cross-attention (Q from decoder)</text><text x="720" y="254" font-size="14">feed-forward</text><text x="720" y="276" font-size="14">(Add &amp; Norm each)</text><text x="720" y="320" font-size="14">causal mask in training</text>
+<rect x="600" y="88" width="240" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="720" y="112">Linear + softmax</text>
+<rect x="640" y="46" width="160" height="0"/>
+<text x="720" y="60" fill="#1e293b" font-weight="bold">next token (loss: cross-entropy)</text>
+<ellipse cx="440" cy="265" rx="70" ry="44" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="440" y="260" font-weight="bold">memory</text><text x="440" y="280" font-size="14">K, V</text></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="170" y1="390" x2="170" y2="352"/><line x1="720" y1="390" x2="720" y2="352"/><line x1="720" y1="150" x2="720" y2="126"/><line x1="720" y1="88" x2="720" y2="68"/></g>
+<g stroke="#16a34a" stroke-width="2.5" marker-end="url(#g)"><line x1="280" y1="265" x2="368" y2="265"/><line x1="510" y1="265" x2="598" y2="265"/></g>
+<text x="440" y="340" text-anchor="middle" fill="#1e293b" font-size="14">encoder output feeds</text><text x="440" y="360" text-anchor="middle" fill="#1e293b" font-size="14">every decoder layer</text>
+<g fill="#1e293b" font-size="14"><text x="60" y="70">One Q/K/V primitive,</text><text x="60" y="90">three jobs: self, masked</text><text x="60" y="110">self, cross attention.</text><text x="60" y="130">Only the routing changes.</text></g>
+<path d="M840,70 C880,70 880,410 842,410" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="880" y="250" text-anchor="end" fill="#64748b" font-size="13" transform="rotate(90 880 250)">output fed back</text>
+</svg>

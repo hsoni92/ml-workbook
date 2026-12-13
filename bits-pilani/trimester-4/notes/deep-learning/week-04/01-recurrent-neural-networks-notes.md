@@ -8,6 +8,10 @@
 - Which RNN configurations ship in real applications.
 
 ## Introduction to sequence modelling
+![MLP limitations versus a recurrent feedback loop](diagrams/01-why-sequence-models.svg)
+
+![Sequence to vector, vector to sequence and sequence to sequence](diagrams/02-sequence-paradigms.svg)
+
 **Simple idea:** Some data only makes sense in order: "bank" means different things depending on its neighbours. We need a network that remembers what it has already seen.
 
 **Analogy:** Reading a sentence one word at a time while keeping a running mental summary, versus being shown every word as an unordered pile of cards.
@@ -28,6 +32,8 @@
 Arc of the field: MLP -> RNN -> LSTM -> Transformer.
 
 ## RNN architecture
+![RNN folded and unrolled over time with shared U, W and V](diagrams/03-rnn-unrolled.svg)
+
 **Simple idea:** At each step the network mixes the new input with its memory of the past, and writes the result back as the new memory.
 
 **Analogy:** A note you rewrite after every page you read: new page plus old note gives the updated note.
@@ -55,6 +61,10 @@ flowchart LR
 **Gotcha:** Unrolling does not multiply parameters. Memory for activations does grow with $T$, parameters do not.
 
 ## Training RNNs
+![Backpropagation through time and exploding, stable and vanishing gradient regimes](diagrams/04-bptt-gradient-regimes.svg)
+
+![Gradient clipping and truncated BPTT](diagrams/05-clipping-and-truncated-bptt.svg)
+
 **Simple idea:** To learn, errors must travel backwards through every time step. Passing through the same matrix again and again either blows the error up or squeezes it to nothing.
 
 **Analogy:** Photocopying a photocopy of a photocopy: if each copy brightens slightly the picture saturates; if each dims slightly it disappears.
@@ -79,6 +89,10 @@ Two patches for the symptoms:
 **Gotcha:** Clipping only cures explosion, not vanishing. Vanishing needs a structural fix (LSTM/GRU). Instability is structural, not a bug.
 
 ## LSTM networks
+![LSTM cell with forget, input and output gates on the cell state](diagrams/06-lstm-cell.svg)
+
+![Vanilla RNN memory fades while LSTM cell state persists](diagrams/07-rnn-vs-lstm-memory.svg)
+
 **Simple idea:** Give the network a separate protected notebook (the cell state) that is only edited by small, controlled additions and erasures, so old facts survive.
 
 **Analogy:** A conveyor belt running past three workers: one removes items, one places new items, one picks what to show; the belt itself is never squashed.
@@ -99,6 +113,10 @@ Two patches for the symptoms:
 **Gotcha:** The LSTM does not remove the Jacobian product by magic; the additive path (scaled by $f_t$) is what keeps the gradient from decaying exponentially.
 
 ## GRU and bidirectional RNNs
+![GRU cell with reset and update gates](diagrams/08-gru-cell.svg)
+
+![Bidirectional RNN with forward and backward hidden layers](diagrams/09-bidirectional-rnn.svg)
+
 **Simple idea:** The GRU is a slimmer LSTM with two gates. A bidirectional RNN reads the sentence both forwards and backwards so each word sees its past and future.
 
 **Analogy:** GRU: a pocket notebook instead of a full filing system. Bidirectional: reading a mystery twice, once normally and once from the last page, before judging a clue.
@@ -119,6 +137,10 @@ Two patches for the symptoms:
 **Gotcha:** Bidirectional models need the whole sequence first, so they cannot be used for streaming input.
 
 ## Sequence to sequence models
+![Encoder, context vector and autoregressive decoder](diagrams/10-seq2seq.svg)
+
+![Attention weights over encoder states give a context vector](diagrams/11-attention.svg)
+
 **Simple idea:** One RNN reads the source and summarises it; a second RNN writes the target from that summary. Squeezing a long sentence into one summary loses detail, so we let the writer look back at the source.
 
 **Analogy:** A translator who memorises a whole page then writes, versus one who glances back at the page for each word.
@@ -143,6 +165,8 @@ flowchart LR
 ```
 
 ## Applications of RNNs
+![Many-to-one and many-to-many RNN configurations](diagrams/12-rnn-applications.svg)
+
 **Simple idea:** The same memory-carrying cell can be wired differently depending on whether the answer is one label, a stream of words, or a future number.
 
 **Analogy:** One kitchen, different menus: the same stove can make a single dish or a long tasting menu.

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Dropout during training versus testing">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="385" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Dropout: silence random neurons each pass (p = 0.5)</text>
+<line x1="40" y1="137.0" x2="102" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="40" y1="137.0" x2="102" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="40" y1="185.0" x2="102" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="40" y1="185.0" x2="102" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="40" y1="233.0" x2="102" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="40" y1="233.0" x2="102" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="102" y1="161.0" x2="164" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="102" y1="161.0" x2="164" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="102" y1="161.0" x2="164" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="102" y1="257.0" x2="164" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="102" y1="257.0" x2="164" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="102" y1="257.0" x2="164" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="164" y1="113.0" x2="226" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="164" y1="113.0" x2="226" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="164" y1="209.0" x2="226" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="164" y1="209.0" x2="226" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="164" y1="257.0" x2="226" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="164" y1="257.0" x2="226" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="40" cy="137.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="40" cy="185.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="40" cy="233.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="102" cy="113.0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="102" y="118.0" font-size="15" text-anchor="middle" fill="#dc2626" font-weight="bold">x</text>
+<circle cx="102" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="102" cy="209.0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="102" y="214.0" font-size="15" text-anchor="middle" fill="#dc2626" font-weight="bold">x</text>
+<circle cx="102" cy="257.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="164" cy="113.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="164" cy="161.0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="164" y="166.0" font-size="15" text-anchor="middle" fill="#dc2626" font-weight="bold">x</text>
+<circle cx="164" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="164" cy="257.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="226" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="226" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="133" y="85" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Training pass A</text>
+<text x="133" y="290" font-size="13" text-anchor="middle" fill="#475569">random neurons off</text>
+<text x="133" y="310" font-size="13" text-anchor="middle" fill="#475569">breaks co-adaptation</text>
+<line x1="350" y1="137.0" x2="412" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="137.0" x2="412" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="137.0" x2="412" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="185.0" x2="412" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="185.0" x2="412" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="185.0" x2="412" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="233.0" x2="412" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="233.0" x2="412" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="350" y1="233.0" x2="412" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="412" y1="113.0" x2="474" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="412" y1="113.0" x2="474" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="412" y1="161.0" x2="474" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="412" y1="161.0" x2="474" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="412" y1="209.0" x2="474" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="412" y1="209.0" x2="474" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="474" y1="161.0" x2="536" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="474" y1="161.0" x2="536" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="474" y1="257.0" x2="536" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="474" y1="257.0" x2="536" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="350" cy="137.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="350" cy="185.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="350" cy="233.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="412" cy="113.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="412" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="412" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="412" cy="257.0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="412" y="262.0" font-size="15" text-anchor="middle" fill="#dc2626" font-weight="bold">x</text>
+<circle cx="474" cy="113.0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="474" y="118.0" font-size="15" text-anchor="middle" fill="#dc2626" font-weight="bold">x</text>
+<circle cx="474" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="474" cy="209.0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="474" y="214.0" font-size="15" text-anchor="middle" fill="#dc2626" font-weight="bold">x</text>
+<circle cx="474" cy="257.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="536" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="536" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="443" y="85" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Training pass B</text>
+<text x="443" y="290" font-size="13" text-anchor="middle" fill="#475569">different mask</text>
+<text x="443" y="310" font-size="13" text-anchor="middle" fill="#475569">every pass</text>
+<line x1="660" y1="137.0" x2="722" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="137.0" x2="722" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="137.0" x2="722" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="137.0" x2="722" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="185.0" x2="722" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="185.0" x2="722" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="185.0" x2="722" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="185.0" x2="722" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="233.0" x2="722" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="233.0" x2="722" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="233.0" x2="722" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="660" y1="233.0" x2="722" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="113.0" x2="784" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="113.0" x2="784" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="113.0" x2="784" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="113.0" x2="784" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="161.0" x2="784" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="161.0" x2="784" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="161.0" x2="784" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="161.0" x2="784" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="209.0" x2="784" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="209.0" x2="784" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="209.0" x2="784" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="209.0" x2="784" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="257.0" x2="784" y2="113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="257.0" x2="784" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="257.0" x2="784" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="722" y1="257.0" x2="784" y2="257.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="113.0" x2="846" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="113.0" x2="846" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="161.0" x2="846" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="161.0" x2="846" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="209.0" x2="846" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="209.0" x2="846" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="257.0" x2="846" y2="161.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="784" y1="257.0" x2="846" y2="209.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="660" cy="137.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="660" cy="185.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="660" cy="233.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="722" cy="113.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="722" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="722" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="722" cy="257.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="784" cy="113.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="784" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="784" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="784" cy="257.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="846" cy="161.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="846" cy="209.0" r="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="753" y="85" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Test time</text>
+<text x="753" y="290" font-size="13" text-anchor="middle" fill="#475569">all neurons on</text>
+<text x="753" y="310" font-size="13" text-anchor="middle" fill="#475569">weights scaled by p</text>
+<text x="450" y="355" font-size="14" text-anchor="middle" fill="#475569">Behaves like an ensemble of many thinned networks; forces redundancy against memorising.</text>
+</svg>

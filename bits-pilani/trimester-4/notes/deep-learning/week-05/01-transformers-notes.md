@@ -8,6 +8,9 @@
 - How the full Transformer is assembled, trained and used to generate tokens.
 
 ## Motivation for Transformers
+
+![Recurrent chain versus all-to-all self-attention, with a 2017 to 2021 timeline](diagrams/01-recurrence-vs-attention.svg)
+
 **Simple idea:** Reading word by word forces each step to wait for the last and makes early words fade. Let every word look at every other word at the same time instead.
 
 **Analogy:** Passing a message down a line of people (whispers get garbled, and nobody can speak until the previous person finishes) versus everyone sitting in one room hearing each other directly.
@@ -29,6 +32,9 @@ Timeline:
 - 2019 to 2021: GPT-2 and GPT-3 (scaled decoders, emergent few-shot learning), ViT (image patches, 2020), AlphaFold 2 (proteins, 2021).
 
 ## The self-attention mechanism
+
+![Scaled dot-product attention pipeline and causal mask before softmax](diagrams/02-self-attention.svg)
+
 **Simple idea:** Each word asks a question, every word shows a label, and the best matches hand over their content. The word's new meaning is a blend of the contents it matched.
 
 **Analogy:** A library: your query is what you are looking for, keys are labels on spines, values are the book contents you take away.
@@ -50,6 +56,9 @@ Timeline:
 **Gotcha:** Scaling is by $\sqrt{d_k}$, not $d_k$. The mask is applied before the softmax, not after.
 
 ## Multi-head attention
+
+![h parallel attention heads concatenated and projected by W_o](diagrams/03-multi-head-attention.svg)
+
 **Simple idea:** One spotlight can only light one relationship. Use several spotlights, each tuned to a different kind of relationship, then combine them.
 
 **Analogy:** A panel of specialists (a grammar expert, a pronoun expert, a topic expert) reading the same sentence and pooling notes.
@@ -70,6 +79,9 @@ flowchart LR
 **Gotcha:** Heads add capacity side by side; they do not make the network deeper.
 
 ## Positional encoding
+
+![Sinusoidal positional encoding added to embeddings, fast and slow waves](diagrams/04-positional-encoding.svg)
+
 **Simple idea:** Attention ignores order, so we stamp each word with a unique position code before it enters the model.
 
 **Analogy:** Numbered seat tickets handed to each audience member: the same person in a different seat gets a different ticket.
@@ -92,6 +104,9 @@ flowchart LR
 **Gotcha:** The encoding is added to embeddings, not concatenated. ALiBi adds to the scores, not the embeddings.
 
 ## The Transformer encoder block
+
+![Encoder block with attention, feed-forward, residuals and layer norm](diagrams/05-encoder-block.svg)
+
 **Simple idea:** Each layer lets tokens talk (attention), then lets each token think alone (feed-forward), with shortcuts so learning stays stable when stacked deep.
 
 **Analogy:** A group meeting followed by individual desk work, repeated many rounds, with a copy of the original memo always kept attached.
@@ -108,6 +123,9 @@ flowchart LR
 **Gotcha:** Layer norm works per token across features, not across the batch.
 
 ## The Transformer decoder block
+
+![Decoder block with masked self-attention, cross-attention and feed-forward](diagrams/06-decoder-block.svg)
+
 **Simple idea:** The decoder writes one word at a time, looking only at what it has already written and at the encoder's reading of the source.
 
 **Analogy:** A translator writing a sentence while glancing back at the original text, with the rest of the page covered.
@@ -128,6 +146,9 @@ flowchart LR
 **Gotcha:** In cross-attention the query comes from the decoder, the keys and values from the encoder (not the reverse).
 
 ## The complete Transformer architecture
+
+![Encoder memory feeding the decoder that predicts the next token](diagrams/07-full-transformer.svg)
+
 **Simple idea:** Stack an encoder that reads the whole source with a decoder that writes the output, reusing one attention trick everywhere.
 
 **Analogy:** A reader and a writer sharing a notebook: the reader fills it in once, the writer consults it at every word.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Transfer learning recipe">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Transfer learning: freeze the base, train a new head</text>
+<text x="250" y="82" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Pre-trained model (e.g. ImageNet)</text>
+<rect x="40" y="100" width="105" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="92.5" y="134.9" font-size="14" text-anchor="middle" fill="#1e293b">Edges</text>
+<line x1="145" y1="130" x2="160" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="160" y="100" width="105" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="212.5" y="134.9" font-size="14" text-anchor="middle" fill="#1e293b">Textures</text>
+<line x1="265" y1="130" x2="280" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="280" y="100" width="105" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="332.5" y="134.9" font-size="14" text-anchor="middle" fill="#1e293b">Shapes</text>
+<rect x="400" y="100" width="105" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="452.5" y="126.05" font-size="13" text-anchor="middle" fill="#1e293b">Old head</text>
+<text x="452.5" y="143.05" font-size="13" text-anchor="middle" fill="#1e293b">(1000 classes)</text>
+<text x="452" y="190" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="bold">sliced off</text>
+<text x="150" y="190" font-size="14" text-anchor="middle" fill="#475569">Featuriser base: FROZEN (weights locked)</text>
+<text x="450" y="235" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Your model</text>
+<rect x="40" y="255" width="105" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="92.5" y="289.9" font-size="14" text-anchor="middle" fill="#1e293b">Edges</text>
+<line x1="145" y1="285" x2="160" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="160" y="255" width="105" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="212.5" y="289.9" font-size="14" text-anchor="middle" fill="#1e293b">Textures</text>
+<line x1="265" y1="285" x2="280" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="280" y="255" width="105" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="332.5" y="289.9" font-size="14" text-anchor="middle" fill="#1e293b">Shapes</text>
+<line x1="385" y1="285" x2="440" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="445" y="255" width="150" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="520.0" y="281.05" font-size="13" text-anchor="middle" fill="#1e293b">New head</text>
+<text x="520.0" y="298.05" font-size="13" text-anchor="middle" fill="#1e293b">trained on your task</text>
+<rect x="650" y="100" width="215" height="90" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="757.5" y="132.55" font-size="13" text-anchor="middle" fill="#1e293b">Feature extraction</text>
+<text x="757.5" y="149.55" font-size="13" text-anchor="middle" fill="#1e293b">freeze ALL base layers,</text>
+<text x="757.5" y="166.55" font-size="13" text-anchor="middle" fill="#1e293b">train only the head</text>
+<rect x="650" y="215" width="215" height="100" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="757.5" y="244.05" font-size="13" text-anchor="middle" fill="#1e293b">Fine-tuning</text>
+<text x="757.5" y="261.05" font-size="13" text-anchor="middle" fill="#1e293b">unfreeze some deep layers,</text>
+<text x="757.5" y="278.05" font-size="13" text-anchor="middle" fill="#1e293b">very small learning rate</text>
+<text x="757.5" y="295.05" font-size="13" text-anchor="middle" fill="#1e293b">(large lr destroys features)</text>
+<text x="450" y="360" font-size="14" text-anchor="middle" fill="#475569">Training from scratch needs millions of images, weeks of GPU time; transfer learning needs minutes.</text>
+</svg>

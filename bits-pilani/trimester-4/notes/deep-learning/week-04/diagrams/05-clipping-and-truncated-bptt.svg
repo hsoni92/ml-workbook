@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Gradient clipping and truncated BPTT">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Two patches: clip the size, cut the length</text>
+<text x="225" y="82" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Gradient clipping</text>
+<line x1="70" y1="280" x2="70" y2="110" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="70" y1="280" x2="400" y2="280" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="70" cy="280" r="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<path d="M70,280 L330,130" stroke="#dc2626" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<text x="345" y="118" font-size="13" text-anchor="start" fill="#dc2626" font-weight="bold">raw g, ||g|| &gt; tau</text>
+<path d="M70,280 L190,211" stroke="#16a34a" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<text x="200" y="240" font-size="13" text-anchor="start" fill="#16a34a" font-weight="bold">clipped: (tau / ||g||) g</text>
+<text x="225" y="315" font-size="13" text-anchor="middle" fill="#475569">Same direction, magnitude capped at tau (typically 1 to 5)</text>
+<text x="225" y="335" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="bold">Cures explosion only, not vanishing</text>
+<line x1="450" y1="70" x2="450" y2="350" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="675" y="82" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">Truncated BPTT (k steps)</text>
+<rect x="480" y="140" width="38" height="38" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="499.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="518" y1="159" x2="528" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="528" y="140" width="38" height="38" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="547.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="566" y1="159" x2="576" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="576" y="140" width="38" height="38" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="595.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="614" y1="159" x2="624" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="624" y="140" width="38" height="38" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="643.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="662" y1="159" x2="672" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="672" y="140" width="38" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="691.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="710" y1="159" x2="720" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="720" y="140" width="38" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="739.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="758" y1="159" x2="768" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="768" y="140" width="38" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="787.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="806" y1="159" x2="816" y2="159" stroke="#475569" stroke-width="1.5"/>
+<rect x="816" y="140" width="38" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="835.0" y="163.9" font-size="14" text-anchor="middle" fill="#1e293b"></text>
+<line x1="667" y1="128" x2="667" y2="235" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="560" y="120" font-size="13" text-anchor="middle" fill="#2563eb" font-weight="bold">chunk 1 (k steps)</text>
+<text x="752" y="120" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">chunk 2</text>
+<text x="675" y="215" font-size="13" text-anchor="middle" fill="#1e293b">Full forward pass, backward pass cut after k steps</text>
+<text x="675" y="240" font-size="13" text-anchor="middle" fill="#475569">k typically 20 to 200</text>
+<text x="675" y="265" font-size="13" text-anchor="middle" fill="#475569">Saves memory and time; dependencies</text>
+<text x="675" y="283" font-size="13" text-anchor="middle" fill="#475569">longer than k cannot be learned</text>
+<text x="450" y="385" font-size="14" text-anchor="middle" fill="#475569">Instability is structural: vanishing needs a structural fix (LSTM / GRU).</text>
+</svg>

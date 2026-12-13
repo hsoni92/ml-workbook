@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="420" fill="#fff"/>
+<text x="450" y="28" class="t c">RLHF: behave, learn taste, practise on a leash</text>
+<rect x="20" y="80" width="120" height="70" class="b" rx="8"/><text x="80" y="110" class="c">Base LM</text><text x="80" y="132" class="c s">next token</text>
+<rect x="190" y="80" width="170" height="70" class="g" rx="8"/><text x="275" y="104" class="c">1. SFT</text><text x="275" y="126" class="c s">instruction and</text><text x="275" y="144" class="c s">response pairs</text>
+<rect x="410" y="80" width="190" height="70" class="o" rx="8"/><text x="505" y="104" class="c">2. Reward model</text><text x="505" y="126" class="c s">human rankings,</text><text x="505" y="144" class="c s">Bradley-Terry</text>
+<rect x="650" y="80" width="220" height="70" class="p" rx="8"/><text x="760" y="104" class="c">3. PPO + KL penalty</text><text x="760" y="126" class="c s">LM = policy, tokens =</text><text x="760" y="144" class="c s">actions</text>
+<path d="M140,115 H188" class="a"/><path d="M360,115 H408" class="a"/><path d="M600,115 H648" class="a"/>
+<path d="M275,152 V210 H720 V152" class="d"/><text x="520" y="230" class="c s">SFT model is the reference: KL term keeps the policy close to it</text>
+<rect x="650" y="270" width="220" height="50" class="g" rx="8"/><text x="760" y="300" class="c">Aligned policy</text>
+<path d="M810,152 V268" class="a"/>
+<text x="20" y="288" class="s">Each stage produces</text>
+<text x="20" y="312">1: SFT: format, tone, refusals</text><text x="20" y="334">2: RM: a continuous score</text><text x="20" y="356" text-anchor="start">3: PPO: high reward, close to start</text>
+<text x="450" y="395" class="c s">Rankings beat absolute scores (people compare more consistently). KL limits drift; it does not remove reward hacking.</text>
+</svg>

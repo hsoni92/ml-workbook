@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect width="900" height="480" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Encoder block (repeated N times)</text>
+<rect x="250" y="50" width="400" height="390" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="268" y="76" fill="#64748b" font-size="14">x N identical layers</text>
+<g text-anchor="middle" fill="#1e293b">
+<rect x="350" y="400" width="200" height="30" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="450" y="421">Input tokens + PE (dropout)</text>
+<rect x="340" y="320" width="220" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="450" y="347">Multi-head self-attention</text>
+<rect x="340" y="260" width="220" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="450" y="283">Add &amp; Norm</text>
+<rect x="340" y="180" width="220" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="450" y="207">Feed-forward (per token)</text>
+<rect x="340" y="120" width="220" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="450" y="143">Add &amp; Norm</text>
+<rect x="350" y="52" width="200" height="0" /></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+<line x1="450" y1="400" x2="450" y2="366"/><line x1="450" y1="320" x2="450" y2="296"/><line x1="450" y1="260" x2="450" y2="226"/><line x1="450" y1="180" x2="450" y2="156"/><line x1="450" y1="120" x2="450" y2="92"/></g>
+<text x="466" y="104" fill="#1e293b" font-size="14">to next layer</text>
+<g stroke="#dc2626" stroke-width="2.5" fill="none" marker-end="url(#r)">
+<path d="M450,382 L300,382 L300,277 L338,277"/><path d="M450,242 L300,242 L300,137 L338,137"/></g>
+<text x="292" y="332" text-anchor="end" fill="#dc2626" font-size="14">residual:</text><text x="292" y="350" text-anchor="end" fill="#dc2626" font-size="14">Sublayer(x) + x</text>
+<g fill="#1e293b" font-size="14">
+<text x="660" y="170">Layer norm: per token, over</text><text x="660" y="190">features; learnt γ and β.</text>
+<text x="660" y="226">Feed-forward: 2 linear layers,</text><text x="660" y="246">ReLU/GELU between, inner width ~4x;</text><text x="660" y="266">no cross-token interaction.</text>
+<text x="660" y="322">Post-LN: normalise after the add.</text><text x="660" y="342">Pre-LN: normalise before the sublayer.</text>
+<text x="660" y="378">Dropout p = 0.1 after attention,</text><text x="660" y="398">after feed-forward, and after PE.</text></g>
+</svg>

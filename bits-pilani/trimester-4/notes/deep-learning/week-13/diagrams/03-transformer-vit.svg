@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="900" height="440" fill="#fff"/>
+<text x="450" y="28" class="t c">Structure learned: attention, then ViT patches</text>
+<text x="225" y="62" class="t c">Self-attention</text>
+<g class="b"><rect x="50" y="90" width="50" height="34"/><rect x="130" y="90" width="50" height="34"/><rect x="210" y="90" width="50" height="34"/><rect x="290" y="90" width="50" height="34"/></g>
+<text x="75" y="112" class="c">t1</text><text x="155" y="112" class="c">t2</text><text x="235" y="112" class="c">t3</text><text x="315" y="112" class="c">t4</text>
+<g stroke="#f97316" stroke-width="1.5" fill="none"><path d="M75,126 Q195,190 315,126"/><path d="M75,126 Q155,170 235,126"/><path d="M155,126 Q235,170 315,126"/><path d="M75,126 Q115,150 155,126"/><path d="M155,126 Q195,150 235,126"/><path d="M235,126 Q275,150 315,126"/></g>
+<text x="195" y="212" class="c s">every token sees every other: all-to-all</text>
+<text x="195" y="240" class="c">softmax(Q K^T / sqrt(d_k)) V</text>
+<text x="195" y="264" class="c s">cost grows quadratically with length</text>
+<text x="195" y="284" class="c s">positional encodings restore order</text>
+<text x="675" y="62" class="t c">ViT: 224 x 224 image, P = 16</text>
+<g stroke="#3b82f6" fill="#dbeafe" stroke-width="1"><rect x="540" y="80" width="130" height="130"/></g>
+<g stroke="#3b82f6" stroke-width="1"><path d="M553,80 V210 M566,80 V210 M579,80 V210 M592,80 V210 M605,80 V210 M618,80 V210 M631,80 V210 M644,80 V210 M657,80 V210 M540,93 H670 M540,106 H670 M540,119 H670 M540,132 H670 M540,145 H670 M540,158 H670 M540,171 H670 M540,184 H670 M540,197 H670"/></g>
+<text x="605" y="232" class="c s">14 x 14 patches</text>
+<path d="M675,145 H710" class="a"/>
+<rect x="715" y="95" width="150" height="100" class="p" rx="8"/><text x="790" y="120" class="c">flatten + project</text><text x="790" y="142" class="c">+ class token</text><text x="790" y="164" class="c">+ positional enc.</text><text x="790" y="184" class="c s">to transformer</text>
+<text x="675" y="262" class="c">N = HW / P^2 = 224*224 / 256 = 196</text>
+<text x="675" y="284" class="c s">smaller P: more detail, longer sequence, quadratic cost</text>
+<rect x="30" y="310" width="840" height="100" class="o" rx="8"/>
+<text x="450" y="338" class="c"><tspan font-weight="bold">Less built-in bias, more data needed:</tspan> CNN (high bias, small data) to RNN to Transformer / ViT (no/low bias, large data).</text>
+<text x="450" y="362" class="c s">Trend depends on data volume (small data: constrained designs still win) and on parallel hardware.</text>
+<text x="450" y="386" class="c s">Swin and DeiT reintroduce locality or efficiency to recover data efficiency.</text>
+</svg>

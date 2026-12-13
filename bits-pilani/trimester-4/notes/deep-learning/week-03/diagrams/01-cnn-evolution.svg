@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Timeline of CNN architectures">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Each network fixed the problem the last one exposed</text>
+<line x1="120" y1="72" x2="120" y2="490" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="120" cy="102" r="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="100" y="108" font-size="14" text-anchor="end" fill="#475569">earlier</text>
+<rect x="150" y="80" width="150" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="225.0" y="106.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">LeNet-5</text>
+<text x="315" y="108" font-size="14" text-anchor="start" fill="#1e293b">Blueprint: 2 conv + 2 pool + FC (digits)</text>
+<circle cx="120" cy="162" r="9" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="100" y="168" font-size="14" text-anchor="end" fill="#475569">2012</text>
+<rect x="150" y="140" width="150" height="44" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="225.0" y="166.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">AlexNet</text>
+<text x="315" y="168" font-size="14" text-anchor="start" fill="#1e293b">GPUs at scale, ReLU, dropout; 8 layers, 60M params</text>
+<circle cx="120" cy="222" r="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="100" y="228" font-size="14" text-anchor="end" fill="#475569">2014</text>
+<rect x="150" y="200" width="150" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="225.0" y="226.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">VGG</text>
+<text x="315" y="228" font-size="14" text-anchor="start" fill="#1e293b">Depth via uniform stacked 3x3 filters</text>
+<circle cx="120" cy="282" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="100" y="288" font-size="14" text-anchor="end" fill="#475569">2014</text>
+<rect x="150" y="260" width="150" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="225.0" y="286.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">GoogLeNet</text>
+<text x="315" y="288" font-size="14" text-anchor="start" fill="#1e293b">Inception: 1x1, 3x3, 5x5 in parallel; 22 layers</text>
+<circle cx="120" cy="342" r="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="100" y="348" font-size="14" text-anchor="end" fill="#475569">2015</text>
+<rect x="150" y="320" width="150" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="225.0" y="346.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">ResNet</text>
+<text x="315" y="348" font-size="14" text-anchor="start" fill="#1e293b">Skip connections fix degradation; 152 layers, 3.57% top-5</text>
+<circle cx="120" cy="402" r="9" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="100" y="408" font-size="14" text-anchor="end" fill="#475569">later</text>
+<rect x="150" y="380" width="150" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="225.0" y="406.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">DenseNet</text>
+<text x="315" y="408" font-size="14" text-anchor="start" fill="#1e293b">Every layer feeds every later one: L(L+1)/2 links</text>
+<circle cx="120" cy="462" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="100" y="468" font-size="14" text-anchor="end" fill="#475569">later</text>
+<rect x="150" y="440" width="150" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="225.0" y="466.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">EfficientNet</text>
+<text x="315" y="468" font-size="14" text-anchor="start" fill="#1e293b">Compound scaling of width, depth, resolution</text>
+<text x="450" y="510" font-size="14" text-anchor="middle" fill="#475569">Innovation moved from raw depth to structural connections, enabled by GPUs and ImageNet.</text>
+</svg>

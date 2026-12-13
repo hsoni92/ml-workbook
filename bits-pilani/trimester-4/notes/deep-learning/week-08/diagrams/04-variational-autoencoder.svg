@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="480" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">VAE: encode to a Gaussian blob, sample with reparameterisation</text>
+<g text-anchor="middle" fill="#1e293b">
+<rect x="20" y="70" width="100" height="60" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="70" y="106">Input x</text>
+<rect x="160" y="70" width="110" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="215" y="94">Encoder</text><text x="215" y="114" font-size="14">q(z | x)</text>
+<rect x="310" y="40" width="80" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="350" y="66">μ</text>
+<rect x="310" y="120" width="80" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="350" y="146">σ</text>
+<circle cx="500" cy="190" r="30" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="500" y="196">ε</text><text x="500" y="240" font-size="14">ε ~ N(0, I)</text><text x="500" y="258" font-size="13" fill="#64748b">random, no parameters</text>
+<rect x="450" y="80" width="140" height="60" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><text x="520" y="106">z = μ + σ · ε</text><text x="520" y="126" font-size="14">sampled latent</text>
+<rect x="640" y="70" width="110" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="695" y="94">Decoder</text><text x="695" y="114" font-size="14">p(x | z)</text>
+<rect x="780" y="70" width="100" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="830" y="94">Output</text><text x="830" y="114" font-size="14">x̂</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"><line x1="120" y1="100" x2="158" y2="100"/><path d="M270,90 L308,64"/><path d="M270,110 L308,136"/><path d="M390,60 L450,95"/><path d="M390,140 L450,125"/><line x1="500" y1="160" x2="500" y2="142"/><line x1="590" y1="110" x2="638" y2="100"/><line x1="750" y1="100" x2="778" y2="100"/></g>
+<text x="610" y="180" fill="#1e293b" font-size="14">Randomness moved into ε, so gradients</text><text x="610" y="200" fill="#1e293b" font-size="14">flow to μ and σ: z is a deterministic</text><text x="610" y="220" fill="#1e293b" font-size="14">function of them.</text>
+<line x1="30" y1="285" x2="870" y2="285" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="215" y="312" text-anchor="middle" font-weight="bold" fill="#b91c1c">Plain autoencoder latent space</text>
+<text x="685" y="312" text-anchor="middle" font-weight="bold" fill="#15803d">VAE latent space</text>
+<rect x="40" y="326" width="350" height="110" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<g fill="#3b82f6"><circle cx="90" cy="370" r="7"/><circle cx="170" cy="400" r="7"/><circle cx="250" cy="360" r="7"/><circle cx="330" cy="405" r="7"/></g>
+<text x="210" y="428" text-anchor="middle" fill="#dc2626" font-size="13">?</text><text x="130" y="380" fill="#dc2626" font-size="18">?</text><text x="290" y="390" fill="#dc2626" font-size="18">?</text>
+<rect x="500" y="326" width="350" height="110" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<g opacity="0.55"><ellipse cx="580" cy="375" rx="55" ry="40" fill="#60a5fa"/><ellipse cx="660" cy="385" rx="55" ry="40" fill="#34d399"/><ellipse cx="740" cy="372" rx="55" ry="40" fill="#fbbf24"/><ellipse cx="800" cy="395" rx="45" ry="32" fill="#f472b6"/></g>
+<text x="215" y="458" text-anchor="middle" fill="#1e293b" font-size="14">points = islands with gaps: sampling a gap gives noise</text>
+<text x="675" y="458" text-anchor="middle" fill="#1e293b" font-size="14">overlapping blobs: any sample decodes to something sensible</text>
+</svg>

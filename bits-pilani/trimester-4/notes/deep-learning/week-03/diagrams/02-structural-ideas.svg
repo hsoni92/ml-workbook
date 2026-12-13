@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Inception, residual and dense connection patterns">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Three structural ideas</text>
+<text x="150" y="80" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Inception (GoogLeNet)</text>
+<rect x="100" y="95" width="100" height="32" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="150.0" y="115.55" font-size="13" text-anchor="middle" fill="#1e293b">Input</text>
+<rect x="20" y="165" width="80" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="60.0" y="187.55" font-size="13" text-anchor="middle" fill="#1e293b">1x1</text>
+<line x1="150" y1="127" x2="60" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="60" y1="201" x2="150" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="110" y="165" width="80" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="150.0" y="187.55" font-size="13" text-anchor="middle" fill="#1e293b">3x3</text>
+<line x1="150" y1="127" x2="150" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="150" y1="201" x2="150" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="200" y="165" width="80" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="240.0" y="187.55" font-size="13" text-anchor="middle" fill="#1e293b">5x5</text>
+<line x1="150" y1="127" x2="240" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="240" y1="201" x2="150" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="100" y="252" width="100" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="150.0" y="274.55" font-size="13" text-anchor="middle" fill="#1e293b">Concatenate</text>
+<text x="150" y="320" font-size="13" text-anchor="middle" fill="#475569">Parallel filter sizes,</text>
+<text x="150" y="338" font-size="13" text-anchor="middle" fill="#475569">fewer parameters</text>
+<text x="450" y="80" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Residual skip (ResNet)</text>
+<rect x="400" y="95" width="100" height="32" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="450.0" y="115.55" font-size="13" text-anchor="middle" fill="#1e293b">x</text>
+<rect x="400" y="165" width="100" height="40" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="450.0" y="189.55" font-size="13" text-anchor="middle" fill="#1e293b">Conv layers</text>
+<circle cx="450" cy="255" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="450" y="261" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">+</text>
+<line x1="450" y1="127" x2="450" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="450" y1="205" x2="450" y2="239" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M450,140 C560,140 560,255 468,255" stroke="#16a34a" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+<text x="572" y="200" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">skip</text>
+<text x="450" y="290" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">F(x) + x</text>
+<text x="450" y="320" font-size="13" text-anchor="middle" fill="#475569">Skips ADD features; fixes</text>
+<text x="450" y="338" font-size="13" text-anchor="middle" fill="#475569">degradation and gradients</text>
+<text x="750" y="80" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="bold">Dense block (DenseNet)</text>
+<circle cx="680" cy="130" r="17" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="730" cy="130" r="17" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="780" cy="130" r="17" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="830" cy="130" r="17" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="680" y="135" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="bold">L1</text>
+<text x="730" y="135" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="bold">L2</text>
+<text x="780" y="135" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="bold">L3</text>
+<text x="830" y="135" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="bold">L4</text>
+<line x1="697" y1="130" x2="713" y2="130" stroke="#ca8a04" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M680,147 Q730.0,246 780,147" stroke="#ca8a04" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<path d="M680,147 Q755.0,274 830,147" stroke="#ca8a04" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<line x1="747" y1="130" x2="763" y2="130" stroke="#ca8a04" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M730,147 Q780.0,246 830,147" stroke="#ca8a04" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<line x1="797" y1="130" x2="813" y2="130" stroke="#ca8a04" stroke-width="2" marker-end="url(#ah)"/>
+<text x="750" y="290" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">L(L+1)/2 connections</text>
+<text x="750" y="320" font-size="13" text-anchor="middle" fill="#475569">Every layer feeds every later one;</text>
+<text x="750" y="338" font-size="13" text-anchor="middle" fill="#475569">feature reuse (concatenation)</text>
+<text x="450" y="385" font-size="14" text-anchor="middle" fill="#475569">U-Net skips copy and concatenate (like DenseNet); ResNet skips add.</text>
+</svg>

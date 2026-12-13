@@ -8,6 +8,8 @@
 - How to evaluate (confusion matrix, precision, recall, F1) and regularise (dropout, batch norm, augmentation).
 
 ## Introduction to CNNs
+![Dense network flattening versus a small shared convolution filter](diagrams/01-why-cnn.svg)
+
 **Simple idea:** A CNN looks at a picture through a small sliding window, so it learns local patterns like edges and can find them anywhere in the image.
 
 **Analogy:** Scanning a page with a magnifying glass, one patch at a time, using the same lens everywhere.
@@ -25,6 +27,12 @@
 **Gotcha:** Convolution alone is translation-equivariant (activations shift with the object); invariance is mostly delivered by pooling.
 
 ## Convolutional layers
+![Convolution: 3x3 filter multiplied and summed over a 5x5 input to give a feature map](diagrams/02-convolution-operation.svg)
+
+![Effect of valid padding, same padding and stride 2 on output size](diagrams/03-padding-and-stride.svg)
+
+![Worked layer: 32x32x3 input with six 5x5x3 filters gives 28x28x6](diagrams/04-worked-conv-layer.svg)
+
 **Simple idea:** Slide a small grid over the image; at each spot multiply the grid by the pixels beneath it and add them up to get one number. All those numbers form a new picture showing where the pattern was found.
 
 **Analogy:** A stencil that lights up wherever the picture matches its shape.
@@ -48,6 +56,10 @@
 **Gotcha:** The number of output channels equals the number of filters, not the input depth.
 
 ## Pooling layers
+![Max and average pooling of a 4x4 map into 2x2](diagrams/05-pooling.svg)
+
+![Typical CNN pipeline: conv, ReLU, pool repeated, then flatten, dense and softmax](diagrams/06-cnn-pipeline.svg)
+
 **Simple idea:** Shrink the picture by summarising small blocks, so the network cares that a feature exists, not exactly where.
 
 **Analogy:** Zooming out on a map: you still see the city, but not each street's exact position.
@@ -69,6 +81,8 @@ flowchart LR
 **Gotcha:** Pooling has no learnable weights; it only downsamples.
 
 ## Fully connected layers in CNNs
+![Flattening a 7x7x512 feature grid into 25,088 values and a dense funnel to softmax](diagrams/07-flatten-and-dense.svg)
+
 **Simple idea:** After finding many small clues, the network lays them all in one line and a normal dense network combines them into one answer.
 
 **Analogy:** Detectives report clues (whiskers, fur, pointy ears); a chief reads all reports together and says "cat".
@@ -82,6 +96,10 @@ flowchart LR
 **Gotcha:** Flattening is not information loss; the loss of spatial structure is what dense layers accept in exchange for global reasoning.
 
 ## Transfer learning and fine-tuning
+![Transfer learning: frozen pre-trained base, new head, feature extraction versus fine-tuning](diagrams/08-transfer-learning.svg)
+
+![Decision grid by dataset size and task similarity](diagrams/09-transfer-decision-grid.svg)
+
 **Simple idea:** Do not teach a network to see from zero; borrow one that already learned to see on millions of images and teach it only your new task.
 
 **Analogy:** A reader learning medical terms does not relearn the alphabet.
@@ -102,6 +120,8 @@ flowchart LR
 **Gotcha:** Fine-tuning with a large learning rate destroys the pre-trained features.
 
 ## Evaluation metrics
+![Confusion matrix with accuracy, precision, recall and F1](diagrams/10-evaluation-metrics.svg)
+
 **Simple idea:** Accuracy can lie. A model that always says "healthy" is 99% accurate and catches no sick patient. We need metrics that look at the kinds of mistakes.
 
 **Analogy:** A smoke alarm that never rings is "right" on all quiet days.
@@ -125,6 +145,10 @@ flowchart LR
 **Gotcha:** Precision is about predicted positives (FP); recall is about actual positives (FN). Do not swap denominators.
 
 ## Regularisation
+![Dropout masks during training and all neurons on at test time](diagrams/11-dropout.svg)
+
+![Batch normalisation flow and data augmentation types](diagrams/12-batchnorm-augmentation.svg)
+
 **Simple idea:** A big network can memorise the training set like cramming answers. Regularisation makes memorising harder so it must learn real patterns.
 
 **Analogy:** A teacher who changes the questions and randomly removes helpers so students cannot lean on one another.

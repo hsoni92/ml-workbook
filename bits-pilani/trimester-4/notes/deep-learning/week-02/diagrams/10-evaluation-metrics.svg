@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Confusion matrix and metrics">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="450" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Confusion matrix and the metrics built from it</text>
+<text x="215" y="82" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">Actual yes</text>
+<text x="365" y="82" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">Actual no</text>
+<text x="80" y="140" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">Predicted</text>
+<text x="80" y="158" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">yes</text>
+<text x="80" y="240" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">Predicted</text>
+<text x="80" y="258" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">no</text>
+<rect x="140" y="95" width="150" height="90" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="215.0" y="135.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">TP</text>
+<text x="215.0" y="153.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">correct alarm</text>
+<rect x="300" y="95" width="150" height="90" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="375.0" y="135.9" font-size="14" text-anchor="middle" fill="#1e293b">FP (Type I)</text>
+<text x="375.0" y="153.9" font-size="14" text-anchor="middle" fill="#1e293b">cries wolf</text>
+<rect x="140" y="195" width="150" height="90" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="215.0" y="235.9" font-size="14" text-anchor="middle" fill="#1e293b">FN (Type II)</text>
+<text x="215.0" y="253.9" font-size="14" text-anchor="middle" fill="#1e293b">misses it</text>
+<rect x="300" y="195" width="150" height="90" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="375.0" y="235.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">TN</text>
+<text x="375.0" y="253.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">correct quiet</text>
+<rect x="500" y="95" width="370" height="42" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="512" y="121" font-size="14" text-anchor="start" fill="#1e293b" font-weight="bold">Accuracy</text>
+<text x="600" y="121" font-size="14" text-anchor="start" fill="#1e293b">(TP + TN) / total</text>
+<rect x="500" y="143" width="370" height="42" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="512" y="169" font-size="14" text-anchor="start" fill="#1e293b" font-weight="bold">Precision</text>
+<text x="600" y="169" font-size="14" text-anchor="start" fill="#1e293b">TP / (TP + FP)</text>
+<rect x="500" y="191" width="370" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="512" y="217" font-size="14" text-anchor="start" fill="#1e293b" font-weight="bold">Recall</text>
+<text x="600" y="217" font-size="14" text-anchor="start" fill="#1e293b">TP / (TP + FN)</text>
+<rect x="500" y="239" width="370" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="512" y="265" font-size="14" text-anchor="start" fill="#1e293b" font-weight="bold">F1</text>
+<text x="600" y="265" font-size="14" text-anchor="start" fill="#1e293b">2PR / (P + R)</text>
+<text x="500" y="308" font-size="13" text-anchor="start" fill="#475569">Precision: of predicted positives, how many are real (watch FP)</text>
+<text x="500" y="328" font-size="13" text-anchor="start" fill="#475569">Recall: of real positives, how many found (watch FN)</text>
+<text x="450" y="372" font-size="14" text-anchor="middle" fill="#475569">Accuracy trap: fraud is 1% of data, so "always no fraud" scores 99% accuracy with recall 0.</text>
+<text x="450" y="396" font-size="14" text-anchor="middle" fill="#475569">F1 is a harmonic mean: P = 100%, R = 0% gives a plain average of 50% but F1 = 0.</text>
+<text x="450" y="420" font-size="14" text-anchor="middle" fill="#475569">Precision and recall trade off: raising one usually lowers the other.</text>
+</svg>

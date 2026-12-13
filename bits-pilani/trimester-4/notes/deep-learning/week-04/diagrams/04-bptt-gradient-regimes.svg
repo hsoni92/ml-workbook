@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Backpropagation through time and gradient regimes">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">BPTT: gradients travel back through every step</text>
+<rect x="60" y="100" width="90" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="105.0" y="129.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">h_1</text>
+<line x1="150" y1="125" x2="220" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="220" y1="168" x2="150" y2="168" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="185" y="190" font-size="13" text-anchor="middle" fill="#dc2626">Jacobian</text>
+<rect x="220" y="100" width="90" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="265.0" y="129.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">h_2</text>
+<line x1="310" y1="125" x2="380" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="380" y1="168" x2="310" y2="168" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="345" y="190" font-size="13" text-anchor="middle" fill="#dc2626">Jacobian</text>
+<rect x="380" y="100" width="90" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="425.0" y="129.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">h_3</text>
+<line x1="470" y1="125" x2="540" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="540" y1="168" x2="470" y2="168" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="505" y="190" font-size="13" text-anchor="middle" fill="#dc2626">Jacobian</text>
+<rect x="540" y="100" width="90" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="585.0" y="129.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">...</text>
+<line x1="630" y1="125" x2="700" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="700" y1="168" x2="630" y2="168" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="665" y="190" font-size="13" text-anchor="middle" fill="#dc2626">Jacobian</text>
+<rect x="700" y="100" width="90" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="745.0" y="129.9" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="bold">h_T</text>
+<text x="450" y="225" font-size="14" text-anchor="middle" fill="#475569">dL/dh_1 = dL/dh_T x product of (dh_t / dh_(t-1)), T-1 factors; W shared, so its gradient sums over all steps</text>
+<rect x="40" y="250" width="260" height="150" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="170" y="276" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">rho(W) &gt; 1</text>
+<text x="170" y="297" font-size="14" text-anchor="middle" fill="#1e293b">Exploding gradients</text>
+<text x="170" y="316" font-size="13" text-anchor="middle" fill="#475569">updates diverge</text>
+<path d="M80.0,382.6 L102.0,381.4 L124.0,379.6 L146.0,376.9 L168.0,372.9 L190.0,366.8 L212.0,357.7 L234.0,344.0 L256.0,323.5" stroke="#475569" stroke-width="2.5" fill="none"/>
+<rect x="325" y="250" width="260" height="150" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="455" y="276" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">rho(W) ~ 1</text>
+<text x="455" y="297" font-size="14" text-anchor="middle" fill="#1e293b">Stable zone</text>
+<text x="455" y="316" font-size="13" text-anchor="middle" fill="#475569">needs care / LSTM</text>
+<path d="M365.0,367.0 L387.0,367.0 L409.0,367.0 L431.0,367.0 L453.0,367.0 L475.0,367.0 L497.0,367.0 L519.0,367.0 L541.0,367.0" stroke="#475569" stroke-width="2.5" fill="none"/>
+<rect x="610" y="250" width="260" height="150" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="740" y="276" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">rho(W) &lt; 1</text>
+<text x="740" y="297" font-size="14" text-anchor="middle" fill="#1e293b">Vanishing gradients</text>
+<text x="740" y="316" font-size="13" text-anchor="middle" fill="#475569">early steps get no signal</text>
+<path d="M650.0,331.0 L672.0,352.6 L694.0,365.6 L716.0,373.3 L738.0,378.0 L760.0,380.8 L782.0,382.5 L804.0,383.5 L826.0,384.1" stroke="#475569" stroke-width="2.5" fill="none"/>
+</svg>

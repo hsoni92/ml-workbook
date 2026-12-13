@@ -8,6 +8,8 @@
 - How agents, agentic RAG and orchestration patterns turn a model into a system.
 
 ## LLM fine-tuning overview
+![Full fine-tuning of every layer versus PEFT with a frozen backbone and small add-ons](diagrams/01-full-vs-peft.svg)
+
 **Simple idea:** A pre-trained model already knows a lot. You can retune every dial (expensive) or freeze most dials and tune a small add-on (cheap).
 
 **Analogy:** Renovating a whole house versus adding a removable extension.
@@ -27,6 +29,8 @@
 **Gotcha:** PEFT is a default (over 95 per cent of performance at a fraction of cost), not a law.
 
 ## LoRA, low-rank adaptation
+![LoRA: frozen W0 in parallel with low-rank matrices A and B, with parameter counts](diagrams/02-lora.svg)
+
 **Simple idea:** Instead of rewriting a giant table of numbers, learn a small correction made from two thin tables multiplied together.
 
 **Analogy:** A transparent overlay placed on a printed map: the map stays untouched, the overlay carries the changes, and you can fuse them into one print before delivery.
@@ -51,6 +55,8 @@
 **Gotcha:** $A$ Gaussian and $B$ zero is deliberate. Both zero means nothing ever learns; both random breaks the identity start.
 
 ## QLoRA and advanced PEFT
+![Memory for a 70B model: full fine-tuning versus QLoRA](diagrams/03-qlora-memory.svg)
+
 **Simple idea:** Squeeze the frozen big model into 4-bit numbers to save memory, and keep only the tiny add-on in higher precision.
 
 **Analogy:** Storing a huge library on microfiche while writing new notes on normal paper.
@@ -68,6 +74,8 @@
 | Prompt / prefix tuning | Ultra-light, simple tasks, memory-critical |
 
 ## The fine-tuning pipeline
+![Fine-tuning pipeline stages with failure modes and a train versus validation loss curve](diagrams/04-finetune-pipeline.svg)
+
 **Simple idea:** Most of the work is preparing clean, consistent examples; training is the short part, and judging the result needs both numbers and human eyes.
 
 **Analogy:** Cooking: shopping and prep decide the dish more than the oven time.
@@ -87,6 +95,8 @@
 **Gotcha:** A smaller clean dataset beats a large noisy one. A model can improve on every metric and still be unusable.
 
 ## Retrieval-augmented generation
+![RAG offline indexing and online retrieval and generation](diagrams/05-rag.svg)
+
 **Simple idea:** Instead of teaching the model new facts, hand it the relevant pages right when you ask the question.
 
 **Analogy:** An open-book exam where a librarian slides the right pages onto your desk.
@@ -109,6 +119,8 @@ flowchart LR
 **Gotcha:** The same embedding model must be used at index and query time; different models give incompatible vector spaces.
 
 ## Introduction to AI agents
+![Agent loop of goal decomposition, planning, tool use and self-correction with its environment](diagrams/06-agent-loop.svg)
+
 **Simple idea:** A model call answers once and stops. An agent keeps looking, thinking, doing and checking until the job is done or its budget runs out.
 
 **Analogy:** A chatbot is a vending machine; an agent is an assistant who keeps working on your errand.
@@ -121,6 +133,8 @@ flowchart LR
 **Gotcha:** Remove any one of the four behaviours and the system is a pipeline, not an agent.
 
 ## Agentic RAG
+![Agentic RAG five stages with an evaluator feedback loop](diagrams/07-agentic-rag.svg)
+
 **Simple idea:** Look things up only when needed, and check whether what you found is good enough before answering.
 
 **Analogy:** A strong exam candidate answers what they know and consults notes only where needed.
@@ -138,6 +152,8 @@ flowchart LR
 **Gotcha:** Use it for multi-hop, cross-source, citation-critical queries. For a single lookup the plain pipeline is better.
 
 ## Agent orchestration
+![Prompt chaining, routing, parallelisation and orchestrator-worker patterns](diagrams/08-orchestration.svg)
+
 **Simple idea:** One agent doing everything gets confused, shallow and slow. Split the job among focused specialists and coordinate them.
 
 **Analogy:** A project manager (orchestrator) handing work to a coder, researcher and reviewer.

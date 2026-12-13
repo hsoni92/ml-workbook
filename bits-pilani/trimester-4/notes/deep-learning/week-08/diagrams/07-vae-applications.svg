@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="420" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">VAE applications: distance in latent space means something</text>
+<g text-anchor="middle" fill="#1e293b" font-size="14">
+<rect x="20" y="50" width="280" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="160" y="76" font-weight="bold" font-size="15" fill="#1d4ed8">Image generation</text>
+<circle cx="90" cy="150" r="32" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2"/><circle cx="230" cy="150" r="32" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2"/>
+<circle cx="160" cy="150" r="6" fill="#16a34a"/><text x="160" y="180" fill="#15803d">new sample</text>
+<text x="160" y="224">sample z → novel image</text><text x="160" y="244">latent arithmetic: add a smile,</text><text x="160" y="264">change lighting, blend identities</text><text x="160" y="286" fill="#64748b">augmentation for low-data regimes</text>
+<rect x="310" y="50" width="280" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="450" y="76" font-weight="bold" font-size="15" fill="#15803d">Drug discovery</text>
+<g fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"><circle cx="400" cy="140" r="7"/><circle cx="420" cy="165" r="7"/><circle cx="385" cy="170" r="7"/></g>
+<circle cx="410" cy="155" r="40" fill="none" stroke="#3b82f6" stroke-dasharray="5 4" stroke-width="2"/>
+<line x1="440" y1="160" x2="510" y2="130" stroke="#ea580c" stroke-width="2.5" marker-end="url(#a)"/><circle cx="520" cy="126" r="8" fill="#ea580c"/>
+<text x="450" y="205" fill="#b45309">optimise toward solubility,</text><text x="450" y="225" fill="#b45309">binding affinity</text>
+<text x="450" y="254">explore neighbourhoods of known</text><text x="450" y="274">actives; screen thousands in silico</text>
+<rect x="600" y="50" width="280" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="740" y="76" font-weight="bold" font-size="15" fill="#b91c1c">Anomaly detection</text>
+<g stroke="#94a3b8" stroke-width="1.5"><line x1="640" y1="236" x2="850" y2="236"/><line x1="640" y1="110" x2="640" y2="236"/></g>
+<g fill="#3b82f6"><rect x="660" y="206" width="16" height="30"/><rect x="682" y="196" width="16" height="40"/><rect x="704" y="212" width="16" height="24"/><rect x="726" y="200" width="16" height="36"/><rect x="748" y="210" width="16" height="26"/></g>
+<rect x="800" y="120" width="16" height="116" fill="#dc2626"/>
+<line x1="645" y1="165" x2="850" y2="165" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="700" y="156" fill="#b45309" font-size="13">threshold</text>
+<text x="740" y="256" font-size="13">reconstruction error: normal | anomaly</text>
+<text x="740" y="278">train on normal data only</text></g>
+<g text-anchor="middle" fill="#1e293b" font-size="14">
+<rect x="20" y="320" width="860" height="84" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="450" y="348">Anomalies reconstruct poorly (high loss); a human-chosen threshold turns the error into a flag.</text>
+<text x="450" y="370">Used in fraud detection, quality control and medical imaging.</text>
+<text x="450" y="392" fill="#64748b">Like a city map where nearby streets really are close: wander to find a new cafe, or spot a street that does not belong.</text></g>
+</svg>

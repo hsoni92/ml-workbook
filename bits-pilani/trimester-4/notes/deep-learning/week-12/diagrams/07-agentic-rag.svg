@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="400" fill="#fff"/>
+<text x="450" y="28" class="t c">Agentic RAG: five stages with an evaluator loop</text>
+<rect x="20" y="130" width="120" height="70" class="b" rx="8"/><text x="80" y="160" class="c">1. Query</text><text x="80" y="182" class="c s">input</text>
+<rect x="170" y="130" width="140" height="70" class="o" rx="8"/><text x="240" y="160" class="c">2. Router and</text><text x="240" y="180" class="c">planner</text>
+<rect x="350" y="60" width="150" height="40" class="g" rx="8"/><text x="425" y="86" class="c">Vector DB</text>
+<rect x="350" y="145" width="150" height="40" class="g" rx="8"/><text x="425" y="171" class="c">SQL</text>
+<rect x="350" y="230" width="150" height="40" class="g" rx="8"/><text x="425" y="256" class="c">Live web</text>
+<text x="425" y="50" class="c s">3. Tool execution</text>
+<rect x="560" y="130" width="140" height="70" class="p" rx="8"/><text x="630" y="160" class="c">4. Evaluator</text><text x="630" y="180" class="c s">good enough?</text>
+<rect x="750" y="130" width="130" height="70" class="g" rx="8"/><text x="815" y="160" class="c">5. Synthesiser</text><text x="815" y="180" class="c s">final answer</text>
+<path d="M140,165 H168" class="a"/><path d="M310,150 L348,85" class="a"/><path d="M310,165 H348" class="a"/><path d="M310,180 L348,245" class="a"/>
+<path d="M500,80 L558,150" class="a"/><path d="M500,165 H558" class="a"/><path d="M500,250 L558,185" class="a"/>
+<path d="M700,165 H748" class="a"/><text x="725" y="154" class="c s">yes</text>
+<path d="M630,202 V330 H240 V202" class="d"/><text x="435" y="320" class="c">no: re-route or reformulate the query</text>
+<text x="450" y="368" class="c s">Plain RAG searches every query once and returns whatever it finds; use agentic RAG for multi-hop, cross-source, citation-critical queries.</text>
+</svg>

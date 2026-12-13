@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="420" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">CNN vs ViT: the winner depends on how much data you have</text>
+<line x1="80" y1="60" x2="80" y2="310" stroke="#475569" stroke-width="2" marker-start="url(#a)"/>
+<line x1="80" y1="310" x2="560" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="320" y="345" text-anchor="middle" fill="#1e293b" font-size="14">pre-training data (small → ImageNet-21K → JFT-300M)</text>
+<text x="30" y="185" text-anchor="middle" fill="#1e293b" font-size="14" transform="rotate(-90 30 185)">accuracy</text>
+<path d="M90,200 C150,150 200,130 260,122 C340,115 450,112 550,110" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+<path d="M90,285 C180,262 250,225 320,160 C390,100 470,70 550,60" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+<line x1="270" y1="70" x2="270" y2="310" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="270" y="64" text-anchor="middle" fill="#64748b" font-size="14">crossover</text>
+<text x="100" y="98" fill="#2563eb" font-weight="bold">CNN: wins small data, gains flatten</text>
+<text x="350" y="225" fill="#15803d" font-weight="bold">ViT: needs massive data,</text><text x="350" y="245" fill="#15803d" font-weight="bold">then scales and surpasses</text>
+<g text-anchor="middle" fill="#1e293b" font-size="14">
+<rect x="600" y="60" width="270" height="130" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="735" y="84" font-weight="bold" font-size="15">CNN: a prior is a loan</text><text x="735" y="108">locality, translation equivariance</text><text x="735" y="128">shared kernels, hierarchical features</text><text x="735" y="148">head start now,</text><text x="735" y="168">lost flexibility later</text>
+<rect x="600" y="206" width="270" height="104" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="735" y="230" font-weight="bold" font-size="15">ViT: learns all correlations</text><text x="735" y="254">patch tokens + multi-head attention</text><text x="735" y="274">more robust to noise, shift,</text><text x="735" y="294">corruption</text>
+<rect x="600" y="326" width="270" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="735" y="350" font-weight="bold" font-size="15">Hybrids: CvT, CoAtNet,</text><text x="735" y="370" font-weight="bold" font-size="15">EfficientViT</text><text x="735" y="392">conv early, attention late</text></g>
+<text x="320" y="385" text-anchor="middle" fill="#64748b" font-size="14">Schematic of the trend described in the notes, not measured values.</text>
+</svg>

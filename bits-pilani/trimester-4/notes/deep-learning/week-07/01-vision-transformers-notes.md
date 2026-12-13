@@ -8,6 +8,9 @@
 - When to pick a CNN, ViT, DeiT, Swin or a hybrid, and how ViTs are adapted to medical, satellite and video tasks.
 
 ## From CNNs to Vision Transformers
+
+![CNN local kernel versus ViT global attention over patches](diagrams/01-cnn-vs-vit.svg)
+
 **Simple idea:** A CNN looks at a picture through a small sliding window, so it only sees nearby pixels at first. A ViT chops the picture into tiles and lets every tile talk to every other tile straight away.
 
 **Analogy:** A CNN is a person reading a map through a magnifying glass and moving it around. A ViT lays all the map tiles on a table and looks at them all at once.
@@ -32,6 +35,9 @@
 **Gotcha:** "No inductive bias" is not simply better. It is a strength only when you have enough data to learn what a CNN gets for free.
 
 ## ViT architecture
+
+![ViT pipeline from image patches to 197 tokens and class output](diagrams/02-vit-architecture.svg)
+
 **Simple idea:** A Transformer reads a list of items, but a picture is a grid. So cut the grid into squares, flatten each square into a list of numbers, and feed that list in. Add a special "summary" item and a note of where each square came from.
 
 **Analogy:** Cut a photo into jigsaw pieces, number each piece's position on its back, and add one blank "reporter" piece that asks every other piece what it sees and writes the final answer.
@@ -61,6 +67,9 @@ F --> G[Class probabilities]
 **Gotcha:** The encoder sees 197 tokens, not 196. Position embeddings are added to the CLS token too.
 
 ## Self-attention for images
+
+![Global, window and shifted-window attention cost](diagrams/03-attention-cost-and-windows.svg)
+
 **Simple idea:** Each patch asks "who is relevant to me?", scores every other patch, and then mixes their information according to those scores. The catch is that the number of scores grows with the square of the number of patches.
 
 **Analogy:** In a room of $N$ people where everyone must have a one-to-one chat with everyone else, the number of chats explodes as the room grows.
@@ -80,6 +89,9 @@ F --> G[Class probabilities]
 **Gotcha:** The quadratic term is in the token count $N$. For the exam, use the module's statement: doubling resolution quadruples compute.
 
 ## Training ViTs
+
+![Training techniques grouped by the problem they solve](diagrams/04-training-vits.svg)
+
 **Simple idea:** A ViT starts knowing nothing about space, so it must see a huge number of pictures to learn what a CNN is born knowing. The training recipe is a set of tricks to make that cheaper and more stable.
 
 **Analogy:** A CNN is a student handed a textbook on how pictures work. A ViT is a student who must work it all out from thousands of examples, so you give it a tutor (distillation), puzzles (masking) and exercises that stop it cheating (augmentation).
@@ -103,6 +115,9 @@ F --> G[Class probabilities]
 **Gotcha:** Do not reach for the wrong column: stochastic depth and LayerScale do not reduce the data or compute bill.
 
 ## CNNs against ViTs
+
+![CNN versus ViT accuracy as pre-training data grows](diagrams/05-cnn-vs-vit-data-scale.svg)
+
 **Simple idea:** A CNN starts with good guesses about pictures, which helps when examples are few. A ViT starts with no guesses, which hurts when examples are few but frees it when they are many.
 
 **Analogy:** A prior is a loan: it gives you a head start now, and the interest is lost flexibility later.
@@ -122,6 +137,9 @@ F --> G[Class probabilities]
 **Gotcha:** The comparison reverses with scale; "ViT beats CNN" is only true in the large-data regime.
 
 ## ViT variants
+
+![ViT, DeiT and Swin with hierarchical patch merging](diagrams/06-vit-variants.svg)
+
 **Simple idea:** The original ViT has two weaknesses: it needs huge data and its attention is too costly at high resolution. DeiT fixes the first; Swin fixes the second. Neither changes the encoder block.
 
 **Analogy:** DeiT is a student with a tutor who passes on shortcuts. Swin reads a big wall poster section by section, shifting its frame so the seams are covered.
@@ -143,6 +161,9 @@ F --> G[Class probabilities]
 **Gotcha:** DeiT changes what enters the sequence; Swin changes which tokens may attend to which. Neither touches the block itself.
 
 ## Applications of ViTs
+
+![Medical, remote sensing and video inputs feeding one encoder](diagrams/07-vit-applications.svg)
+
 **Simple idea:** Turn anything into a sequence of tokens and the same Transformer works. The only real design choice is what counts as one token.
 
 **Analogy:** Same reader, different pages: a patch of tissue, a square kilometre of terrain, or a short clip of frames.

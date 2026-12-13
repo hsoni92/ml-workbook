@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Typical CNN pipeline">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="270" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Typical CNN block repeats, then a dense head</text>
+<rect x="25" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="66.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Image</text>
+<line x1="107" y1="133" x2="133" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="133" y="100" width="82" height="66" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="174.0" y="128.9" font-size="14" text-anchor="middle" fill="#1e293b">Conv</text>
+<text x="174.0" y="146.9" font-size="14" text-anchor="middle" fill="#1e293b">+ ReLU</text>
+<line x1="215" y1="133" x2="241" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="241" y="100" width="82" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="282.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Pool</text>
+<line x1="323" y1="133" x2="349" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="349" y="100" width="82" height="66" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="390.0" y="128.9" font-size="14" text-anchor="middle" fill="#1e293b">Conv</text>
+<text x="390.0" y="146.9" font-size="14" text-anchor="middle" fill="#1e293b">+ ReLU</text>
+<line x1="431" y1="133" x2="457" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="457" y="100" width="82" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="498.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Pool</text>
+<line x1="539" y1="133" x2="565" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="565" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="606.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Flatten</text>
+<line x1="647" y1="133" x2="673" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="673" y="100" width="82" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="714.0" y="128.9" font-size="14" text-anchor="middle" fill="#1e293b">Dense</text>
+<text x="714.0" y="146.9" font-size="14" text-anchor="middle" fill="#1e293b">layers</text>
+<line x1="755" y1="133" x2="781" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="781" y="100" width="82" height="66" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="822.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Softmax</text>
+<text x="240" y="215" font-size="14" text-anchor="middle" fill="#475569">Feature extraction (conv + pool, repeated)</text>
+<text x="765" y="215" font-size="14" text-anchor="middle" fill="#475569">Classification</text>
+<text x="450" y="250" font-size="14" text-anchor="middle" fill="#475569">Receptive field grows with depth: by layer 4 one unit can see a 64 x 64 patch of the original image.</text>
+</svg>

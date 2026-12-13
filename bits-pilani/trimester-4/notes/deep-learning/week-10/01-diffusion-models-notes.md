@@ -8,6 +8,8 @@
 - How VAEs, GANs and diffusion trade off stability, quality and sampling speed.
 
 ## Introduction to diffusion models
+![Forward noising chain from x0 to xT and the learned reverse denoising chain](diagrams/01-diffusion-overview.svg)
+
 **Simple idea:** Slowly turn a picture into TV static by adding a pinch of noise many times. Then teach a network to undo one pinch at a time, so that starting from static it can draw a brand new picture.
 
 **Analogy:** A drop of ink spreading in water. Watching it spread is easy and needs no learning; the clever part is learning to run the film backwards.
@@ -29,6 +31,8 @@ Why the field left GANs:
 - A simple denoising loss instead of a minimax game.
 
 ## Forward diffusion process
+![Forward diffusion chain, closed-form formula and signal versus noise coefficients over time](diagrams/02-forward-process.svg)
+
 **Simple idea:** Each step shrinks the picture a little and adds a little random fuzz. After about a thousand steps nothing of the original is left, just standard noise.
 
 **Analogy:** Photocopying a photocopy a thousand times, except the blur you add each time is known exactly.
@@ -48,6 +52,8 @@ $$x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\epsilon,\quad \epsilo
 **Gotcha:** The forward process has no learned weights. If asked "what is learned in the forward process", the answer is nothing.
 
 ## Reverse diffusion process
+![Why small steps make the reverse step Gaussian, and predicting noise instead of x0](diagrams/03-reverse-process.svg)
+
 **Simple idea:** To undo a step exactly you would need to know every possible image there is. Nobody does. But if each step added only a tiny bit of noise, undoing it looks like a simple bell curve we can learn.
 
 **Analogy:** Retracing a footprint in sand after one gentle breeze is easy to guess; after a storm it is impossible.
@@ -66,6 +72,8 @@ $$x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\epsilon,\quad \epsilo
 - The U-Net is told $t$ through a sinusoidal timestep embedding. One set of weights serves every noise level: early steps remove coarse noise, late steps refine fine detail.
 
 ## DDPM
+![DDPM training loop with one random timestep versus the sampling loop over all steps](diagrams/04-ddpm-train-sample.svg)
+
 **Simple idea:** Show the network a noisy image and tell it how noisy; ask it to guess the noise; grade the guess with a simple error. To draw, start from static and repeatedly subtract the guessed noise.
 
 **Analogy:** A sculptor starting from a rough block and chipping, using coarse cuts first and fine cuts last.
@@ -102,6 +110,8 @@ flowchart LR
 **Gotcha:** Training uses one random $t$ per sample; sampling needs all $T$ steps. They share network and loss but little else.
 
 ## Latent diffusion models
+![Latent diffusion: VAE encoder, diffusion in latent space with text conditioning, VAE decoder](diagrams/05-latent-diffusion.svg)
+
 **Simple idea:** Do not denoise the full-size picture. First squash it into a small, meaningful summary, denoise that, then expand it back.
 
 **Analogy:** Editing a thumbnail sketch of a painting, then having a frozen artist redraw it at full size.
@@ -121,6 +131,8 @@ flowchart LR
 **Gotcha:** Latent diffusion does not reduce the number of steps; it shrinks the space each step works in.
 
 ## ControlNet and guided diffusion
+![Classifier guidance, classifier-free guidance and ControlNet, plus the guidance scale trade-off](diagrams/06-guidance-controlnet.svg)
+
 **Simple idea:** An unconditional model draws anything. Guidance is a steering wheel that pulls the drawing toward a class, a prompt, or a layout, without retraining the whole model.
 
 **Analogy:** Classifier guidance is a separate coach per sport; classifier-free guidance is one coach who knows both "free play" and "follow the brief"; ControlNet is clipping a stencil onto the page.
@@ -138,6 +150,8 @@ flowchart LR
 **Gotcha:** Zero-initialised convolutions are deliberate. A random branch would inject noise into a working model from step one.
 
 ## Comparison and applications
+![Comparison of VAE, GAN and diffusion on stability, fidelity and inference cost](diagrams/07-vae-gan-diffusion.svg)
+
 **Simple idea:** Three ways to make pictures, each buying one good thing with another: smooth control, speed, or coverage.
 
 **Analogy:** A quick sketch artist (GAN: fast, striking, sometimes repetitive), a careful averager (VAE: smooth, blurry), and a patient painter (diffusion: best result, slow).

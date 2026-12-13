@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="ILSVRC top-5 error over time">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">ILSVRC top-5 error fell fast</text>
+<text x="450.0" y="52" font-size="14" text-anchor="middle" fill="#475569">Lower is better</text>
+<line x1="150" y1="300" x2="800" y2="300" stroke="#475569" stroke-width="1.8"/>
+<rect x="170" y="116.39999999999998" width="110" height="183.60000000000002" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="225" y="108.39999999999998" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">15.3%</text>
+<text x="225" y="324" font-size="14" text-anchor="middle" fill="#1e293b">AlexNet 2012</text>
+<rect x="370" y="212.4" width="110" height="87.6" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="425" y="204.4" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">7.3%</text>
+<text x="425" y="324" font-size="14" text-anchor="middle" fill="#1e293b">VGG 2014</text>
+<text x="425" y="342" font-size="14" text-anchor="middle" fill="#1e293b">(runner-up)</text>
+<rect x="570" y="257.16" width="110" height="42.839999999999996" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="625" y="249.16000000000003" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="bold">3.57%</text>
+<text x="625" y="324" font-size="14" text-anchor="middle" fill="#1e293b">ResNet 2015</text>
+<text x="450" y="385" font-size="13" text-anchor="middle" fill="#475569">GoogLeNet won ILSVRC 2014 with only 6.8M parameters. AlexNet vs ~26% runner-up: a 10.8-point margin (top-5, not top-1).</text>
+</svg>

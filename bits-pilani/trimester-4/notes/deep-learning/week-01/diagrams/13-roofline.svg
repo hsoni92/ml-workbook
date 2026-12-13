@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Roofline model">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Roofline model</text>
+<line x1="100" y1="330" x2="728" y2="330" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="100" y1="330" x2="100" y2="72" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="410.0" y="356" font-size="14" text-anchor="middle" fill="#1e293b">Arithmetic intensity (operations per byte moved)</text>
+<text transform="translate(86,205.0) rotate(-90)" font-size="14" text-anchor="middle" fill="#1e293b">Performance (FLOPs)</text>
+<path d="M100,330 L430,125" stroke="#2563eb" stroke-width="4" fill="none"/>
+<path d="M430,125 L720,125" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="290" y="270" font-size="14" text-anchor="start" fill="#2563eb" font-weight="bold">MEMORY-BOUND</text>
+<text x="290" y="290" font-size="13" text-anchor="start" fill="#475569">waiting for data</text>
+<text x="290" y="308" font-size="13" text-anchor="start" fill="#475569">(steep diagonal)</text>
+<text x="455" y="153" font-size="14" text-anchor="start" fill="#dc2626" font-weight="bold">COMPUTE-BOUND: flat ceiling = peak FLOPs</text>
+<text x="455" y="115" font-size="13" text-anchor="start" fill="#475569">peak compute</text>
+<text x="438" y="320" font-size="13" text-anchor="start" fill="#475569">ridge point</text>
+<line x1="430" y1="129" x2="430" y2="330" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="450" y="392" font-size="14" text-anchor="middle" fill="#475569">Runtime = max(compute / peak compute, data moved / peak bandwidth)</text>
+<text x="450" y="416" font-size="14" text-anchor="middle" fill="#475569">Remedies: tensor cores, quantisation (32-bit -&gt; 8-bit = 4x smaller), batching, kernel fusion</text>
+</svg>

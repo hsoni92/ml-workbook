@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="900" height="440" fill="#fff"/>
+<text x="450" y="28" class="t c">LoRA: W = W0 + B A, frozen W0 plus a parallel low-rank branch</text>
+<text x="40" y="190" class="c">x</text>
+<path d="M55,185 H85" stroke="#444" stroke-width="2" fill="none"/>
+<rect x="115" y="95" width="360" height="62" class="b" rx="8"/><text x="295" y="122" class="c">W0 (n x m), frozen</text><text x="295" y="144" class="c s">no gradient, no optimiser state</text>
+<rect x="115" y="215" width="140" height="62" class="g" rx="8"/><text x="185" y="242" class="c">A (r x m)</text><text x="185" y="262" class="c s">Gaussian init</text>
+<rect x="335" y="215" width="140" height="62" class="g" rx="8"/><text x="405" y="242" class="c">B (n x r)</text><text x="405" y="262" class="c s">zero init</text>
+<path d="M255,246 H333" class="a"/>
+<path d="M85,185 V126 H113" class="a"/><path d="M85,185 V246 H113" class="a"/>
+<circle cx="560" cy="186" r="22" class="o"/><text x="560" y="193" class="c" font-size="22">+</text>
+<path d="M475,126 H560 V162" class="a"/><path d="M475,246 H560 V210" class="a"/>
+<path d="M582,186 H640" class="a"/><text x="665" y="192" class="c">h</text>
+<text x="185" y="305" class="c s">down-project</text><text x="405" y="305" class="c s">up-project</text>
+<rect x="690" y="90" width="190" height="190" class="p" rx="8"/>
+<text x="785" y="118" class="c" font-weight="bold">Worked example</text>
+<text x="785" y="146" class="c s">n = m = 4096, r = 8</text><text x="785" y="170" class="c s">full: 16,777,216</text><text x="785" y="194" class="c s">LoRA: 8 x 8192 = 65,536</text><text x="785" y="224" class="c" font-weight="bold">256x fewer</text><text x="785" y="250" class="c s">trainable parameters</text>
+<text x="450" y="350" class="c">B = 0 so BA = 0: training starts exactly at the pre-trained model.</text>
+<text x="450" y="374" class="c s">Both zero: nothing learns. Both random: loses the identity start.</text>
+<text x="450" y="398" class="c s">Merge W0 + BA once before deployment: no added latency. Typical rank r = 4 to 16 on query/value projections.</text>
+</svg>

@@ -8,6 +8,9 @@
 - How to use a structured latent space: interpolation, disentanglement, generation, drug discovery, anomaly detection.
 
 ## Introduction to generative modelling
+
+![Discriminative decision boundary versus generative probability landscape](diagrams/01-generative-vs-discriminative.svg)
+
 **Simple idea:** A discriminative model only learns where to draw a line between classes. A generative model learns what the data itself looks like, so it can also make new examples.
 
 **Analogy:** A discriminative model is a bouncer who only checks tickets. A generative model is a forger who could print new tickets, and can still check them.
@@ -28,6 +31,9 @@
 **Gotcha:** A line cannot be sampled from; "learn the boundary" and "learn the distribution" are different objectives, not different architectures.
 
 ## Autoencoder architecture
+
+![Encoder, bottleneck, decoder and reconstruction loss](diagrams/02-autoencoder-architecture.svg)
+
 **Simple idea:** Squeeze the input through a very narrow pipe and then try to rebuild it. To rebuild well, the network must keep only what matters.
 
 **Analogy:** Describing a painting over the phone in ten words so a friend can redraw it: you keep only the essentials.
@@ -50,6 +56,9 @@ XH -.->|MSE vs x| X
 **Gotcha:** Remove the bottleneck and the network "succeeds" by copying while learning nothing.
 
 ## Types of autoencoders
+
+![Undercomplete, sparse, denoising and contractive autoencoders](diagrams/03-autoencoder-types.svg)
+
 **Simple idea:** All variants share the same pipe; they differ in where you make life hard for the network so it cannot cheat.
 
 **Analogy:** Three ways to stop a student copying: limit how many words they may use (sparse), give them a smudged page to recover (denoising), or require their notes not to change for small slips (contractive).
@@ -69,6 +78,9 @@ XH -.->|MSE vs x| X
 **Gotcha:** Sparse autoencoders are constrained through activations, not width; they can be overcomplete.
 
 ## Variational autoencoders
+
+![VAE encoder outputs mu and sigma, reparameterised sampling and latent space](diagrams/04-variational-autoencoder.svg)
+
 **Simple idea:** Instead of storing each input as one exact point, store it as a small fuzzy blob. The blobs overlap, so there are no empty gaps, and any point you pick decodes to something sensible.
 
 **Analogy:** Pins on a map versus coloured splashes of paint: pins leave empty land between them; overlapping splashes cover the whole map.
@@ -91,6 +103,9 @@ XH -.->|MSE vs x| X
 **Gotcha:** The trick does not remove randomness; it relocates it to $\epsilon$ so backpropagation can pass through $\mu$ and $\sigma$.
 
 ## VAE loss function
+
+![ELBO as a lower bound made of reconstruction and KL terms](diagrams/05-vae-loss-elbo.svg)
+
 **Simple idea:** What we really want to maximise cannot be computed, so we maximise a number that is guaranteed to be no bigger than it. Pushing that number up pushes the real one up too.
 
 **Analogy:** You cannot measure a mountain's true height in fog, but you can measure a guaranteed-lower marker on its slope and keep climbing it.
@@ -110,6 +125,9 @@ XH -.->|MSE vs x| X
 **Gotcha:** The ELBO is a bound, not the likelihood. Drop either term and one of the two failures returns.
 
 ## Latent space exploration
+
+![Latent interpolation and entangled versus disentangled dimensions](diagrams/06-latent-space-exploration.svg)
+
 **Simple idea:** If the latent space is well organised, walking from one code to another gives a smooth morph, and turning one knob changes one thing.
 
 **Analogy:** A mixing desk where each slider controls exactly one instrument, versus a tangled desk where every slider changes everything.
@@ -131,6 +149,9 @@ XH -.->|MSE vs x| X
 **Gotcha:** Raising the KL weight (beta) buys disentanglement but lowers reconstruction quality.
 
 ## Applications of VAEs
+
+![VAE uses in generation, drug discovery and anomaly detection](diagrams/07-vae-applications.svg)
+
 **Simple idea:** All three uses rely on one thing: in a good latent space, distance means something.
 
 **Analogy:** A city map where nearby streets really are close: you can wander to find a new cafe, or notice a street that does not belong.
