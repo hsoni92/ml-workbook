@@ -1,25 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img">
-<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
-<rect width="900" height="420" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}
+@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
+<rect width="900" height="420" fill="none" />
 <text x="450" y="28" class="t c">Structure built in: CNN and RNN</text>
 <text x="225" y="62" class="t c">CNN: one kernel, every position</text>
-<g stroke="#3b82f6" fill="#dbeafe"><rect x="40" y="90" width="30" height="30"/><rect x="70" y="90" width="30" height="30"/><rect x="100" y="90" width="30" height="30"/><rect x="130" y="90" width="30" height="30"/><rect x="40" y="120" width="30" height="30"/><rect x="70" y="120" width="30" height="30"/><rect x="100" y="120" width="30" height="30"/><rect x="130" y="120" width="30" height="30"/><rect x="40" y="150" width="30" height="30"/><rect x="70" y="150" width="30" height="30"/><rect x="100" y="150" width="30" height="30"/><rect x="130" y="150" width="30" height="30"/></g>
-<rect x="64" y="114" width="72" height="72" fill="none" stroke="#f97316" stroke-width="3"/>
+<g stroke="#3b82f6" fill="#dbeafe"><rect x="40" y="90" width="30" height="30" /><rect x="70" y="90" width="30" height="30" /><rect x="100" y="90" width="30" height="30" /><rect x="130" y="90" width="30" height="30" /><rect x="40" y="120" width="30" height="30" /><rect x="70" y="120" width="30" height="30" /><rect x="100" y="120" width="30" height="30" /><rect x="130" y="120" width="30" height="30" /><rect x="40" y="150" width="30" height="30" /><rect x="70" y="150" width="30" height="30" /><rect x="100" y="150" width="30" height="30" /><rect x="130" y="150" width="30" height="30" /></g>
+<rect x="64" y="114" width="72" height="72" fill="none" stroke="#f97316" stroke-width="3" />
 <text x="100" y="205" class="c s">3x3 kernel slides</text>
-<path d="M175,135 H250" class="a"/>
-<rect x="255" y="105" width="140" height="60" class="g" rx="8"/><text x="325" y="132" class="c">same weights</text><text x="325" y="152" class="c s">at every position</text>
+<path d="M175,135 H250" class="a" />
+<rect x="255" y="105" width="140" height="60" class="g" rx="8" /><text x="325" y="132" class="c">same weights</text><text x="325" y="152" class="c s">at every position</text>
 <text x="225" y="240" class="c s">locality + translation invariance</text><text x="225" y="260" class="c s">receptive field grows only linearly with depth</text>
 <text x="675" y="62" class="t c">RNN: same matrices every step</text>
-<rect x="520" y="110" width="60" height="44" class="o" rx="6"/><text x="550" y="137" class="c">h1</text>
-<rect x="640" y="110" width="60" height="44" class="o" rx="6"/><text x="670" y="137" class="c">h2</text>
-<rect x="760" y="110" width="60" height="44" class="o" rx="6"/><text x="790" y="137" class="c">h3</text>
-<path d="M580,132 H638" class="a"/><path d="M700,132 H758" class="a"/>
+<rect x="520" y="110" width="60" height="44" class="o" rx="6" /><text x="550" y="137" class="c">h1</text>
+<rect x="640" y="110" width="60" height="44" class="o" rx="6" /><text x="670" y="137" class="c">h2</text>
+<rect x="760" y="110" width="60" height="44" class="o" rx="6" /><text x="790" y="137" class="c">h3</text>
+<path d="M580,132 H638" class="a" /><path d="M700,132 H758" class="a" />
 <text x="610" y="124" class="c s">W</text><text x="730" y="124" class="c s">W</text>
-<path d="M550,200 V156" class="a"/><path d="M670,200 V156" class="a"/><path d="M790,200 V156" class="a"/>
+<path d="M550,200 V156" class="a" /><path d="M670,200 V156" class="a" /><path d="M790,200 V156" class="a" />
 <text x="550" y="220" class="c">x1</text><text x="670" y="220" class="c">x2</text><text x="790" y="220" class="c">x3</text>
 <text x="675" y="260" class="c s">step t waits for t-1: cannot parallelise on a GPU</text>
-<rect x="30" y="300" width="840" height="90" class="b" rx="8"/>
+<rect x="30" y="300" width="840" height="90" class="b" rx="8" />
 <text x="450" y="328" class="c"><tspan font-weight="bold">CNN buys</tspan> sample efficiency on small and medium data.</text>
 <text x="450" y="352" class="c"><tspan font-weight="bold">RNN buys</tspan> variable length from a fixed-size network.</text>
 <text x="450" y="376" class="c s">RNN's fatal limit is the sequential dependency, not gradient decay (LSTM/GRU fixed that).</text>

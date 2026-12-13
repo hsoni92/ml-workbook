@@ -1,32 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Typical CNN pipeline">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="270" fill="#ffffff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="270" fill="none" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Typical CNN block repeats, then a dense head</text>
-<rect x="25" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="25" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
 <text x="66.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Image</text>
-<line x1="107" y1="133" x2="133" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="133" y="100" width="82" height="66" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="107" y1="133" x2="133" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="133" y="100" width="82" height="66" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="174.0" y="128.9" font-size="14" text-anchor="middle" fill="#1e293b">Conv</text>
 <text x="174.0" y="146.9" font-size="14" text-anchor="middle" fill="#1e293b">+ ReLU</text>
-<line x1="215" y1="133" x2="241" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="241" y="100" width="82" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<line x1="215" y1="133" x2="241" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="241" y="100" width="82" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
 <text x="282.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Pool</text>
-<line x1="323" y1="133" x2="349" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="349" y="100" width="82" height="66" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="323" y1="133" x2="349" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="349" y="100" width="82" height="66" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="390.0" y="128.9" font-size="14" text-anchor="middle" fill="#1e293b">Conv</text>
 <text x="390.0" y="146.9" font-size="14" text-anchor="middle" fill="#1e293b">+ ReLU</text>
-<line x1="431" y1="133" x2="457" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="457" y="100" width="82" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<line x1="431" y1="133" x2="457" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="457" y="100" width="82" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
 <text x="498.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Pool</text>
-<line x1="539" y1="133" x2="565" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="565" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<line x1="539" y1="133" x2="565" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="565" y="100" width="82" height="66" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
 <text x="606.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Flatten</text>
-<line x1="647" y1="133" x2="673" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="673" y="100" width="82" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="647" y1="133" x2="673" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="673" y="100" width="82" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="714.0" y="128.9" font-size="14" text-anchor="middle" fill="#1e293b">Dense</text>
 <text x="714.0" y="146.9" font-size="14" text-anchor="middle" fill="#1e293b">layers</text>
-<line x1="755" y1="133" x2="781" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="781" y="100" width="82" height="66" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="755" y1="133" x2="781" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="781" y="100" width="82" height="66" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
 <text x="822.0" y="137.9" font-size="14" text-anchor="middle" fill="#1e293b">Softmax</text>
 <text x="240" y="215" font-size="14" text-anchor="middle" fill="#475569">Feature extraction (conv + pool, repeated)</text>
 <text x="765" y="215" font-size="14" text-anchor="middle" fill="#475569">Classification</text>

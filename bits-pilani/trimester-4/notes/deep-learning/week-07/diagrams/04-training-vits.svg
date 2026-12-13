@@ -1,23 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="430" fill="#fff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="430" fill="none" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Training ViTs: two different problems, two toolkits</text>
 <g text-anchor="middle" fill="#1e293b">
-<rect x="30" y="56" width="400" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="230" y="76" font-weight="bold">Short of data or compute</text><text x="230" y="94" font-size="14">symptom: underperforms a CNN</text>
-<rect x="470" y="56" width="400" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="670" y="76" font-weight="bold">Deep and unstable</text><text x="670" y="94" font-size="14">symptom: will not converge</text></g>
+<rect x="30" y="56" width="400" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /><text x="230" y="76" font-weight="bold">Short of data or compute</text><text x="230" y="94" font-size="14">symptom: underperforms a CNN</text>
+<rect x="470" y="56" width="400" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /><text x="670" y="76" font-weight="bold">Deep and unstable</text><text x="670" y="94" font-size="14">symptom: will not converge</text></g>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="30" y="128" width="400" height="92" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<rect x="30" y="128" width="400" height="92" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
 <text x="230" y="150" font-weight="bold" font-size="15">Masked autoencoding</text><text x="230" y="170">mask up to 75% of patches, reconstruct them</text><text x="230" y="190">→ learn whole structure, not texture shortcuts</text>
-<rect x="30" y="232" width="400" height="76" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<rect x="30" y="232" width="400" height="76" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
 <text x="230" y="254" font-weight="bold" font-size="15">Knowledge distillation</text><text x="230" y="274">instructor (DeiT-III) → pupil (TinyViT)</text><text x="230" y="294">accuracy kept at lower compute</text>
-<rect x="30" y="320" width="400" height="76" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<rect x="30" y="320" width="400" height="76" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
 <text x="230" y="342" font-weight="bold" font-size="15">Resolution curriculum</text><text x="230" y="362">pre-train at 192², fine-tune at 224²</text><text x="230" y="382">less memory, faster convergence</text>
-<rect x="470" y="128" width="400" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<rect x="470" y="128" width="400" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
 <text x="670" y="150" font-weight="bold" font-size="15">Stochastic depth</text><text x="670" y="170">skip whole layers at random</text><text x="670" y="190">so each layer contributes on its own</text>
-<rect x="470" y="232" width="400" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<rect x="470" y="232" width="400" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
 <text x="670" y="254" font-weight="bold" font-size="15">LayerScale</text><text x="670" y="274">learnable per-channel scaling</text><text x="670" y="294">stabilises gradients at 32+ layers (ViT-H)</text>
-<rect x="470" y="320" width="400" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<rect x="470" y="320" width="400" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
 <text x="670" y="342" font-weight="bold" font-size="15">Augmentation (separate lever)</text><text x="670" y="362">colour jitter, blur, grayscale, solarisation</text><text x="670" y="382">push towards global shape; MixUp for small data</text></g>
-<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="230" y1="102" x2="230" y2="126"/><line x1="670" y1="102" x2="670" y2="126"/></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="230" y1="102" x2="230" y2="126" /><line x1="670" y1="102" x2="670" y2="126" /></g>
 <text x="450" y="420" text-anchor="middle" fill="#64748b" font-size="14">Pre-train on ImageNet-21K (14M images) or JFT-300M; stochastic depth and LayerScale do not cut the data bill.</text>
 </svg>

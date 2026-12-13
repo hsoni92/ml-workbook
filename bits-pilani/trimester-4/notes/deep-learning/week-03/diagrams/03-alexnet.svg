@@ -1,49 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="AlexNet architecture">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="400" fill="#ffffff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="400" fill="none" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">AlexNet: 5 conv layers, 2 FC layers of 4096, 1000-way softmax</text>
-<rect x="20" y="165.0" width="78" height="70" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="20" y="165.0" width="78" height="70" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
 <text x="59.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">Input</text>
 <text x="59.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">224x224x3</text>
-<line x1="98" y1="200" x2="116" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="116" y="150.0" width="78" height="100" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="98" y1="200" x2="116" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="116" y="150.0" width="78" height="100" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="155.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">Conv 1</text>
 <text x="155.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">+ max pool</text>
-<line x1="194" y1="200" x2="212" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="212" y="140.0" width="78" height="120" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="194" y1="200" x2="212" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="212" y="140.0" width="78" height="120" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="251.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">Conv 2</text>
 <text x="251.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">+ max pool</text>
-<line x1="290" y1="200" x2="308" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="308" y="135.0" width="78" height="130" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="290" y1="200" x2="308" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="308" y="135.0" width="78" height="130" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="347.0" y="204.55" font-size="13" text-anchor="middle" fill="#1e293b">Conv 3</text>
-<line x1="386" y1="200" x2="404" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="404" y="135.0" width="78" height="130" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="386" y1="200" x2="404" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="404" y="135.0" width="78" height="130" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="443.0" y="204.55" font-size="13" text-anchor="middle" fill="#1e293b">Conv 4</text>
-<line x1="482" y1="200" x2="500" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="500" y="140.0" width="78" height="120" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="482" y1="200" x2="500" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="500" y="140.0" width="78" height="120" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="539.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">Conv 5</text>
 <text x="539.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">+ max pool</text>
-<line x1="578" y1="200" x2="596" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="596" y="125.0" width="78" height="150" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="578" y1="200" x2="596" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="596" y="125.0" width="78" height="150" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="635.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">FC</text>
 <text x="635.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">4096</text>
-<line x1="674" y1="200" x2="692" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="692" y="125.0" width="78" height="150" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="674" y1="200" x2="692" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="692" y="125.0" width="78" height="150" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="731.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">FC</text>
 <text x="731.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">4096</text>
-<line x1="770" y1="200" x2="788" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="788" y="150.0" width="78" height="100" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="770" y1="200" x2="788" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="788" y="150.0" width="78" height="100" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
 <text x="827.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">Softmax</text>
 <text x="827.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">1000</text>
 <text x="337.20000000000005" y="300" font-size="13" text-anchor="middle" fill="#475569">depth (channels) grows, spatial size shrinks</text>
 <text x="710" y="300" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="bold">Dropout p = 0.5 here</text>
-<rect x="40" y="325" width="260" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<rect x="40" y="325" width="260" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
 <text x="170.0" y="345.05" font-size="13" text-anchor="middle" fill="#1e293b">ReLU: 6x faster than tanh</text>
 <text x="170.0" y="362.05" font-size="13" text-anchor="middle" fill="#1e293b">in the paper</text>
-<rect x="320" y="325" width="260" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<rect x="320" y="325" width="260" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
 <text x="450.0" y="345.05" font-size="13" text-anchor="middle" fill="#1e293b">Two GPUs, SGD + momentum,</text>
 <text x="450.0" y="362.05" font-size="13" text-anchor="middle" fill="#1e293b">about a week</text>
-<rect x="600" y="325" width="260" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<rect x="600" y="325" width="260" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
 <text x="730.0" y="345.05" font-size="13" text-anchor="middle" fill="#1e293b">60M params, 650K neurons,</text>
 <text x="730.0" y="362.05" font-size="13" text-anchor="middle" fill="#1e293b">about 630M connections</text>
 <text x="450" y="100" font-size="13" text-anchor="middle" fill="#475569">Data: random 224x224 crops from 256x256 + flips, PCA colour jitter, ten-crop test averaging; LRN between channels</text>

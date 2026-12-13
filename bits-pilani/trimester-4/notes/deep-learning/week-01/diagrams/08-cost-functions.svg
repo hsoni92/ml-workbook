@@ -1,18 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Mean squared error and cross-entropy curves">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="390" fill="#ffffff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="390" fill="none" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">Cost functions: how wrong am I?</text>
-<line x1="80" y1="280" x2="408" y2="280" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
-<line x1="80" y1="280" x2="80" y2="82" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="80" y1="280" x2="408" y2="280" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)" />
+<line x1="80" y1="280" x2="80" y2="82" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)" />
 <text x="240.0" y="306" font-size="14" text-anchor="middle" fill="#1e293b">prediction error (pred - true)</text>
 <text transform="translate(66,185.0) rotate(-90)" font-size="14" text-anchor="middle" fill="#1e293b">MSE</text>
-<path d="M80.0,100.0 L85.3,111.8 L90.7,123.2 L96.0,134.2 L101.3,144.8 L106.7,155.0 L112.0,164.8 L117.3,174.2 L122.7,183.2 L128.0,191.8 L133.3,200.0 L138.7,207.8 L144.0,215.2 L149.3,222.2 L154.7,228.8 L160.0,235.0 L165.3,240.8 L170.7,246.2 L176.0,251.2 L181.3,255.8 L186.7,260.0 L192.0,263.8 L197.3,267.2 L202.7,270.2 L208.0,272.8 L213.3,275.0 L218.7,276.8 L224.0,278.2 L229.3,279.2 L234.7,279.8 L240.0,280.0 L245.3,279.8 L250.7,279.2 L256.0,278.2 L261.3,276.8 L266.7,275.0 L272.0,272.8 L277.3,270.2 L282.7,267.2 L288.0,263.8 L293.3,260.0 L298.7,255.8 L304.0,251.2 L309.3,246.2 L314.7,240.8 L320.0,235.0 L325.3,228.8 L330.7,222.2 L336.0,215.2 L341.3,207.8 L346.7,200.0 L352.0,191.8 L357.3,183.2 L362.7,174.2 L368.0,164.8 L373.3,155.0 L378.7,144.8 L384.0,134.2 L389.3,123.2 L394.7,111.8 L400.0,100.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M80.0,100.0 L85.3,111.8 L90.7,123.2 L96.0,134.2 L101.3,144.8 L106.7,155.0 L112.0,164.8 L117.3,174.2 L122.7,183.2 L128.0,191.8 L133.3,200.0 L138.7,207.8 L144.0,215.2 L149.3,222.2 L154.7,228.8 L160.0,235.0 L165.3,240.8 L170.7,246.2 L176.0,251.2 L181.3,255.8 L186.7,260.0 L192.0,263.8 L197.3,267.2 L202.7,270.2 L208.0,272.8 L213.3,275.0 L218.7,276.8 L224.0,278.2 L229.3,279.2 L234.7,279.8 L240.0,280.0 L245.3,279.8 L250.7,279.2 L256.0,278.2 L261.3,276.8 L266.7,275.0 L272.0,272.8 L277.3,270.2 L282.7,267.2 L288.0,263.8 L293.3,260.0 L298.7,255.8 L304.0,251.2 L309.3,246.2 L314.7,240.8 L320.0,235.0 L325.3,228.8 L330.7,222.2 L336.0,215.2 L341.3,207.8 L346.7,200.0 L352.0,191.8 L357.3,183.2 L362.7,174.2 L368.0,164.8 L373.3,155.0 L378.7,144.8 L384.0,134.2 L389.3,123.2 L394.7,111.8 L400.0,100.0" stroke="#2563eb" stroke-width="3" fill="none" />
 <text x="240.0" y="332" font-size="13" text-anchor="middle" fill="#475569">Squared: big misses punished most</text>
-<line x1="520" y1="280" x2="848" y2="280" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
-<line x1="520" y1="280" x2="520" y2="82" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="520" y1="280" x2="848" y2="280" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)" />
+<line x1="520" y1="280" x2="520" y2="82" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)" />
 <text x="680.0" y="306" font-size="14" text-anchor="middle" fill="#1e293b">predicted probability p(true class)</text>
 <text transform="translate(506,185.0) rotate(-90)" font-size="14" text-anchor="middle" fill="#1e293b">loss = -log p</text>
-<path d="M523.2,100.0 L527.2,131.3 L531.1,148.5 L535.1,160.5 L539.0,169.6 L543.0,177.0 L547.0,183.2 L550.9,188.6 L554.9,193.3 L558.8,197.5 L562.8,201.3 L566.8,204.7 L570.7,207.9 L574.7,210.9 L578.6,213.6 L582.6,216.2 L586.6,218.6 L590.5,220.8 L594.5,223.0 L598.4,225.0 L602.4,226.9 L606.4,228.7 L610.3,230.5 L614.3,232.2 L618.2,233.8 L622.2,235.3 L626.2,236.8 L630.1,238.3 L634.1,239.6 L638.0,241.0 L642.0,242.3 L646.0,243.5 L649.9,244.7 L653.9,245.9 L657.8,247.0 L661.8,248.2 L665.8,249.2 L669.7,250.3 L673.7,251.3 L677.6,252.3 L681.6,253.3 L685.6,254.2 L689.5,255.1 L693.5,256.0 L697.4,256.9 L701.4,257.8 L705.4,258.6 L709.3,259.5 L713.3,260.3 L717.2,261.1 L721.2,261.8 L725.2,262.6 L729.1,263.4 L733.1,264.1 L737.0,264.8 L741.0,265.5 L745.0,266.2 L748.9,266.9 L752.9,267.6 L756.8,268.2 L760.8,268.9 L764.8,269.5 L768.7,270.1 L772.7,270.8 L776.6,271.4 L780.6,272.0 L784.6,272.6 L788.5,273.1 L792.5,273.7 L796.4,274.3 L800.4,274.8 L804.4,275.4 L808.3,275.9 L812.3,276.5 L816.2,277.0 L820.2,277.5 L824.2,278.0 L828.1,278.5 L832.1,279.0 L836.0,279.5 L840.0,280.0" stroke="#dc2626" stroke-width="3" fill="none"/>
+<path d="M523.2,100.0 L527.2,131.3 L531.1,148.5 L535.1,160.5 L539.0,169.6 L543.0,177.0 L547.0,183.2 L550.9,188.6 L554.9,193.3 L558.8,197.5 L562.8,201.3 L566.8,204.7 L570.7,207.9 L574.7,210.9 L578.6,213.6 L582.6,216.2 L586.6,218.6 L590.5,220.8 L594.5,223.0 L598.4,225.0 L602.4,226.9 L606.4,228.7 L610.3,230.5 L614.3,232.2 L618.2,233.8 L622.2,235.3 L626.2,236.8 L630.1,238.3 L634.1,239.6 L638.0,241.0 L642.0,242.3 L646.0,243.5 L649.9,244.7 L653.9,245.9 L657.8,247.0 L661.8,248.2 L665.8,249.2 L669.7,250.3 L673.7,251.3 L677.6,252.3 L681.6,253.3 L685.6,254.2 L689.5,255.1 L693.5,256.0 L697.4,256.9 L701.4,257.8 L705.4,258.6 L709.3,259.5 L713.3,260.3 L717.2,261.1 L721.2,261.8 L725.2,262.6 L729.1,263.4 L733.1,264.1 L737.0,264.8 L741.0,265.5 L745.0,266.2 L748.9,266.9 L752.9,267.6 L756.8,268.2 L760.8,268.9 L764.8,269.5 L768.7,270.1 L772.7,270.8 L776.6,271.4 L780.6,272.0 L784.6,272.6 L788.5,273.1 L792.5,273.7 L796.4,274.3 L800.4,274.8 L804.4,275.4 L808.3,275.9 L812.3,276.5 L816.2,277.0 L820.2,277.5 L824.2,278.0 L828.1,278.5 L832.1,279.0 L836.0,279.5 L840.0,280.0" stroke="#dc2626" stroke-width="3" fill="none" />
 <text x="560" y="108" font-size="13" text-anchor="start" fill="#dc2626" font-weight="bold">p near 0: loss climbs steeply</text>
 <text x="835" y="240" font-size="13" text-anchor="end" fill="#16a34a" font-weight="bold">p near 1: loss ~ 0</text>
 <text x="680.0" y="332" font-size="13" text-anchor="middle" fill="#475569">Confident wrong answers are punished severely</text>

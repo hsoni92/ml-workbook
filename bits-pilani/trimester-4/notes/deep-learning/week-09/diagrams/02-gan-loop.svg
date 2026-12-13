@@ -1,17 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img">
-<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
-<rect width="900" height="380" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.r{fill:#fee2e2;stroke:#ef4444;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}
+@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
+<rect width="900" height="380" fill="none" />
 <text x="450" y="30" class="t c">GAN: generator vs discriminator</text>
-<rect x="30" y="90" width="120" height="60" class="b" rx="8"/><text x="90" y="116" class="c">Noise z</text><text x="90" y="136" class="c s">simple prior</text>
-<rect x="215" y="90" width="150" height="60" class="o" rx="8"/><text x="290" y="116" class="c">Generator G</text><text x="290" y="136" class="c s">one forward pass</text>
-<rect x="430" y="90" width="120" height="60" class="r" rx="8"/><text x="490" y="126" class="c">Fake sample</text>
-<rect x="430" y="210" width="120" height="60" class="g" rx="8"/><text x="490" y="246" class="c">Real sample</text>
-<rect x="625" y="140" width="140" height="70" class="o" rx="8"/><text x="695" y="168" class="c">Discriminator D</text><text x="695" y="190" class="c s">scalar D(x)</text>
-<rect x="790" y="140" width="100" height="70" class="b" rx="8"/><text x="840" y="170" class="c">real = 1</text><text x="840" y="192" class="c">fake = 0</text>
-<path d="M150,120 H213" class="a"/><path d="M365,120 H428" class="a"/>
-<path d="M550,120 H600 V160 H623" class="a"/><path d="M550,240 H600 V190 H623" class="a"/><path d="M765,175 H788" class="a"/>
-<path d="M695,212 V320 H290 V152" class="d"/>
+<rect x="30" y="90" width="120" height="60" class="b" rx="8" /><text x="90" y="116" class="c">Noise z</text><text x="90" y="136" class="c s">simple prior</text>
+<rect x="215" y="90" width="150" height="60" class="o" rx="8" /><text x="290" y="116" class="c">Generator G</text><text x="290" y="136" class="c s">one forward pass</text>
+<rect x="430" y="90" width="120" height="60" class="r" rx="8" /><text x="490" y="126" class="c">Fake sample</text>
+<rect x="430" y="210" width="120" height="60" class="g" rx="8" /><text x="490" y="246" class="c">Real sample</text>
+<rect x="625" y="140" width="140" height="70" class="o" rx="8" /><text x="695" y="168" class="c">Discriminator D</text><text x="695" y="190" class="c s">scalar D(x)</text>
+<rect x="790" y="140" width="100" height="70" class="b" rx="8" /><text x="840" y="170" class="c">real = 1</text><text x="840" y="192" class="c">fake = 0</text>
+<path d="M150,120 H213" class="a" /><path d="M365,120 H428" class="a" />
+<path d="M550,120 H600 V160 H623" class="a" /><path d="M550,240 H600 V190 H623" class="a" /><path d="M765,175 H788" class="a" />
+<path d="M695,212 V320 H290 V152" class="d" />
 <text x="500" y="312" class="c" fill="#c2410c" style="fill:#c2410c">update G via frozen D: push D(G(z)) toward 1</text>
 <text x="450" y="352" class="c s">update D (G frozen): maximise real-vs-fake score. Equilibrium: D(x) = 0.5</text>
 <text x="450" y="70" class="c s">Only one network is trained at a time; the other is frozen and acts as the loss</text>

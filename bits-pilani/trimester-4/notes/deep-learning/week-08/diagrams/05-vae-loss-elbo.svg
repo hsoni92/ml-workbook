@@ -1,21 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="440" fill="#fff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="440" fill="none" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">VAE loss: maximise the ELBO, a lower bound on log p(x)</text>
-<line x1="60" y1="150" x2="840" y2="150" stroke="#475569" stroke-width="2.5"/>
+<line x1="60" y1="150" x2="840" y2="150" stroke="#475569" stroke-width="2.5" />
 <text x="60" y="130" fill="#1e293b" font-size="14">log-likelihood scale</text>
-<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2"><rect x="150" y="136" width="14" height="28" rx="3"/></g>
-<line x1="157" y1="150" x2="157" y2="150"/>
+<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2"><rect x="150" y="136" width="14" height="28" rx="3" /></g>
+<line x1="157" y1="150" x2="157" y2="150" />
 <text x="157" y="190" text-anchor="middle" fill="#7c3aed" font-weight="bold">ELBO</text><text x="157" y="208" text-anchor="middle" fill="#1e293b" font-size="14">computable</text>
-<g fill="#dcfce7" stroke="#16a34a" stroke-width="2"><rect x="680" y="136" width="14" height="28" rx="3"/></g>
+<g fill="#dcfce7" stroke="#16a34a" stroke-width="2"><rect x="680" y="136" width="14" height="28" rx="3" /></g>
 <text x="687" y="190" text-anchor="middle" fill="#15803d" font-weight="bold">log p(x)</text><text x="687" y="208" text-anchor="middle" fill="#1e293b" font-size="14">intractable integral</text>
-<g stroke="#ea580c" stroke-width="2.5" fill="none"><line x1="172" y1="150" x2="672" y2="150" marker-end="url(#a)"/></g>
+<g stroke="#ea580c" stroke-width="2.5" fill="none"><line x1="172" y1="150" x2="672" y2="150" marker-end="url(#a)" /></g>
 <text x="420" y="130" text-anchor="middle" fill="#ea580c" font-size="14" font-weight="bold">gap (Jensen); pushing ELBO up pushes log p(x) up</text>
 <text x="420" y="178" text-anchor="middle" fill="#1e293b" font-size="14">ELBO ≤ log p(x)</text>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="30" y="240" width="400" height="120" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<rect x="30" y="240" width="400" height="120" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
 <text x="230" y="266" font-weight="bold" font-size="15">+ Reconstruction (BCE or MSE)</text><text x="230" y="290">how well x̂ matches x</text><text x="230" y="312">prevents: code too compressed to rebuild</text><text x="230" y="340" fill="#64748b">keeps the code informative</text>
-<rect x="470" y="240" width="400" height="120" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<rect x="470" y="240" width="400" height="120" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
 <text x="670" y="266" font-weight="bold" font-size="15">- KL( q(z | x) ‖ N(0, I) )</text><text x="670" y="290">distance of posterior from prior</text><text x="670" y="312">prevents: isolated islands and gaps</text><text x="670" y="340" fill="#64748b">compact, overlapping, centred codes</text></g>
 <text x="450" y="395" text-anchor="middle" fill="#1e293b">ELBO = Reconstruction − KL  (a bound, not the likelihood)</text>
 <text x="450" y="420" text-anchor="middle" fill="#64748b" font-size="14">Drop either term and one failure returns. Train encoder and decoder jointly by gradient ascent, using z = μ + σε.</text>

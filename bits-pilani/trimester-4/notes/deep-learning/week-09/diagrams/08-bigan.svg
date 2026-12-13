@@ -1,22 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img">
-<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
-<rect width="900" height="420" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}
+@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
+<rect width="900" height="420" fill="none" />
 <text x="450" y="28" class="t c">BiGAN: add an Encoder so the road has a return lane</text>
 <text x="40" y="70" class="s">Generation path</text>
-<rect x="40" y="80" width="110" height="50" class="b" rx="8"/><text x="95" y="110" class="c">latent z</text>
-<rect x="200" y="80" width="110" height="50" class="o" rx="8"/><text x="255" y="110" class="c">Generator G</text>
-<rect x="360" y="80" width="130" height="50" class="g" rx="8"/><text x="425" y="110" class="c">G(z) image</text>
-<path d="M150,105 H198" class="a"/><path d="M310,105 H358" class="a"/>
+<rect x="40" y="80" width="110" height="50" class="b" rx="8" /><text x="95" y="110" class="c">latent z</text>
+<rect x="200" y="80" width="110" height="50" class="o" rx="8" /><text x="255" y="110" class="c">Generator G</text>
+<rect x="360" y="80" width="130" height="50" class="g" rx="8" /><text x="425" y="110" class="c">G(z) image</text>
+<path d="M150,105 H198" class="a" /><path d="M310,105 H358" class="a" />
 <text x="40" y="230" class="s">Encoding path</text>
-<rect x="40" y="240" width="110" height="50" class="g" rx="8"/><text x="95" y="270" class="c">real image x</text>
-<rect x="200" y="240" width="110" height="50" class="p" rx="8"/><text x="255" y="270" class="c">Encoder E</text>
-<rect x="360" y="240" width="130" height="50" class="b" rx="8"/><text x="425" y="270" class="c">E(x) latent</text>
-<path d="M150,265 H198" class="a"/><path d="M310,265 H358" class="a"/>
-<rect x="600" y="140" width="270" height="110" class="o" rx="10"/>
+<rect x="40" y="240" width="110" height="50" class="g" rx="8" /><text x="95" y="270" class="c">real image x</text>
+<rect x="200" y="240" width="110" height="50" class="p" rx="8" /><text x="255" y="270" class="c">Encoder E</text>
+<rect x="360" y="240" width="130" height="50" class="b" rx="8" /><text x="425" y="270" class="c">E(x) latent</text>
+<path d="M150,265 H198" class="a" /><path d="M310,265 H358" class="a" />
+<rect x="600" y="140" width="270" height="110" class="o" rx="10" />
 <text x="735" y="170" class="c">Discriminator D</text><text x="735" y="194" class="c s">judges joint pairs:</text>
 <text x="735" y="218" class="c">(G(z), z) vs (x, E(x))</text><text x="735" y="238" class="c s">real or synthetic?</text>
-<path d="M490,105 L598,170" class="a"/><path d="M490,265 L598,225" class="a"/>
+<path d="M490,105 L598,170" class="a" /><path d="M490,265 L598,225" class="a" />
 <text x="450" y="330" class="c">E and G are teammates against D in one minimax game; at optimum E is about G inverse.</text>
 <text x="450" y="358" class="c s">Uses: unsupervised features from E; anomaly detection = encode with E, decode with G, high reconstruction error flags novelty.</text>
 <text x="450" y="384" class="c s">Standard GAN has only G and D, so there is no way back from x to z.</text>

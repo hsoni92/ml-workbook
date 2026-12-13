@@ -1,20 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
-<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c"/></marker></defs>
-<rect width="900" height="400" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.b{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.g{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.o{fill:#ffedd5;stroke:#f97316;stroke-width:1.5}.p{fill:#ede9fe;stroke:#8b5cf6;stroke-width:1.5}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}.d{stroke:#c2410c;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#h2)}
+@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker><marker id="h2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c2410c" /></marker></defs>
+<rect width="900" height="400" fill="none" />
 <text x="450" y="28" class="t c">InfoGAN: the code c must leave a readable trace</text>
-<rect x="30" y="70" width="150" height="56" class="b" rx="8"/><text x="105" y="94" class="c">noise z</text><text x="105" y="114" class="c s">incompressible</text>
-<rect x="30" y="150" width="150" height="56" class="p" rx="8"/><text x="105" y="174" class="c">structured code c</text><text x="105" y="194" class="c s">e.g. rotation, thickness</text>
-<path d="M180,98 L228,130" class="a"/><path d="M180,178 L228,150" class="a"/>
-<rect x="230" y="110" width="140" height="60" class="o" rx="8"/><text x="300" y="146" class="c">Generator G(z, c)</text>
-<path d="M370,140 H418" class="a"/>
-<rect x="420" y="110" width="130" height="60" class="g" rx="8"/><text x="485" y="146" class="c">Fake image</text>
-<rect x="620" y="60" width="240" height="90" class="b" rx="8"/><text x="740" y="86" class="c">Shared early layers</text><text x="740" y="108" class="c s">(feature extractor)</text><text x="740" y="132" class="c s">common to D and Q</text>
-<path d="M550,140 L618,110" class="a"/>
-<rect x="620" y="195" width="110" height="56" class="o" rx="8"/><text x="675" y="219" class="c">D head</text><text x="675" y="239" class="c s">real or fake</text>
-<rect x="750" y="195" width="110" height="56" class="p" rx="8"/><text x="805" y="219" class="c">Q head</text><text x="805" y="239" class="c s">predicts c</text>
-<path d="M690,152 V193" class="a"/><path d="M790,152 V193" class="a"/>
-<path d="M805,253 V310 H105 V208" class="d"/>
-<rect x="290" y="292" width="320" height="36" class="p" rx="8"/><text x="450" y="316" class="c">maximise mutual information I(c; G(z, c))</text>
+<rect x="30" y="70" width="150" height="56" class="b" rx="8" /><text x="105" y="94" class="c">noise z</text><text x="105" y="114" class="c s">incompressible</text>
+<rect x="30" y="150" width="150" height="56" class="p" rx="8" /><text x="105" y="174" class="c">structured code c</text><text x="105" y="194" class="c s">e.g. rotation, thickness</text>
+<path d="M180,98 L228,130" class="a" /><path d="M180,178 L228,150" class="a" />
+<rect x="230" y="110" width="140" height="60" class="o" rx="8" /><text x="300" y="146" class="c">Generator G(z, c)</text>
+<path d="M370,140 H418" class="a" />
+<rect x="420" y="110" width="130" height="60" class="g" rx="8" /><text x="485" y="146" class="c">Fake image</text>
+<rect x="620" y="60" width="240" height="90" class="b" rx="8" /><text x="740" y="86" class="c">Shared early layers</text><text x="740" y="108" class="c s">(feature extractor)</text><text x="740" y="132" class="c s">common to D and Q</text>
+<path d="M550,140 L618,110" class="a" />
+<rect x="620" y="195" width="110" height="56" class="o" rx="8" /><text x="675" y="219" class="c">D head</text><text x="675" y="239" class="c s">real or fake</text>
+<rect x="750" y="195" width="110" height="56" class="p" rx="8" /><text x="805" y="219" class="c">Q head</text><text x="805" y="239" class="c s">predicts c</text>
+<path d="M690,152 V193" class="a" /><path d="M790,152 V193" class="a" />
+<path d="M805,253 V310 H105 V208" class="d" />
+<rect x="290" y="292" width="320" height="36" class="p" rx="8" /><text x="450" y="316" class="c">maximise mutual information I(c; G(z, c))</text>
 <text x="450" y="365" class="c s">If Q can recover c from the image, each code dimension must map to one clear concept. No human labels used.</text>
 </svg>

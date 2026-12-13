@@ -1,22 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img">
-<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}</style>
-<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
-<rect width="900" height="400" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#222}.t{font-size:19px;font-weight:bold}.s{font-size:14px;fill:#555}.c{text-anchor:middle}.a{stroke:#444;stroke-width:2;fill:none;marker-end:url(#h)}
+@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style>
+<defs><marker id="h" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444" /></marker></defs>
+<rect width="900" height="400" fill="none" />
 <text x="450" y="28" class="t c">Why Wasserstein gives a gradient when JS does not</text>
 <text x="450" y="58" class="c">Two piles of earth: real data P and generated Q, far apart</text>
-<path d="M60,130 C80,130 85,85 105,85 C125,85 130,130 150,130 Z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
-<path d="M600,130 C620,130 625,85 645,85 C665,85 670,130 690,130 Z" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
-<line x1="40" y1="130" x2="880" y2="130" stroke="#999"/>
+<path d="M60,130 C80,130 85,85 105,85 C125,85 130,130 150,130 Z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5" />
+<path d="M600,130 C620,130 625,85 645,85 C665,85 670,130 690,130 Z" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5" />
+<line x1="40" y1="130" x2="880" y2="130" stroke="#999" />
 <text x="105" y="152" class="c">P (real)</text><text x="645" y="152" class="c">Q (generated)</text>
-<path d="M180,100 H570" class="a"/><text x="375" y="92" class="c s">cost = mass x distance to move</text>
+<path d="M180,100 H570" class="a" /><text x="375" y="92" class="c s">cost = mass x distance to move</text>
 <text x="225" y="188" class="t c">JS divergence</text>
 <text x="675" y="188" class="t c">Earth Mover distance</text>
-<g stroke="#444" stroke-width="1.5" fill="none"><path d="M90,200 V340 H400"/><path d="M510,200 V340 H820"/></g>
+<g stroke="#444" stroke-width="1.5" fill="none"><path d="M90,200 V340 H400" /><path d="M510,200 V340 H820" /></g>
 <text x="245" y="366" class="c s">distance between P and Q (grows to the right)</text><text x="665" y="366" class="c s">distance between P and Q (grows to the right)</text>
 <text x="80" y="270" class="s" transform="rotate(-90 80 270)" text-anchor="middle">value</text><text x="500" y="270" class="s" transform="rotate(-90 500 270)" text-anchor="middle">value</text>
-<path d="M90,340 C100,300 110,230 125,225 H395" fill="none" stroke="#ef4444" stroke-width="3"/>
+<path d="M90,340 C100,300 110,230 125,225 H395" fill="none" stroke="#ef4444" stroke-width="3" />
 <text x="270" y="215" class="c" fill="#b91c1c" style="fill:#b91c1c">flat once disjoint: gradient 0</text>
-<path d="M510,340 L810,230" fill="none" stroke="#22c55e" stroke-width="3"/>
+<path d="M510,340 L810,230" fill="none" stroke="#22c55e" stroke-width="3" />
 <text x="650" y="215" class="c" style="fill:#15803d">keeps growing: always a direction</text>
 <text x="450" y="392" class="c s">Critic outputs a score (not a probability) and must be 1-Lipschitz: WGAN-GP penalises gradient norm away from 1 (lambda about 10).</text>
 </svg>

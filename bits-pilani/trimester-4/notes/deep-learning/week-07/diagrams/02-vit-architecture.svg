@@ -1,28 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="420" fill="#fff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="420" fill="none" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">ViT pipeline: 224x224 image to 197 tokens to class</text>
-<g stroke="#3b82f6" stroke-width="1.5" fill="#dbeafe"><rect x="20" y="70" width="120" height="120"/></g>
-<g stroke="#3b82f6" stroke-width="1"><path d="M50,70V190M80,70V190M110,70V190M20,100H140M20,130H140M20,160H140"/></g>
+<g stroke="#3b82f6" stroke-width="1.5" fill="#dbeafe"><rect x="20" y="70" width="120" height="120" /></g>
+<g stroke="#3b82f6" stroke-width="1"><path d="M50,70V190M80,70V190M110,70V190M20,100H140M20,130H140M20,160H140" /></g>
 <text x="80" y="212" text-anchor="middle" fill="#1e293b" font-size="14">Image 224 x 224</text><text x="80" y="232" text-anchor="middle" fill="#1e293b" font-size="14">14 x 14 grid of 16 x 16</text>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="180" y="90" width="130" height="80" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="245" y="120" font-size="15">Patchify, flatten</text><text x="245" y="142">196 vectors</text><text x="245" y="160">(each 16x16x3 values)</text>
-<rect x="350" y="90" width="130" height="80" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="415" y="120" font-size="15">Linear projection</text><text x="415" y="142">196 tokens</text><text x="415" y="160">of dim D (e.g. 768)</text></g>
-<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="140" y1="130" x2="178" y2="130"/><line x1="310" y1="130" x2="348" y2="130"/><line x1="480" y1="130" x2="518" y2="130"/></g>
+<rect x="180" y="90" width="130" height="80" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" /><text x="245" y="120" font-size="15">Patchify, flatten</text><text x="245" y="142">196 vectors</text><text x="245" y="160">(each 16x16x3 values)</text>
+<rect x="350" y="90" width="130" height="80" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" /><text x="415" y="120" font-size="15">Linear projection</text><text x="415" y="142">196 tokens</text><text x="415" y="160">of dim D (e.g. 768)</text></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="140" y1="130" x2="178" y2="130" /><line x1="310" y1="130" x2="348" y2="130" /><line x1="480" y1="130" x2="518" y2="130" /></g>
 <g>
-<rect x="520" y="104" width="38" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="539" y="135" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">CLS</text>
-<g fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"><rect x="564" y="104" width="30" height="52" rx="5"/><rect x="598" y="104" width="30" height="52" rx="5"/><rect x="632" y="104" width="30" height="52" rx="5"/></g>
+<rect x="520" y="104" width="38" height="52" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /><text x="539" y="135" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">CLS</text>
+<g fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"><rect x="564" y="104" width="30" height="52" rx="5" /><rect x="598" y="104" width="30" height="52" rx="5" /><rect x="632" y="104" width="30" height="52" rx="5" /></g>
 <text x="690" y="136" fill="#1e293b" font-size="18">…</text>
-<rect x="716" y="104" width="30" height="52" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-<g fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"><rect x="520" y="164" width="38" height="14" rx="3"/><rect x="564" y="164" width="30" height="14" rx="3"/><rect x="598" y="164" width="30" height="14" rx="3"/><rect x="632" y="164" width="30" height="14" rx="3"/><rect x="716" y="164" width="30" height="14" rx="3"/></g>
+<rect x="716" y="104" width="30" height="52" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
+<g fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"><rect x="520" y="164" width="38" height="14" rx="3" /><rect x="564" y="164" width="30" height="14" rx="3" /><rect x="598" y="164" width="30" height="14" rx="3" /><rect x="632" y="164" width="30" height="14" rx="3" /><rect x="716" y="164" width="30" height="14" rx="3" /></g>
 <text x="640" y="200" text-anchor="middle" fill="#1e293b" font-size="14">+ learnable position embeddings (CLS too): N+1 = 197 tokens</text></g>
-<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><path d="M640,214 L640,256"/></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><path d="M640,214 L640,256" /></g>
 <g text-anchor="middle" fill="#1e293b">
-<rect x="480" y="260" width="320" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="640" y="284">Transformer encoder</text><text x="640" y="304" font-size="14">norm, multi-head attention, MLP, residuals</text></g>
-<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="480" y1="288" x2="418" y2="288"/><line x1="290" y1="288" x2="228" y2="288"/></g>
+<rect x="480" y="260" width="320" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" /><text x="640" y="284">Transformer encoder</text><text x="640" y="304" font-size="14">norm, multi-head attention, MLP, residuals</text></g>
+<g stroke="#475569" stroke-width="2" marker-end="url(#a)"><line x1="480" y1="288" x2="418" y2="288" /><line x1="290" y1="288" x2="228" y2="288" /></g>
 <g text-anchor="middle" fill="#1e293b">
-<rect x="290" y="262" width="126" height="52" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="353" y="285" font-size="14">CLS output only</text><text x="353" y="303" font-size="14">to MLP head</text>
-<rect x="30" y="262" width="196" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="128" y="285">Class</text><text x="128" y="303">probabilities</text></g>
+<rect x="290" y="262" width="126" height="52" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /><text x="353" y="285" font-size="14">CLS output only</text><text x="353" y="303" font-size="14">to MLP head</text>
+<rect x="30" y="262" width="196" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" /><text x="128" y="285">Class</text><text x="128" y="303">probabilities</text></g>
 <text x="450" y="372" text-anchor="middle" fill="#1e293b" font-size="14">Convolution is removed entirely. The encoder sees 197 tokens, not 196.</text>
 <text x="450" y="394" text-anchor="middle" fill="#64748b" font-size="14">Position embeddings are needed because self-attention treats tokens as an unordered set.</text>
 </svg>

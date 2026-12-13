@@ -1,19 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="400" fill="#fff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="400" fill="none" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">CNN: local window that grows slowly. ViT: global view from layer 1</text>
 <text x="215" y="62" text-anchor="middle" font-weight="bold" fill="#1d4ed8">CNN</text>
 <text x="685" y="62" text-anchor="middle" font-weight="bold" fill="#15803d">ViT</text>
 <g stroke="#94a3b8" stroke-width="1.5" fill="#f8fafc">
-<rect x="95" y="80" width="240" height="180"/></g>
-<g stroke="#cbd5e1" stroke-width="1"><path d="M135,80V260M175,80V260M215,80V260M255,80V260M295,80V260M95,116H335M95,152H335M95,188H335M95,224H335"/></g>
-<rect x="175" y="152" width="120" height="72" fill="#bfdbfe" stroke="#2563eb" stroke-width="3" opacity="0.85"/>
+<rect x="95" y="80" width="240" height="180" /></g>
+<g stroke="#cbd5e1" stroke-width="1"><path d="M135,80V260M175,80V260M215,80V260M255,80V260M295,80V260M95,116H335M95,152H335M95,188H335M95,224H335" /></g>
+<rect x="175" y="152" width="120" height="72" fill="#bfdbfe" stroke="#2563eb" stroke-width="3" opacity="0.85" />
 <text x="235" y="193" text-anchor="middle" fill="#1e293b" font-size="14">small kernel</text>
 <text x="215" y="284" text-anchor="middle" fill="#1e293b" font-size="14">slides over the image; only nearby</text><text x="215" y="304" text-anchor="middle" fill="#1e293b" font-size="14">pixels seen at first; stack layers to widen</text>
-<line x1="450" y1="55" x2="450" y2="310" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
-<g stroke="#94a3b8" stroke-width="1.5" fill="#dcfce7"><rect x="565" y="80" width="240" height="180"/></g>
-<g stroke="#16a34a" stroke-width="1.5"><path d="M605,80V260M645,80V260M685,80V260M725,80V260M765,80V260M565,116H805M565,152H805M565,188H805M565,224H805"/></g>
-<g fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#a)"><path d="M585,98 C640,130 700,160 745,170"/><path d="M745,242 C700,210 640,190 585,205"/><path d="M665,98 L665,240"/></g>
+<line x1="450" y1="55" x2="450" y2="310" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" />
+<g stroke="#94a3b8" stroke-width="1.5" fill="#dcfce7"><rect x="565" y="80" width="240" height="180" /></g>
+<g stroke="#16a34a" stroke-width="1.5"><path d="M605,80V260M645,80V260M685,80V260M725,80V260M765,80V260M565,116H805M565,152H805M565,188H805M565,224H805" /></g>
+<g fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#a)"><path d="M585,98 C640,130 700,160 745,170" /><path d="M745,242 C700,210 640,190 585,205" /><path d="M665,98 L665,240" /></g>
 <text x="685" y="284" text-anchor="middle" fill="#1e293b" font-size="14">image cut into tiles; every tile attends</text><text x="685" y="304" text-anchor="middle" fill="#1e293b" font-size="14">to every other tile straight away</text>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
 <text x="215" y="338">built-in locality + translation invariance</text><text x="215" y="358">efficient on small data</text>

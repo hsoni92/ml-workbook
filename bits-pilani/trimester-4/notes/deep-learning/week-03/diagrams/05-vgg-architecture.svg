@@ -1,45 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="VGG-16 architecture">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="420" fill="#ffffff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="420" fill="none" />
 <text x="450.0" y="30" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="bold">VGG-16: five conv stages, three FC layers</text>
 <text x="450.0" y="52" font-size="14" text-anchor="middle" fill="#475569">Each stage = stacked 3x3 conv + ReLU, then 2x2 max-pool; channels double: 64, 128, 256, 512</text>
-<rect x="30" y="138" width="105" height="124" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<rect x="30" y="138" width="105" height="124" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="82.5" y="179.05" font-size="13" text-anchor="middle" fill="#1e293b">Stage 1</text>
 <text x="82.5" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">2 x conv3x3</text>
 <text x="82.5" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">64 channels</text>
 <text x="82.5" y="230.05" font-size="13" text-anchor="middle" fill="#1e293b">+ pool</text>
-<line x1="135" y1="200" x2="148" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="148" y="144" width="105" height="112" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="135" y1="200" x2="148" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="148" y="144" width="105" height="112" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="200.5" y="179.05" font-size="13" text-anchor="middle" fill="#1e293b">Stage 2</text>
 <text x="200.5" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">2 x conv3x3</text>
 <text x="200.5" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">128 channels</text>
 <text x="200.5" y="230.05" font-size="13" text-anchor="middle" fill="#1e293b">+ pool</text>
-<line x1="253" y1="200" x2="266" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="266" y="150" width="105" height="100" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="253" y1="200" x2="266" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="266" y="150" width="105" height="100" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="318.5" y="179.05" font-size="13" text-anchor="middle" fill="#1e293b">Stage 3</text>
 <text x="318.5" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">3 x conv3x3</text>
 <text x="318.5" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">256 channels</text>
 <text x="318.5" y="230.05" font-size="13" text-anchor="middle" fill="#1e293b">+ pool</text>
-<line x1="371" y1="200" x2="384" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="384" y="156" width="105" height="88" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="371" y1="200" x2="384" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="384" y="156" width="105" height="88" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="436.5" y="179.05" font-size="13" text-anchor="middle" fill="#1e293b">Stage 4</text>
 <text x="436.5" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">3 x conv3x3</text>
 <text x="436.5" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">512 channels</text>
 <text x="436.5" y="230.05" font-size="13" text-anchor="middle" fill="#1e293b">+ pool</text>
-<line x1="489" y1="200" x2="502" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="502" y="162" width="105" height="76" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<line x1="489" y1="200" x2="502" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="502" y="162" width="105" height="76" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
 <text x="554.5" y="179.05" font-size="13" text-anchor="middle" fill="#1e293b">Stage 5</text>
 <text x="554.5" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">3 x conv3x3</text>
 <text x="554.5" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">512 channels</text>
 <text x="554.5" y="230.05" font-size="13" text-anchor="middle" fill="#1e293b">+ pool</text>
-<line x1="607" y1="200" x2="620" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="620" y="140" width="80" height="120" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="607" y1="200" x2="620" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ah)" />
+<rect x="620" y="140" width="80" height="120" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
 <text x="660.0" y="179.05" font-size="13" text-anchor="middle" fill="#1e293b">FC 4096</text>
 <text x="660.0" y="196.05" font-size="13" text-anchor="middle" fill="#1e293b">FC 4096</text>
 <text x="660.0" y="213.05" font-size="13" text-anchor="middle" fill="#1e293b">FC 1000</text>
 <text x="660.0" y="230.05" font-size="13" text-anchor="middle" fill="#1e293b">+ softmax</text>
 <text x="450" y="330" font-size="14" text-anchor="middle" fill="#475569">Dropout 0.5 on the 4096-unit FC layers. 13 conv + 3 FC = 16 weight layers, ~138M params (mostly in the FC layers).</text>
-<rect x="60" y="355" width="780" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="60" y="355" width="780" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
 <text x="450" y="378" font-size="14" text-anchor="middle" fill="#1e293b">VGG-11: 8 conv + 3 FC (baseline)   |   VGG-16: 13 conv + 3 FC, 138M   |   VGG-19: 16 conv + 3 FC, 144M</text>
 <text x="450" y="397" font-size="13" text-anchor="middle" fill="#475569">VGG-16 is the sweet spot between accuracy and cost</text>
 </svg>

@@ -1,31 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="900" height="430" fill="#fff"/>
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+<rect width="900" height="430" fill="none" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Self-attention on patches: cost grows with N², so restrict who attends</text>
 <text x="20" y="62" font-weight="bold" fill="#1e293b">Global attention</text>
-<g fill="#dbeafe" stroke="#3b82f6" stroke-width="2"><circle cx="60" cy="90" r="9"/><circle cx="100" cy="90" r="9"/><circle cx="140" cy="90" r="9"/><circle cx="180" cy="90" r="9"/></g>
-<g stroke="#7c3aed" stroke-width="1" opacity="0.6"><path d="M60,90L100,90M60,90L140,90M60,90L180,90M100,90L140,90M100,90L180,90M140,90L180,90"/></g>
+<g fill="#dbeafe" stroke="#3b82f6" stroke-width="2"><circle cx="60" cy="90" r="9" /><circle cx="100" cy="90" r="9" /><circle cx="140" cy="90" r="9" /><circle cx="180" cy="90" r="9" /></g>
+<g stroke="#7c3aed" stroke-width="1" opacity="0.6"><path d="M60,90L100,90M60,90L140,90M60,90L180,90M100,90L140,90M100,90L180,90M140,90L180,90" /></g>
 <text x="120" y="130" text-anchor="middle" fill="#1e293b" font-size="14">each patch pairs with all others</text>
-<rect x="30" y="150" width="130" height="130" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<rect x="30" y="150" width="130" height="130" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
 <text x="95" y="210" text-anchor="middle" fill="#1e293b" font-size="14">N x N scores</text>
 <text x="95" y="232" text-anchor="middle" fill="#1e293b" font-size="14">O(N²)</text>
 <text x="30" y="305" fill="#1e293b" font-size="14">Double the resolution →</text><text x="30" y="325" fill="#1e293b" font-size="14">4x the compute.</text>
 <text x="30" y="350" fill="#1e293b" font-size="14">512x512 image → 262,144</text><text x="30" y="370" fill="#1e293b" font-size="14">tokens: impractical real-time.</text>
-<line x1="270" y1="55" x2="270" y2="390" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="270" y1="55" x2="270" y2="390" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" />
 <text x="290" y="62" font-weight="bold" fill="#1e293b">Window attention (linear)</text>
-<g stroke="#94a3b8" stroke-width="1" fill="#f8fafc"><rect x="300" y="80" width="240" height="160"/></g>
-<g stroke="#cbd5e1" stroke-width="1"><path d="M330,80V240M360,80V240M390,80V240M420,80V240M450,80V240M480,80V240M510,80V240M300,100H540M300,120H540M300,140H540M300,160H540M300,180H540M300,200H540M300,220H540"/></g>
-<rect x="300" y="80" width="120" height="80" fill="none" stroke="#2563eb" stroke-width="3"/><rect x="420" y="80" width="120" height="80" fill="none" stroke="#16a34a" stroke-width="3"/><rect x="300" y="160" width="120" height="80" fill="none" stroke="#ea580c" stroke-width="3"/><rect x="420" y="160" width="120" height="80" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<g stroke="#94a3b8" stroke-width="1" fill="#f8fafc"><rect x="300" y="80" width="240" height="160" /></g>
+<g stroke="#cbd5e1" stroke-width="1"><path d="M330,80V240M360,80V240M390,80V240M420,80V240M450,80V240M480,80V240M510,80V240M300,100H540M300,120H540M300,140H540M300,160H540M300,180H540M300,200H540M300,220H540" /></g>
+<rect x="300" y="80" width="120" height="80" fill="none" stroke="#2563eb" stroke-width="3" /><rect x="420" y="80" width="120" height="80" fill="none" stroke="#16a34a" stroke-width="3" /><rect x="300" y="160" width="120" height="80" fill="none" stroke="#ea580c" stroke-width="3" /><rect x="420" y="160" width="120" height="80" fill="none" stroke="#7c3aed" stroke-width="3" />
 <text x="420" y="265" text-anchor="middle" fill="#1e293b" font-size="14">attend only inside a window;</text><text x="420" y="285" text-anchor="middle" fill="#1e293b" font-size="14">cross-window context is lost</text>
-<line x1="570" y1="55" x2="570" y2="390" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="570" y1="55" x2="570" y2="390" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" />
 <text x="590" y="62" font-weight="bold" fill="#1e293b">Shifted windows (Swin)</text>
-<g stroke="#94a3b8" stroke-width="1" fill="#f8fafc"><rect x="600" y="80" width="240" height="160"/></g>
-<g stroke="#cbd5e1" stroke-width="1"><path d="M630,80V240M660,80V240M690,80V240M720,80V240M750,80V240M780,80V240M810,80V240M600,100H840M600,120H840M600,140H840M600,160H840M600,180H840M600,200H840M600,220H840"/></g>
-<g fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"><rect x="600" y="80" width="120" height="80"/><rect x="720" y="80" width="120" height="80"/><rect x="600" y="160" width="120" height="80"/><rect x="720" y="160" width="120" height="80"/></g>
-<g fill="none" stroke="#dc2626" stroke-width="3"><rect x="660" y="120" width="120" height="80"/></g>
+<g stroke="#94a3b8" stroke-width="1" fill="#f8fafc"><rect x="600" y="80" width="240" height="160" /></g>
+<g stroke="#cbd5e1" stroke-width="1"><path d="M630,80V240M660,80V240M690,80V240M720,80V240M750,80V240M780,80V240M810,80V240M600,100H840M600,120H840M600,140H840M600,160H840M600,180H840M600,200H840M600,220H840" /></g>
+<g fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"><rect x="600" y="80" width="120" height="80" /><rect x="720" y="80" width="120" height="80" /><rect x="600" y="160" width="120" height="80" /><rect x="720" y="160" width="120" height="80" /></g>
+<g fill="none" stroke="#dc2626" stroke-width="3"><rect x="660" y="120" width="120" height="80" /></g>
 <text x="720" y="265" text-anchor="middle" fill="#1e293b" font-size="14">alternate layers shift windows by half</text><text x="720" y="285" text-anchor="middle" fill="#1e293b" font-size="14">a stride: red window bridges old ones</text>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="300" y="320" width="540" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<rect x="300" y="320" width="540" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
 <text x="570" y="346">NAT: each token attends a fixed neighbourhood, linear cost.</text>
 <text x="570" y="368">After several shifted layers, each token indirectly sees the whole image.</text>
 <text x="570" y="388" fill="#64748b">Locality is a prior worth borrowing back from CNNs.</text></g>

@@ -1,21 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 425" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
-<g id="g"><rect width="100" height="100" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/><path d="M25,0V100M50,0V100M75,0V100M0,25H100M0,50H100M0,75H100" stroke="#94a3b8" stroke-width="1.5"/></g>
-<g id="m"><g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"><rect x="25" width="25" height="25"/><rect x="50" width="25" height="25"/><rect x="75" width="25" height="25"/><rect x="50" y="25" width="25" height="25"/><rect x="75" y="25" width="25" height="25"/><rect x="75" y="50" width="25" height="25"/></g></g></defs>
-<rect width="900" height="420" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" viewBox="0 0 900 425" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<style>@media (prefers-color-scheme: dark) {
+  text, tspan { fill: #e2e8f0; }
+  [fill="#1e293b"], [fill="#222"], [fill="#0f172a"], [fill="#000"], [fill="#000000"] { fill: #e2e8f0; }
+  [fill="#475569"], [fill="#555"], [fill="#64748b"], [fill="#666"], [fill="#334155"] { fill: #94a3b8; }
+  [fill="#444"] { fill: #cbd5e1; }
+  [stroke="#475569"], [stroke="#444"], [stroke="#334155"], [stroke="#1e293b"], [stroke="#222"] { stroke: #94a3b8; }
+  [stroke="#64748b"], [stroke="#94a3b8"], [stroke="#cbd5e1"] { stroke: #64748b; }
+  [fill="#f8fafc"], [fill="#f1f5f9"], [fill="#fff"], [fill="#ffffff"] { fill: #1e293b; }
+  [fill="#dbeafe"], [fill="#eff6ff"] { fill: #1e3a5f; }
+  [fill="#dcfce7"], [fill="#f0fdf4"] { fill: #14532d; }
+  [fill="#ffedd5"], [fill="#fff7ed"] { fill: #431407; }
+  [fill="#ede9fe"], [fill="#f5f3ff"] { fill: #2e1065; }
+  [fill="#fef3c7"], [fill="#fef9c3"], [fill="#fffbeb"] { fill: #451a03; }
+  [fill="#fee2e2"], [fill="#fef2f2"] { fill: #450a0a; }
+  [fill="#fce7f3"], [fill="#fdf2f8"] { fill: #500724; }
+  [fill="#e0f2fe"], [fill="#cffafe"] { fill: #164e63; }
+}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a" /></marker>
+<g id="g"><rect width="100" height="100" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5" /><path d="M25,0V100M50,0V100M75,0V100M0,25H100M0,50H100M0,75H100" stroke="#94a3b8" stroke-width="1.5" /></g>
+<g id="m"><g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"><rect x="25" width="25" height="25" /><rect x="50" width="25" height="25" /><rect x="75" width="25" height="25" /><rect x="50" y="25" width="25" height="25" /><rect x="75" y="25" width="25" height="25" /><rect x="75" y="50" width="25" height="25" /></g></g></defs>
+<rect width="900" height="420" fill="none" />
 <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Same blocks, different masks: what may each token see?</text>
 <g text-anchor="middle" fill="#1e293b" font-weight="bold"><text x="150" y="64" fill="#1d4ed8">Encoder-only</text><text x="450" y="64" fill="#b45309">Decoder-only</text><text x="750" y="64" fill="#6d28d9">Encoder-decoder</text></g>
-<g transform="translate(100,80)"><use xlink:href="#g"/></g>
-<g transform="translate(400,80)"><use xlink:href="#g"/><use xlink:href="#m"/></g>
-<g transform="translate(700,80)"><use xlink:href="#g"/><use xlink:href="#m"/></g>
+<g transform="translate(100,80)"><use ns1:href="#g" /></g>
+<g transform="translate(400,80)"><use ns1:href="#g" /><use ns1:href="#m" /></g>
+<g transform="translate(700,80)"><use ns1:href="#g" /><use ns1:href="#m" /></g>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
 <text x="150" y="200">unmasked: fully bidirectional</text><text x="150" y="222">(rows = tokens, cols = what they see)</text>
 <text x="450" y="200">strictly causal: grey = blocked</text><text x="450" y="222">(token sees itself and the past)</text>
 <text x="750" y="200">bidirectional encoder</text><text x="750" y="222">+ causal decoder + cross-attention</text></g>
 <g text-anchor="middle" fill="#1e293b" font-size="14">
-<rect x="30" y="250" width="240" height="88" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="150" y="276">No open-ended generation</text><text x="150" y="298">classify, NER, search embeddings</text><text x="150" y="326" font-weight="bold">BERT</text>
-<rect x="330" y="250" width="240" height="88" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="450" y="276">Autoregressive, token by token</text><text x="450" y="298">chat, code, creative writing</text><text x="450" y="326" font-weight="bold">GPT, Llama</text>
-<rect x="630" y="250" width="240" height="88" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="750" y="276">One sequence becomes another</text><text x="750" y="298">translation, summarisation, QA</text><text x="750" y="326" font-weight="bold">T5, BART</text></g>
+<rect x="30" y="250" width="240" height="88" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" /><text x="150" y="276">No open-ended generation</text><text x="150" y="298">classify, NER, search embeddings</text><text x="150" y="326" font-weight="bold">BERT</text>
+<rect x="330" y="250" width="240" height="88" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" /><text x="450" y="276">Autoregressive, token by token</text><text x="450" y="298">chat, code, creative writing</text><text x="450" y="326" font-weight="bold">GPT, Llama</text>
+<rect x="630" y="250" width="240" height="88" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" /><text x="750" y="276">One sequence becomes another</text><text x="750" y="298">translation, summarisation, QA</text><text x="750" y="326" font-weight="bold">T5, BART</text></g>
 <text x="450" y="378" text-anchor="middle" fill="#1e293b">Choose: bidirectional for understanding, causal for generation, dual stack for sequence-to-sequence.</text>
 <text x="450" y="402" text-anchor="middle" fill="#64748b" font-size="14">Shared innovations: self-attention, cross-attention, positional encoding; only masking and layout differ.</text>
 </svg>
