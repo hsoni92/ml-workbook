@@ -184,3 +184,48 @@ flowchart LR
 
 ## One-line summary
 Adapt a model by changing weights cheaply (LoRA, QLoRA), changing its context (RAG), or changing the system around it (agents and orchestration), paying costs once offline wherever possible.
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**LoRA / QLoRA — `L O R A`**
+- **L**ow-rank matrices $A$ (Gaussian) and $B$ (zero-init) run in parallel with frozen $W_0$
+- **O**nly ~0.1–1% of parameters train; QLoRA squeezes $W_0$ to **4-bit NF4** (70B: 840 GB → 46 GB)
+- **R**ank $r$ (typically 4–16) shrinks trainable params from $nm$ to $r(n+m)$
+- **A**dded latency is **zero** after merging $W = W_0 + BA$ before deployment
+
+**Fine-Tuning Pipeline — `S T E P`**
+- **S**erialize clean `(instruction, context, output)` JSONL — small & clean beats large & noisy
+- **T**emplate match between training and inference (mismatch is the #1 silent failure)
+- **E**valuate with **3** signals: held-out val set, train/val loss divergence, and human eyes
+- **P**ick Full vs. LoRA once before training; minimize cross-entropy on ground truth
+
+**RAG Pipeline — `R A G S`**
+- **R**etrieve top-$k$ chunks ($k \approx 4$) using the **exact same** embedding model as indexing
+- **A**ugment the prompt template with retrieved context (offline: **I**ngest → **S**plit → **E**mbed → **V**ector DB)
+- **G**enerate at temperature `0` for factual grounding without touching model weights
+- **S**ources returned alongside the answer make grounding auditable
+
+**Agent Loop — `R E A C T`**
+- **R**eason over the goal and decompose it into sub-tasks
+- **E**xecute tools (vector DB, SQL, live web, APIs) as **actuators**
+- **A**ssess results with an **evaluator** (the Agentic RAG return path!)
+- **C**orrect course: re-route or reformulate if context is insufficient
+- **T**erminate only when the goal is met or the budget runs out
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For / Rule | Instant Recall |
+| --- | --- | --- |
+| **PEAS** | **P**erformance, **E**nvironment, **A**ctuators, **S**ensors | What turns an LLM into an agent |
+| **$A$ = G, $B$ = 0** | **G**aussian $A$, **0**-init $B$ | $BA=0$ at step 0 (safe start) + gradients still flow |
+| **Line → Switch → Fan → Hub** | Chaining → Routing → Parallel → Orchestrator | The 4 agent orchestration shapes in rising flexibility & cost |
+| **MCP vs A2A** | **M**odel-to-Tool vs **A**gent-to-**A**gent | Tools plug in via MCP; peers talk via A2A |
+
+**Quick Memory Rules:**
+- **Weights vs. Context vs. System:** Change *weights* cheaply (**LoRA/QLoRA**), change *context* (**RAG**), or change the *system* (**Agents**).
+- **4 Agent Behaviours:** **G**oal decomposition, **P**lanning, **T**ool use, **S**elf-correction — drop any one and it's just a pipeline.
+- **Pay Once Offline:** Chunking/embedding (RAG) and merging $W_0 + BA$ (LoRA) happen *before* the user ever sends a query.

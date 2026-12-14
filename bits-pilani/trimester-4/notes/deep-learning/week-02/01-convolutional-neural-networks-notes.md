@@ -177,3 +177,44 @@ flowchart LR
 
 ## One-line summary
 A CNN looks locally, shares weights, shrinks the map with pooling and decides globally with dense layers; reuse pre-trained models for small data, judge with precision/recall/F1, and fight memorisation with dropout, batch norm and augmentation.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**CNN Pipeline — `C-R-P-F-D-S` ("Cats Run Past Fast Dogs Safely")**
+- **C**onvolution: slide small shared filters to extract local patterns
+- **R**eLU: zero out negatives, keep strong activations
+- **P**ooling: downsample spatial size, add translation invariance
+- **F**latten: unroll 3D feature grid ($H \times W \times D$) into a 1D vector
+- **D**ense: combine all global clues via $f(Wx + b)$
+- **S**oftmax: convert final logits into class probabilities summing to 100%
+
+**Convolution Output Size — `N-F-S-P` ("Never Forget Size & Padding")**
+- **N**: Input width/height
+- **F**: Filter (kernel) size
+- **S**: Stride (step size)
+- **P**: Padding (zero border; `Same` keeps size, `Valid` shrinks)
+> Formula: $\lfloor (N - F + 2P) / S \rfloor + 1$ (with $P = 0$ for valid padding)
+
+**Why Pooling Works — `T-C-R-O` ("Tiny Cats Run Outside")**
+- **T**ranslation invariance: cares *that* a feature exists, not *where*
+- **C**ompression: shrinks spatial dimensions, fewer numbers deeper
+- **R**eceptive field growth: deeper units see larger regions of the original image
+- **O**verfitting reduction: fewer parameters, no learnable weights
+
+**Regularisation Trio — `D-B-A` ("Don't Be Anxious")**
+- **D**ropout: randomly silence neurons ($p=0.5$) to break co-adaptation
+- **B**atch norm: normalise mini-batch inputs ($\mu=0, \sigma^2=1$) + learnable $\gamma, \beta$
+- **A**ugmentation: random label-preserving transforms (crop, flip, jitter)
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Hook / Acronym | Quick Memory Rule |
+| --- | --- | --- |
+| **Precision vs Recall** | **P**redicted vs **R**eal | **P**recision = $TP / \text{Predicted Pos}$ ($TP+FP$); **R**ecall = $TP / \text{Real Pos}$ ($TP+FN$) |
+| **FP vs FN** | **FP** = False Alarm, **FN** = Miss | Type I (**FP**) cries wolf; Type II (**FN**) misses the sick patient |
+| **F1 Score** | **H**armonic = **H**arsh | Punishes extreme imbalance ($P=1, R=0 \implies F_1 = 0$, not $0.5$) |
+| **Output Channels** | **F**ilters = **D**epth | Number of output channels = number of **filters**, *not* input depth |
+| **Transfer Learning** | **S**mall & **S**imilar $\to$ **F**reeze | Small + Similar = **Feature extraction** (freeze base); Large = **Fine-tune** (tiny LR) |
+| **Max vs Avg Pool** | **M**ax = **M**ain, **A**vg = **A**ll | **Max** picks strongest signal (default); **Avg** blends smooth/diffuse textures |

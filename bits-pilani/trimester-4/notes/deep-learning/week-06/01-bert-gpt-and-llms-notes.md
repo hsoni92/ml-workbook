@@ -183,3 +183,56 @@ flowchart LR
 
 ## One-line summary
 One Transformer blueprint yields BERT, GPT and T5 by changing visibility, scale plus alignment makes LLMs, and pre-train then fine-tune makes them reusable.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics (Read Down the Bold Letters)
+
+#### 1. Transformer Families — **B-E-D** (What Each Model Sees)
+- **B**idirectional **E**ncoder-only (**BERT**): sees **both** sides; built for understanding (classification, NER, QA).
+- **E**ncoder-**D**ecoder (**T5 / BART**): **dual** stack with cross-attention; built for seq2seq (translation, summary).
+- **D**ecoder-only (**GPT / Llama**): strictly causal; predicts **next** token one-by-one (chat, code).
+
+#### 2. BERT Pre-Training — **M-A-S-K**
+- **M**LM hides **15%** of tokens (mostly `[MASK]`) so the model cannot peek at the answer.
+- **A**llows **bidirectional** context (reads left + right simultaneously).
+- **S**entence pairs use **NSP** (50% `IsNext`, 50% random `NotNext`) for inter-sentence logic.
+- **K**eeps **85%** of tokens intact as context, then **fine-tunes** in minutes with a small task head.
+
+#### 3. GPT & Causal Masking — **L-O-O-P**
+- **L**ogits from $N$ causal blocks pass through softmax, then sample and append.
+- **O**nly looks backward: future columns ($j > i$) are set to **$-\infty$ before softmax** (so they become $0$ after).
+- **O**ne uniform stack (no encoder, no cross-attention) scales cleanly.
+- **P**redicts the next token autoregressively until stop or EOS.
+
+#### 4. LLM Scaling & Alignment — **S-C-A-L-E**
+- **S**caling laws: test loss drops as a **power law** (straight line on log-log) with $N$, $D$, $C$.
+- **C**hinchilla rule: scale **data with parameters** ($C \approx 6ND$); big models on small data are undertrained.
+- **A**bilities **emerge** suddenly past a threshold (e.g., in-context learning) — loss is predictable, capability jumps are not.
+- **L**everage **SFT + RLHF** to turn a raw autocompleter into a helpful, safe assistant.
+- **E**fficiency tricks (**FlashAttention** SRAM tiling, **MoE**, **Sparse**, **Latent KV**) cut memory traffic.
+
+#### 5. Subword Tokenisation — **B-W-S**
+- **B**PE (**GPT**): merges the **most frequent** adjacent pair.
+- **W**ordPiece (**BERT**): merges the pair maximising **likelihood (PMI)**; marks continuations with `##`.
+- **S**entencePiece (**T5, mBERT**): operates on **raw Unicode** (treats space as a character), no pre-tokenisation needed.
+
+#### 6. Decoding Strategies — **G-B-T-K-P** ("**G**ood **B**ots **T**alk, **K**eep **P**olishing")
+- **G**reedy: always picks the top token (fast, repetitive).
+- **B**eam search: tracks $k$ hypotheses (best for maths, reasoning, factual code).
+- **T**emperature: scales logits **before** softmax ($T < 1$ sharp/confident, $T > 1$ diverse); does **not** filter.
+- **K** (Top-$k$): samples from the $k$ most likely tokens.
+- **P** (Top-$p$ / Nucleus): smallest set with cumulative probability $\ge p$ (adapts to confidence; modern default).
+
+---
+
+### Catchy Acronyms & Quick Memory Hooks
+
+| Concept | Hook / Acronym | One-Line Rule |
+| --- | --- | --- |
+| **MLM vs CLM** | **M**iddle vs **C**ausal | **MLM** (BERT) fills the **M**iddle using both sides; **CLM** (GPT) predicts **C**ausally left-to-right. |
+| **Causal Mask Timing** | **B**efore **S**oftmax = **B**est | Set $j > i$ to $-\infty$ **before** softmax so probabilities renormalise to sum to $1$. |
+| **FlashAttention** | **F**ast = **S**RAM, **E**xact | **Exact** attention (not an approximation); speeds up by tiling $Q, K, V$ in on-chip SRAM to cut memory traffic. |
+| **Chinchilla** | $C \approx 6ND$ | Double parameters $N$? Double tokens $D$ too — don't starve a big model. |
+| **Pre-train vs Fine-tune** | **M**ountain then **M**olehill | Pre-train once on a **mountain** of unlabelled text; fine-tune in **minutes** on a small labelled set. |
+| **Deterministic vs Stochastic** | **B**eam = **B**rains, **P** = **P**ersonality | Use **Beam / Greedy** for facts & code; use **Top-$p$ + Temp** for chat & creative writing. |

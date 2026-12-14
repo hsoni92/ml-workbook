@@ -46,17 +46,17 @@ flowchart LR
   D --> A
 ```
 
-- Forward pass: data flows through layers to a prediction.
-- Error: a loss function measures the gap from the true target.
-- Backpropagation: traces the error from output back to input, giving the gradient of the error w.r.t. every weight (via the chain rule); it reuses the forward architecture in reverse, which makes it efficient.
-- Update: gradient descent steps against the gradient (which points uphill) down the loss landscape until a minimum.
+- **F**orward pass: data flows through layers to a prediction.
+- **E**rror: a loss function measures the gap from the true target.
+- **B**ackpropagation: traces the error from output back to input, giving the gradient of the error w.r.t. every weight (via the chain rule); it reuses the forward architecture in reverse, which makes it efficient.
+- **U**pdate: gradient descent steps against the gradient (which points uphill) down the loss landscape until a minimum.
 
 ### Vanishing gradients
 ![Gradient shrinking as it is multiplied by factors below 1 on the way back to early layers](diagrams/03-vanishing-gradients.svg)
 
 - Chain rule multiplies local derivatives layer by layer; if each is below 1 the product shrinks exponentially (illustration: 0.9, 0.7, 0.4, 0.2, then about 0), so early layers learn almost nothing.
 - Sigmoid is the worst offender: it flattens near 0 and 1 where its derivative is tiny.
-- Three fixes: ReLU (derivative 1 for positive input), batch normalisation (stabilises activations across mini-batches), skip connections (alternative paths bypassing roadblocks).
+- Three fixes (**RBS**): **R**eLU (derivative 1 for positive input), **B**atch normalisation (stabilises activations across mini-batches), **S**kip connections (alternative paths bypassing roadblocks).
 
 ### Activation functions
 ![Plots of sigmoid, tanh, ReLU and leaky ReLU](diagrams/04-activation-functions.svg)
@@ -74,7 +74,7 @@ flowchart LR
 ![Training loss falls while validation loss rises after the early-stopping point](diagrams/05-overfitting.svg)
 
 - Goal is generalisation to unseen data. Signs: training accuracy stays high while validation drops; loss curves diverge.
-- Remedies: dropout (random neurons off, forces redundancy), L1/L2 penalties, early stopping, data augmentation.
+- Remedies (**DLED**): **D**ropout (random neurons off, forces redundancy), **L**1/L2 penalties, **E**arly stopping, **D**ata augmentation.
 
 ## Learning rate and optimisation
 ![Descent into a valley with too low, just right and too high learning rates](diagrams/06-learning-rate.svg)
@@ -105,10 +105,10 @@ flowchart LR
 
 | Optimiser | Idea |
 | --- | --- |
-| SGD | Foundation: step against the gradient |
-| SGD + momentum | Velocity from past gradients (ball rolling downhill); damps oscillation |
-| RMSProp | Per-parameter rate from running average of squared gradients; good for non-stationary problems such as RNNs |
-| Adam | Momentum + RMSProp; the default |
+| **S**GD | Foundation: step against the gradient |
+| SGD + **M**omentum | Velocity from past gradients (ball rolling downhill); damps oscillation |
+| **R**MSProp | Per-parameter rate from running average of squared gradients; good for non-stationary problems such as RNNs |
+| **A**dam | **M**omentum + **R**MSProp; the default |
 
 **Gotcha:** Learning rate is a hyperparameter, not a parameter - you set it, the model does not learn it.
 
@@ -205,3 +205,50 @@ flowchart LR
 
 ## One-line summary
 A network is a flexible function learned by a loop of forward pass, loss, backprop and update, steered by loss and learning rate, sized by $M(N+1)$, and limited in speed by memory movement.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**Training Loop — F-E-B-U**
+- **F**orward pass: compute prediction
+- **E**rror: measure gap with loss
+- **B**ackpropagation: chain-rule gradients backward
+- **U**pdate: step downhill against the gradient
+
+**Vanishing Gradient Fixes — R-B-S** *(Run Backprop Smoothly)*
+- **R**eLU: derivative = 1 for $x > 0$ (no shrinking)
+- **B**atch norm: stabilises activations per mini-batch
+- **S**kip connections: highway bypassing dead layers
+
+**Overfitting Remedies — D-L-E-D**
+- **D**ropout: randomly mute neurons (20–50%)
+- **L**1/L2: penalise large weights
+- **E**arly stopping: halt when validation loss rises
+- **D**ata augmentation: expand training variety
+
+**Optimiser Family — S-M-R-A**
+- **S**GD: plain step against gradient
+- **M**omentum: ball rolling downhill (damps oscillation)
+- **R**MSProp: per-parameter adaptive rate
+- **A**dam: **M**omentum + **R**MSProp (the default)
+
+**Memory-Wall Remedies — T-S-Q-B-K**
+- **T**ensor Cores: 1-cycle matrix multiply (mixed precision)
+- **S**ystolic arrays (TPU): grid flow, fewer memory trips
+- **Q**uantisation: FP32 → INT8 (4× smaller, faster)
+- **B**atching: amortise weight loads across inputs
+- **K**ernel fusion: keep intermediates in registers
+
+---
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Quick Memory Rule | Visual / Mental Hook |
+| --- | --- | --- |
+| **L1 vs L2** | **L1 = Lasso = Zero**; **L2 = Ridge = Shrink** | L1 has sharp diamond corners (hits 0, sparse); L2 is a smooth circle (shrinks evenly) |
+| **Adam** | **Ada**ptive **M**omentum = **Momentum + RMSProp** | Combines velocity (direction) + per-weight brake/gas |
+| **Parameter Count** | **$M(N + 1)$** | **M** outputs × (**N** inputs + **1** bias each) |
+| **Roofline Model** | **Slope = Memory**, **Ceiling = Compute** | Steep ramp = starving for data; flat roof = max FLOPs |
+| **Loss Picker** | **MSE** (regression) vs **Cross-Entropy** (classes) | Outliers? Use **MAE/Huber**. Imbalanced classes? Use **Focal** |
+| **Param vs Hyperparam** | **Learned** vs **Set** | Weights/biases = learned in class; LR/batch/epochs = syllabus |

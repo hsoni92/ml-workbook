@@ -177,3 +177,50 @@ flowchart LR
 
 ## One-line summary
 The Transformer replaces recurrence with parallel multi-head self-attention plus positional encoding, residual-normalised blocks, and an encoder-decoder stack that scales predictably.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**1. Scaled Dot-Product Attention Steps — `P-S-S-N-R` ("Please Send Some Nice Results")**
+- **P**roject: Compute $Q = XW_q$, $K = XW_k$, $V = XW_v$
+- **S**core: Multiply $QK^T$ for all-to-all similarity
+- **S**cale: Divide by $\sqrt{d_k}$ so softmax doesn't saturate
+- **N**ormalise: Apply row-wise softmax (after $-\infty$ causal mask if decoding)
+- **R**etrieve: Multiply weights by $V$ to blend context
+
+**2. Multi-Head Attention Flow — `P-A-C-O` ("PACO")**
+- **P**roject: Split into $h$ lower-dimensional $W_i^Q, W_i^K, W_i^V$ subspaces
+- **A**ttend: Run $h$ parallel attention heads (syntax, coreference, semantics)
+- **C**oncatenate: Join outputs into width $h \cdot d_v$
+- **O**utput: Multiply by $W_o$ back to $d_{model}$
+
+**3. Positional Encoding — `A-S-F-D` ("A Seat For Data")**
+- **A**dded: Element-wise to embeddings ($X + PE$), never concatenated
+- **S**inusoidal: $\sin$ (even dims) and $\cos$ (odd dims) of $pos / 10000^{2i/d}$
+- **F**requencies: Low dims oscillate fast (local); high dims slow (global)
+- **D**eterministic: Extrapolates beyond training length with zero extra parameters
+
+**4. Encoder Block — `A-R-F-R` ("ARF-R")**
+- **A**ttention: Multi-head self-attention (tokens talk)
+- **R**esidual + Norm: $\text{LayerNorm}(\text{Sublayer}(x) + x)$ (gradient highway)
+- **F**eed-Forward: 2-layer MLP ($4\times$ inner width, per-token thinking)
+- **R**esidual + Norm: Second skip + per-token LayerNorm
+
+**5. Decoder Block — `M-C-F` ("My Cat Follows")**
+- **M**asked Self-Attention: $-\infty$ on future tokens before softmax (no peeking)
+- **C**ross-Attention: **Q** from decoder, **K & V** from encoder memory
+- **F**eed-Forward: Per-token MLP + residual/norm, then vocab logits + softmax
+
+---
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Hook / Acronym | Memory Rule |
+| --- | --- | --- |
+| **Q, K, V** | **L**ibrary (**Q**uestion, **K**ey-label, **V**alue-book) | **Q** asks, **K** advertises, **V** delivers content |
+| **Scaling** | **$\sqrt{d_k}$** ("Root before Softmax") | Divide by **$\sqrt{d_k}$** (not $d_k$) to stop vanishing gradients |
+| **Masking** | **$-\infty$ Before Softmax** | Set future scores to $-\infty$ *before* softmax $\rightarrow$ weight $= 0$ |
+| **Cross-Attention** | **D**ecoder **Q**ueries **E**ncoder (**DQE**) | **Q** = Decoder, **K, V** = Encoder output |
+| **LayerNorm vs BatchNorm** | **T**oken **N**orm (**LN**) | LayerNorm normalises *per token across features*, not across the batch |
+| **Pre-LN vs Post-LN** | **P**re-LN = **P**lain sailing | Modern deep stacks normalise *before* sublayers for smoother gradients |

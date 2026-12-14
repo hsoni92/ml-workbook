@@ -181,3 +181,50 @@ flowchart LR
 
 ## One-line summary
 Break the data with a fixed noise schedule so every sample is labelled with its noise, train one U-Net to predict that noise, then sample from static, paying about a thousand steps for stability and quality that latent diffusion and guidance make affordable and steerable.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**FADE** — *Forward Noising (Fixed, No Learning)*
+- **F**ixed Markov chain with no learned weights ($\beta_t$ schedule)
+- **A**lpha-bar ($\bar\alpha_t$) jumps straight to any $t$ in one closed-form step
+- **D**estroys $x_0$ into standard Gaussian static $x_T \sim \mathcal{N}(0, I)$
+- **E**very corrupted $x_t$ comes pre-labelled with its exact $\epsilon$
+
+**UNDO** — *Reverse Denoising (Learned U-Net)*
+- **U**-Net (one shared network) conditioned on sinusoidal timestep $t$
+- **N**oise $\epsilon_\theta(x_t, t)$ is predicted instead of clean $x_0$ (stabler MSE)
+- **D**ata distribution is intractable, so small $\beta_t$ steps keep the reverse Gaussian
+- **O**ne step at a time from $T \to 1$ (coarse structure first, fine detail last)
+
+**DDPM** — *Training Objective & Noise Prediction*
+- **D**raw clean $x_0$ and a single random timestep $t \in \{1, \dots, T\}$
+- **D**irectly sample $x_t = \sqrt{\bar\alpha_t}x_0 + \sqrt{1-\bar\alpha_t}\epsilon$
+- **P**redict the injected noise $\epsilon_\theta(x_t, t)$
+- **M**inimize plain MSE: $\lVert \epsilon - \epsilon_\theta(x_t, t)\rVert^2$
+
+**LATENT** — *Latent Diffusion (Stable Diffusion)*
+- **L**ower-dimensional latent space instead of millions of raw pixels
+- **A**utoencoder (VAE) is pretrained and frozen
+- **T**ext conditioning (CLIP) enters via cross-attention
+- **E**xpensive pixel detail is skipped; compute focuses on semantics
+- **N**umber of denoising steps stays the same (only the space shrinks!)
+- **T**ransformers (DiTs) are replacing U-Nets as the denoiser backbone
+
+**GUIDE** — *Classifier-Free Guidance & ControlNet*
+- **G**oes without a separate classifier (one model trained with random $\varnothing$ dropout)
+- **U**nconditional $\epsilon_\theta(x_t, \varnothing)$ + conditional $\epsilon_\theta(x_t, c)$ blended at inference
+- **I**nference costs 2 forward passes per step
+- **D**ial $w$ in $(1+w)\epsilon_\theta(x_t, c) - w\epsilon_\theta(x_t, \varnothing)$ trades diversity for prompt adherence
+- **E**xtra spatial control (edges, pose, depth) comes from ControlNet's **zero-initialized** convolutions
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Memory Hook | Quick Rule |
+| --- | --- | --- |
+| **Forward vs Reverse** | **F**ixed **F**orward, **R**eally **L**earned **R**everse | Forward = 0 weights; Reverse = U-Net learns $\epsilon_\theta$. |
+| **Closed-Form $x_t$** | **S**ignal **S**hrinks, **N**oise **G**rows | $\sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\epsilon$ — weights squared sum to $1$. |
+| **Train vs Sample** | **1** random $t$ to train; **A**ll $T$ steps to paint | Training is one-shot MSE; sampling is a $T \to 1$ loop. |
+| **VAE vs GAN vs Diffusion** | **V**ery blurry, **G**reat but **G**litchy, **D**eeply **D**etailed | VAE = smooth/blurry; GAN = fast/mode-collapse; Diffusion = slow/SOTA. |
+| **Zero Convs (ControlNet)** | **Z**ero at start = **Z**ero harm | Zero weights/biases preserve the base model from step 1. |

@@ -171,3 +171,41 @@ flowchart LR
 
 ## One-line summary
 CNN design progressed from LeNet and AlexNet (GPUs, ReLU, dropout) through VGG's uniform 3x3 depth to ResNet's skips; YOLO detects in one pass using grids, IoU and NMS, and U-Net segments pixels with an encoder-decoder and skip connections.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**CNN Evolution — `L-A-V-G-R` ("Let All Vision Grow Resilient")**
+- **L**eNet-5 (1998): Digits, tanh/sigmoid, foundational Conv → Pool → FC.
+- **A**lexNet (2012): **A**ccelerated on GPUs + ReLU + Dropout (15.3% top-5 error).
+- **V**GG (2014): **V**ery uniform **3×3** convs stacked deep (3×3×3 = 7×7 field, 45% fewer params).
+- **G**oogLeNet (2014): **G**rouped parallel 1×1, 3×3, 5×5 Inception branches.
+- **R**esNet (2015): **R**esidual skip connections ($F(x) + x$) defeat degradation at 152 layers.
+
+**YOLO Detection Pipeline — `G-I-N` ("Grid, IoU, NMS")**
+- **G**rid cells: Image split into $S \times S$ ($7 \times 7$); the cell holding the object's **centre** predicts it.
+- **I**oU confidence: $\text{Confidence} = P(\text{object}) \times \text{IoU}$ measures box + class certainty.
+- **N**MS cleanup: Drop low-confidence boxes, sort, suppress overlaps with $\text{IoU} > 0.5$.
+
+**U-Net Segmentation — `C-U-S-P` ("Contract, Upsample, Skip, Pixel-mask")**
+- **C**ontracting path (Encoder): Downsamples to capture **"what"** (context).
+- **U**psampling path (Decoder): Transposed convs recover **"where"** (location).
+- **S**kip connections: **Concatenate** high-res encoder maps to restore sharp boundaries.
+- **P**ixel-mask output: Final $1 \times 1$ conv assigns a class label to every pixel.
+
+---
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Memory Hook | Key Fact |
+| --- | --- | --- |
+| **ResNet vs. U-Net Skips** | **R**esNet **A**dds (`+`), **U**-Net **C**oncats (`\|\|`) | ResNet: $F(x) + x$ (element-wise); U-Net: `[encoder, decoder]` |
+| **YOLO vs. Faster R-CNN** | **Y**OLO = **Y**ou **O**nly **L**ook **O**nce (1-stage) | Fast real-time grid regression vs. 2-stage Region Proposals + RoI |
+| **VGG 3×3 Trick** | **3** of **3×3** = **27** < **49** | Same $7 \times 7$ receptive field, 45% fewer weights, 3× ReLUs |
+| **U-Net Small Data** | **E**lastic + **B**order **W**eights | Elastic warps mimic tissue; border penalty separates touching cells |
+
+**Quick Memory Rules:**
+- **Centre-Cell Rule (YOLO):** *No centre, no detection* — only the grid cell containing the object's centre is responsible.
+- **1×1 Conv Rule:** *Channel mixer, spatial preserver* — shrinks depth (GoogLeNet) or maps features to class masks (U-Net).
+- **Degradation ≠ Vanishing Gradient:** ResNet's >20-layer accuracy drop happened *even with* BatchNorm; identity skips fixed optimization.

@@ -137,3 +137,31 @@ flowchart LR
 
 ## One-line summary
 The course traces structure hand-built into architectures giving way to structure learned from data, repairing one named defect at a time from CNNs to ViTs and from autoencoders to diffusion, then extending to acting (RL), adapting (LoRA, RAG) and orchestrating (agents).
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: The Full Course Arc (**MASTERS**)
+- **M**LP & Backprop — *Foundations* (Week 1): parameterised functions, loss landscapes, GPUs.
+- **A**rchitectures with Bias — *Built-in Structure* (Weeks 2–4): CNNs (locality) & RNNs (sequential order).
+- **S**elf-Attention & ViT — *Hinge 1: Structure Learned* (Weeks 5–7): parallel all-to-all attention, positional encodings, patches.
+- **T**ransfer & Synthesis — *Generative Chain* (Weeks 8–10): AE → VAE → GAN → Diffusion.
+- **E**nvironment & Reward — *Hinge 2: Describing → Acting* (Week 11): RL, DQN, PPO, delayed consequences.
+- **R**efine & Align — *Cheap Adaptation* (Week 12): RLHF (preferences) & LoRA/QLoRA (frozen base + adapters).
+- **S**ystems & Agents — *Orchestration* (Week 12): RAG (context over weights) & multi-step tool-using agents.
+
+### Catchy Acronyms & Visual Hooks
+- **AVGD** (*"**A** **V**ery **G**ood **D**eal"* — Generative Relay):
+  - **A**E: **A**lways stable, can't sample gaps.
+  - **V**AE: **V**ariational ELBO samples, but blurs.
+  - **G**AN: **G**ame (minimax) sharpens, but destabilises.
+  - **D**iffusion: **D**enoises stably & sharply, but samples slowly.
+- **The 5–11 Hinges**:
+  - **Week 5**: *Structure comes OUT* (CNN/RNN bias → Transformer/ViT data-driven).
+  - **Week 11**: *Action comes IN* (Passive prediction/generation → RL/Agents acting on consequence).
+
+| Hook | Core Rule |
+| --- | --- |
+| **CNN vs RNN** | **C**NN = **C**onstant grid (spatial); **R**NN = **R**ecursive wait (sequential bottleneck). |
+| **Transformer** | **QKV** = **Q**uery asks, **K**ey matches, **V**alue delivers (scaled by $\sqrt{d_k}$). |
+| **Model Choice** | Small data → **high bias** (CNN/RNN); Huge data → **low bias** (Transformer/ViT). |
+| **LLM Adaptation** | Need *style/skill* → **LoRA**; Need *facts/recency* → **RAG**; Need *values* → **RLHF**. |

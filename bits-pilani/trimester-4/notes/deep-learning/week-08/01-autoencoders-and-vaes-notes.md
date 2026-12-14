@@ -180,3 +180,40 @@ XH -.->|MSE vs x| X
 
 ## One-line summary
 Block the shortcut of copying and the network learns structure; encode distributions instead of points and that structure becomes a smooth, sampleable space trained through the ELBO and reparameterisation.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**1. Autoencoder Bottleneck — `NARROW`**
+- **N**o identity shortcut (forces compression, not copying)
+- **A**llows only essential structure to pass
+- **R**econstructs $\hat{x} = g(z)$ from compact $z = f(x)$
+- **R**educes dimensions (high-D input $\rightarrow$ low-D code)
+- **O**wn input acts as the label (self-supervised MSE)
+- **W**ithout it, the network just memorizes
+
+**2. VAE Objective (ELBO) — `ELBO`**
+- **E**xpectation of reconstruction (keeps $z$ informative)
+- **L**ower bound on intractable $\log p(x)$ (via Jensen's inequality)
+- **B**alances fidelity vs. smoothness (drop either term and it breaks)
+- **O**verlapping Gaussians via $-\mathrm{KL}(q(z \mid x) \,\|\, \mathcal{N}(0, I))$
+
+**3. Reparameterization Trick — `SHIFT`**
+- **S**tochastic sampling blocks backprop gradients
+- **H**and off randomness to $\epsilon \sim \mathcal{N}(0, I)$
+- **I**solate parameters $\mu$ and $\sigma$ as deterministic nodes
+- **F**ormula: $z = \mu + \sigma \cdot \epsilon$
+- **T**rain end-to-end with standard gradient ascent
+
+---
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Acronym / Hook | Quick Memory Rule |
+| --- | --- | --- |
+| **4 AE Variants** | **U-S-D-C** (*"Use Smart Data Constraints"*) | **U**ndercomplete (width) · **S**parse (activations) · **D**enoising (input) · **C**ontractive (Jacobian) |
+| **AE vs. VAE** | **Pins vs. Paint** | Plain AE = isolated **pins** (gaps = noise). VAE = overlapping **paint splashes** (smooth = generative) |
+| **$\beta$-VAE Trade-off** | **Big $\beta$ = Better Breakup** | Higher KL weight $\beta$ $\rightarrow$ cleaner **disentanglement**, slightly blurrier **reconstruction** |
+| **Latent Interpolation** | **L**ine vs. **S**phere | **L**erp = straight line; **S**lerp = curved manifold path |
+| **VAE Applications** | **G-D-A** (*"Generate, Drug, Anomaly"*) | **G**eneration (sample) · **D**rug discovery (navigate) · **A**nomaly detection (high reconstruction error) |

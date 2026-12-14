@@ -191,3 +191,48 @@ flowchart LR
 
 ## One-line summary
 RL learns from consequence alone: value-based methods score situations via Bellman and Q-learning, policy methods tune the decision rule while fighting variance up to PPO, and RLHF points the same machinery at human preference with a KL leash.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**MDP Tuple $(S, A, T, R, \gamma)$ — `STAR-G`**
+- **S**tates: complete description of the current situation
+- **T**ransitions: stochastic dynamics $T(s, a, s')$
+- **A**ctions: moves available to the agent
+- **R**ewards: immediate scalar feedback $r_t$
+- **G**amma ($\gamma$): discount factor ($0 \to$ myopic, $1 \to$ far-sighted)
+
+**Bellman Equation $V(s) = \mathbb{E}[R + \gamma V(s')]$ — `VALUE`**
+- **V**alue of a state equals the
+- **A**verage (expected)
+- **L**ocal reward $R$ plus the
+- **U**pcoming state's value $V(s')$,
+- **E**ventually discounted by $\gamma$
+
+**Q-Learning vs Policy Gradient vs Actor-Critic — `QPA`**
+- **Q**-Learning: scores $(s, a)$ pairs; DQN adds **replay** + **target network** for stability
+- **P**olicy Gradient: tunes $\pi_\theta$ directly; REINFORCE is unbiased but high-variance
+- **A**ctor-Critic: actor picks actions, critic scores $V(s)$ to compute advantage $A = Q - V$
+
+**Exploration vs Exploitation — `GREED`**
+- **G**o with the best-known action ($1 - \epsilon$) — *Exploitation*
+- **R**andomly try a new action ($\epsilon$) — *Exploration*
+- **E**psilon-greedy balances both
+- **E**arly training needs higher $\epsilon$
+- **D**ecay $\epsilon$ as the agent learns
+
+**RLHF Pipeline — `SRP`**
+- **S**FT: teaches format, tone, and refusals (behavioural baseline)
+- **R**eward Model: turns pairwise human rankings into a continuous score (Bradley-Terry)
+- **P**PO + KL: maximises reward while tethering the policy near its SFT start
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Hook | Memory Rule |
+| --- | --- | --- |
+| **R**eward vs **R**eturn | **S**tep vs **S**um | **R**eward $r_t$ is one **s**tep; **R**eturn $G_t$ is the discounted **s**um |
+| **P**lan vs **P**olicy | **L**ist vs **L**ookup | **P**lan = fixed action **l**ist (breaks under randomness); **P**olicy = state-to-action **l**ookup |
+| DQN Stability | **R**eplay + **T**arget | **R**eplay breaks correlated frames; **T**arget stops a moving objective |
+| Variance Fixes | **CBA** | **C**ausality (ignore past) $\to$ **B**aseline (centre) $\to$ **A**dvantage ($Q - V$) |
+| PPO Safety | **C**lip **R**atio | **C**lip $r(\theta)$ to $[1-\epsilon, 1+\epsilon]$ so one bad gradient cannot wreck $\pi$ |

@@ -193,3 +193,38 @@ flowchart LR
 
 ## One-line summary
 RNNs add a shared-weight hidden state to read sequences, gated cells (LSTM, GRU) fix vanishing gradients, and the fixed-vector bottleneck of Seq2Seq leads to attention.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**R-N-N** (Why RNNs beat MLPs)
+- **R**euse weights ($U, W, V$) across every time step
+- **N**ew input $x_t$ + past memory $h_{t-1}$ = updated state $h_t$
+- **N**o fixed-width limit — handles any sequence length
+
+**B-P-T-T** (Training & Gradient Fixes)
+- **B**ackpropagate errors through the unrolled graph
+- **P**roduct of $T-1$ Jacobians causes exploding ($\rho(W) > 1$) or vanishing ($\rho(W) < 1$) gradients
+- **T**runcate backward pass at $k$ steps (20–200) to save memory
+- **T**ame explosions with gradient clipping ($\|g\| > \tau$, $\tau \in [1, 5]$)
+
+**F-I-O** (LSTM's 3 Sigmoid Gates)
+- **F**orget ($f_t$): *Erase* old cell state ($0$ = drop, $1$ = keep)
+- **I**nput ($i_t$): *Write* new candidate $\tilde{C}_t$ into $C_t$
+- **O**utput ($o_t$): *Expose* filtered $\tanh(C_t)$ as $h_t$
+
+**G-R-U** (Slimmer Gated Cell)
+- **G**one is the separate cell state — everything lives in $h_t$
+- **R**eset ($r$): Filters how much past $h_{t-1}$ enters candidate $\tilde{h}$
+- **U**pdate ($z$): Blends old $h_{t-1}$ and new $\tilde{h}$ ($1$ = keep, $0$ = overwrite)
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Memory Hook | Quick Rule |
+| --- | --- | --- |
+| **RNN Matrices ($U, W, V$)** | **U**pcoming, **W**alking back, **V**iewing out | **$U$** = input $x_t$, **$W$** = hidden-to-hidden $h_{t-1}$, **$V$** = output $y_t$ |
+| **Spectral Radius $\rho(W)$** | **> 1 Boom, < 1 Gloom, $\approx$ 1 Room** | $>1$ explodes, $<1$ vanishes, $\approx 1$ gives room to learn |
+| **Clipping vs. LSTM** | **Clip = Cap, Gate = Save** | Clipping only caps *explosions*; LSTM/GRU *additive* paths save *vanishing* gradients |
+| **Bidirectional RNN** | **2-Way Street, No Live Stream** | Reads $1 \to T$ and $T \to 1$; needs the full sequence first |
+| **Seq2Seq $\to$ Attention** | **1 Vector $\approx$ 20 Tokens Max** | Fixed context bottlenecks past ~20 tokens; Attention computes a fresh $c_t$ every step |

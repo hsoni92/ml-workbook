@@ -186,3 +186,34 @@ F --> G[Class probabilities]
 
 ## One-line summary
 ViTs decline the convolutional priors and pay in data and compute; pre-training, distillation and windowed attention repay that cost, and the global view earns its keep where context spans a scan, a continent or time.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**ViT Pipeline — `P-A-T-C-H`**
+- **P**atchify & flatten ($224 \times 224 \to 196$ patches of $16 \times 16$)
+- **A**dd linear projection to embedding dimension $D$
+- **T**ack on `[CLS]` token + 1-D Position embeddings ($N + 1 = 197$ tokens)
+- **C**onnect through Transformer Encoder (norm, multi-head attention, MLP, residuals)
+- **H**ead (MLP) reads `[CLS]` only $\to$ Class probabilities
+
+**ViT vs. CNN — `S-C-A-L-E`**
+- **S**mall data $\to$ CNN wins (built-in locality & translation invariance)
+- **C**NN = local kernel widened by stacking; ViT = global attention from layer 1
+- **A**ttention costs $O(N^2)$ (double resolution $\implies 4\times$ compute)
+- **L**arge data ($>100\text{M}$ images) $\to$ ViT surpasses CNN
+- **E**arly conv + late attention = Hybrids (CvT, CoAtNet) bridge both regimes
+
+### Catchy Acronyms & Visual Hooks
+
+| What to Remember | Acronym / Hook | Breakdown |
+| --- | --- | --- |
+| **Cut data & compute bill** | **M-K-R** | **M**asked autoencoding (75% masked), **K**nowledge distillation, **R**esolution curriculum ($192^2 \to 224^2$) |
+| **Stabilise deep ViTs (32+ layers)** | **S-L** | **S**tochastic depth (skip layers), **L**ayerScale (per-channel scaling) |
+| **DeiT** vs. **Swin** | **D**ata vs. **S**peed | **DeiT** = **D**istillation token (fixes data appetite); **Swin** = **S**hifted windows + hierarchy (fixes $O(N^2)$ cost) |
+| **ViT in new domains** | **Same Reader, New Tokens** | Medical (organ patches), Satellite (spectral patches), Video/ViViT (3-D **tubelets**) — encoder never changes |
+
+**Quick Memory Rules:**
+- **197, not 196:** Position embeddings are added to **every** token, including `[CLS]`.
+- **DeiT** changes *what enters* the sequence; **Swin** changes *who attends to whom*; neither touches the encoder block.

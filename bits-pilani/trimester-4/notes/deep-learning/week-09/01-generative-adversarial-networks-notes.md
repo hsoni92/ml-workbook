@@ -185,3 +185,44 @@ S -.->|update G via frozen D| G
 
 ## One-line summary
 Two networks in a minimax game learn to generate without an explicit density; the failures come from the objective itself, so the deepest fix is a better distance (Earth Mover), and later variants add structure, control, unpaired translation and an inverse mapping without extra supervision.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostics
+
+**G-A-N** (The Minimax Game):
+- **G**enerator maps noise $z$ to fake samples, trying to **minimise** $D$ catching it ($\min_G$).
+- **A**lternating freeze: freeze $G$ to train $D$, then freeze $D$ to train $G$ (never both at once).
+- **N**ash equilibrium at $D(x) = 0.5$ — the **maximin / minimax** saddle point where neither gains by deviating.
+
+**V-M-O** (Training Failures & Fixes):
+- **V**anishing gradients — $D$ is too confident ($D(G(z)) \to 0$), cross-entropy saturates $\rightarrow$ fix with **Wasserstein loss**.
+- **M**ode collapse — $G$ repeats one winning trick (drops up to 72% of modes) $\rightarrow$ fix with **Unrolled GANs** & **Minibatch discrimination**.
+- **O**scillation — no fixed loss surface $\rightarrow$ fix with **Input noise**, **Spectral normalisation**, & **Unrolled GANs**.
+
+**W-G-A-N** (Wasserstein Fix):
+- **W**asserstein (Earth Mover) distance measures transport cost, never saturates on disjoint supports.
+- **G**radient penalty ($\lambda = 10$ at interpolated points) replaces weight clipping.
+- **A**daptive **Critic** outputs a continuous score (not a probability).
+- **N**eeds **1-Lipschitz** constraint for Kantorovich-Rubinstein duality to hold.
+
+**S-N-B-A** (DCGAN's 4 Architectural Rules):
+- **S**trided convolutions replace pooling.
+- **N**o fully connected hidden layers.
+- **B**atch normalisation in both $G$ and $D$.
+- **A**ctivations fixed: **ReLU** + **Tanh** in $G$; **LeakyReLU** in $D$.
+
+---
+
+### Catchy Acronyms & Visual Hooks
+
+| Variant / Concept | Memory Hook | Core Mechanism |
+| --- | --- | --- |
+| **cGAN** | **C**ondition = **C**lass order form | Concatenate label $y$ with $z$ in $G$, and inject $y$ into hidden layer of $D$ |
+| **CycleGAN** | **Cycle** = **Round-trip** translation | Unpaired sets; two $G$, two $D$; $F(G(x)) \approx x$ |
+| **InfoGAN** | **Info** = **I**ncompressible $z$ + **C**ode $c$ | Auxiliary $Q$ (shares early layers with $D$) maximises $I(c; G(z,c))$ |
+| **BiGAN** | **Bi** = **B**oth ways ($G$ + **E**ncoder) | $E$ and $G$ team up against $D$ on joint pairs $(x, E(x))$ vs $(G(z), z)$ |
+
+**Quick Memory Rules:**
+- **JS vs. Earth Mover:** *JS* = **J**ust **S**aturates when distributions don't overlap; *Earth Mover* = **M**oves **E**arth, always gives a slope.
+- **BiGAN Teammates:** $E$ and $G$ are **allies**, not rivals — together they fool $D$ into thinking $(x, E(x))$ and $(G(z), z)$ are indistinguishable.
