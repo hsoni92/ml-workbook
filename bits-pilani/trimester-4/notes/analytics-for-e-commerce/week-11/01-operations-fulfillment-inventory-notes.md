@@ -122,3 +122,22 @@ $$\text{Sell-through} = \frac{\text{units sold}}{\text{units available}} \quad\q
 | Margin erosion | Return reason Pareto |
 | Chargebacks rising | Fraud score lane mix |
 | Pop-up inventory surprise | Fast versus slow SKU policy |
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S-T-O-C-K** (Operations, Fulfillment & Inventory)
+- **S**afety stock & **Reorder Point (ROP)**: $\text{ROP} = (\text{Daily Demand} \times \text{Lead Time}) + \text{Safety Stock}$ — buffer peak-season delays.
+- **T**urnover by category: Split **fast-moving** vs. **slow-moving** SKUs so cash isn't trapped in dead warehouse stock.
+- **O**n-Time In-Full (**OTIF**): Measures whether the **promise** made at checkout was actually kept at the doorstep.
+- **C**hargebacks & **fraud lanes**: Balance **false declines** (lost good orders) against **fraud losses** using risk-score lanes.
+- **K**ill margin leaks with **Return Pareto**: Fix the **top 20% of return reasons** (sizing, damage, misdescription) causing 80% of erosion.
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For | Quick Memory Rule |
+| :--- | :--- | :--- |
+| **O-T-I-F** | **O**n-**T**ime **I**n-**F**ull | *"Right box, right time, right count"* — the gold standard of fulfillment. |
+| **R-O-P** | **R**eorder **P**oint | *"Lead-time demand + Safety cushion"* — trigger POs before stock hits zero. |
+| **80/20 Returns** | Return Reason Pareto | *"Fix the vital few"* — sizing & damage usually drive most margin loss. |
+| **3-Lane Fraud** | **A**pprove, **R**eview, **B**lock | *"Green, Yellow, Red"* — don't block good customers with blunt rules. |

@@ -132,3 +132,20 @@ flowchart LR
 
 ## One-line summary
 Duality turns an LP production plan into a price list for scarce inputs--shadow prices and reduced costs say where to spend next, and sensitivity ranges say when the current corner answer still holds.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S.H.A.D.O.W.** (Duality & Sensitivity)
+- **S**trong duality — $c^\top x^* = b^\top y^*$ (max profit = total resource value)
+- **H**orizontal-to-vertical — transpose $A \to A^\top$, swap $b \leftrightarrow c$, flip $\max \leftrightarrow \min$
+- **A**llowable range — interval where the current corner stays optimal
+- **D**ual variable $y_i$ — marginal worth of 1 extra unit of resource $i$
+- **O**nly buy if — unit cost $<$ shadow price $y_i$
+- **W**asted slack — $y_i s_i = 0$ (complementary slackness: idle $\Rightarrow$ $y_i = 0$)
+
+### Catchy Acronyms & Visual Hooks
+| Hook | Stands For | Quick Memory Rule |
+| --- | --- | --- |
+| **$y_i s_i = 0$** | Complementary Slackness | A resource **cannot** be both leftover ($s_i > 0$) and valuable ($y_i > 0$) |
+| **$\bar c_j = c_j - y^\top a_j$** | Reduced Cost (Product Gap) | **Shadow prices** judge *resources*; **reduced costs** judge *products* |
+| **P.R.I.M.A.L.** | **P**roduction quantities ($x$) | **D.U.A.L.** = **D**ollar **U**nit **A**sset **L**evels ($y$) |

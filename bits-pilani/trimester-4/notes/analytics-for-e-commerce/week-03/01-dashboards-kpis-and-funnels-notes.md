@@ -126,3 +126,27 @@ flowchart TD
 
 ## One-line summary
 Build dashboards for the decision cadence of the viewer, decompose revenue with KPI trees, steer on leading signals, diagnose funnels step-by-step and retention by cohort colour -- not by one blended average.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **T-R-E-E** (KPI Decomposition)
+- **T**op-line — start with the North Star (e.g., Revenue)
+- **R**atio / Driver split — break into `Traffic × Conversion × AOV`
+- **E**xpose levers — isolate which branch actually moved
+- **E**xecute — assign each branch to an owner
+
+### Vertical Acrostic: **F-U-N-N-E-L** (Diagnosing Drop-Offs)
+- **F**ilter by segment — never trust a blended conversion rate
+- **U**npack step-by-step — view → cart → checkout → purchase
+- **N**ame the biggest leak — fix the widest drop first
+- **N**avigate device/channel — mobile vs desktop often tells the story
+- **E**valuate leading signals — add-to-cart rate moves before revenue
+- **L**oop back — re-measure after shipping the fix
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Dashboard Types** | **Exec = Weekly, Ops = Daily** | **Executive** = strategic trends & health; **Operational** = real-time alerts & queues. |
+| **Leading vs Lagging** | **Steering vs Scoreboard** | **Leading** (CTR, ATC) steers the car; **Lagging** (Revenue, Churn) reads the final score. |
+| **Cohort Heatmap** | **Row = When, Col = Age** | **Rows** = signup month; **Columns** = months since start; **Color** = retention %. |

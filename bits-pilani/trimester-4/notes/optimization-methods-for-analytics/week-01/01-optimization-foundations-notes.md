@@ -124,3 +124,20 @@ flowchart LR
 
 ## One-line summary
 Optimization picks the best feasible decision by separating what you control from fixed parameters, honoring constraints first, then comparing objectives--and a numeric solution only becomes policy when interpreted and stress-tested.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **F.O.C.U.S.** (Core Optimization Pipeline)
+- **F**easibility first — throw out impossible plans before comparing costs
+- **O**bjective — one measurable goal ($\max$ profit or $\min$ cost)
+- **C**hoice variables — quantities you control ($x_{ij}$, $Q$, $0/1$ binary)
+- **U**nchanging parameters — fixed inputs ($c_{ij}$, capacities, $m$, $p$)
+- **S**ensitivity — stress-test the optimum by nudging one parameter at a time
+
+### Catchy Acronyms & Visual Hooks
+| Hook | Stands For | Quick Memory Rule |
+| --- | --- | --- |
+| **D-E-C** | **D**emand ($=$), **E**xcess/Capacity ($\le$), **C**utoff ($x \ge 0$) | Demand is exact ($=$); capacity is a ceiling ($\le$) |
+| **$(x)^+$** | Positive part: $\max(x, 0)$ | "Only pay when it's **positive**" (overage or shortage) |
+| **0/1 Binary** | Irrevocable Yes/No | Can't build half a route or computerize 30% of payroll |
+| **F $\supset$ O** | **F**easible $\supset$ **O**ptimal | Every optimal plan is feasible; most feasible plans are not optimal |

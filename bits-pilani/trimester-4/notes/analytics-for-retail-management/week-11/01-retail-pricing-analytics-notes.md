@@ -122,3 +122,25 @@ Framework: compare overstock to season left, estimate elasticity and weekly carr
 | One forecast demand | Scenarios plus expected profit |
 | Single markdown | Sequence by elasticity over time |
 | Demand curve = decision | Always pair with unit cost |
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **P-R-I-C-E-S**
+- **P**rice **E**lasticity ($E$) — $|E| > 1$ is **E**lastic (sensitive: cut price $\rightarrow$ revenue up); $|E| < 1$ is **I**nelastic (raise price $\rightarrow$ revenue up)
+- **R**evenue $\neq$ **P**rofit — Always maximise $(P - C) \times Q$, not $P \times Q$
+- **I**ntegrate **B**undles — Bundling works best when customer valuations are **negatively correlated**
+- **C**apture **S**kimming — Start **high** for innovators, then step down for price-sensitive segments
+- **E**xpect **U**ncertainty — Use **protection limits** (save seats/units for high-margin late buyers)
+- **S**alvage with **M**arkdowns — Clear seasonal stock before value drops to zero, using dynamic markdowns
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Mnemonic / Hook | Quick Meaning |
+|---|---|---|
+| **Elasticity Rule** | **E**lastic = **E**asy to lose buyers ($\|E\| > 1$) | Lower price to boost revenue; **I**nelastic ($\|E\| < 1$) $\rightarrow$ raise price |
+| **Bundle Magic** | **N**egative correlation = **N**ice bundle | Pure bundling smooths out opposite willingness-to-pay |
+| **Skimming vs Penetration** | **S**kim = **S**tart high, **P**enetrate = **P**rice low | Skim early adopters; penetrate for fast market share |
+| **Protection Limit** | *Protect the high-fare, cap the discount* | Never sell a low-margin unit if expected high-margin demand > remaining capacity |

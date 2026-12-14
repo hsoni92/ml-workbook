@@ -195,3 +195,23 @@ flowchart TB
 
 ## One-line summary
 Retail analytics starts with a business question, structures transactions across five dimensions and integrated sources, governs data through ETL and quality cycles, and uses Excel charts and pivots to make patterns visible for cross-functional decisions monitored in a loop.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **D-A-T-A** (Retail Analytics Core)
+- **D**escriptive & **D**iagnostic — *What happened?* and *Why did it happen?* (looking backward)
+- **A**ctionable **P**redictive & **P**rescriptive — *What will happen?* and *What should we do?* (looking forward)
+- **T**rack **5** Dimensions — **S**tore, **P**roduct (SKU), **T**ime, **C**ustomer, **C**hannel (**S-P-T-C-C**)
+- **A**ppropriate Charting — Match the visual to the question (trend = line, share = bar/pie, relationship = scatter)
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Mnemonic / Hook | Quick Meaning |
+|---|---|---|
+| **4 Analytics Types** | **D-D-P-P** (*"Data Diagnoses, Predicts, Prescribes"*) | Descriptive $\rightarrow$ Diagnostic $\rightarrow$ Predictive $\rightarrow$ Prescriptive |
+| **5 Data Dimensions** | **S-P-T-C-C** (*"Smart People Track Customers & Channels"*) | **S**tore, **P**roduct, **T**ime, **C**ustomer, **C**hannel |
+| **Data Prep Rule** | **GIGO** (*Garbage In, Garbage Out*) | Clean missing values, duplicates, and outliers before modeling |
+| **Chart Selection** | **T**ime = **L**ine, **C**ompare = **B**ar, **R**elation = **S**catter | Never use a pie chart for >5 categories or time trends |

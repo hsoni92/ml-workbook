@@ -161,3 +161,33 @@ flowchart LR
 
 ## One-line summary
 Retail strategy stacks environment scans on financial levers and spatial science, then wires unified data systems into loyalty loops that only work if privacy keeps customers willing to share.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — Macro Scan (**P-E-S-T-L-E**)
+- **P**olitical — Tariffs, stability, policy
+- **E**conomic — Income, inflation, rates
+- **S**ocio-cultural — Demographics, habits, culture
+- **T**echnological — AI, POS, infrastructure
+- **L**egal — Labour, zoning, compliance
+- **E**nvironmental — Sustainability, energy, climate
+
+### Vertical Acrostic — Loyalty Ladder (**P-C-C-S-A-P** → **"Please Call Customers Supporters And Partners"**)
+- **P**rospect — Aware, hasn't bought yet
+- **C**ustomer — Bought once or occasionally
+- **C**lient — Repeat buyer with habit
+- **S**upporter — Likes the brand, defends it
+- **A**dvocate — Actively refers others
+- **P**artner — Co-creates value long-term
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **DuPont ROE** | **M × T × L** (*"Margins Turn Leverage"*) | Net Profit **M**argin × Asset **T**urnover × Equity Multiplier (**L**everage) |
+| **4 Situation Pillars** | **M-O-G-R** (*"My Own Great Retail"*) | **M**ission, **O**wnership, **G**oods/services, **R**eadiness (incl. drawing account!) |
+| **Unified Commerce** | **D-P-O-S** (*"Data Powers One Store"*) | **D**igital, **P**OS, **O**rder mgmt, **S**tock mgmt on one ledger |
+| **LTV : CAC Bands** | **<1 \| 1–3 \| 3–5 \| >5** | **Stop** \| **Fix** \| **Scale** \| **Under-investing** |
+| **Effective Footfall** | **F × D × E** | Total **F**ootfall × % Target **D**emo × % Likely to **E**nter |

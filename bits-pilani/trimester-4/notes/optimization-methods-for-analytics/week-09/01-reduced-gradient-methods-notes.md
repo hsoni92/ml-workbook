@@ -128,3 +128,23 @@ H -->|yes| I[Report solution]
 
 ## One-line summary
 Partition variables so constraints fix the basics, optimise in the reduced space with $\nabla F$, stay feasible at every trial step, and validate optimised forecasts with more than one error measure.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **R-E-D-U-C-E** (Reduced Gradient / GRG)
+- **R**esolve constraints by splitting variables into **Basic** ($x_B$, dependent) and **Non-basic** ($x_N$, free).
+- **E**liminate $x_B$ locally using $B^{-1}$ so you only steer $x_N$.
+- **D**escent uses the **reduced gradient** $\nabla F(x_N) = \nabla_{x_N} f - \nabla_{x_B} f \, B^{-1} N$.
+- **U**pdate $x_N$ downhill, then **restore feasibility** of $x_B$ at every trial step (Newton/root-find if nonlinear).
+- **C**hange basis if a basic variable hits its bound (swap it with a free non-basic).
+- **E**valuate cost by **function evaluations & runtime**, not iteration count alone—and validate forecasts on multiple error metrics.
+
+### Quick Memory Hooks
+| Concept | Mnemonic / Visual Hook |
+| :--- | :--- |
+| **Variable Split** | **B**asic = **B**ound by constraints; **N**on-basic = **N**avigators (free degrees of freedom). |
+| **Feasibility Rule** | **Never leave the surface**: every accepted GRG trial step is feasible. |
+| **Evaluation Trap** | **15 $\ne$ cheaper than 25**: always multiply iterations $\times$ evaluations per iteration. |

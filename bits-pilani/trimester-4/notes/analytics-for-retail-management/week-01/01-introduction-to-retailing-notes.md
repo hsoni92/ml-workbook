@@ -173,3 +173,33 @@ flowchart LR
 
 ## One-line summary
 Retailing is the consumer-facing end of the pipeline — shaped by format, ownership, channel choice, and layered behaviour models you match to how deliberate each purchase really is.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — The 6 Ps of Retailing (**P-P-P-P-P-P** → **"6P" = Pick, Price, Place, Push, People, Presentation**)
+- **P**lace — Where the transaction happens
+- **P**roduct — Assortment offered
+- **P**rice — Visible value exchange
+- **P**romotion — Traffic and persuasion
+- **P**eople — Staff shaping experience
+- **P**resentation — Layout, VM, atmosphere
+
+### Vertical Acrostic — Store Strategy Mix (**L-A-P-P-A-P** → **"LAPPAP"**)
+- **L**ocation — Street, mall, or digital address
+- **A**ssortment — Width & depth of goods
+- **P**ricing — Value signal (EDLP vs premium)
+- **P**rocedures — Operating rules & hours
+- **A**tmosphere / service — Store feel & staff help
+- **P**romotion — Traffic-pulling communication
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **3 Special Characteristics** | **S-I-T** | **S**mall avg ticket, **I**mpulse buys, **T**raffic generation |
+| **5 Purchasing-Power Constraints** | **F-T-E-S-P** (*"Fast Tech Eats Slow Players"*) | **F**inancial, **T**ime, **E**ffort, **S**ocial, **P**hysical |
+| **5 Internal Influences** | **M-P-P-L-A** (*"My Phone Plays Loud Audio"*) | **M**otivation, **P**ersonality, **P**erception, **L**earning, **A**ttitude |
+| **Vroom's Motivation** | **$M = E \times I \times V$** (*Zero-Kill Rule*) | Any zero in **E**xpectancy, **I**nstrumentality, or **V**alence = 0 motivation |
+| **Need → Want → Demand** | **N → W → D** | **N**eed (gap) + **W**ant (culture) + **D**emand (+ purchasing power) |

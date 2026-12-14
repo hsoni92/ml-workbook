@@ -154,3 +154,31 @@ flowchart LR
 
 ## One-line summary
 Retail HR starts with customer-first task design and format-specific charts, then runs a closed people cycle tuned to unavoidable turnover rather than pretending every cashier will stay five years.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — 5-Step Org Design (**E-D-G-C-C** → **"Every Store Grows Clear Charts"**)
+- **E**numerate tasks (priority, frequency, department)
+- **D**ivide among channel members / customers (make-or-buy)
+- **G**roup into jobs (shared skills, tools, location)
+- **C**lassify authority & reporting
+- **C**hart the organisation (integrate)
+
+### Vertical Acrostic — HRM 5-Stage Cycle (**R-S-T-C-S** → **"Right Staff Train, Earn, Stay"**)
+- **R**ecruitment — High-volume floor pipeline + referrals
+- **S**election — Job analysis + weighted application blank
+- **T**raining — Onboarding + skill gap analysis
+- **C**ompensation — Direct + indirect, base vs commission
+- **S**upervision — Herzberg hygiene + satisfiers (loops back to R)
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **3 Org Chart Rules** | **U-S-A** | **U**nity of command (1 boss), **S**pan of control ($E \div M$), **A**uthority = responsibility |
+| **Mazur Plan (1927)** | **S-C-M-A** (*"Smart Chains Manage All"*) | **S**tore mgmt, **C**ommunications, **M**erchandising, **A**ccounting |
+| **Herzberg Two-Factor** | **H = Painless \| M = Drive** | **H**ygiene prevents dissatisfaction; **M**otivators create engagement |
+| **Make-or-Buy Tree** | **C → S → O → Self** | **C**ore? (In-house) → **S**cale? (In-house) → **O**utsource → **Self**-service |
+| **3 Structural Failures** | **G-O-M** | **G**aps (unowned), **O**verlaps (duplicate), **M**isalignment (off-strategy) |

@@ -134,3 +134,22 @@ $$R^2_{\mathrm{pred}} = 1 - \frac{\sum_{i \in H}(y_i - \hat y_i)^2}{\sum_{i \in 
 
 ## One-line summary
 Price coefficient size in the objective with $\lambda$, let L1 geometry and soft-thresholding yield sparsity, tune $\lambda$ for your goal on validation data, and prove value on holdout—not training fit alone.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **L-A-S-S-O** (Regularisation as Optimisation)
+- **L**oss + $\lambda \cdot \text{Penalty}$ trades training fit for out-of-sample generalisation.
+- **A**bsolute-value ($\ell_1$) diamond corners force exact zeros $\implies$ **sparsity & feature selection**.
+- **S**oft-thresholding clips small signals: if $|z| < \lambda$, set $\hat{\beta}_j = 0$; otherwise shrink toward zero by $\lambda$.
+- **S**quaring ($\ell_2$ Ridge) gives a smooth circle $\implies$ shrinks everything, zeroes nothing.
+- **O**ut-of-sample validation tunes $\lambda$: `lambda.min` for prediction; `lambda.1se` / BIC for parsimony & stability.
+
+### Quick Memory Hooks
+| Concept | Mnemonic / Visual Hook |
+| :--- | :--- |
+| **$\ell_1$ vs $\ell_2$ Geometry** | **$\ell_1$ = Diamond** (pointy corners hit axes $\to$ sparse); **$\ell_2$ = Circle** (smooth $\to$ dense shrinkage). |
+| **Soft-Thresholding** | **Dead-zone $[- \lambda, +\lambda]$**: anything inside dies to $0$; outside shrinks by $\lambda$. |
+| **Validation Rule** | **Train fits, Val tunes, Holdout proves**: never judge $\lambda$ on training error. |

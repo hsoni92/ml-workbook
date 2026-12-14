@@ -138,3 +138,18 @@ Five desirable solution properties:
 
 ## One-line summary
 Unconstrained optimization finds where marginal benefit meets marginal cost, uses second derivatives to separate peaks from valleys, and uses concavity to promote a verified local peak to the one globally best marketing spend.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **P.E.A.K.** (4-Step Global Optimality)
+- **P**rime ($P'(x^*) = 0$) — **FOC**: find stationary candidates where $R'(x) = C'(x)$
+- **E**xamine curvature ($P''(x^*)$) — **SOC**: $< 0$ peak, $> 0$ valley, $= 0$ inconclusive
+- **A**ll-$x$ shape — verify concavity ($P''(x) < 0$ everywhere) or convexity
+- **K**ing of the hill — local optimum is promoted to **global** optimum
+
+### Catchy Acronyms & Visual Hooks
+| Hook | Stands For | Quick Memory Rule |
+| --- | --- | --- |
+| **Sad vs Happy** | $P'' < 0$ ($\cap$ frown) vs $P'' > 0$ ($\cup$ smile) | **Frown** = maximum (peak); **Smile** = minimum (valley) |
+| **MB = MC** | $R'(x) = C'(x)$ | FOC says *where to look*, **not** *stop here* (watch $x^3$!) |
+| **F.U.S.S.G.** | **F**easible, **U**nique, **S**tationary, **S**table, **G**lobally optimal | Five hallmarks of a high-quality solution |

@@ -130,3 +130,23 @@ flowchart TB
 | Wasted save offers | Uplift, not propensity alone |
 | Chasing top revenue accounts | Cost-to-serve before retention spend |
 | Stale risk flags | Weighted scores with recency decay |
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **R-E-T-A-I-N** (Retention, RFM & Profitability)
+- **R**ecency, **F**requency, **M**onetary (**RFM**): Score **1–5** on each; **Recency** is the strongest predictor of next purchase.
+- **E**xclude new users in retention: Subtract new signups so **growth doesn't mask churn**.
+- **T**une inactivity windows by **category**: Coffee = 30 days, Mattresses = years (avoid false 95% churn).
+- **A**im for **uplift**, not just propensity: Don't waste save offers on **Sure Things** or **Lost Causes** — target **Persuadables**.
+- **I**nclude **cost-to-serve**: High-revenue accounts with heavy returns/support can be **net-unprofitable**.
+- **N**ormalize with **recency decay**: Weight recent behavior higher so risk flags don't go stale.
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For | Quick Memory Rule |
+| :--- | :--- | :--- |
+| **R-F-M** | **R**ecency, **F**requency, **M**onetary | *"Recently Bought, Often Bought, Big Spender"* — Recency rules. |
+| **Uplift 2×2** | **P**ersuadables, **S**ure Things, **L**ost Causes, **S**leeping Dogs | *"Only pay to persuade the Persuadables"* — skip the rest. |
+| **Net Margin** | Revenue − COGS − **Cost-to-Serve** | *"Top-line vanity, bottom-line sanity"* — subtract returns & support. |
+| **Window Rule** | Category Purchase Cycle | *"Match the clock to the product"* — never use one churn window for all SKUs. |

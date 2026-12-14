@@ -138,3 +138,19 @@ flowchart TB
 
 ## One-line summary
 Gradient Descent repeatedly steps **against** the gradient with learning rate $\alpha$ — direction from $\nabla J$, distance from $\alpha$, termination from explicit stopping rules.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S.T.E.P.S.** (Iterative Gradient Descent)
+- **S**tart — initialise weights $w_0$
+- **T**est loss — evaluate $J(w_k)$ via forward pass
+- **E**xtract slope — compute $\nabla J(w_k)$ via backprop (steepest **uphill**)
+- **P**ush downhill — update $w_{k+1} = w_k - \alpha \nabla J(w_k)$
+- **S**top — quit when $\|\nabla J\|$, $|\Delta J|$, epochs, or accuracy hits target
+
+### Catchy Acronyms & Visual Hooks
+| Hook | Stands For | Quick Memory Rule |
+| --- | --- | --- |
+| **$\nabla J$ vs $\alpha$** | Direction vs Distance | $\nabla J$ says **which way**; $\alpha$ says **how far** |
+| **Minus = Min** | $w - \alpha \nabla J$ | Subtract $\nabla J$ to **minimise**; add $\nabla J$ to **maximise** |
+| **$\alpha$ Goldilocks** | Too small / Just right / Too big | Too small = crawl; too big = **oscillate or diverge** |

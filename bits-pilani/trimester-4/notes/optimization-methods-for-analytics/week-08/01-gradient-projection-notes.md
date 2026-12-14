@@ -154,3 +154,24 @@ flowchart TB
 
 ## One-line summary
 Gradient projection takes the downhill step then maps it into the feasible set — piecewise linear projected paths, breakpoint line searches to the Cauchy point, and dual tests separate "cannot move" from "optimal."
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **P-R-O-J-E-C-T** (Gradient Projection)
+- **P**ush downhill along $-\nabla f(x)$ (unconstrained steepest descent).
+- **R**eturn to the feasible box/set via Euclidean projection $P_\Omega(x - \alpha \nabla f(x))$.
+- **O**nly violating coordinates get clipped (e.g., $x_i > u_i \implies u_i$).
+- **J**umps along the piecewise-linear projected path hit **breakpoints** where variables hit bounds.
+- **E**xact line search along the path stops at the **Cauchy point** (first local min on the projected arc).
+- **C**heck dual/KKT signs: $\nabla f_i \ge 0$ at lower bound $l_i$, $\nabla f_i \le 0$ at upper bound $u_i$.
+- **T**wo-stage payoff: active set identifies fixed bounds, then optimise the free subspace.
+
+### Quick Memory Hooks
+| Concept | Mnemonic / Visual Hook |
+| :--- | :--- |
+| **Step $\to$ Project** | **Walk then Wall-hug**: step $-\nabla f$, then snap back onto $\Omega$. |
+| **Cauchy Point** | **First valley on the kinked path**: guarantees sufficient decrease without solving the full subproblem. |
+| **Blocked vs Optimal** | **Sign test**: if the gradient pushes *into* the bound, you're optimal on that coordinate; if it pulls *away*, release it. |

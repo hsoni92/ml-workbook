@@ -121,3 +121,22 @@ Rank backlog; ship top ICE quick wins while parking low-ease platform bets unles
 
 ## One-line summary
 CRO compounds small, controlled wins by diagnosing friction/trust/relevance gaps, decomposing abandonment, validating UX fixes with hypotheses and holdouts, and prioritising tests with ICE instead of guessing via grand redesigns.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C-R-O-W-N** (Core CRO Loop)
+- **C**onversion levers: **Friction, Trust, Relevance** — fix the leak before buying more traffic.
+- **R**ecovery & true lift: Measure **incremental** lift via **holdout** groups, not raw email-click attribution.
+- **O**bserve UX behavior: **Heatmaps** (spatial attention), **Scroll maps** (vertical reach), **Session replays** (rage clicks/errors).
+- **W**rite testable hypotheses: *If [change], then [metric] improves because [mechanism].*
+- **N**umber & rank with **ICE**: **I**mpact × **C**onfidence × **E**ase beats gut-feel redesigns.
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For | Quick Memory Rule |
+| :--- | :--- | :--- |
+| **F-T-R** | **F**riction, **T**rust, **R**elevance | *"Fix The Road"* — 3 levers of every checkout & landing page. |
+| **I-C-E** | **I**mpact, **C**onfidence, **E**ase | *"ICE it before you slice it"* — score experiments before building. |
+| **CAR** | **C**art **A**bandonment **R**ate | $1 - (\text{Completed} / \text{Carts Created})$ — decompose by step (shipping, login, payment). |
+| **Holdout Rule** | True Lift vs. Raw Recovery | *"No holdout, no credit"* — separate organic finishers from promo-driven saves. |

@@ -140,3 +140,20 @@ $3x_1 + 2x_2 + s_1 = 12$, etc.
 
 ## One-line summary
 Linear programming turns resource limits into a feasible polygon (or high-dimensional polytope), proves the answer lies at a corner, and simplex walks corners algebraically while slacks reveal which limits actually matter.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C.O.R.N.E.R.** (LP & Simplex Essentials)
+- **C**onstraints — linear inequalities ($\le, \ge, =$) plus $x \ge 0$
+- **O**bjective — single linear function to $\max$ or $\min$
+- **R**egion — feasible polygon formed by all constraints together
+- **N**egative $Z$-row — most negative coefficient picks the **entering** variable (max)
+- **E**xtreme point — Fundamental Theorem: optimum always sits at a corner
+- **R**atio test — $\min(\text{RHS} / \text{positive pivot})$ picks the **leaving** variable
+
+### Catchy Acronyms & Visual Hooks
+| Hook | Stands For | Quick Memory Rule |
+| --- | --- | --- |
+| **S.L.A.C.K.** | **S**pare **L**eftover **A**mount **C**onverting $\le$ to **K**nown ($=$) | $s_i = 0$ $\Rightarrow$ **binding** (buy more!); $s_i > 0$ $\Rightarrow$ **spare** |
+| **E-L-P** | **E**nter (most negative $Z$) $\to$ **L**eave (min ratio) $\to$ **P**ivot | Stop when $Z$-row has **zero negatives** |
+| **Profit String** | Visual analogy for graphical LP | Stretch a line across the polygon; the **last corner** it touches wins |

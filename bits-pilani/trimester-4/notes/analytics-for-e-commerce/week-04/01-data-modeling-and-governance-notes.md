@@ -152,3 +152,25 @@ flowchart TD
 
 ## One-line summary
 Trustworthy commerce analytics sits on a star-shaped model of facts and dimensions, strict event contracts with versions, automated quality and access gates, documented metadata -- all shaped by whether you run a walled garden platform or India's open ONDC mesh.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S-T-A-R** (Star Schema Modeling)
+- **S**urround — one central **Fact** table surrounded by **Dimension** tables
+- **T**ransactions in Facts — numeric measures (`revenue`, `qty`, `events`)
+- **A**ttributes in Dims — descriptive context (`who`, `what`, `where`, `when`)
+- **R**ead-fast — fewer joins, clean BI queries
+
+### Vertical Acrostic: **G-A-T-E** (Data Governance & Quality)
+- **G**overned contracts — strict event schemas + **schema versioning**
+- **A**utomated checks — null, freshness, and volume tests before dashboards
+- **T**iered access — **RBAC** & PII masking by role
+- **E**xplainable metadata — lineage, ownership, and consent flags
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Facts vs Dims** | **Verbs vs Nouns** | **Facts** = verbs/events (orders, clicks); **Dimensions** = nouns (users, products, dates). |
+| **Monolith vs Headless** | **Locked vs Custom** | **Monolith** limits custom tracking; **Headless** lets you instrument any UI event. |
+| **ONDC Challenge** | **Many Apps, One Order** | Distributed buyer/seller/logistics apps → fragmented logs needing cross-network reconciliation. |

@@ -125,3 +125,23 @@ Drivers of repeat behaviour often exceed price: convenience (reservations), pers
 | Is loyalty slipping now? | Short-window RPR |
 | Which channel truly profits? | Full spend-to-CLV pipeline |
 | Did a policy change work? | Age-aligned cohorts plus DiD |
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C-O-H-O-R-T** (Lifecycle & CLV)
+- **C**ohort analysis: Group by **acquisition date/channel** and align by **age** (Month 0, 1, 2) to expose hidden churn.
+- **O**wn the full **Lifecycle**: **Acquisition → Activation → Retention → Revenue → Referral** (loops, not a one-way funnel).
+- **H**istoric vs. Predictive **CLV**: Historic sums past gross margin; predictive projects future margin discounted by retention/churn.
+- **O**utpace **CAC**: Healthy unit economics require **CLV : CAC ≥ 3:1** (and fast payback).
+- **R**epeat Purchase Rate (**RPR**): Short-window RPR catches loyalty slippage **months** before annual churn shows up.
+- **T**est policy changes with **DiD**: Pair **age-aligned cohorts** with **Difference-in-Differences** to isolate true impact.
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For | Quick Memory Rule |
+| :--- | :--- | :--- |
+| **AARRR** | **A**cquisition, **A**ctivation, **R**etention, **R**evenue, **R**eferral | *"Pirate Metrics"* — lifecycle is a loop, not a leaky pipe. |
+| **3:1 Rule** | **CLV ≥ 3 × CAC** | *"Three to thrive"* — below 3:1, growth burns cash. |
+| **Age-Align** | Cohort Age ($t_0, t_1, t_2$) | *"Compare apples by age, not calendar"* — avoids seasonality distortion. |
+| **RPR** | **R**epeat **P**urchase **R**ate | *"Early warning radar"* — drops before headline revenue notices. |

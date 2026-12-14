@@ -122,3 +122,21 @@ Example allocation shift: 60% budget to heroes, 30% to protect long tail, 10% ex
 
 ## One-line summary
 Merchandising analytics normalises placement CTR, proves incremental lift with tests and holdouts, keeps the digital shelf competitive, interprets categories with SPLY seasonality, and concentrates spend on hero SKUs instead of spreading it uniformly.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S-H-E-L-F** (Digital Shelf & Merchandising)
+- **S**lot & Placement — normalize **CTR** by position (slot 1 always beats slot 10)
+- **H**oldout & Incrementality — prove lift with **A/B tests or holdouts**, not raw attribution
+- **E**lasticity & Price — track competitor price index and stockouts
+- **L**ook-back with **SPLY** — compare **Same Period Last Year** for seasonal categories
+- **F**ocus on Heroes — concentrate budget on top-performing SKUs, not uniform spread
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Placement CTR** | **Position Bias Tax** | Always normalize CTR by slot position before declaring a banner "winner." |
+| **Attribution** | **Lift > Last-Click** | Merchandising gets over-credited by last-click; use **holdout groups** to measure true incremental sales. |
+| **Seasonality** | **SPLY > MoM** | In seasonal categories (festive, winter), **Same Period Last Year** prevents false MoM panic. |
+| **Portfolio Split** | **Feed the Heroes** | Concentrate promo & ad spend on **Hero SKUs**; cut or bundle the tail. |

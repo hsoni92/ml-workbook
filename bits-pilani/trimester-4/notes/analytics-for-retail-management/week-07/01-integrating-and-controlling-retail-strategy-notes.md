@@ -198,3 +198,32 @@ Pricing, product, location, and promotion must tell one story; never jump to sol
 
 ## One-line summary
 Integrated retail strategy links six nodes through continuous planning and productivity matched to promise, reads multiple metrics via gap analysis and scenarios, and stays honest with layered audits whose responses close the plan–measure–improve loop.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — 6-Step Integrated Cycle (**P-A-M-A-A-I** → **"Plan, Allocate, Measure, Adapt, Audit, Improve"**)
+- **P**lan — Set direction & opportunity fit
+- **A**llocate — Match resources to strategy
+- **M**easure — Track against strategy benchmarks
+- **A**dapt — Run gap analysis & scenarios
+- **A**udit — Unbiased 5-layer review
+- **I**mprove — Act on findings & feed next plan
+
+### Vertical Acrostic — 5-Layer Retail Audit (**S-O-O-F-C** → **"Smart Organisations Optimise Financial Control"**)
+- **S**trategy — Positioning & direction
+- **O**perations — Floor & supply execution
+- **O**rganisation — Structure & people
+- **F**inance — Margins, cash, ROE
+- **C**ustomer response — Satisfaction & loyalty
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **6 Network Nodes** | **C-P-P-P-L-O** | **C**ustomers, **P**roducts, **P**ricing, **P**romotion, **L**ocation, **O**perations |
+| **Performance Gap** | **E − A** (*Positive = Problem*) | **E**xpected − **A**ctual (+ = underperforming; − = beating target) |
+| **Audit Sequence** | **H → V** (*"Scan Wide, Then Dive"*) | **H**orizontal audit (all 5 layers) → **V**ertical audit (flagged area) |
+| **Audit Triage** | **M-C-M** | **M**aintain strengths, **C**orrect weaknesses (root cause), **M**onitor rest |
+| **Scenario Rule** | **3–5 Stories** | Don't build 27 cells ($k^m$); pick **3–5** plausible futures + **triggers** |

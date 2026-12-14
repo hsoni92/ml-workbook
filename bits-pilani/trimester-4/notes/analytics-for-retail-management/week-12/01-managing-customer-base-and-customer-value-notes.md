@@ -125,3 +125,27 @@ flowchart LR
 | Demographics only | Preference-space clusters |
 | First-purchase ROI | CLV multiplier |
 | Binary churn at N weeks | Continuous activity probability |
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C-U-S-T-O-M-E-R**
+- **C**onjoint **A**nalysis — Measures *part-worth utilities* to see what features customers actually trade off
+- **U**nderstand **C**lusters — **K-means** groups customers by similarity (standardise variables first!)
+- **S**imulate with **M**onte **C**arlo — Run thousands of random trials to see the *distribution* of outcomes, not just the average
+- **T**rack **C**LV — **C**ustomer **L**ifetime **V**alue = discounted future margin minus acquisition cost
+- **O**bserve **C**hurn & **A**ctivity — Contractual (explicit cancel) vs non-contractual (silent fade-away; use $P(\text{active})$)
+- **M**anage **R**etention — Small gains in retention ($r$) compound dramatically in CLV
+- **E**valuate **S**egments — Not all customers are profitable; target acquisition where $\text{CLV} > \text{CAC}$
+- **R**efine **P**rofiles — Combine demographic, behavioural, and attitudinal data
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Mnemonic / Hook | Quick Meaning |
+|---|---|---|
+| **K-Means Prep** | **S-S-C** (*"Standardise, Select K, Cluster"*) | Always standardise scales before computing Euclidean distance |
+| **CLV Core** | $\text{CLV} = \sum \frac{\text{Margin} \times r^t}{(1+d)^t} - \text{CAC}$ | Retention ($r$) in the numerator beats discount rate ($d$) in the denominator |
+| **Silent Churn** | **P(active)** | In non-contractual retail, recent buyers are more likely still alive |
+| **Monte Carlo** | *"Flaw of averages"* | Average inputs $\neq$ average output when relationships are non-linear |

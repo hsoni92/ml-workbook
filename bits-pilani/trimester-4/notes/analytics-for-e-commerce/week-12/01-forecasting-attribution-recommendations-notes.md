@@ -124,3 +124,21 @@ Influencer posts showing zero last-click revenue while appearing on 40% of high-
 | Recommender design | Where is cold start blocking revenue? |
 | AI investment | Does it scale an existing analytic question? |
 | Peak staffing | Did preseason plan cover supplier delay? |
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **F-A-R-M** (Forecasting, Attribution & Recommendations)
+- **F**orecasting foundations: Separate **Level, Trend, Seasonality, Noise**; check **MAPE/MAE** and plan for supplier lead times.
+- **A**ttribution models: **First-touch, Last-touch, Linear, Time-decay, Data-driven** — every model has a **blind spot**; validate with incrementality.
+- **R**ecommendation systems: **Collaborative filtering** (user/item behavior), **Content-based** (item attributes), **Hybrid** (solves **cold start**).
+- **M**anage peak seasonality: Distinguish **repeated annual cycles** from **one-off events** before locking in inventory & staffing.
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For | Quick Memory Rule |
+| :--- | :--- | :--- |
+| **L-T-S-N** | **L**evel, **T**rend, **S**easonality, **N**oise | *"Decompose before you forecast"* — never confuse a spike with a trend. |
+| **CF vs. CB** | **C**ollaborative vs. **C**ontent-**B**ased | *"People like you"* (CF) vs. *"Items like this"* (CB) — **Hybrid** beats cold start. |
+| **F-L-T-D** | **F**irst, **L**ast, **T**ime-decay, **D**ata-driven | *"Pick your blind spot"* — last-touch undervalues top-of-funnel awareness. |
+| **Cold Start** | New User / New Item | *"No history = no CF"* — fall back to content attributes or popularity. |

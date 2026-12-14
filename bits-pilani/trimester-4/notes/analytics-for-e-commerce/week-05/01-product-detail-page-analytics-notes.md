@@ -142,3 +142,24 @@ quadrantChart
 
 ## One-line summary
 Treat each PDP as a machine diagnosed by views, bounce, and add-to-cart on a quadrant grid, enriched by weighted engagement and search intent, then roll up to sales-conversion-return segmentation for portfolio decisions.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **V-B-A** (One Page, Three Numbers)
+- **V**iews — are enough shoppers reaching the PDP? (**Exposure**)
+- **B**ounce Rate — do they leave immediately? (**Relevance / Speed**)
+- **A**dd-to-Cart (ATC) — are they convinced to buy? (**Persuasion**)
+
+### Vertical Acrostic: **P-D-P** (Diagnostic Loop)
+- **P**lacement & Traffic — check if it's an **exposure** failure (low views, high ATC)
+- **D**etail & Persuasion — check if it's a **persuasion** failure (high views, low ATC)
+- **P**ost-purchase Returns — high sales + high returns = operational disaster, not a win
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Exposure vs Persuasion** | **Empty Store vs Bad Pitch** | **Low Views + High ATC** = Exposure problem (fix traffic); **High Views + Low ATC** = Persuasion problem (fix PDP). |
+| **Engagement Score** | **Weighted Actions** | Combine scroll depth, image zoom, size-guide clicks, and reviews—not just raw time-on-page. |
+| **On-Site Search** | **Purest Intent** | Searchers know what they want; **zero-result searches** = instant merchandising/catalogue gaps. |
+| **Catalogue Pareto** | **80/20 Hero Rule** | A small fraction of SKUs drives most revenue—don't fund laggards equally. |

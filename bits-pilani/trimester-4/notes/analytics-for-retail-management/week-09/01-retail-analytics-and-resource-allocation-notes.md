@@ -202,3 +202,25 @@ flowchart LR
 
 ## One-line summary
 Week 9 pairs basket lift and RFM targeting with response curves and marginal optimisation so sales calls and shelf feet flow to the highest incremental profit until returns balance across products and categories.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S-O-L-V-E-R** (Resource Allocation)
+- **S**upport, Confidence, **L**ift — Market Basket rules (**L**ift > 1 means true affinity, not coincidence)
+- **O**ptimise **S**helf & **L**ayout — Put high-margin / impulse items at eye level; high-affinity pairs adjacent
+- **L**everage **R-F-M** — **R**ecency, **F**requency, **M**onetary value to target direct mail
+- **V**alidate **R**esponse **C**urves — **P**ower model (diminishing returns) vs **ADBUDG** (S-shaped threshold + saturation)
+- **E**qualise **M**arginal **R**eturns — Allocate budget/space until the last rupee/cm gives equal return everywhere
+- **R**espect **C**onstraints — Budget caps, minimum facings, and capacity limits in Excel Solver
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Mnemonic / Hook | Quick Meaning |
+|---|---|---|
+| **Market Basket** | **S-C-L** (*"See Combo Lift"*) | **S**upport (how often), **C**onfidence ($P(B\|A)$), **L**ift (>1 = real boost) |
+| **Customer Scoring** | **R-F-M** (*"Recent, Frequent, Money"*) | **R**ecency (best predictor), **F**requency, **M**onetary |
+| **Response Curves** | **P**ower = **P**arabola-like, **ADBUDG** = **S**-curve | Power has immediate diminishing returns; ADBUDG needs a threshold |
+| **Solver Trio** | **O-V-C** (*"Objective, Variables, Constraints"*) | What to max/min, what cells change, what limits apply |

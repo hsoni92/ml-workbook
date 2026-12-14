@@ -129,3 +129,27 @@ Governance: track weekly, re-estimate quarterly for patterns, immediate review w
 | Perfect in-sample fit | Test set and overfitting check |
 | Moving average on seasonal SKU | Decomposition or seasonal method |
 | Fixed $\alpha$ by gut | Validate with MAPE on held-back year |
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **F-O-R-E-C-A-S-T**
+- **F**rame the **6** stages — Objective $\rightarrow$ Data $\rightarrow$ Explore $\rightarrow$ Model $\rightarrow$ Validate $\rightarrow$ Deploy
+- **O**bserve **T**rend & **S**easonality — Decompose series before choosing a model
+- **R**egression for **C**ausal **D**rivers — Use dummy variables for seasonality/promotions
+- **E**xponential **S**moothing ($\alpha$) — High $\alpha$ reacts fast to recent shifts; low $\alpha$ smooths noise
+- **C**ompare **M**oving **A**verage — Simple equal weights; lags behind strong trends
+- **A**ccuracy **M**etrics — **MAE**, **MSE**, **RMSE**, **MAPE** (always check on *holdout/test* data)
+- **S**easonal **H**olt-**W**inters — Level + Trend + Seasonality ($\alpha, \beta, \gamma$)
+- **T**rack & **U**pdate — Forecasts are living numbers; re-calibrate as new actuals arrive
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Mnemonic / Hook | Quick Meaning |
+|---|---|---|
+| **Smoothing $\alpha$** | **H**igh $\alpha$ = **H**yper, **L**ow $\alpha$ = **L**azy | $\alpha \to 1$ chases latest point; $\alpha \to 0$ remembers long history |
+| **Error Metrics** | **M**AE (avg abs), **R**MSE (penalises big errors), **M**APE (%) | Use **MAPE** to compare across different SKU scales |
+| **Holt-Winters** | **L-T-S** ($\alpha$-$\beta$-$\gamma$) | **L**evel ($\alpha$), **T**rend ($\beta$), **S**easonality ($\gamma$) |
+| **Golden Rule** | *Never evaluate on training data alone* | Always test forecast accuracy on an out-of-sample holdout period |

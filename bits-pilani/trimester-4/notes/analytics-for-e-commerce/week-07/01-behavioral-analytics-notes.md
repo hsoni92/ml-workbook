@@ -120,3 +120,22 @@ flowchart TD
 
 ## One-line summary
 Behavioural analytics links events into full journeys, aggregates paths to find stalls, separates baseline drop-off from true leakage, and powers action-oriented segments — especially when updated in near real time.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **J-O-U-R-N-E-Y** (Behavioral Analytics)
+- **J**oin identities — stitch anonymous & logged-in events to one user
+- **O**rder in time — map touchpoints chronologically across channels
+- **U**ncover stalls — use path/flow analysis to see where users loop or exit
+- **R**ule out natural drop — separate **baseline drop-off** from true **leakage**
+- **N**ame behavioral segments — group by *actions* (e.g., cart abandoners), not just demographics
+- **E**xperiment & fix — ship targeted interventions for the leak
+- **Y**ank the incident — recompute the baseline **excluding the incident window**
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Leakage vs Natural** | **Broken Pipe vs Gravity** | **Natural drop-off** = normal browsing; **Leakage** = sudden, fixable friction (bug, broken coupon, slow load). |
+| **Journey Map Axes** | **Time × Channel** | **X-axis** = time progression; **Y-axis** = channel touchpoints for one stitched user. |
+| **Post-Fix Baseline** | **Clean the Ruler** | After fixing a leak, **exclude the incident window** when recomputing your new baseline. |

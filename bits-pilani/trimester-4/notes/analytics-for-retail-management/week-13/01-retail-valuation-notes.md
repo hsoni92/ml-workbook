@@ -132,3 +132,24 @@ Framework: estimate curves from logs → sensitivity on discount and margins →
 | Today's revenue equality | Project churn and acquisition |
 | Max marketing on one side | Equalise marginal returns |
 | Linear response forever | Exponential ceiling model + Solver |
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **V-A-L-U-E**
+- **V**aluation = **F**uture **C**ash — A retailer is worth the **discounted** sum of future free cash flows (DCF)
+- **A**nchor on **C**ustomers — **Customer-based valuation** builds firm value from acquisition, retention, and margin per customer
+- **L**ink **9** **I**nputs — Market value flows from **9** core drivers (customer count, growth, churn, margin, CAC, capex, tax, WACC, terminal growth)
+- **U**se **L**oyalty **E**conomics — Retaining existing customers is almost always cheaper than acquiring new ones
+- **E**qualise **S**pend — Use **response curves + Solver** to split budget between acquisition and retention until marginal returns match
+
+### Catchy Acronyms & Visual Hooks
+
+| Concept | Mnemonic / Hook | Quick Meaning |
+|---|---|---|
+| **DCF Core** | **C-D-T** (*"Cash, Discount, Terminal"*) | Project **C**ash flows, **D**iscount by WACC, add **T**erminal value |
+| **Acq vs Loyalty** | **CAC** vs **CLV** | Acquisition buys the stream; loyalty extends the stream |
+| **Budget Split** | *Equal marginal bang per buck* | Shift ₹ from acquisition to retention (or vice versa) until $\Delta\text{Value}/\Delta\text{Spend}$ is equal |
+| **9-Input Model** | *Customers $\rightarrow$ Cash $\rightarrow$ Enterprise Value* | Every operational lever (churn, margin, CAC) maps directly to share price |

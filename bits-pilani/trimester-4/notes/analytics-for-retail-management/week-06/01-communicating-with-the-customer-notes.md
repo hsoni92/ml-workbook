@@ -204,3 +204,33 @@ Luxury (space, low density) and discount (bright, dense, bold price signs) both 
 
 ## One-line summary
 Retail image is consistent execution across ten touchpoints and dynamic atmosphere; promotion coordinates four tools through a measurable five-stage loop so every channel reinforces the same customer story.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — 5-Stage Promotional Planning (**O-B-M-I-R** → **"Our Brand Makes Impactful Returns"**)
+- **O**bjectives — Awareness, traffic, or conversion goal
+- **B**udget — Objective-and-task (best) vs % of sales
+- **M**ix — Synchronise ads, PR, selling, sales promo
+- **I**mplement — Launch & coordinate timing
+- **R**eview — Measure against original objective
+
+### Vertical Acrostic — 7-Step Personal Selling (**G-N-S-D-O-C-F** → **"Great Needs Show, Demo Overcomes Concerns, Close Fast"**)
+- **G**reet — Warm opening
+- **N**eeds — Probe & listen
+- **S**elect / present — Match SKU to need
+- **D**emonstrate — Show value in action
+- **O**bjections — Address hesitations
+- **C**lose — Ask for the order
+- **F**eedback — Follow up & loop
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **4 Store Atmosphere Elements** | **E-I-L-D** (*"Every Interior Looks Dynamic"*) | **E**xterior, General **I**nterior, **L**ayout, Interior **D**isplays |
+| **4 Promotion Mix Tools** | **A-P-P-S** | **A**dvertising, **P**ublic relations, **P**ersonal selling, **S**ales promotion |
+| **Hierarchy of Effects** | **A-K-L-P-C-P** (*"All Kids Love Playing Cool Puzzles"*) | **A**wareness → **K**nowledge → **L**iking → **P**reference → **C**onviction → **P**urchase |
+| **Social Era Image Split** | **60 / 40** | **60%** your execution vs **40%** customer-generated content |
+| **4 Advertising Types** | **P-C-R-I** | **P**ioneer (new), **C**ompetitive (vs rivals), **R**eminder (urgency), **I**nstitutional (values) |

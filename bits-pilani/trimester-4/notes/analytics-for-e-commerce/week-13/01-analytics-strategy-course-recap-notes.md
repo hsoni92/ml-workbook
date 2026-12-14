@@ -105,3 +105,22 @@ flowchart TB
 
 ## Closing synthesis
 Analytics for e-commerce is not a single model; it is a stack of disciplined questions: who is the customer over time, whether operations and inventory honor promises, which forward bets the data supports, and whether the organisation can define metrics once, protect privacy, and act on insight repeatedly. Week 13 turns individual skills into that operating system.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S-C-A-L-E** (Analytics Strategy & Course Synthesis)
+- **S**ingle source of truth: **Omnichannel** stitching + **governed KPI dictionary** so finance and marketing never argue over definitions.
+- **C**onsent & **privacy-by-design**: First-party data, **data minimization**, and transparent personalization build durable trust.
+- **A**lign on a **North Star Metric**: One **value-exchange** metric (e.g., *Net Retained Margin*) paired with **guardrail** metrics.
+- **L**evel up **maturity**: Move from *Descriptive → Diagnostic → Predictive → Prescriptive* via **automated anomaly checks** & quarterly reviews.
+- **E**mbed the **analytics operating system**: Structure the team (centralized standards + embedded domain analysts) so insight drives **repeated action**.
+
+### Catchy Acronyms & Visual Hooks
+
+| Hook | Stands For | Quick Memory Rule |
+| :--- | :--- | :--- |
+| **D-D-P-P** | **D**escriptive → **D**iagnostic → **P**redictive → **P**rescriptive | *"What → Why → What's next → What to do"* — the 4-stage maturity ladder. |
+| **NSM + G** | **N**orth **S**tar **M**etric + **G**uardrails | *"Speedometer + Brakes"* — never optimize growth without margin/churn guardrails. |
+| **Hub & Spoke** | Central Governance + Embedded Analysts | *"One dictionary, many translators"* — balances consistency with speed. |
+| **1P > 3P** | **First-Party** over Third-Party Data | *"Earned data beats rented data"* — resilient to cookie deprecation & privacy laws. |

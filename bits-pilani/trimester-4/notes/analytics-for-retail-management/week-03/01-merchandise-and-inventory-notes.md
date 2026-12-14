@@ -131,3 +131,35 @@ Example thread: Nov forecast \$80k vs \$50k avg → BOM \$195k; purchases plug s
 
 ## One-line summary
 Merchandise and inventory run on aligned buying structure, closed-loop purchasing, dollar budgets, and pricing trapped inside elasticity and partner rules — measured with turnover, GMROI, ROP, and EOQ.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — Merchandise Plan (**F-I-A-B-T-A** → **"FIABTA"**)
+- **F**orecast — Expected unit/dollar demand
+- **I**nnovativeness — Early trend vs mature staple
+- **A**ssortment — Width × depth balance
+- **B**rand mix — National (traffic) vs private label (margin)
+- **T**iming — Arrival vs lead time
+- **A**llocation — Central DC vs direct-to-store
+
+### Vertical Acrostic — 8-Step Buying Cycle (**G-S-E-N-C-R-R-R** → **"Good Suppliers Earn New Contracts, Receive, Reorder, Review"**)
+- **G**ather information (sales & competitors)
+- **S**elect suppliers (proven vs new)
+- **E**valuate (inspect, sample, describe)
+- **N**egotiate terms
+- **C**onclude purchase (standard, consignment, memorandum)
+- **R**eceive, tag, display
+- **R**eorder ($\text{ROP} = \text{daily sales} \times \text{lead time} + \text{safety stock}$)
+- **R**e-evaluate → loop back
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **GMROI** | **M × T** (*"Margin × Turn"*) | $\text{Gross Margin \$} \div \text{Avg Cost Inv} = \text{Margin \%} \times \text{Turnover}$ |
+| **Open-to-Buy (OTB)** | **P − C** | **P**lanned purchases − **C**ommitments already made |
+| **4 Pricing Forces** | **C-G-S-C** (*"Customers, Gov, Suppliers, Competitors"*) | The 4 walls of the pricing box |
+| **Purchase Risk Shift** | **S → M → C** | **S**tandard (retailer risk) → **M**emorandum (returnable) → **C**onsignment (supplier owns) |
+| **EOQ** | $\sqrt{2DS / iC}$ | Balances ordering cost ($S$) vs holding cost ($iC$) at the U-curve bottom |

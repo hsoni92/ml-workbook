@@ -132,3 +132,34 @@ Run both; **10% corporate vs 4% local velocity** gap → investigate or push slo
 
 ## One-line summary
 Store management balances rent and facilities against visible inventory and shrink, then feeds category-level buying, disciplined reorder math, and fast reverse flows that recover dollars instead of burying them in the back room.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic — 8-Step Category Management (**V-D-R-A-S-S-T-R** → **"Very Dedicated Retailers Always Score Strong Total Returns"**)
+- **V**ision — Role of category in store
+- **D**efinition — What SKUs belong
+- **R**ole — Traffic, profit, or image driver
+- **A**ssessment — Data & gap check
+- **S**corecard — Target KPIs
+- **S**trategies — Pricing, assortment, space
+- **T**actics — Promotions & displays
+- **R**eview — Loop back to assessment
+
+### Vertical Acrostic — Reverse Logistics Disposition (**R-R-R-L-R** → **"4Rs + L"**)
+- **R**esell as new (untouched returns)
+- **R**efurbish (repackage / light fix)
+- **R**epair (fix defect)
+- **L**iquidate (closeout / outlet)
+- **R**ecycle (salvage parts / scrap)
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | What it locks in |
+| --- | --- | --- |
+| **3 Security Pillars** | **D-L-C** (*"Design Locks Crime"*) | Strategic **D**esign, **L**ayered systems, **C**lear communication |
+| **Receiving Modes** | **I-S-D** | **I**nspection (high value), **S**ampling (perishables), **D**escription (trusted standard) |
+| **Maintenance Layers** | **M-E-R** | **M**aintenance (OpEx) → **E**nergy (OpEx) → **R**enovation (CapEx) |
+| **ABC Inventory** | **20% = 80%** | **A** = tight control (20% SKUs, 80% sales); **C** = long tail, light touch |
+| **ROP vs EOQ** | **ROP = When \| EOQ = How Much** | **ROP** triggers the order; **EOQ** sizes the order |

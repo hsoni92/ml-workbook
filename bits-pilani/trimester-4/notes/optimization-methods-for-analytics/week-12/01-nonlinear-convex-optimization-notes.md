@@ -173,3 +173,23 @@ NLP2 --> CVX[Convex NLP: trust local solution]
 
 ## One-line summary
 Classify nonlinear models, exploit convexity so local solutions are global, enforce every constraint before interpreting objectives, and read results with the same duality and validation discipline as LP and penalised analytics.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C-O-N-V-E-X** (Nonlinear & Convex Optimisation)
+- **C**onvex sets contain every line segment between any two points in the set.
+- **O**ne bowl, one bottom: for convex minimisation, **every local minimum is global**.
+- **N**onlinear programmes (NLPs) can have curved objectives and/or curved constraints—watch for local traps.
+- **V**erify **feasibility** first, then **KKT** conditions (necessary for smooth NLPs, sufficient under convexity).
+- **E**xploit structure: piecewise-linear LP approximates curves, but accuracy depends on **breakpoints**.
+- **X**-ray the output: interpret primal solution, dual/shadow prices, and out-of-sample behaviour together.
+
+### Quick Memory Hooks
+| Concept | Mnemonic / Visual Hook |
+| :--- | :--- |
+| **Convexity Superpower** | **Local = Global**: no false valleys in convex minimisation. |
+| **Piecewise-Linear LP** | **Connect-the-dots**: fast LP approximation, but only as good as its breakpoints. |
+| **Course Arc (LP $\to$ NLP)** | **Lines (LP) $\to$ Bowls (QP) $\to$ Bounds (GP/GRG) $\to$ Prices (Primal-Dual) $\to$ Penalties (LASSO) $\to$ Curves (NLP)**. |

@@ -126,3 +126,27 @@ flowchart LR
 
 ## One-line summary
 E-commerce analytics starts with who owns the customer and the metric math (conversion vs retention), moves clicks through a five-link pipeline you debug backward, and depends on governed events, sessions, and closed action loops.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C-H-A-I-N** (Five-Stage Analytics Value Chain)
+- **C**ollect — raw clicks, views, and events from apps/web
+- **H**armonize (Store) — clean, govern, and model into tables
+- **A**nalyze — query patterns, funnels, and cohorts
+- **I**nsight (Visualize) — surface the "so what?" on dashboards
+- **N**udge (Act) — trigger experiments, alerts, or personalization
+
+### Vertical Acrostic: **N-A-D-A** (Action Loop)
+- **N**otice — spot the metric shift
+- **A**nalyze — isolate the root cause
+- **D**ecide — pick the intervention
+- **A**ct — ship the change and feed back to **N**otice
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Session Boundary** | **30-Min Reset** | **30 minutes** of inactivity ends a session; every new event resets the clock. |
+| **Debug Direction** | **Walk Backward** | Broken dashboard? Debug **Action ← Insight ← Analysis ← Storage ← Collection**. |
+| **DTC vs Marketplace** | **Own vs Rent** | **DTC** = you own customer & data (retention focus); **Marketplace** = you rent traffic (conversion focus). |
+| **India / ONDC** | **Open Mesh** | **ONDC** unbundles buyer & seller apps—no single walled garden owns the full journey. |

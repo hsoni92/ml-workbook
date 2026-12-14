@@ -122,3 +122,24 @@ M --> I[Interior-point + barrier]
 
 ## One-line summary
 Primal plans and dual prices describe the same limits; primal-dual methods improve both under residual checks, judged by feasibility-first comparison—not cost alone.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **D-U-A-L-I-T-Y** (Primal-Dual Optimisation)
+- **D**ual prices ($\lambda, \nu$) measure the marginal value of relaxing each constraint.
+- **U**pdate **both** primal ($x, s$) and dual ($\lambda$) variables together in one coupled Newton step.
+- **A**lign complementary slackness: $s_i \lambda_i = 0$ at optimum (or $= \mu \to 0$ along the central path).
+- **L**og-barrier keeps slacks strictly positive ($s > 0$) in interior-point methods as $\mu \downarrow 0$.
+- **I**nfeasibility & optimality are balanced by a **merit function** (fit + constraint violation).
+- **T**est convergence using **primal residual, dual residual, and duality gap**.
+- **Y**ield to **feasibility first** when comparing steps—lower cost means nothing if constraints are violated.
+
+### Quick Memory Hooks
+| Concept | Mnemonic / Visual Hook |
+| :--- | :--- |
+| **Primal vs Dual** | **Primal = Plan** (quantities); **Dual = Price** (shadow values). |
+| **Interior-Point** | **Slack + Log + Shrink $\mu$**: $p + s = K,\ s > 0$, push $\mu \to 0$ along the central path. |
+| **Merit Function** | **Two-gauge dashboard**: scores objective *and* constraint violation together. |

@@ -160,3 +160,22 @@ Optimisation delivers $\beta^\star$; analysts must ask whether that objective mi
 
 ## One-line summary
 Quadratic programming bends the objective while keeping linear feasible sets — matrix $H$ fixes geometry, KKT tests constrained optima, and OLS is the flagship unconstrained convex QP whose normal equations are stationarity.
+
+
+---
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **Q-U-A-D-S** (Quadratic Programming Core)
+- **Q**uadratic objective ($\frac{1}{2}x^\top H x + c^\top x$) + **L**inear constraints ($Ax \le b$).
+- **U**nique global minimum when $H \succ 0$ (strictly convex bowl).
+- **A**ctive constraints get $\lambda_i > 0$; inactive ones have $\lambda_i = 0$ (complementary slackness).
+- **D**ual-feasible & stationarity: $\nabla f(x^*) + \sum \lambda_i \nabla g_i(x^*) = 0$ (KKT).
+- **S**quare-loss OLS is an unconstrained convex QP: $H = X^\top X$, $c = -X^\top y$, $X^\top X \beta = X^\top y$.
+
+### Quick Memory Hooks
+| Concept | Mnemonic / Visual Hook |
+| :--- | :--- |
+| **Hessian $H$ Geometry** | **$H \succ 0$ = Happy Bowl** (unique min); **$H \succeq 0$ = Flat Valley** (convex, non-unique); **Indefinite = Saddle** (non-convex). |
+| **KKT 4-Pack (P-D-C-S)** | **P**rimal feasible, **D**ual feasible ($\lambda \ge 0$), **C**omplementary slackness ($\lambda_i g_i = 0$), **S**tationarity ($\nabla L = 0$). |
+| **OLS $\to$ QP** | **Normal Equations** = $\nabla f(\beta) = 0 \implies X^\top X\beta = X^\top y$. |

@@ -142,3 +142,25 @@ flowchart LR
 
 ## One-line summary
 A working analyst distrusts naked averages (EDA + IQR), pairs SQL with text for "why," uses lift for bundles and z-scores for alerts, and packages findings as short stories with honest charts.
+
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **S-C-A-N** (Four-Step EDA Workflow)
+- **S**hape — check row counts, nulls, and data types
+- **C**entrality & Spread — compare **mean vs median** and **IQR**
+- **A**nomalies — spot outliers, spikes, and pipeline drops
+- **N**arrative — form hypotheses before modeling
+
+### Vertical Acrostic: **C-I-R** (Data Storytelling Arc)
+- **C**ontext — why this metric matters now
+- **I**nsight — what the data actually shows (not how you queried it)
+- **R**ecommendation — the concrete decision to make next
+
+### Catchy Acronyms & Visual Hooks
+| Concept | Mnemonic / Hook | Quick Memory Rule |
+|---|---|---|
+| **Market Basket** | **Lift > 1 = True Love** | **Support** = frequency; **Confidence** = conditional prob; **Lift > 1** = bought together *more* than chance. |
+| **Anomaly Detection** | **Z-Score ±3** | Beyond **±3 SD** from the rolling baseline = fire an alert. |
+| **Structured + Text** | **SQL = What, Text = Why** | Numbers tell you *what* dropped; reviews/tickets tell you *why*. |
+| **Chart Selection** | **Line = Time, Bar = Compare** | Trends over time → **Line**; category comparisons → **Bar**; never truncate bar baselines. |

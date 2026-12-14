@@ -133,3 +133,19 @@ flowchart TB
 
 ## One-line summary
 Newton's method combines gradient and Hessian so each step is curvature-informed — fewer iterations possible, but each iteration pays for $H$ and a linear solve.
+
+## Memorizing Tips & Mnemonics
+
+### Vertical Acrostic: **C.U.R.V.E.** (Second-Order & Newton's Method)
+- **C**urvature ($H$) — symmetric matrix of second partials; diagonal = own bend, off-diagonal = coupling
+- **U**pdate — $x_{k+1} = x_k - H(x_k)^{-1}\nabla f(x_k)$ (jump to tangent parabola's bottom)
+- **R**otate & rescale — $H^{-1}$ bends $-\nabla f$ along narrow valleys (no zig-zag!)
+- **V**ery fast locally — **quadratic** convergence ($e_{k+1} \lesssim C e_k^2$) near $x^\star$
+- **E**xpensive per step — $O(n^2)$ storage, $O(n^3)$ solve; solve $Hd = -\nabla f$, never invert $H$
+
+### Catchy Acronyms & Visual Hooks
+| Hook | Stands For | Quick Memory Rule |
+| --- | --- | --- |
+| **G vs H** | **G**radient vs **H**essian | Gradient = **where** to move; Hessian = **how** the floor bends |
+| **GD vs NM** | Many cheap vs Few costly | **GD**: $O(n)$, linear, millions of weights; **NM**: $O(n^3)$, quadratic, moderate $n$ |
+| **Eigen-signs** | $+$, $-$, Mixed | All $+$ = bowl (min); all $-$ = hill (max); mixed = **saddle** ($n \ge 2$) |
