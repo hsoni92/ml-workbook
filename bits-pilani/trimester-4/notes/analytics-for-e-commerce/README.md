@@ -21,6 +21,10 @@ Reformat class notes only:
 PYTHONPATH=scripts python3 scripts/ecom_class_notes_md.py
 ```
 
+## How the course flows
+
+The course follows one idea: turn a customer's click into a decision that earns money. Weeks 1 to 4 build the base: who owns the data, how a tap becomes a number, how to explore and present it, and how to model and govern it so it can be trusted. Weeks 5 to 8 apply that data to the store itself: a product page, the merchandising around it, the paths shoppers take, and tested fixes for the leaks found. Weeks 9 and 10 move from the visit to the customer over time: what a customer is worth, who stays, and who is worth keeping. Weeks 11 and 12 cover the business behind the order (fulfilment, stock, returns, payments) and then look ahead (forecasting, marketing credit, recommendations). Week 13 asks how an organisation runs all of this together with one customer identity, agreed metrics and consent. Each note opens by saying what the previous week left open, so reading in order works best; the [mind map](mind-map.md) gives the same story on one page.
+
 ## Weekly notes
 
 | Week | Note |

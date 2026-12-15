@@ -1,172 +1,200 @@
 # Week 2: Convolutional Neural Networks
 
-## What you will learn
-- Why dense networks fail on images and how filters, weight sharing and pooling fix this.
-- How to compute feature-map sizes from filter size, stride and padding, and pool by hand.
-- How flattening, dense layers and Softmax turn a 3D feature map into class probabilities.
-- When to use feature extraction vs fine-tuning with a pre-trained model.
-- How to evaluate (confusion matrix, precision, recall, F1) and regularise (dropout, batch norm, augmentation).
+## Where this fits
+Week 1 built a general-purpose network: layers of the form $y = f(Wx + b)$, trained by a loop of forward pass, loss, backpropagation and update. Those layers connect every input to every output, which is fine for small tables of numbers but a poor match for images. This week asks: how do we build a network that sees, recognising an object wherever it sits in a picture, without an exploding parameter count?
 
-## Introduction to CNNs
+The answer is the **convolutional neural network (CNN)**. We build one in the order data flows through it: local filters, pooling, then a dense classification head. Then we ask three practical questions: how to reuse a pre-trained CNN instead of training from scratch, how to judge a classifier honestly, and how to stop it memorising. Week 3 then looks at famous CNN designs (AlexNet, VGG) and CNN-based systems for detection (YOLO) and segmentation (U-Net), all assembled from the parts below.
+
+The running example is a **cat-or-dog photo classifier** working on $256 \times 256$ colour photos.
+
+## What you will learn
+- Explain why dense networks fail on images and how filters, weight sharing and pooling fix this.
+- Compute feature-map sizes from filter size, stride and padding, and pool by hand.
+- Trace how flattening, dense layers and Softmax turn a 3D feature map into class probabilities.
+- Choose between feature extraction and fine-tuning for a pre-trained model.
+- Evaluate a classifier (confusion matrix, precision, recall, F1) and regularise it (dropout, batch norm, augmentation).
+
+## Key terms
+
+| Term | Plain meaning | Example |
+| --- | --- | --- |
+| Filter (kernel) | A small grid of learnable weights that slides over the image to detect one pattern | A $3 \times 3$ vertical-edge detector |
+| Feature map (activation map) | The output of one filter: high where the pattern is found, low elsewhere | A map that lights up on whiskers |
+| Weight sharing | Using the same filter weights at every position | One edge detector scans the whole photo |
+| Stride | How many pixels the filter jumps each step | Stride 2 halves the map |
+| Padding | A border of zeros added around the input | Keeps the output the same size |
+| Pooling | Summarising each small block into one number | Max pooling keeps the strongest value |
+| Receptive field | The patch of the original image that one unit effectively sees | A deep unit sees a $64 \times 64$ patch |
+| Feature extraction / fine-tuning | Two ways to reuse a pre-trained model | Freeze all, or gently retrain some |
+
+## Part 1: How a CNN sees: filters, feature maps and pooling
+
+### 1.1 Why a dense network fails on photos
 ![Dense network flattening versus a small shared convolution filter](diagrams/01-why-cnn.svg)
 
-**Simple idea:** A CNN looks at a picture through a small sliding window, so it learns local patterns like edges and can find them anywhere in the image.
+To your brain, a cat shifted ten pixels is still a cat. To a dense network those ten pixels change everything. Three problems explain why:
 
-**Analogy:** Scanning a page with a magnifying glass, one patch at a time, using the same lens everywhere.
+- **Spatial structure is destroyed.** A $256 \times 256$ image flattens into $256 \times 256 = 65{,}536$ numbers in a line. A pixel and the one directly below it end up thousands of positions apart.
+- **Parameters explode.** Every pixel connects to every neuron, so even a few hidden layers need millions or billions of weights. With that much capacity the model memorises its training images instead of learning features. (Using the Week 1 formula, just 65,536 inputs into 1,000 neurons already needs $1000 \times (65{,}536 + 1) = 65{,}537{,}000$ parameters.)
+- **No tolerance to position.** A cat learned in the centre is not recognised in the corner.
 
-- Dense network problems on images:
-  - A $256 \times 256$ image flattens to 65,536 numbers; spatial relations are destroyed (a pixel and the one below are thousands of indices apart).
-  - Every pixel connects to every neuron, so parameters reach millions or billions; the model memorises.
-  - A cat learned in the centre is not recognised in the corner.
-- Filter: a small learnable weight grid (e.g. $3 \times 3$), an independent pattern detector (vertical edges, colour gradients, circular textures).
-- Weight sharing: the same filter weights apply at every position, so parameters stay tiny.
-- Restricted receptive field keeps lines, curves and neighbouring detail together.
-- Spatial hierarchy (like the visual cortex): edges and orientations, then textures and shapes, then faces/cars/animals.
-- Translation invariance comes from max pooling: keep the strongest signal in a region, drop its exact coordinate.
+A convolutional filter avoids all three. Instead of staring at the whole image, it studies it section by section, like a magnifying glass moved across a page. A **filter** is a compact grid of learnable weights, for example $3 \times 3$, and each filter is an independent pattern detector tuned to something like vertical edges, colour gradients or circular textures. The same filter is applied at every location, which is **weight sharing**: the parameter count stays tiny because one pattern is searched for everywhere with the same weights. A restricted **receptive field** (each output looks only at a small patch) keeps lines, curves and neighbouring detail together.
 
-**Gotcha:** Convolution alone is translation-equivariant (activations shift with the object); invariance is mostly delivered by pooling.
+Stacking filters builds a **spatial hierarchy**, similar to the visual cortex: early layers detect edges and orientations, middle layers assemble textures, shapes and motifs, and the deepest layers combine motifs into faces, cars or animals. This is the same hierarchy of learned features introduced in Week 1, now built from structure suited to images.
 
-## Convolutional layers
+The first thing to understand is how one filter computes, which comes next.
+
+### 1.2 The convolution operation
 ![Convolution: 3x3 filter multiplied and summed over a 5x5 input to give a feature map](diagrams/02-convolution-operation.svg)
 
+Place the filter over a patch of the image. Multiply each filter weight by the pixel beneath it, then add everything up: that is an element-wise multiply and sum (a dot product), giving **one number**. Slide the filter to the next position and repeat. The grid of numbers produced is the **feature map**: high where the pattern was found, low where it was not.
+
+A filter always spans the full depth of its input. On an RGB image, which has three colour channels, a $5 \times 5$ filter is really a $5 \times 5 \times 3$ block, so all three channels are processed together. Using many filters gives many maps. For instance, 16 filters on a handwritten "9" give 16 maps: one highlights the top curve, another the straight tail, another the empty loop. Six filters turn a $28 \times 28$ image into a $28 \times 28 \times 6$ volume.
+
+### 1.3 Controlling the output size: stride and padding
 ![Effect of valid padding, same padding and stride 2 on output size](diagrams/03-padding-and-stride.svg)
 
-![Worked layer: 32x32x3 input with six 5x5x3 filters gives 28x28x6](diagrams/04-worked-conv-layer.svg)
+Two settings control how the filter moves and what happens at the borders.
 
-**Simple idea:** Slide a small grid over the image; at each spot multiply the grid by the pixels beneath it and add them up to get one number. All those numbers form a new picture showing where the pattern was found.
+**Stride** is the step size. At stride 1 the filter moves one pixel at a time, which preserves maximum detail but gives a large, heavy output. At stride 2 it jumps two pixels, roughly halving the map and cutting compute a lot, at the cost of a little fine-grained accuracy.
 
-**Analogy:** A stencil that lights up wherever the picture matches its shape.
-
-- Filter (kernel) at each position: element-wise multiply and sum (a dot product).
-- A filter spans the full input depth: a $5 \times 5$ filter on RGB is $5 \times 5 \times 3$.
-- Output of one filter is an activation (feature) map: high where the feature is found.
-- Example: 16 filters on a handwritten "9" give 16 maps (top curve, straight tail, empty loop...). Six filters turn $28 \times 28$ into $28 \times 28 \times 6$.
+**Padding** deals with borders. Centre pixels are covered by many filter positions but edge pixels by only one, so every layer shrinks the image and loses edge information. Padding adds a border of neutral values, usually zeros. **Same padding** adds enough that the output keeps the input's size; **valid padding** adds none, so the image shrinks.
 
 | Control | Effect |
 | --- | --- |
-| Stride 1 | Max detail, large heavy output |
-| Stride 2 | Roughly halves the map, much less compute, a little accuracy lost |
+| Stride 1 | Maximum detail, large output |
+| Stride 2 | Roughly halves the map, far less compute, a little accuracy lost |
 | Same padding | Zero border; output keeps input size |
 | Valid padding | No border; image shrinks |
 
-- Padding reason: edge pixels are visited once, centre pixels many times; maps shrink and edge info is lost.
-- Output size: $\lfloor (N - F)/S \rfloor + 1$ for input $N$, filter $F$, stride $S$ (no padding).
-- Worked layer: $32 \times 32 \times 3$ image, six $5 \times 5 \times 3$ filters, stride 1, valid: $(32-5)/1+1 = 28$, so six $28 \times 28$ maps; ReLU suppresses negatives; output $28 \times 28 \times 6$ feeds the next layer.
+For input size $N$, filter size $F$, stride $S$ and no padding, the output size is
 
-**Gotcha:** The number of output channels equals the number of filters, not the input depth.
+$$\left\lfloor \frac{N - F}{S} \right\rfloor + 1$$
 
-## Pooling layers
+With $P$ pixels of zero padding on each side it becomes $\lfloor (N - F + 2P)/S \rfloor + 1$. For example, $N=32$, $F=5$: stride 1, no padding gives $(32-5)/1 + 1 = 28$; stride 2 gives $\lfloor 27/2 \rfloor + 1 = 14$; stride 1 with $P=2$ (same padding) gives $(32-5+4)/1 + 1 = 32$.
+
+### 1.4 One full convolutional layer
+![Worked layer: 32x32x3 input with six 5x5x3 filters gives 28x28x6](diagrams/04-worked-conv-layer.svg)
+
+Every convolutional layer runs the same steps: take an input volume, pass a bank of filters with a chosen stride and padding, produce one feature map per filter, apply ReLU (the Week 1 activation) to suppress negatives, and hand the output volume to the next layer.
+
+Worked example: a $32 \times 32 \times 3$ RGB image goes through six $5 \times 5 \times 3$ filters, stride 1, valid padding. Each filter gives $(32 - 5)/1 + 1 = 28$, so a $28 \times 28$ map. Six filters give six maps, stacked as a $28 \times 28 \times 6$ volume, which is the next layer's input. The number of output channels equals the number of filters, not the input depth.
+
+A conv layer finds features but holds their exact positions too tightly: shift the cat one pixel and every activation moves. Pooling addresses that.
+
+### 1.5 Pooling: "a feature is here", not "exactly where"
 ![Max and average pooling of a 4x4 map into 2x2](diagrams/05-pooling.svg)
 
+**Pooling** summarises each small block of a feature map by one number, so the network cares whether a feature exists in a neighbourhood rather than its exact coordinate. It has four advantages:
+
+- **Translation invariance:** small shifts, rotations and distortions no longer confuse the model. (Convolution on its own is translation-equivariant: activations move with the object. Invariance mostly comes from pooling.)
+- **Spatial compression:** smaller maps mean deeper layers process far fewer numbers.
+- **Larger receptive fields:** as maps shrink, later filters cover more of the original image.
+- **Less overfitting:** redundant detail is discarded, so the model keeps core concepts.
+
+**Max pooling** (default in AlexNet, VGG and ResNet) keeps the largest value in each window: one strong response is enough. With a $2 \times 2$ window at stride 2 on a $4 \times 4$ slice, the top-left quadrant $1, 1, 5, 6$ gives 6, the top-right $2, 4, 7, 8$ gives 8, and the lower quadrants give 3 and 4. The $4 \times 4$ grid becomes $2 \times 2$.
+
+**Average pooling** sums the window and divides by the number of cells, so it keeps diffuse signals and smooth textures that max pooling wipes away. Quadrants $2, 2, 9, 4$ and $7, 3, 6, 1$ and $8, 5, 3, 1$ each average $17/4 = 4.25$, and $2, 4, 2, 6$ averages $14/4 = 3.5$. It is rare in middle layers; **global average pooling** at the very end collapses each map to one number per channel, and it suits segmentation and captioning. Pooling has no learnable weights; it only downsamples.
+
+Repeating convolution and pooling shrinks the map while each unit's receptive field grows: early units see a tiny patch of edges and blobs, but by layer 4 one unit can see a $64 \times 64$ patch of the original.
+
 ![Typical CNN pipeline: conv, ReLU, pool repeated, then flatten, dense and softmax](diagrams/06-cnn-pipeline.svg)
-
-**Simple idea:** Shrink the picture by summarising small blocks, so the network cares that a feature exists, not exactly where.
-
-**Analogy:** Zooming out on a map: you still see the city, but not each street's exact position.
-
-- Four advantages: translation invariance, spatial compression (fewer numbers deeper), larger receptive fields, less overfitting.
-- Max pooling ($2 \times 2$, stride 2): keeps the largest value in each window; default in AlexNet, VGG, ResNet.
-  - Example, $4 \times 4$ to $2 \times 2$: quadrant $1,1,5,6 \to 6$; $2,4,7,8 \to 8$; lower quadrants give 3 and 4.
-- Average pooling: sums the window and divides by cells; keeps diffuse signals and smooth textures.
-  - Example: quadrants $2,2,9,4$ and $7,3,6,1$ and $8,5,3,1$ each average 4.25; $2,4,2,6$ averages 3.5.
-  - Rare in middle layers; global average pooling at the end gives one number per channel; suits segmentation and captioning.
-- Receptive field grows with depth: early units see a tiny patch; by layer 4 one unit sees a $64 \times 64$ patch of the original.
-- Block repeats: conv, activation, pool; then flatten, dense layers, output.
 
 ```mermaid
 flowchart LR
   I[Image] --> C[Conv + ReLU] --> P[Pool] --> C2[Conv + ReLU] --> P2[Pool] --> F[Flatten] --> D[Dense layers] --> S[Softmax]
 ```
 
-**Gotcha:** Pooling has no learnable weights; it only downsamples.
+The feature-extraction half is now complete. What remains is the part that turns the final feature map into a decision.
 
-## Fully connected layers in CNNs
+## Part 2: From features to a decision, and reusing a trained network
+
+### 2.1 Flatten, dense layers and Softmax
 ![Flattening a 7x7x512 feature grid into 25,088 values and a dense funnel to softmax](diagrams/07-flatten-and-dense.svg)
 
-**Simple idea:** After finding many small clues, the network lays them all in one line and a normal dense network combines them into one answer.
+Convolution and pooling build understanding locally, because no neuron sees the whole image. Their output is still a 3D grid (height x width x depth), and a grid cannot map directly to category labels. Deciding "cat" requires cross-referencing every detected feature against all the others: whiskers at top left, fur texture in the middle, pointy ears at top right.
 
-**Analogy:** Detectives report clues (whiskers, fur, pointy ears); a chief reads all reports together and says "cat".
+**Flattening** bridges the two. It unrolls the 3D grid into a 1D vector and loses nothing; only the arrangement changes. A final map of height 7, width 7 and depth 512 gives $7 \times 7 \times 512 = 25{,}088$ elements, a numerical fingerprint of the photo.
 
-- Conv and pool output is a 3D grid (H x W x D); a grid cannot map to class labels, and the decision needs all features cross-referenced.
-- Flattening only rearranges; nothing is lost. Example: $7 \times 7 \times 512 = 25{,}088$ elements.
-- Dense layer: $\text{output} = f(Wx + b)$, ReLU in hidden layers.
-- Funnel: 4096, then 1024, then 256, then number of classes (10 for digits).
-- Softmax turns final scores into probabilities summing to 100%.
+The vector then feeds **fully connected (dense) layers**, the same layers as Week 1. If the convolutional layers are the eyes, these are the brain: every neuron connects to every neuron in the next layer, so the whole feature vector arrives at once. Each layer computes $\text{output} = f(Wx + b)$, with ReLU in hidden layers. The layers narrow like a funnel, for example 4096, then 1024, then 256, then the number of classes (10 for a digit recogniser; 2 for our cat-or-dog task). The final scores go through **Softmax**, which turns them into a probability distribution summing to 100%.
 
-**Gotcha:** Flattening is not information loss; the loss of spatial structure is what dense layers accept in exchange for global reasoning.
+Flattening throws away spatial layout, but only after the convolutional stages have already encoded what is where; dense layers trade that layout for global reasoning.
 
-## Transfer learning and fine-tuning
+### 2.2 Transfer learning: borrow a network that already sees
 ![Transfer learning: frozen pre-trained base, new head, feature extraction versus fine-tuning](diagrams/08-transfer-learning.svg)
+
+Training a vision model from zero needs millions of labelled images, weeks of GPU time and thousands of dollars of energy. A cat-or-dog classifier built from fifty photos would fail badly. But someone who can read does not relearn the alphabet for a medical textbook; they learn only the new terms. In the same way, a **pre-trained model** (for example one trained on the ImageNet dataset) has already learned edges, textures and shapes, and **transfer learning** applies that to a new task.
+
+The recipe splits the network into two blocks. The **featuriser base** (the conv and pool layers) is **frozen**, meaning its weights are locked so its visual vocabulary stays intact. The old classification head is sliced off and replaced by a new task-specific head, which is trained on your data. Learning transfers from the source domain to your target domain.
+
+There are two strategies:
+- **Feature extraction:** freeze every base layer and train only the new head. Only a small fraction of parameters updates, so training takes minutes, needs little compute and resists overfitting. Best for very small datasets.
+- **Fine-tuning:** unfreeze some or all of the deep convolutional layers and train them with a very small learning rate, a gentle nudge that specialises the network to your data without forgetting its foundations.
 
 ![Decision grid by dataset size and task similarity](diagrams/09-transfer-decision-grid.svg)
 
-**Simple idea:** Do not teach a network to see from zero; borrow one that already learned to see on millions of images and teach it only your new task.
-
-**Analogy:** A reader learning medical terms does not relearn the alphabet.
-
-- From scratch needs millions of labelled images, weeks of GPU time, thousands of dollars.
-- Pre-trained models (e.g. ImageNet) already know edges, textures, shapes.
-- Recipe: split into featuriser base and head; freeze the base (weights locked); slice off old head; train a new task-specific head.
-- Feature extraction: freeze all base layers, train only the new head. Minutes of training, little compute, resists overfitting; good for tiny datasets.
-- Fine-tuning: unfreeze some or all deep layers and train with a very small learning rate (gentle nudge, no forgetting).
+Which one to use depends on two variables, dataset size and similarity to the original task:
 
 | Dataset size | Similar task | Different task |
 | --- | --- | --- |
-| Small | Feature extraction (freeze base) | Tricky: freeze earliest layers, retrain the rest |
-| Large | Fine-tune for max accuracy | Deep fine-tune or train from scratch |
+| Small | Feature extraction (freeze base) | Tricky: freeze the earliest layers, which detect basic lines, and retrain the rest |
+| Large | Fine-tune for maximum accuracy | Deep fine-tune or train from scratch |
 
-- Examples: new animal breed after ImageNet (small, similar); ultrasound images (small, different).
+A new animal breed after ImageNet is small and similar; ultrasound images are small and different. A large learning rate during fine-tuning would destroy the pre-trained features.
 
-**Gotcha:** Fine-tuning with a large learning rate destroys the pre-trained features.
+Once we have a trained classifier, whether from scratch or transferred, we need to know how good it is and whether it will hold up on new data. Part 3 handles both.
 
-## Evaluation metrics
+## Part 3: Judging a classifier and keeping it honest
+
+### 3.1 Evaluation metrics
 ![Confusion matrix with accuracy, precision, recall and F1](diagrams/10-evaluation-metrics.svg)
 
-**Simple idea:** Accuracy can lie. A model that always says "healthy" is 99% accurate and catches no sick patient. We need metrics that look at the kinds of mistakes.
+A model that says "healthy" for every patient can be 99% accurate and still useless. Raw accuracy hides the kind of mistakes made, so we first sort predictions into a **confusion matrix**, comparing predicted with actual:
 
-**Analogy:** A smoke alarm that never rings is "right" on all quiet days.
-
-- Confusion matrix: predicted vs actual.
-  - TP: predicted yes, actually yes. TN: predicted no, actually no.
-  - FP (Type I, cries wolf): predicted yes, actually no.
-  - FN (Type II, misses it): predicted no, actually yes.
+- **True positive (TP):** predicted yes, actually yes.
+- **True negative (TN):** predicted no, actually no.
+- **False positive (FP, Type I error):** predicted yes, actually no; it "cries wolf".
+- **False negative (FN, Type II error):** predicted no, actually yes; it misses the case.
 
 | Metric | Formula | Use when |
 | --- | --- | --- |
-| Accuracy | $\frac{TP+TN}{\text{total}}$ | Classes balanced only |
-| Precision | $\frac{TP}{TP+FP}$ | False alarms costly (spam, unnecessary procedure) |
-| Recall | $\frac{TP}{TP+FN}$ | Misses disastrous (rare disease, fraud, hazard) |
-| F1 | $\frac{2PR}{P+R}$ | Need balance between P and R |
+| Accuracy | $\frac{TP+TN}{\text{total}}$ | Classes are balanced only |
+| Precision | $\frac{TP}{TP+FP}$ | False alarms are costly (spam filter, unnecessary medical procedure, false legal red flag) |
+| Recall | $\frac{TP}{TP+FN}$ | Misses are disastrous (rare disease, fraud, a hazard at a nuclear plant) |
+| F1 | $\frac{2PR}{P+R}$ | You need a balance between precision and recall |
 
-- Accuracy trap: fraud is 1% of data; "no fraud" always scores 99%.
-- F1 is a harmonic mean: precision 100% and recall 0% gives plain average 50% but F1 of 0.
-- Precision and recall trade off; raising one usually lowers the other.
+Precision asks: when the model says yes, how often is it right? Recall asks: of all real positives, how many were caught? Precision is about predicted positives (FP in the denominator); recall is about actual positives (FN in the denominator).
 
-**Gotcha:** Precision is about predicted positives (FP); recall is about actual positives (FN). Do not swap denominators.
+The accuracy trap: if fraud is 1% of transactions, a model that always says "no fraud" scores 99% and catches no fraud. Precision and recall trade off, since raising one usually lowers the other. **F1** balances them as a harmonic mean, not a plain average, because a plain average lets a high number hide a low one. With precision 100% and recall 0%, the plain average is a passing 50% but F1 is 0.
 
-## Regularisation
+Illustrative example: out of 100 photos, a "cat" detector gives $TP=8$, $FP=2$, $FN=4$, $TN=86$. Accuracy is $94/100 = 94\%$, precision is $8/10 = 0.80$, recall is $8/12 \approx 0.67$, and F1 is $2 \times 0.80 \times 0.67 / (0.80 + 0.67) \approx 0.73$.
+
+### 3.2 Regularisation: making memorisation harder
 ![Dropout masks during training and all neurons on at test time](diagrams/11-dropout.svg)
+
+With millions of parameters, a model can take a shortcut: memorise the quirks, lighting and background artefacts of the training set. The sign (introduced as overfitting in Week 1) is flawless training accuracy and a collapse on unfamiliar data. **Regularisation** does not make the model less capable; it adds constraints that bias it toward simpler, more transferable solutions. Three methods are standard in CNNs.
+
+**Dropout.** Neighbouring neurons can come to rely on each other (co-adaptation), producing brittle paths where a feature is recognised only when a particular pair fires. Dropout breaks this by applying a Bernoulli mask on each training pass, typically $p = 0.5$, silencing half the hidden neurons. A neuron that cannot count on its neighbours becomes a robust, independent detector, and the network builds redundant representations. At test time every neuron is on and the weights are scaled by $p$, which behaves like averaging an ensemble of many sub-networks.
 
 ![Batch normalisation flow and data augmentation types](diagrams/12-batchnorm-augmentation.svg)
 
-**Simple idea:** A big network can memorise the training set like cramming answers. Regularisation makes memorising harder so it must learn real patterns.
+**Batch normalisation.** As earlier weights update, the distribution of each layer's inputs shifts, so deeper layers chase a moving target; this is **internal covariate shift**. Batch norm normalises each layer's inputs to mean 0 and variance 1 across the mini-batch, then applies a learnable scale $\gamma$ and shift $\beta$ so the layer keeps its expressive range. It permits faster learning rates without divergence, and the slight noise from each batch makes it a mild regulariser that can reduce or remove the need for dropout.
 
-**Analogy:** A teacher who changes the questions and randomly removes helpers so students cannot lean on one another.
+**Data augmentation.** More data is the best cure for overfitting but is slow and costly to collect, so random transformations of existing samples are used instead. Geometric changes (crop, rotate, scale) teach spatial invariance; pixel-level changes (brightness, contrast, colour jitter) build robustness to lighting. Augmentations must preserve the label: flipping a road scene is fine, but flipping a handwritten 6 may turn it into a 9.
 
-- Overfitting: flawless training accuracy, collapse on unfamiliar data. Regularisation adds constraints toward simpler, transferable solutions; it does not reduce capability.
+## How the pieces connect
+Look locally (filters with shared weights), shrink the map (pooling), decide globally (flatten, dense, Softmax). Reuse a pre-trained version when data is scarce. Then measure the result with precision, recall and F1, and constrain it with dropout, batch norm and augmentation. Week 3 shows how these same parts were stacked into landmark architectures.
 
-| Method | Mechanism | Detail |
-| --- | --- | --- |
-| Dropout | Bernoulli mask silences neurons each pass | Typically $p=0.5$; breaks co-adaptation; test time all neurons on, weights scaled by $p$ (like an ensemble) |
-| Batch normalisation | Normalise layer inputs per mini-batch to mean 0, variance 1, then learnable scale $\gamma$ and shift $\beta$ | Fixes internal covariate shift; allows faster learning rates; mild regulariser, can replace dropout |
-| Data augmentation | Random transforms of existing samples | Geometric (crop, rotate, scale) gives spatial invariance; pixel-level (brightness, contrast, colour jitter) gives lighting robustness |
-
-- Internal covariate shift: each layer's input distribution shifts as earlier weights update, so deeper layers chase a moving target.
-
-**Gotcha:** Augmentation must preserve labels: flipping a road scene is fine, flipping a handwritten 6 may make a 9.
+## Common mistakes
+- Thinking convolution alone gives translation invariance; it is equivariant, and pooling supplies most of the invariance.
+- Thinking output channels equal input depth; they equal the number of filters.
+- Believing flattening loses information; it only rearranges values.
+- Fine-tuning with a large learning rate, which destroys pre-trained features.
+- Swapping the denominators of precision ($TP+FP$) and recall ($TP+FN$).
+- Using augmentations that change the label, such as flipping a handwritten 6.
 
 ## Quick recall
-**Q:** Why do dense nets struggle on images? **A:** Flattening destroys spatial structure, parameters explode, and no translation tolerance.
+**Q:** Why do dense nets struggle on images? **A:** Flattening destroys spatial structure, parameters explode, and there is no translation tolerance.
 **Q:** Output size for $N=32$, $F=5$, $S=1$, no padding? **A:** $(32-5)/1+1 = 28$.
 **Q:** What is weight sharing? **A:** One filter's weights reused at every position, keeping parameters small.
 **Q:** Max pool of $1,1,5,6$ with $2 \times 2$? **A:** 6.
@@ -182,7 +210,7 @@ A CNN looks locally, shares weights, shrinks the map with pooling and decides gl
 
 ### Vertical Acrostics
 
-**CNN Pipeline — `C-R-P-F-D-S` ("Cats Run Past Fast Dogs Safely")**
+**CNN Pipeline - `C-R-P-F-D-S` ("Cats Run Past Fast Dogs Safely")**
 - **C**onvolution: slide small shared filters to extract local patterns
 - **R**eLU: zero out negatives, keep strong activations
 - **P**ooling: downsample spatial size, add translation invariance
@@ -190,20 +218,20 @@ A CNN looks locally, shares weights, shrinks the map with pooling and decides gl
 - **D**ense: combine all global clues via $f(Wx + b)$
 - **S**oftmax: convert final logits into class probabilities summing to 100%
 
-**Convolution Output Size — `N-F-S-P` ("Never Forget Size & Padding")**
+**Convolution Output Size - `N-F-S-P` ("Never Forget Size & Padding")**
 - **N**: Input width/height
 - **F**: Filter (kernel) size
 - **S**: Stride (step size)
 - **P**: Padding (zero border; `Same` keeps size, `Valid` shrinks)
 > Formula: $\lfloor (N - F + 2P) / S \rfloor + 1$ (with $P = 0$ for valid padding)
 
-**Why Pooling Works — `T-C-R-O` ("Tiny Cats Run Outside")**
+**Why Pooling Works - `T-C-R-O` ("Tiny Cats Run Outside")**
 - **T**ranslation invariance: cares *that* a feature exists, not *where*
 - **C**ompression: shrinks spatial dimensions, fewer numbers deeper
 - **R**eceptive field growth: deeper units see larger regions of the original image
 - **O**verfitting reduction: fewer parameters, no learnable weights
 
-**Regularisation Trio — `D-B-A` ("Don't Be Anxious")**
+**Regularisation Trio - `D-B-A` ("Don't Be Anxious")**
 - **D**ropout: randomly silence neurons ($p=0.5$) to break co-adaptation
 - **B**atch norm: normalise mini-batch inputs ($\mu=0, \sigma^2=1$) + learnable $\gamma, \beta$
 - **A**ugmentation: random label-preserving transforms (crop, flip, jitter)

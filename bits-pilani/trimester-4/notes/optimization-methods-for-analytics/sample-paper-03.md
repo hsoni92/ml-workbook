@@ -10,6 +10,8 @@
 | Total Marks | 100 |
 | Duration | 2.5 Hours |
 
+**How to use this paper:** It covers Weeks 9-12 (with Weeks 3 and 8 in Q.5). Attempt it timed in 2.5 hours with the answers covered; for each question first classify the problem (convex or not, LP or NLP), then check feasibility and the constraints, then apply the method, and only then compare with the answer.
+
 ### Note to Students
 
 1. Please follow all the Instructions to Candidates given on the cover page of the answer book.
@@ -72,12 +74,12 @@ Note that $\nabla_x f = (2,4)$ would have pointed in a very different direction:
 **(c)** Direction: $d = -\nabla F = (10, 2)$. Trial points:
 
 $x_1(\alpha) = 1 + 10\alpha,\qquad x_2(\alpha) = 1 + 2\alpha,\qquad x_3(\alpha) = 3 - (1+10\alpha)^2 - (1 + 2\alpha) = 1 - 22\alpha - 100\alpha^2.$
-Setting $x_3(\alpha) = 0$: $100\alpha^2 + 22\alpha - 1 = 0$, so
+Setting $x_3(\alpha) = 0$ (the step stops where the basic variable hits its bound): $100\alpha^2 + 22\alpha - 1 = 0$, so
 
 $\alpha_{\max} = \frac{-22 + \sqrt{22^2 + 400}}{200} = \frac{-11 + \sqrt{221}}{100} \approx 0.0387.$
 Larger steps make $x_3 < 0$, so the trial point would be infeasible. (For example $\alpha = 0.05$ gives $x_3 = -0.35$.) The nonbasic variables stay positive for every $\alpha > 0$, so $x_3$ is the blocking bound.
 
-**(d)** With $\alpha = 0.03$:
+**(d)** With $\alpha = 0.03$ (inside $[0, \alpha_{\max}]$, so $x_3$ stays positive), we re-solve $x_3$ from the constraint:
 
 $x_1 = 1.3,\quad x_2 = 1.06,\quad x_3 = 3 - 1.69 - 1.06 = 0.25.$
 Feasibility: $g = 1.69 + 1.06 + 0.25 - 3 = 0$ and all components positive.
@@ -144,7 +146,7 @@ $\mathcal{L}(x,\mu) = x_1^2 + x_2^2 + \mu(4 - x_1 - 2x_2).$
 For fixed $\mu$, $\mathcal{L}$ is a convex quadratic in $x$. Setting the gradient to zero: $2x_1 - \mu = 0$ and $2x_2 - 2\mu = 0$, so $x_1 = \mu/2$, $x_2 = \mu$. Substituting:
 
 $q(\mu) = \frac{\mu^2}{4} + \mu^2 + 4\mu - \frac{\mu^2}{2} - 2\mu^2 = 4\mu - \frac{5}{4}\mu^2.$
-**(b)** $q'(\mu) = 4 - \tfrac{5}{2}\mu = 0$ gives $\mu^* = 8/5 = 1.6 \ge 0$, and $q'' = -5/2 < 0$ so it is a maximum.
+**(b)** We use the Lagrangian dual to get a lower bound, and the maximum of $q$ is the best such bound. $q'(\mu) = 4 - \tfrac{5}{2}\mu = 0$ gives $\mu^* = 8/5 = 1.6 \ge 0$, and $q'' = -5/2 < 0$ so it is a maximum.
 
 $q(\mu^*) = 4(1.6) - 1.25(2.56) = 6.4 - 3.2 = 3.2.$
 **(c)** Primal minimiser from the Lagrangian at $\mu^*$: $x^* = (\mu^*/2, \mu^*) = (0.8, 1.6)$. Check feasibility: $0.8 + 3.2 = 4$, so the constraint is binding.
@@ -229,7 +231,7 @@ Given $G = \begin{pmatrix}1 & 0.5\\ 0.5 & 1\end{pmatrix}$ and $c = (1.6,\ 0.9)^{
 | $-1.2$ | $-0.7$ | shrink magnitude by $0.5$, keep sign |
 | $0.5$ | $0$ | magnitude equal to $\lambda$ gives exactly zero |
 
-**(b)** Sweep 1:
+**(b)** Sweep 1 (each update uses the latest value of the other coefficient):
 
 - $\beta_1 = S(c_1 - 0.5\beta_2, 0.5) = S(1.6, 0.5) = 1.1$.
 - $\beta_2 = S(c_2 - 0.5\beta_1, 0.5) = S(0.9 - 0.55, 0.5) = S(0.35, 0.5) = 0$.
@@ -324,7 +326,7 @@ Eigenvalues are $6$ and $-2$: indefinite, so $f_b$ is **not convex** (and not co
 **(c)** Hessian:
 
 $H_c = \begin{pmatrix}e^{x} & 0\\ 0 & 12y^2\end{pmatrix}.$
-Eigenvalues $e^x > 0$ and $12y^2 \ge 0$, so $H_c \succeq 0$ everywhere: $f_c$ is **convex**. The Hessian is **not** positive definite on the line $y = 0$ (second eigenvalue zero), so the Hessian test alone does not certify strict convexity. Safe exam statement: convex by the PSD Hessian test; positive definiteness fails at $y = 0$, so strict convexity cannot be concluded from the Hessian test (it can be argued directly, since $e^x$ and $y^4$ are each strictly convex in their own variable).
+Eigenvalues $e^x > 0$ and $12y^2 \ge 0$, so $H_c \succeq 0$ everywhere: $f_c$ is **convex**. The Hessian is not positive definite on the line $y = 0$ (second eigenvalue zero), so the Hessian test alone does not settle strict convexity. We argue directly instead: $e^x$ and $y^4$ are each strictly convex in their own variable, and a sum of functions strictly convex in separate variables is strictly convex on $\mathbb{R}^2$. So $f_c$ **is strictly convex**, even though $H_c$ is singular on $y = 0$ (strict convexity does not need a positive definite Hessian).
 
 **(d)** The function $g(x,y) = 1 - xy$ has Hessian $\begin{pmatrix}0 & -1\\ -1 & 0\end{pmatrix}$ with eigenvalues $\pm 1$: **indefinite**, so $g$ itself is not convex and this description does not prove convexity of $C$.
 
@@ -350,7 +352,7 @@ $\min\; f(x) = (x_1 - 3)^2 + (x_2 - 2)^2 \quad \text{s.t.}\quad g_1(x) = x_1^2 +
 
 **(a)** $\nabla^2 f = 2I \succ 0$, so $f$ is strictly convex. $\nabla^2 g_1 = 2I \succ 0$ so $g_1$ is convex; $g_2$ is linear. The feasible set (intersection of a disc and a half-plane) is convex. Convex objective + convex inequality constraints $\Rightarrow$ convex NLP, every local minimum is global, and KKT is sufficient.
 
-**(b)** The unconstrained minimiser is $(3,2)$ with $g_1 = 13 > 5$: infeasible. Projecting onto the circle: $(3,2)\sqrt{5/13} \approx (1.86,\ 1.24)$ gives $g_2 = 1.86 + 2.48 = 4.34 > 4$: still infeasible. Hence the optimum must lie where both constraints are active, i.e. on the intersection of the circle and the line.
+**(b)** The unconstrained minimiser is $(3,2)$ with $g_1 = 13 > 5$: infeasible. Projecting onto the circle: $(3,2)\sqrt{5/13} \approx (1.86,\ 1.24)$ gives $g_2 = 1.86 + 2.48 = 4.34 > 4$: still infeasible. The projection onto the line $g_2 = 4$ alone is $(2.4,\ 0.8)$, which has $g_1 = 6.4 > 5$, also infeasible. Neither constraint can be active alone, so the optimum lies where both are active, i.e. on the intersection of the circle and the line.
 
 Intersection: $x_1 = 4 - 2x_2$ into $x_1^2 + x_2^2 = 5$ gives $5x_2^2 - 16x_2 + 11 = 0$, so $x_2 = 1$ or $x_2 = 2.2$, giving the points $(2,1)$ and $(-0.4, 2.2)$.
 
@@ -374,7 +376,7 @@ All four KKT conditions hold.
 $f(\bar x) = (2-3)^2 + (1-2)^2 = 2.$
 **(e)** At $(-0.4,\ 2.2)$: $\nabla f = (-6.8,\ 0.4)$, $\nabla g_1 = (-0.8,\ 4.4)$, $\nabla g_2 = (1,\ 2)$. Stationarity requires $-6.8 - 0.8\mu_1 + \mu_2 = 0$ and $0.4 + 4.4\mu_1 + 2\mu_2 = 0$. Solving gives $\mu_1 = -7/3 < 0$ (and $\mu_2 = 74/15$). Dual feasibility fails, so it is **not** a KKT point. (It is feasible, but $f = 11.6 > 2$.)
 
-**(f)** The multiplier on $g_2$ is the sensitivity: $\Delta f^* \approx -\mu_2\,\Delta b = -\tfrac23(0.1) \approx -0.067$, so the optimum falls from $2$ to about $1.93$. (A numerical re-solve gives a slope of about $-0.666$ per unit.) Likewise, relaxing $g_1$ from $5$ would lower $f^*$ at the rate $\mu_1 = 1/3$ per unit.
+**(f)** The multiplier on $g_2$ is the sensitivity: $\Delta f^* \approx -\mu_2\,\Delta b = -\tfrac23(0.1) \approx -0.067$, so the optimum falls from $2$ to about $1.93$. (This is a first-order estimate. Re-solving exactly with both constraints active gives $x \approx (1.9647,\ 1.0676)$ and $f^* \approx 1.941$, a drop of about $0.059$; the estimate is slightly high because $f^*$ is curved in $b$.) Likewise, relaxing $g_1$ from $5$ would lower $f^*$ at the rate $\mu_1 = 1/3$ per unit.
 
 **Pro tip:** KKT verification is a **checklist question** with marks per condition. Always: (1) classify convexity first; (2) list gradients; (3) solve the stationarity equations for the multipliers; (4) check sign $\mu \ge 0$ for $\le$ constraints in minimisation; (5) check complementary slackness for each constraint; (6) conclude 'global' only because the problem is convex. A binding constraint can still have zero multiplier, so do not infer value from binding status. A negative multiplier at a candidate point rejects it.
 

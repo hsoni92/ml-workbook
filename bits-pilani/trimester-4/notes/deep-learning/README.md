@@ -8,6 +8,10 @@ class notes and video transcripts.
 **Sources:** [transcriptions](transcriptions/) holds per-week class notes
 (`00-module-NN-class-notes.md`) and video transcripts (`.txt`).
 
+## How the course flows
+
+Read the weeks in order; each one fixes a problem the previous week left. Week 1 is the base: every model here is trained with the same loop of prediction, loss and weight update. Weeks 2-3 adapt it to images, Week 4 to ordered data such as text, and Week 5 (Transformers) removes the recurrence that made Week 4 slow, leading to BERT, GPT and Vision Transformers in Weeks 6-7. Weeks 8-10 switch from labelling data to generating it (autoencoders, then GANs, then diffusion), Week 11 teaches models to act from rewards, and Week 12 shows how to adapt and combine large language models. Week 13 ties the story together. If you are short of time, read Week 1, Week 5 and Week 13 first, then use the mind map to revise.
+
 ## Weekly notes
 
 | Week | Note |

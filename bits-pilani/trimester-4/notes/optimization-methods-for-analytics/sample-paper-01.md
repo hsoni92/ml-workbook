@@ -10,6 +10,8 @@
 | Duration | 2.5 Hours |
 | Scope | Weeks 1-4: formulation and feasibility, LP and simplex, duality and sensitivity, unconstrained optimization |
 
+Covers Weeks 1-4; attempt it under timed conditions (2.5 hours) with the answers covered, formulate first, check feasibility before optimising, show every step, and only then compare with the solution.
+
 ### Note to Students
 
 1. Please follow all the Instructions to Candidates given on the cover page of the answer book.
@@ -58,12 +60,12 @@ subject to
 
 One violated constraint is enough to make a plan infeasible, even when its cost looks attractive.
 
-**(c) Corner points.** Intersect the active constraints pairwise and keep only feasible points.
+**(c) Corner points.** The optimum of an LP sits at a corner, so intersect the boundary lines pairwise and keep only the points that satisfy every constraint.
 
-- Seating $\cap$ drivers: $60x_1 + 35(10 - x_1) = 420 \Rightarrow 25x_1 = 70 \Rightarrow x_1 = 2.8$, $x_2 = 7.2$. Cost $= 25.2 + 36 = 61.2$.
-- Seating $\cap$ $x_1 = 6$: $360 + 35x_2 = 420 \Rightarrow x_2 = 12/7 \approx 1.714$. Cost $= 54 + 60/7 \approx 62.57$.
+- Seating $\cap$ drivers (substitute $x_2 = 10 - x_1$ to get one unknown): $60x_1 + 35(10 - x_1) = 420 \Rightarrow 25x_1 = 70 \Rightarrow x_1 = 2.8$, $x_2 = 7.2$. Cost $= 25.2 + 36 = 61.2$.
+- Seating $\cap$ $x_1 = 6$ (fix $x_1$ and solve for $x_2$): $360 + 35x_2 = 420 \Rightarrow x_2 = 12/7 \approx 1.714$. Cost $= 54 + 60/7 \approx 62.57$.
 - Drivers $\cap$ $x_1 = 6$: $x_2 = 4$. Cost $= 54 + 20 = 74$.
-- The axes and $x_2 = 8$ give no feasible corners (for example $x_2 = 8$ on the seating line gives $x_1 = 7/3$, and then $x_1 + x_2 = 10.33 > 10$).
+- The axes and $x_2 = 8$ give no feasible corners, so I discard them (for example $x_2 = 8$ on the seating line gives $x_1 = 7/3$, and then $x_1 + x_2 = 10.33 > 10$).
 
 | Corner $(x_1, x_2)$ | $Z$ (INR thousand) |
 |---------------------|--------------------|
@@ -73,7 +75,7 @@ One violated constraint is enough to make a plan infeasible, even when its cost 
 
 By the Fundamental Theorem of LP the optimum is at a corner: $x^* = (2.8, 7.2)$, $Z^* = 61.2$. Seating and drivers are binding; $x_2 \le 8$ has slack $0.8$ and $x_1 \le 6$ has slack $3.2$.
 
-**(d) Implementation.** $2.8$ large and $7.2$ small buses cannot be hired. Naive rounding fails: $(2,7)$ breaks seating ($385$ seats) and $(3,8)$ needs $11$ drivers. Checking whole-number feasible plans gives $(3,7)$: seats $180 + 245 = 425 \ge 420$, drivers $10$, cost $27 + 35 = 62$. This is above the LP bound $61.2$, as expected, because a restricted problem cannot beat its relaxation. A true integer model needs integer variables (outside LP).
+**(d) Implementation.** $2.8$ large and $7.2$ small buses cannot be hired, since buses are indivisible. Naive rounding fails: $(2,7)$ breaks seating ($385$ seats) and $(3,8)$ needs $11$ drivers. Checking the whole-number feasible plans near the LP corner (and by cost) gives $(3,7)$: seats $180 + 245 = 425 \ge 420$, drivers $10$, cost $27 + 35 = 62$. This is above the LP bound $61.2$, as expected, because a restricted problem cannot beat its relaxation. A true integer model needs integer variables (outside LP).
 
 **Pro tip:** Formulation marks are for four things: variables with units, one objective, every constraint with the correct sign (demand-type seating is $\ge$, capacity-type is $\le$), and $x \ge 0$. Always test the given plans against all constraints before touching the objective. If the answer is fractional for an indivisible item, say so and give a feasible whole-number plan.
 
@@ -186,9 +188,9 @@ $6x_1 + 4x_2 + s_1 = 24$, $x_1 + 2x_2 + s_2 = 6$, $-x_1 + x_2 + s_3 = 1$.
 
 BFS: $x_1 = x_2 = 0$, $s = (24, 6, 1)$, $Z = 0$.
 
-**(b) Iteration 1.** Most negative $Z$-row entry is $-5$, so **$x_1$ enters**. Minimum ratio test: $24/6 = 4$, $6/1 = 6$, row 3 has a negative entry ($-1$) so no ratio. Minimum is $4$, so **$s_1$ leaves**; pivot element $6$.
+**(b) Iteration 1.** The most negative $Z$-row entry is $-5$ (biggest profit gain per unit), so **$x_1$ enters**. Minimum ratio test (RHS divided by positive column entries, to keep every variable $\ge 0$): $24/6 = 4$, $6/1 = 6$, and row 3 has a negative entry ($-1$) so it gives no ratio. The minimum is $4$, so **$s_1$ leaves**; pivot element $6$.
 
-Operations: $R_1 \leftarrow R_1/6$; $R_2 \leftarrow R_2 - R_1$; $R_3 \leftarrow R_3 + R_1$; $R_Z \leftarrow R_Z + 5R_1$.
+Row operations (make the pivot $1$ and clear the rest of the $x_1$ column): $R_1 \leftarrow R_1/6$; $R_2 \leftarrow R_2 - R_1$; $R_3 \leftarrow R_3 + R_1$; $R_Z \leftarrow R_Z + 5R_1$.
 
 | Basis | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $s_3$ | RHS |
 |-------|-------|-------|-------|-------|-------|-----|
@@ -199,9 +201,9 @@ Operations: $R_1 \leftarrow R_1/6$; $R_2 \leftarrow R_2 - R_1$; $R_3 \leftarrow 
 
 Now $x_1 = 4$, $Z = 20$.
 
-**(c) Iteration 2.** $Z$ row still has $-2/3$, so **$x_2$ enters**. Ratios: $4/(2/3) = 6$, $2/(4/3) = 3/2$, $5/(5/3) = 3$. Minimum $3/2$, so **$s_2$ leaves**; pivot $4/3$.
+**(c) Iteration 2.** The $Z$ row still has $-2/3$, so profit can still rise and **$x_2$ enters**. Ratios (again only positive entries): $4/(2/3) = 6$, $2/(4/3) = 3/2$, $5/(5/3) = 3$. Minimum $3/2$, so **$s_2$ leaves**; pivot $4/3$.
 
-Operations: $R_2 \leftarrow \tfrac{3}{4}R_2$; $R_1 \leftarrow R_1 - \tfrac{2}{3}R_2$; $R_3 \leftarrow R_3 - \tfrac{5}{3}R_2$; $R_Z \leftarrow R_Z + \tfrac{2}{3}R_2$.
+Row operations (same idea, pivot to $1$ and clear the column): $R_2 \leftarrow \tfrac{3}{4}R_2$; $R_1 \leftarrow R_1 - \tfrac{2}{3}R_2$; $R_3 \leftarrow R_3 - \tfrac{5}{3}R_2$; $R_Z \leftarrow R_Z + \tfrac{2}{3}R_2$.
 
 | Basis | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $s_3$ | RHS |
 |-------|-------|-------|-------|-------|-------|-----|
@@ -245,9 +247,9 @@ $\max W = 8y_1 + 10y_2 \quad \text{s.t. } 2y_1 + y_2 \le 3,\ y_1 + 2y_2 \le 2,\ 
 
 Each dual constraint says the nutrients inside one unit of a food cannot be priced above that food's cost.
 
-**(c)** Dual corners: $(0,0)$: $W = 0$; $(1.5, 0)$: $W = 12$; $(0, 1)$: $W = 10$; intersection of both constraints: $2y_1 + y_2 = 3$, $y_1 + 2y_2 = 2 \Rightarrow y_1 = 4/3$, $y_2 = 1/3$: $W = 32/3 + 10/3 = 14$. Dual optimum $W^* = 14$.
+**(c)** The dual has two variables, so I solve it graphically by listing its corners and evaluating $W$: $(0,0)$: $W = 0$; $(1.5, 0)$: $W = 12$; $(0, 1)$: $W = 10$; intersection of both constraints: $2y_1 + y_2 = 3$, $y_1 + 2y_2 = 2 \Rightarrow y_1 = 4/3$, $y_2 = 1/3$: $W = 32/3 + 10/3 = 14$. Dual optimum $W^* = 14$.
 
-Primal corners: $(0,8)$: $16$; $(10,0)$: $30$; $(2,4)$ from $2x_1 + x_2 = 8$, $x_1 + 2x_2 = 10$: $Z = 6 + 8 = 14$. Primal optimum $Z^* = 14 = W^*$, confirming strong duality $c^\top x^* = b^\top y^*$. Complementary slackness also holds: $x_1, x_2 > 0$, so both dual constraints are tight.
+Now the primal corners, to compare (the feasible region is unbounded, but costs are positive so the minimum is at a corner): $(0,8)$: $16$; $(10,0)$: $30$; $(2,4)$ from $2x_1 + x_2 = 8$, $x_1 + 2x_2 = 10$: $Z = 6 + 8 = 14$. Primal optimum $Z^* = 14 = W^*$, confirming strong duality $c^\top x^* = b^\top y^*$. Complementary slackness also holds: $x_1, x_2 > 0$, so both dual constraints are tight.
 
 **(d)** A pill maker can charge INR $4/3$ per protein unit and INR $1/3$ per fibre unit, earning at most INR $14$, exactly the cost of the cheapest diet. A unit of extra protein requirement raises minimum diet cost by $4/3$ (shadow price).
 
@@ -276,7 +278,7 @@ At $y = (3/4, 1/2, 0)$: constraint 1: $4.5 + 0.5 - 0 = 5 \ge 5$ (tight); constra
 
 **(c)** The demand limit has slack $s_3 = 2.5 > 0$ at the optimum. Complementary slackness requires $y_3 s_3 = 0$, so $y_3 = 0$: an extra unit of unused demand room adds nothing. M1 and M2 have $s = 0$ and positive prices, consistent with $y_i s_i = 0$.
 
-**(d) Ranging.** From the $s_1$ column of the final tableau, raising M1 by $\Delta$ changes the RHS to $x_1 = 3 + \Delta/4$, $x_2 = 3/2 - \Delta/8$, $s_3 = 5/2 + 3\Delta/8$. All must stay $\ge 0$: $-20/3 \le \Delta \le 12$, i.e. M1 $\in [52/3, 36] \approx [17.33, 36]$ tonnes. Similarly (from the $s_2$ column) M2 $\in [4, 8]$ tonnes. Within these ranges the shadow prices are valid.
+**(d) Ranging.** A shadow price holds only while the current basis stays feasible, so I check where the RHS stays $\ge 0$. From the $s_1$ column of the final tableau, raising M1 by $\Delta$ changes the RHS to $x_1 = 3 + \Delta/4$, $x_2 = 3/2 - \Delta/8$, $s_3 = 5/2 + 3\Delta/8$. All must stay $\ge 0$: $-20/3 \le \Delta \le 12$, i.e. M1 $\in [52/3, 36] \approx [17.33, 36]$ tonnes. Similarly, the $s_2$ column gives $x_1 = 3 - \Delta/2$, $x_2 = 3/2 + 3\Delta/4$, $s_3 = 5/2 - 5\Delta/4$, so $-2 \le \Delta \le 2$ and M2 $\in [4, 8]$ tonnes. Within these ranges the shadow prices are valid.
 
 - **M1 offer:** $b_1 = 24 \to 28$ is inside $[17.33, 36]$. Profit rises by $4 \times 0.75 = 3$ for a cost of $4 \times 0.6 = 2.4$; net gain $0.6$. **Buy** (price $0.6 <$ shadow price $0.75$). Check: re-solving at $b_1 = 28$ gives $Z = 24$ with $x = (4, 1)$.
 - **M2 offer:** $b_2 = 6 \to 7$ is inside $[4, 8]$. Gain $0.5$ per tonne versus cost $0.6$. **Do not buy** (price $0.6 >$ shadow price $0.5$). Check: at $b_2 = 7$, $Z = 21.5$, a rise of only $0.5$.
@@ -311,7 +313,7 @@ $2 \le c_1 \le 6.$
 
 **(c)** **Shadow price** values a *resource*: how much optimal profit rises per extra unit of a binding resource. **Reduced cost** judges a *product*: how far its unit profit is from paying for the resources it would consume, so whether it deserves a place in the plan.
 
-**Pro tip:** Sign convention for a max problem: $\bar c_j = c_j - y^\top a_j$; negative (like Premium Soda at $-4$) means "not competitive, needs $+|\bar c_j|$". For range of optimality questions, use the slope-between-binding-constraints argument, state the interval, and say "inside range: same plan, new $Z$; outside: re-solve".
+**Pro tip:** Sign convention for a max problem: $\bar c_j = c_j - y^\top a_j$; negative (like P4 at $-0.75$) means "not competitive, its profit must rise by $|\bar c_j|$ to enter". For range of optimality questions, use the slope-between-binding-constraints argument, state the interval, and say "inside range: same plan, new $Z$; outside: re-solve".
 
 ---
 
@@ -349,7 +351,7 @@ Maximum profit: $P(100) = 60(10) - 300 = 300$ lakh. Spot check: $P(64) = 288$ an
 
 Neither is global: $f(5) = 22 > 6$ and $f(-1) = -14 < 2$, since $f \to \pm\infty$. $f''$ changes sign at $x = 2$, so $f$ is neither convex nor concave and the local-to-global guarantee does not apply.
 
-**Pro tip:** This is the module's signature question: FOC (candidate), SOC (local type), concavity everywhere (global). Skipping step 3 loses marks, since checking $70, 75, 80$ only proves local superiority. Also remember $P'' = 0$ is inconclusive (like $x^3$ at $0$), and "unconstrained" does not mean "free": costs sit inside $C(x)$.
+**Pro tip:** This is the module's signature question: FOC (candidate), SOC (local type), concavity everywhere (global). Skipping step 3 loses marks, since checking a few nearby spends (say $64$ and $144$) only shows the point beats those values, not every $x$. Also remember $P'' = 0$ is inconclusive (like $x^3$ at $0$), and "unconstrained" does not mean "free": costs sit inside $C(x)$.
 
 ---
 
@@ -372,7 +374,7 @@ $H = \begin{pmatrix} 6x & -3 \\ -3 & 6y \end{pmatrix}.$
 - At $(0,0)$: $H = \begin{pmatrix} 0 & -3 \\ -3 & 0 \end{pmatrix}$, $\det H = -9 < 0$ (eigenvalues $\pm 3$), indefinite. **Saddle point**, $f = 0$. (Check: $f(t,t) = 2t^3 - 3t^2 < 0$ for small $t > 0$ while $f(t,-t) = 3t^2 > 0$.)
 - At $(1,1)$: $H = \begin{pmatrix} 6 & -3 \\ -3 & 6 \end{pmatrix}$, $f_{xx} = 6 > 0$ and $\det H = 36 - 9 = 27 > 0$ (eigenvalues $9, 3$), positive definite. **Local minimum**, $f(1,1) = 1 + 1 - 3 = -1$.
 
-**(c)** **No.** Along $x = y = -t$: $f = -2t^3 - 3t^2 \to -\infty$ as $t \to \infty$, so $f$ is unbounded below and has no global minimum. The Hessian at $(-t,-t)$ has $f_{xx} = -6t < 0$ for $t>0$ at the diagonal points, so $f$ is not convex on $\mathbb{R}^2$ and a local minimum carries no global guarantee.
+**(c)** **No.** Along $x = y = -t$: $f = -2t^3 - 3t^2 \to -\infty$ as $t \to \infty$, so $f$ is unbounded below and has no global minimum. Also $f_{xx} = 6x = -6t < 0$ at $(-t,-t)$ for $t > 0$, so the Hessian is not positive semidefinite there, $f$ is not convex on $\mathbb{R}^2$, and a local minimum carries no global guarantee.
 
 **Pro tip:** Procedure: gradient $= 0$, Hessian at each point, then test (2-variable): $\det H > 0$ and $f_{xx} > 0$ means min; $\det H > 0$ and $f_{xx} < 0$ means max; $\det H < 0$ means saddle; $\det H = 0$ is inconclusive. The multivariable analogue of the $x^3$ inflection example is a saddle. Local does not mean global unless the function is convex everywhere.
 

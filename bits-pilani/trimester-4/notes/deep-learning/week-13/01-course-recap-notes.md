@@ -1,37 +1,72 @@
 # Week 13: Course Recap and Synthesis
 
-## What you will learn
-- The one storyline of the course: structure built in by hand gives way to structure learned from data.
-- How CNN, RNN, Transformer and ViT answer one question: how much to assume.
-- How autoencoders, VAEs, GANs and diffusion each repair the defect of the one before.
-- Where the two hinges fall (Week 5 and Week 11) and how to choose a model for a problem.
+## Where this fits
+Twelve weeks were taught as separate units, which is a good way to learn them and a poor way to remember them. This week puts the course back together. The claim is that the syllabus has a direction: structure that humans hand-engineered into a model gives way, step by step, to structure the model learns from data, and then the models move from describing the world to acting in it. Each architecture and each generative family exists to repair one named defect of the one before it. Week 12 ended with adapting and orchestrating large language models; this note goes back to week 1 and walks forward, so that every earlier week can be seen as one step in the same story. There is no next week; this is the note to revise from.
 
-## The course in one map
+One thread runs through the note, a single photograph and what we might ask of it. Classify it (CNN, weeks 2 and 3). Find objects in it in real time (YOLO) or label every pixel (U-Net). Describe it in words (RNN, then transformer). Treat it as a sentence of patches (ViT). Compress it and sample new ones (autoencoder to diffusion). Then stop describing and start acting: an agent that decides, adapts and looks things up.
+
+## What you will learn
+- Walk all twelve weeks in order and say what each one set out to do and which lab went with it.
+- Reduce each module to the one claim that carries it.
+- Read CNN, RNN, Transformer and ViT as four answers to one question: how much structure to build in.
+- Read autoencoder, VAE, GAN and diffusion as a chain where each repairs the previous defect.
+- Choose a model for a problem from data volume, task and cost.
+
+## Key terms
+
+| Term | Plain meaning | Example |
+| --- | --- | --- |
+| Inductive bias | Assumptions built into an architecture before any training | A CNN assumes nearby pixels are related |
+| Locality | Nearby inputs matter most to each other | Adjacent pixels |
+| Translation invariance | A feature means the same wherever it appears | An edge in any corner |
+| Sample efficiency | How little data is needed to learn well | CNNs on small datasets |
+| Self-attention | Every token weighs every other token | $\text{softmax}(QK^\top/\sqrt{d_k})V$ |
+| Positional encoding | Order information added back because attention ignores order | Sinusoidal codes |
+| Latent space | The compressed internal representation of an input | Bottleneck of an autoencoder |
+| Mode collapse | A GAN produces only a narrow set of outputs | Many near-identical faces |
+| PEFT / LoRA | Cheap adaptation by training a small add-on to frozen weights | Week 12 |
+| Hinge | A week where the course changes direction | Week 5 and week 11 |
+
+## Part 1: The course in one map
 ![Timeline of course weeks with the two hinges](diagrams/01-course-map.svg)
 
-**Simple idea:** Every week is a step along one line: first we tell the model how the world is shaped, later we let it work that out from data, finally we let it act.
-
-**Analogy:** Learning to cook from a strict recipe, then from taste, then running a kitchen.
+The syllabus has five outcomes, and every week serves one of them.
 
 | Outcome | Weeks | Territory |
 | --- | --- | --- |
-| Foundations and optimisation | 1 | Parameterised functions, backprop, loss landscapes, GPUs |
-| Computer vision | 2, 3 | CNNs, transfer learning, AlexNet, VGG, YOLO, U-Net |
-| Sequence and attention | 4 to 7 | Recurrence, gating, self-attention, transformers, ViT |
-| Generative synthesis | 8 to 10 | AE, VAE, GAN, diffusion |
-| Adaptive AI and alignment | 11, 12 | RL, RLHF, LoRA, RAG, agents |
+| Foundations and optimisation | 1 | Parameterised functions, backpropagation, loss landscapes, hyperparameters, GPU acceleration |
+| Computer vision | 2, 3 | Convolution, pooling, regularisation, transfer learning, AlexNet, VGG, YOLO, U-Net |
+| Sequence and attention | 4 to 7 | Recurrence and gating, self-attention, transformer archetypes, scaling, tokenisation, ViT |
+| Generative synthesis | 8 to 10 | Autoencoders, VAEs, adversarial training, diffusion and latent diffusion |
+| Adaptive AI and alignment | 11, 12 | MDPs, DQN, policy gradients, RLHF, LoRA and QLoRA, RAG, agents |
 
-- Working definition all course: a deep network is a large parameterised function optimised by backpropagation. Later weeks are decisions about how to constrain it.
-- Hinge 1 (Week 5): before it, structure is built into the architecture; after it, structure is removed and data supplies it.
-- Hinge 2 (Week 11): before it, models describe or generate data; after it, they act and are judged by consequence.
-- Every week had a PyTorch lab (for example DQN in CartPole at Week 11, LoRA with Hugging Face PEFT at Week 12).
+The working definition used all course: a deep network is a large, high-dimensional parameterised function optimised by backpropagation. Success depends on balancing learning rate, batch size and epochs to navigate loss landscapes and avoid vanishing gradients, and on matching the cost function to GPU acceleration. Everything after week 1 is a decision about how to constrain that function or what to ask of it.
 
-## Structure built in: CNN and RNN
+Each week came with a PyTorch lab:
+
+| Week | What it added | Lab |
+| --- | --- | --- |
+| 1 | Backpropagation, loss landscapes, hyperparameters, GPUs | Standalone network, custom training loop, optimiser comparison |
+| 2 | Convolution, pooling, dropout, batch norm, transfer learning | Scratch CNN on CIFAR-10, then a pretrained backbone |
+| 3 | AlexNet, VGG, YOLO grid regression, U-Net | AlexNet and VGG from scratch; real-time YOLO with Ultralytics |
+| 4 | Recurrence, backpropagation through time, LSTM and GRU | LSTM for text generation or sentiment |
+| 5 | Self-attention, multi-head attention, positional encoding | Attention blocks written from scratch |
+| 6 | Encoder-only and decoder-only models, scaling, tokenisation, decoding | DistilBERT fine-tuned for classification |
+| 7 | Patch tokenisation, data scale, DeiT, Swin | Patch embedding layer; pretrained model fine-tuned with timm |
+| 8 | Autoencoders, VAE, reparameterisation, ELBO | VAE on MNIST, latent space interpolation |
+| 9 | Minimax game, mode collapse, Wasserstein, DCGAN, cGAN, CycleGAN, InfoGAN | DCGAN generating faces or digits |
+| 10 | Forward and reverse diffusion, DDPM, latent diffusion, guidance, ControlNet | DDPM with Hugging Face diffusers |
+| 11 | MDPs, Bellman, DQN, policy gradients, actor-critic, RLHF | DQN agent in Gymnasium CartPole |
+| 12 | Full fine-tuning versus PEFT, LoRA, QLoRA, RAG, agents, orchestration | LoRA with Hugging Face PEFT; a tool-calling agent |
+
+Two hinges give the story its shape. Before week 5, structure is built into the architecture; after it, structure is taken out and data supplies it. Before week 11, models describe or generate data; after it, they act in a world and are judged by consequence. The next four parts follow the story: structure built in, structure learned, the generative chain, and acting and adapting.
+
+## Part 2: Structure built in (weeks 2 to 4)
 ![CNN shared kernel versus RNN recurrent hidden state](diagrams/02-cnn-rnn.svg)
 
-**Simple idea:** Tell the model up front what pictures or sentences are like, and it learns from far less data.
+Week 1 gave a generic learner. The cheapest way to make it learn well from limited data is to tell it in advance what the data looks like. That is the idea behind the first two architectures. A convolutional network (CNN) is designed for fixed-grid tensors such as our photograph and hardcodes two assumptions: locality (adjacent pixels are semantically related) and translation invariance (an edge keeps its meaning wherever it appears). A kernel shared across every position slides over the input, and early layers find edges while deeper layers combine them into object parts. Because the constraints rule out invalid pixel combinations, CNNs are sample efficient on small and medium datasets. The cost is reach: the receptive field grows only linearly with depth, so relating distant parts of the image needs many stacked layers. Weeks 3's AlexNet and VGG showed that depth improves features (VGG's stacked $3\times3$ filters), YOLO replaced slow multi-stage proposals with one-pass grid regression of boxes and confidence, and U-Net handled dense per-pixel prediction.
 
-**Analogy:** Giving a student a worked template; fast to learn, but limited to what the template allows.
+A recurrent network (RNN) applies the same idea to variable-length sequences, such as a caption. It hardcodes order through a hidden state that mixes each new token with the history, and it reuses the same two matrices at every step, which is the sequential form of weight sharing and what allows any length.
 
 | | CNN | RNN |
 | --- | --- | --- |
@@ -41,19 +76,22 @@
 | Buys | Sample efficiency on small and medium data | Variable length from a fixed-size network |
 | Costs | Receptive field grows only linearly with depth | Gradient decay (fixed by gating) and the sequential dependency (not fixable) |
 
-**Gotcha:** The RNN's fatal limit is not gradient decay; LSTM and GRU fixed that. It is that step $t$ waits for $t-1$, so it cannot parallelise on a GPU.
+The RNN has two limits and only one is fixable. Backpropagation through time makes gradients decay or explode over long sequences; LSTM cell states with forget, input and output gates, and the lighter GRU, repaired that. The second is that step $t$ cannot start until step $t-1$ finishes, so no parallel hardware can process the sequence at once. Encoder-decoder models also squeeze long inputs through a single bottleneck. Gating fixed the gradients; nothing fixes a loop that cannot be parallelised. That is the problem the next part begins with.
 
-## Structure learned: Transformer and ViT
+## Part 3: Structure learned (weeks 5 to 7)
 ![Self-attention connections and ViT patch tokenisation of a 224 by 224 image](diagrams/03-transformer-vit.svg)
 
-**Simple idea:** Let every piece look at every other piece and learn which matters, instead of assuming neighbours matter.
+The transformer removes both convolution and recurrence and substitutes one engine: scaled dot-product self-attention. Every token is projected into query, key and value spaces and attends to every other token at once:
 
-**Analogy:** A meeting where everyone hears everyone, versus a game of telephone down a line.
+$$\text{Attention}(Q,K,V)=\text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
 
-- Attention: $\text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$. The $\sqrt{d_k}$ keeps softmax well conditioned as dimension grows.
-- Parallelism destroys order, so positional encodings are injected; all-to-all interaction costs quadratically in sequence length.
-- ViT: slice image into non-overlapping $P\times P$ patches, flatten, project, add a class token and positional encodings. Sequence length $N=HW/P^2$. Example (computed, not from source): $224\times224$ with $P=16$ gives $N=196$.
-- Smaller $P$ buys spatial detail but lengthens the sequence, and attention cost grows quadratically with it.
+The division by $\sqrt{d_k}$ keeps the softmax well conditioned as the dimension grows. Because all positions are processed together, training parallelises completely and models scale to billions of parameters. Three refinements follow. Multi-head attention uses several subspaces at once, so the network can resolve a long-range pronoun while tracking a subject-verb link. Positional encodings are needed because pure attention treats its input as an unordered bag, so what buys parallelism destroys order and order must be put back by hand. And the bill: all-to-all interaction costs quadratically in sequence length, the central problem of long-context models. Week 6 split the design into encoder-only (BERT, masked language modelling, bidirectional embeddings), decoder-only (GPT, causal masking, autoregressive prediction) and full encoder-decoder, with scaling laws, emergent capabilities, subword tokenisation (byte-pair encoding, WordPiece, SentencePiece) and decoding (greedy, beam, top-k, nucleus).
+
+Week 7 turned the same engine back on images. The Vision Transformer (ViT) discards kernels, slices the image into non-overlapping $P\times P$ patches, flattens and projects each, adds a class token and positional encodings. A picture becomes a sentence of patches. The sequence length is
+
+$$N = \frac{H\,W}{P^2}$$
+
+Worked example (computed, not from the source). Our $224\times224$ photograph with $P=16$ gives $N = 224\cdot224/256 = 196$ tokens. With $P=8$, $N = 784$, four times as many tokens. Since attention compares every pair, the pair count goes from $196^2=38{,}416$ to $784^2=614{,}656$, sixteen times more. Smaller patches buy spatial detail at a quadratic cost.
 
 | Attribute | CNN | RNN | Transformer | ViT |
 | --- | --- | --- | --- | --- |
@@ -63,15 +101,12 @@
 | Context scaling | Weak | Moderate | Excellent | Excellent |
 | Data need | Small to medium | Short ordered | Large pretraining | Extremely data-hungry |
 
-- Two qualifications on the trend: it depends on data volume (on small data the constrained designs still win), and on hardware built for parallelism.
-- Swin and DeiT reintroduce some locality or efficiency to recover data efficiency.
+Read across any row and the trend appears: less assumed, more learned, more parallel, more data needed. Having discarded locality and translation invariance, ViT must learn spatial structure from data, so it needs extensive pretraining and heavy augmentation. Swin and DeiT reintroduce some locality or efficiency to recover data efficiency. The trend carries two qualifications. It depends on data volume: on small datasets the constrained designs still win. And it depends on hardware, since attention's parallelism is an advantage only on machines built for it. The transformer exists because recurrence cannot be parallelised, not because attention is more elegant.
 
-## The generative chain
+## Part 4: The generative chain (weeks 8 to 10)
 ![Chain from autoencoder to VAE to GAN to diffusion with strengths and flaws](diagrams/04-generative-chain.svg)
 
-**Simple idea:** Each generative family fixes the main flaw of the previous one, and brings a new flaw.
-
-**Analogy:** A relay where each runner fixes the last runner's stumble but has their own.
+Up to now models described the photograph. Now they must produce new ones. The same pattern of repair appears: each family fixes the main flaw of the previous one and brings a new flaw.
 
 ```mermaid
 flowchart LR
@@ -80,25 +115,29 @@ flowchart LR
     GAN -->|invert a noise chain| DIF[Diffusion: stable and sharp, slow]
 ```
 
-- Autoencoder: unregularised latent leaves gaps; sampling a gap gives nonsense. Denoising, sparse and contractive variants do not repair this.
-- VAE: encoder emits $\mu$ and $\log\sigma^2$; $z=\mu+\sigma\epsilon$ (reparameterisation) keeps gradients flowing. Objective ELBO: reconstruction plus KL to a Gaussian prior. Pixel-wise loss averages possibilities, so output blurs.
-- GAN: minimax game; sharp but suffers vanishing gradients and mode collapse. WGAN, DCGAN, cGAN mitigate, not cure.
-- Diffusion: fixed forward noise chain, U-Net predicts noise, MSE loss. Stable and state of the art; hundreds of sequential steps. Latent diffusion cuts per-step cost, not the step count.
+- Autoencoder. An encoder compresses the input through a bottleneck and a decoder reconstructs it, trained on plain reconstruction loss (MSE or cross-entropy). It is stable and self-supervised. But its latent space is unregularised: each example sits at an isolated coordinate with wide undefined gaps, and sampling from a gap yields nonsense. Denoising, sparse and contractive variants improve representations but do not fix this.
+- VAE. The encoder outputs a mean $\mu$ and log-variance $\log\sigma^2$, and $z=\mu+\sigma\epsilon$ (the reparameterisation trick) keeps gradients flowing through the random sampling. The objective, the evidence lower bound (ELBO), balances reconstruction against a KL penalty pulling the latent space toward a standard Gaussian. Any point can now be sampled, with smooth interpolation and disentangled representations (useful in anomaly detection and molecular design). The pixel-wise loss averages the possibilities, so outputs blur.
+- GAN. A generator maps noise to data and a discriminator judges real versus fake in a minimax game. Nothing averages, so detail returns. In exchange: vanishing gradients when the discriminator gets too strong, and mode collapse. Wasserstein GANs (Earth Mover distance, gradient penalties), DCGANs (convolutions) and conditional GANs mitigate, not cure.
+- Diffusion. A fixed forward chain adds Gaussian noise on a schedule; a U-Net learns to predict the noise, trained with plain MSE. It is stable and state of the art, outperforming GANs on most vision benchmarks. The cost is inference: hundreds of sequential steps. Latent diffusion runs the loop inside a pretrained autoencoder's latent space, lowering the cost of each step but not removing steps. Sampling cost is the open defect.
 
 | Attribute | AE | VAE | GAN | Diffusion |
 | --- | --- | --- | --- | --- |
-| Stability | High | High | Unstable | Very stable |
+| Paradigm | Deterministic compression | Probabilistic density mapping | Implicit adversarial game | Iterative denoising |
+| Stability | High | High | Unstable, mode collapse | Very stable |
 | Quality | Poor | Low to moderate | High, less diverse | Excellent |
 | Inference | Fast | Fast | Fast | Slow |
 
-- Read the last two rows together: quality and stability run one way, sampling speed the other.
+Read the last two rows together: quality and stability improve down the chain while sampling speed gets worse. That inversion is the trade-off the whole generative half comes down to.
 
-## Decision guide: which model for which problem
+## Part 5: Acting and adapting (weeks 11 and 12)
+So far, every model learned from a dataset. Week 11 changed the question: the agent acts, an environment replies with reward, and consequence is the only teacher. Reinforcement learning optimises action sequences within Markov decision processes, using deep approximations (DQN with replay and target networks) or policy gradient methods (actor-critic, PPO) to maximise long-term reward. RLHF points the same machinery at human preference: supervised fine-tuning, a reward model from rankings, then PPO with a KL penalty, because values like helpfulness cannot be written as a loss.
+
+Week 12 applied everything to large language models, with three levers. Change the weights cheaply: LoRA trains low-rank matrices beside frozen weights ($W=W_0+BA$) and merges them before inference; QLoRA stores the frozen base in 4 bits. Change the context: RAG retrieves relevant chunks from a vector database and puts them in the prompt. Change the system: agents observe, reason, act and refine, agentic RAG adds an evaluator that decides when to retrieve and whether results suffice, and orchestration patterns (prompt chaining, routing, parallelisation, orchestrator with workers) split work among specialists. The enterprise point is that practical systems move past static text prediction toward dynamic knowledge grounding and automated multi-agent planning.
+
+## Part 6: Choosing a model
 ![Mapping of problem types to recommended models](diagrams/05-decision-guide.svg)
 
-**Simple idea:** Pick the least structure that your data volume can support, then match the objective to the task.
-
-**Analogy:** Choosing a tool by the job and the materials on hand.
+The rule that falls out of the story: pick the least structure your data volume can support, then match the objective to the task.
 
 | Problem | Reach for | Why |
 | --- | --- | --- |
@@ -110,20 +149,27 @@ flowchart LR
 | Compress, interpolate, anomaly detection | VAE | Smooth latent space |
 | Fast photorealistic sampling | GAN | One forward pass; accept instability |
 | Best quality and coverage, can pay in steps | Diffusion (latent for cost; guidance and ControlNet for control) | Stable, full distribution |
-| Sequential decisions with delayed reward | RL (DQN for discrete, PPO for general) | Learns from consequence |
+| Sequential decisions with delayed reward | RL (DQN for discrete actions, PPO for general) | Learns from consequence |
 | Align an LLM to preferences | RLHF: SFT, reward model, PPO with KL | Preference cannot be written as a loss |
-| Adapt an LLM cheaply | LoRA, QLoRA when hardware-bound | Frozen base, merged adapters |
-| Add private or current knowledge | RAG, agentic RAG for multi-hop | Change context, not weights |
+| Adapt an LLM cheaply | LoRA; QLoRA when hardware-bound | Frozen base, merged adapters |
+| Add private or current knowledge | RAG; agentic RAG for multi-hop | Change context, not weights |
 | Multi-step, tool-using workflows | Agents with orchestration, starting from prompt chaining | Partition context, specialise, parallelise |
 
-**Gotcha:** The transformer exists because recurrence cannot be parallelised, not because attention is more elegant. Hardware drove the design.
-
-## Recurring patterns across the course
+## How the pieces connect: the recurring patterns
+Seven modules, one line: structure hand-engineered into the architecture is progressively replaced by structure learned from data. Modules 2 and 3 build structure in. Module 4 takes it out and must restore order by hand. Module 5 shows the engine transfers between modalities. Module 6 runs the same move through the generative half, and Module 7 carries it into systems that act. Five patterns recur:
 - Bias traded for data: assume more and win on small data; assume less and win at scale.
-- Each step repairs the last: ask of any new model which named defect it fixes and which it introduces.
-- Pay once, offline: the LoRA merge, and diffusion's free supervision from a fixed forward process.
-- Proxies get exploited: GAN discriminators, RLHF reward models; guards (Wasserstein, KL penalty) mitigate rather than cure.
-- Variance and instability are the standing enemies: gating, batch norm, target networks, advantage baselines, PPO clipping.
+- Each step repairs the last: for any new model, ask which named defect it fixes and which it introduces.
+- Pay once, offline: the LoRA merge, RAG indexing, and diffusion's free supervision from a fixed forward process.
+- Proxies get exploited: GAN discriminators and RLHF reward models; guards (Wasserstein, KL penalty) mitigate rather than cure.
+- Variance and instability are standing enemies: gating, batch norm, target networks, advantage baselines, PPO clipping.
+
+## Common mistakes
+- Saying the RNN's decisive limit is gradient decay. Gating fixed that; the sequential dependency is the real limit.
+- Calling attention a replacement that is simply better. It scales with data and parallel hardware; on small data, CNNs and RNNs still win.
+- Forgetting positional encodings: parallel attention sees an unordered bag.
+- Claiming one generative family wins. Quality and stability gain, speed loses.
+- Thinking latent diffusion reduces the number of denoising steps. It only shrinks the space each step works in.
+- Thinking mitigations (WGAN, KL penalty) cure instability or reward hacking. They limit it.
 
 ## Quick recall
 **Q:** Name the five course outcomes. **A:** Foundations, computer vision, sequence and attention, generative synthesis, adaptive AI and alignment.

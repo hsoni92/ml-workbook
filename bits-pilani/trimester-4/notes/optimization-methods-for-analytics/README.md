@@ -21,6 +21,8 @@ python3 scripts/organize-oma-transcription-raw.py
 
 ## Weekly notes
 
+**How the course flows.** The course asks one question: given many possible decisions, how do we pick the best one that is allowed? Weeks 1 to 3 set up the language (variables, objective, constraints) and solve the linear case with simplex, then read the prices hidden in the answer through duality. Weeks 4 to 6 drop the constraints and study smooth problems: calculus conditions on paper, then gradient descent and Newton's method when the equations are too large to solve by hand. Weeks 7 to 10 bring constraints back, one method at a time: quadratic programming with KKT conditions, gradient projection, reduced gradient, and primal-dual methods. Weeks 11 and 12 apply the same ideas to machine learning (LASSO) and then to the general convex case, which explains why the answers can be trusted. Read the weeks in order; each note opens by saying how it follows from the previous one.
+
 | Week | Note |
 | --- | --- |
 | 1 | [Optimization Foundations](week-01/01-optimization-foundations-notes.md) |

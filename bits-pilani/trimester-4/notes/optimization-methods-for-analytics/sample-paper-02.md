@@ -11,6 +11,8 @@
 | Weightage | 40% |
 | Duration | 2.5 Hours |
 
+Covers weeks 5-8 (gradient descent, Newton's method, QP and KKT, gradient projection). Attempt it timed at about 1.5 minutes per mark, cover the answer, write the update formula or KKT conditions first, then substitute numbers and only afterwards compare with the solution.
+
 ### Note to Students
 
 1. Please follow all the Instructions to Candidates given on the cover page of the answer book.
@@ -41,13 +43,13 @@ $f(x) = \tfrac12 x^\top H x + c^\top x = 2x_1^2 + 2x_1x_2 + 1.5x_2^2 - 2x_1 - x_
 
 Leading principal minors: $4>0$ and $\det H = 12-4 = 8>0$, so $H\succ 0$. The quadratic is strictly convex and has a unique global minimiser.
 
-Set $Hx+c=0$, i.e. $4x_1+2x_2=2$ and $2x_1+3x_2=1$. Subtracting twice the second equation from the first gives $-4x_2=0$, so $x_2=0$ and $x_1=0.5$.
+Set $Hx+c=0$ (the gradient must vanish at the minimiser of a convex quadratic), i.e. $4x_1+2x_2=2$ and $2x_1+3x_2=1$. Subtracting twice the second equation from the first (to eliminate $x_1$) gives $-4x_2=0$, so $x_2=0$ and $x_1=0.5$.
 
 $$x^\star=(0.5,\,0)^\top,\qquad f(x^\star)=2(0.25)-2(0.5)=-0.5$$
 
-**(b)** Update $x_{k+1}=x_k-0.1\,\nabla f(x_k)$.
+**(b)** Write the update first, $x_{k+1}=x_k-0.1\,\nabla f(x_k)$, since every row of the table comes from it.
 
-At $x_0=(1,1)$: $\nabla f=(4+2-2,\;2+3-1)=(4,4)$, $f(x_0)=2+2+1.5-2-1=2.5$.
+At $x_0=(1,1)$ (we need the gradient and $f$ here before the first step): $\nabla f=(4+2-2,\;2+3-1)=(4,4)$, $f(x_0)=2+2+1.5-2-1=2.5$.
 
 | $k$ | $x_k$ | $f(x_k)$ | $\nabla f(x_k)$ |
 |-----|-------|----------|-----------------|
@@ -60,7 +62,7 @@ Sample working: $x_1=(1,1)-0.1(4,4)=(0.6,0.6)$; $\nabla f(x_1)=(2.4+1.2-2,\;1.2+
 
 $f$ decreases monotonically toward $f^\star=-0.5$, and $\lVert\nabla f\rVert$ falls from $5.657$ to $0.655$, but after three steps the iterate is still far from $x^\star=(0.5,0)$ in the $x_2$ direction.
 
-**(c)** $g_0=(4,4)$, so $g_0^\top g_0=32$. $Hg_0=(16+8,\;8+12)=(24,20)$, so $g_0^\top Hg_0=4(24)+4(20)=176$.
+**(c)** The exact step needs both $g_0^\top g_0$ and $g_0^\top Hg_0$. Here $g_0=(4,4)$, so $g_0^\top g_0=32$. $Hg_0=(16+8,\;8+12)=(24,20)$, so $g_0^\top Hg_0=4(24)+4(20)=176$.
 
 $$\alpha_0=\frac{32}{176}=\frac{2}{11}\approx 0.1818$$
 
@@ -87,7 +89,7 @@ For the same $f$ and $H$ as above:
 
 #### Answer
 
-**(a)** Let $e_k=x_k-x^\star$. Since $\nabla f(x)=H(x-x^\star)$, the update gives
+**(a)** Track the error $e_k=x_k-x^\star$, because convergence means $e_k\to0$. Since $\nabla f(x)=H(x-x^\star)$, the update gives
 
 $$e_{k+1}=(I-\alpha H)\,e_k$$
 
@@ -103,13 +105,13 @@ $$\alpha^\ast=\frac{2}{\lambda_{\max}+\lambda_{\min}}=\frac{2}{7}\approx0.2857,\
 
 (Condition number $\kappa=\lambda_{\max}/\lambda_{\min}\approx3.866$; equivalently $\rho^\ast=(\kappa-1)/(\kappa+1)$.)
 
-Iterations for a $10^{6}$ reduction: $k\ge \dfrac{\ln 10^{-6}}{\ln\rho^\ast}=\dfrac{-13.816}{-0.5295}\approx26.1$, so **27 iterations**.
+Iterations for a $10^{6}$ reduction: $k\ge \dfrac{\ln 10^{-6}}{\ln\rho^\ast}=\dfrac{-13.816}{-0.5293}\approx26.1$, so **27 iterations**.
 
 For $\alpha=0.1$: $\rho=\max(|1-0.1(5.5616)|,\;|1-0.1(1.4384)|)=\max(0.4438,\,0.8562)=0.8562$, so $k\ge 13.816/0.1555\approx 88.96$, i.e. **89 iterations**.
 
 So the "safe but timid" $\alpha=0.1$ needs about $3.3\times$ more iterations than $\alpha^\ast$.
 
-**(c)** For $\alpha=0.4>0.3596$: the factor along the eigenvector of $\lambda_{\max}$ is $1-0.4(5.5616)=-1.2246$, with $|{-1.2246}|>1$. That component grows by about $22\%$ per step and flips sign each iteration. Starting at $x_0=x^\star+(1,1)$, the distance $\lVert x_k-x^\star\rVert$ goes $1.72,\,2.11,\,2.58,\,3.16,\,3.87$ over the first five steps (and $f$ increases from $7.7$ to $41.1$). Divergence.
+**(c)** For $\alpha=0.4>0.3596$: the factor along the eigenvector of $\lambda_{\max}$ is $1-0.4(5.5616)=-1.2246$, with $|{-1.2246}|>1$. That component grows by about $22\%$ per step and flips sign each iteration. Starting at $x_0=x^\star+(1,1)$, the distance $\lVert x_k-x^\star\rVert$ goes $1.72,\,2.11,\,2.58,\,3.16,\,3.87$ over the first five steps (and $f$ increases from $5.0$ to $41.1$). Divergence.
 
 **(d)** The jumps $30\to95\to45$ straddle the optimum (Rs 75 lakh) with growing or non-shrinking amplitude: classic **oscillation from a learning rate that is too large**. The factor $|1-\alpha\lambda|$ is near or above 1 in the steep direction. Fix: reduce $\alpha$ (or add a decay schedule or an adaptive method such as Adam). Diagnose the learning rate before blaming the model; if $\alpha$ is reduced too far, the cost is many more iterations.
 
@@ -131,7 +133,7 @@ For $f$ and $H$ from Q.1:
 
 **(a)** $d_k=-H^{-1}\nabla f(x_k)$, computed as the solution of $H d_k=-\nabla f(x_k)$. $H\succ0$ (minors $4>0$, $\det H=8>0$), so the Newton direction is a descent direction.
 
-**(b)** $\nabla f(x_0)=(4,4)^\top$. Solve
+**(b)** $\nabla f(x_0)=(4,4)^\top$. Solve $Hd=-\nabla f(x_0)$ by elimination, which is cheaper and safer than inverting $H$:
 
 $$4d_1+2d_2=-4,\qquad 2d_1+3d_2=-4$$
 
@@ -166,7 +168,7 @@ $$\nabla f=\begin{bmatrix}4x_1^3+x_2\\ x_1+2x_2+2\end{bmatrix},\qquad \nabla^2 f
 
 **(b)** At $x_0=(1,0)$: $f(x_0)=1+0+1=2$, $g_0=(4,3)$, $H_0=\begin{bmatrix}12&1\\1&2\end{bmatrix}$, $\det H_0=23>0$ (and $12>0$), so $H_0\succ0$.
 
-Solve $H_0d=-g_0$:
+Solve $H_0d=-g_0$ (the Newton step minimises the local quadratic model):
 
 $$12d_1+d_2=-4,\qquad d_1+2d_2=-3$$
 
@@ -258,7 +260,7 @@ There is no equality constraint. $H\succ0$ (eigenvalues $2,2$) and the constrain
 
 *(i) None active* ($\mu=0$): $x=-H^{-1}c=(1,\,2.5)$. Primal feasibility fails: $x_1+x_2=3.5>3$ and $x_2=2.5>2.4$. Reject.
 
-*(ii) Only $x_1+x_2=3$ active* ($\mu_2=0$): stationarity gives $x_1=1-\mu_1/2$ and $x_2=2.5-\mu_1/2$. Substituting into $x_1+x_2=3$: $3.5-\mu_1=3$, so $\mu_1=0.5$.
+*(ii) Only $x_1+x_2=3$ active* ($\mu_2=0$, since an inactive constraint has zero multiplier): stationarity gives $x_1=1-\mu_1/2$ and $x_2=2.5-\mu_1/2$. Substituting into $x_1+x_2=3$: $3.5-\mu_1=3$, so $\mu_1=0.5$.
 
 $$x=(0.75,\,2.25),\qquad \mu=(0.5,\,0)$$
 
@@ -362,7 +364,7 @@ Minimise $f(x)=(x_1-2)^2+2(x_2-4)^2$ over the box $\Omega=[0,3]\times[0,3]$ usin
 
 $\nabla f(x)=(2(x_1-2),\;4(x_2-4))$.
 
-**(a)** $x_0=(1,1)$, $f(x_0)=1+18=19$, $\nabla f(x_0)=(-2,-12)$.
+**(a)** Each iteration is gradient step, then clip to the box. $x_0=(1,1)$, $f(x_0)=1+18=19$, $\nabla f(x_0)=(-2,-12)$.
 
 | $k$ | $x_k$ | $\nabla f(x_k)$ | Trial $y_k=x_k-0.25\nabla f$ | $x_{k+1}=P_\Omega(y_k)$ | $f(x_{k+1})$ |
 |-----|-------|-----------------|------------------------------|-------------------------|--------------|
@@ -402,7 +404,7 @@ $$t_1=\frac{1-3}{-2}=1,\qquad t_2=\frac{1-3}{-12}=\frac16$$
 
 Order: $t_2=\tfrac16<t_1=1$. Coordinate $x_2$ hits its bound first.
 
-**(b)** On $[0,\tfrac16]$ the path is the straight line $x(t)=(1+2t,\;1+12t)$, direction $d=(2,12)$. For a quadratic with $G=\text{diag}(2,4)$ (Hessian of $f$), the line-search minimiser is
+**(b)** On $[0,\tfrac16]$ no coordinate has been clipped yet, so the path is the straight line $x(t)=(1+2t,\;1+12t)$, direction $d=(2,12)$. For a quadratic with $G=\text{diag}(2,4)$ (Hessian of $f$), the line-search minimiser is
 
 $$t^\ast=\frac{-g^\top d}{d^\top Gd}=\frac{4+144}{2(4)+4(144)}=\frac{148}{584}=\frac{37}{146}\approx0.2534$$
 

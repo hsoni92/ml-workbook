@@ -1,23 +1,25 @@
 # Deep Learning: Revision Mind Map
 
-> Weeks 1-13 on one page. One idea per week, then the threads that connect them. Detail lives in the weekly notes.
+> Weeks 1-13 on one page. Each week exists because the week before left one problem unsolved. Read the blocks in order as a single story; detail lives in the weekly notes.
 
 ## The big picture
 
+The course has a direction: structure that people build into a model (locality in images, order in text) gives way to structure the model learns from data (attention), and models move from describing data to generating it and then to acting. Each arrow below is labelled with the problem that forces the next step.
+
 ```mermaid
 flowchart TD
-    W1["W1 Foundations<br/>train = forward, loss, backprop, update"] --> W2["W2 CNN<br/>structure: locality"]
-    W1 --> W4["W4 RNN/LSTM<br/>structure: order"]
-    W2 --> W3["W3 Architectures, YOLO, U-Net<br/>detection, segmentation"]
-    W4 --> W5["W5 Transformer<br/>structure learned: attention"]
-    W5 --> W6["W6 BERT, GPT, LLMs"]
-    W5 --> W7["W7 ViT<br/>attention on image patches"]
-    W1 --> W8["W8 AE and VAE<br/>compress, then sample"]
-    W8 --> W9["W9 GAN<br/>generator vs critic"]
-    W9 --> W10["W10 Diffusion<br/>denoise step by step"]
-    W1 --> W11["W11 RL<br/>learn by reward"]
-    W6 --> W12["W12 Fine-tune, RAG, agents"]
-    W11 --> W12
+    W1["W1 Foundations<br/>forward, loss, backprop, update"] -->|"dense layers ignore image layout"| W2["W2 CNN<br/>structure: locality"]
+    W2 -->|"which designs, and where and which pixels"| W3["W3 Architectures, YOLO, U-Net"]
+    W3 -->|"images only; text is ordered"| W4["W4 RNN, LSTM, GRU<br/>structure: order"]
+    W4 -->|"serial, forgets early words"| W5["W5 Transformer<br/>structure learned: attention"]
+    W5 -->|"one blueprint, which parts to keep"| W6["W6 BERT, GPT, LLMs"]
+    W5 -->|"same encoder on pictures"| W7["W7 ViT<br/>attention on image patches"]
+    W7 -->|"classify to generate"| W8["W8 AE and VAE<br/>compress, then sample"]
+    W8 -->|"VAE samples are blurry"| W9["W9 GAN<br/>generator vs critic"]
+    W9 -->|"unstable training"| W10["W10 Diffusion<br/>denoise step by step"]
+    W10 -->|"no dataset gives the answer"| W11["W11 RL<br/>learn by reward"]
+    W6 -->|"adapt a pretrained LLM"| W12["W12 Fine-tune, RAG, agents"]
+    W11 -->|"RLHF reshapes models"| W12
     W12 --> W13["W13 Recap"]
 ```
 
@@ -41,48 +43,62 @@ flowchart TD
 
 ## Week 1: Foundations
 
-- **Representation learning** replaces hand-built features; network = giant flexible function
-- **Training loop:** forward pass, loss, backprop (chain rule), weight update
-- **Vanishing gradients** fixed by ReLU, batch norm, skip connections
-- **Learning rate** too big diverges, too small stalls; optimisers: SGD, momentum, RMSProp, Adam
-- **Loss:** MSE (regression), cross-entropy $-\log p$ (classification); L1 sparse, L2 small weights
-- **Linear layer** has $M(N+1)$ parameters; speed limited by memory (Roofline, GPU, quantisation)
+*Question: how does any network get better at a task?*
+
+- A network is a large flexible function that learns its own features (**representation learning**) instead of using hand-built ones.
+- It improves by a **training loop**: forward pass (make a prediction), loss (score the error), backprop (use the chain rule to find each weight's share of blame), update (nudge weights).
+- Deep stacks starve early layers of signal (**vanishing gradients**: updates shrink toward zero); ReLU, batch norm and skip connections repair this.
+- **Learning rate** is the step size: too big diverges, too small stalls. Optimisers (SGD, momentum, RMSProp, Adam) steer the steps.
+- **Loss** matches the task: MSE for numbers, cross-entropy $-\log p$ for classes; L1 pushes weights to zero, L2 keeps them small.
+- A linear layer has $M(N+1)$ parameters; speed is limited by memory traffic (Roofline, GPU, quantisation).
+- **Left open:** these dense layers connect every input to every output, a poor fit for images.
 
 ## Week 2: CNN
 
-- **Filter** = dot product over full depth; **weight sharing**; **feature map**
-- **Output size:** $\lfloor (N-F)/S \rfloor + 1$; padding same vs valid
-- **Pooling:** max (strongest) vs average; gives translation invariance, receptive field growth
-- **Head:** flatten, dense funnel, Softmax
-- **Transfer learning:** freeze base (feature extraction) or fine-tune at tiny learning rate; choose by data size and task similarity
-- **Metrics:** confusion matrix, precision, recall, F1 (harmonic mean); accuracy lies on imbalance
-- **Regularise:** dropout ($p=0.5$), batch norm, data augmentation
+*Fix for dense layers on images: use the picture's layout.*
+
+- A **filter** is a small window slid over the image, a dot product over the full depth; **weight sharing** reuses it everywhere, and each result grid is a **feature map**.
+- **Output size:** $\lfloor (N-F)/S \rfloor + 1$; padding is same (keeps size) or valid (none).
+- **Pooling** shrinks the map: max keeps the strongest response, average smooths; it adds translation invariance (a shifted object still gives the same answer) and widens the receptive field (the input area one value sees).
+- **Head:** flatten, dense funnel, Softmax (turns scores into probabilities).
+- **Transfer learning:** reuse a trained base, either frozen (feature extraction) or tuned at a tiny learning rate; choose by data size and task similarity.
+- **Metrics:** confusion matrix, precision, recall, F1 (harmonic mean); accuracy lies on imbalanced classes.
+- **Regularise** (limit memorising): dropout ($p=0.5$), batch norm, data augmentation.
+- **Left open:** how to arrange these parts, and how to say where objects are.
 
 ## Week 3: Architectures, YOLO, U-Net
 
-- **Timeline:** LeNet, AlexNet (ReLU, dropout, GPU), VGG (stacked $3\times3$: 27 vs 49 params), GoogLeNet, ResNet, DenseNet, EfficientNet
-- **YOLO:** one pass, grid output $7\times7\times30$; loss weights $\lambda_{coord}=5$, $\lambda_{noobj}=0.5$; IoU, NMS, mAP50 vs mAP50-95
-- **U-Net:** encoder-decoder + skip connections; pixel-wise segmentation; elastic augmentation for small data
+*One photo, three questions: what, where, which pixels.*
+
+- **What:** each classifier fixed its predecessor's bottleneck: LeNet, AlexNet (ReLU, dropout, GPU), VGG (stacked $3\times3$: 27 vs 49 weights per channel for the same view), GoogLeNet, ResNet, DenseNet, EfficientNet.
+- **Where:** **YOLO** does detection in one pass; output grid $7\times7\times30$; loss weights $\lambda_{coord}=5$, $\lambda_{noobj}=0.5$. **IoU** (box overlap) scores a box, **NMS** (non-max suppression) removes duplicates, mAP50 vs mAP50-95 compares detectors.
+- **Which pixels:** **U-Net** is an encoder-decoder with skip connections (copy early detail to the decoder); elastic augmentation helps small data.
+- **Left open:** all of this assumes a fixed picture; text and signals arrive in order.
 
 ## Week 4: RNN family
 
-- **Hidden state** $h_t = f(Wh_{t-1}+Ux_t)$; unrolling; shared weights
-- **BPTT:** repeated multiplication by $W$ explodes or vanishes (spectral radius); clip gradients; truncated BPTT
-- **LSTM:** cell state, forget/input/output gates, additive update
-- **GRU:** update and reset gates; **BiRNN** reads both directions
-- **Seq2seq:** encoder-decoder; fixed-vector bottleneck motivates attention
-- **Patterns:** many-to-one (sentiment), many-to-many (translation)
+*Fix for ordered data: carry a memory.*
+
+- **Hidden state** $h_t = f(Wh_{t-1}+Ux_t)$ is the memory passed along; **unrolling** shows one cell reused at every step with shared weights.
+- **BPTT** (backprop through time) multiplies by $W$ repeatedly, so gradients explode or vanish (spectral radius); clip gradients, use truncated BPTT.
+- **LSTM** repairs forgetting with a cell state and forget/input/output gates and an additive update; **GRU** is a lighter version with update and reset gates; **BiRNN** also reads right to left.
+- **Seq2seq:** an encoder squeezes the input into one vector and a decoder unrolls it; many-to-one (sentiment) and many-to-many (translation) are the patterns.
+- **Left open:** that single fixed vector is a bottleneck, and reading is serial. Attention is the cure.
 
 ## Week 5: Transformer
 
-- **Why:** RNN is serial, loses early info; attention has path length 1 and is parallel
-- **Attention:** $\text{softmax}(QK^T/\sqrt{d_k})V$; scale stops softmax saturation
-- **Masked attention:** upper-triangular $-\infty$ before softmax; hides the future
-- **Multi-head:** several subspaces, concat, $W_o$
-- **Positional encoding:** sinusoidal or learned (RoPE, ALiBi) because attention is order-blind
-- **Blocks:** encoder = attention + FFN with residual and LayerNorm; decoder adds masked self-attn and cross-attn
+*Drop recurrence; build everything from attention.*
+
+- Attention lets a token read any other token directly (path length 1) and all tokens in parallel: $\text{softmax}(QK^T/\sqrt{d_k})V$, where the scale stops softmax saturating.
+- **Masked attention** adds $-\infty$ above the diagonal so a token cannot see the future.
+- **Multi-head** runs several attentions in different subspaces, then concatenates and applies $W_o$.
+- **Positional encoding** (sinusoidal, learned, RoPE, ALiBi) restores word order because attention alone ignores it.
+- **Blocks:** encoder = attention + feed-forward (FFN) with residuals and LayerNorm; decoder adds masked self-attention and cross-attention.
+- **Left open:** one blueprint; which parts do real tasks keep?
 
 ## Week 6: BERT, GPT, LLMs
+
+*Same block, different masks, then scale.*
 
 | Family | Mask | Pretraining | Best for |
 | --- | --- | --- | --- |
@@ -90,67 +106,80 @@ flowchart TD
 | Decoder-only (GPT) | causal | next-token | generation |
 | Encoder-decoder | both | seq2seq | translation, summarisation |
 
-- **LLMs:** scaling laws, Chinchilla $C=6ND$, emergent abilities, SFT + RLHF
-- **Efficiency:** attention is $O(T^2)$; FlashAttention, sparse attention, MoE, KV compression
-- **Tokenisers:** BPE, WordPiece, SentencePiece
-- **Decoding:** greedy, beam, temperature, top-$k$, top-$p$
-- **Transfer:** pre-train once, fine-tune cheaply
+- **Tokenisers** (BPE, WordPiece, SentencePiece) turn text into pieces the model can read.
+- **Pre-train once, fine-tune cheaply** for each task.
+- **LLMs:** scaling laws, Chinchilla $C=6ND$ (compute from parameters $N$ and tokens $D$), emergent abilities, SFT + RLHF.
+- **Cost:** attention is $O(T^2)$ in length, so FlashAttention, sparse attention, MoE (mixture of experts) and KV compression help.
+- **Decoding:** greedy, beam, temperature, top-$k$, top-$p$.
+- **Left open:** all of this is text; can the same encoder read images?
 
 ## Week 7: Vision Transformer
 
-- **Pipeline:** $224^2$ image, $16\times16$ patches, 196 tokens, linear embed, CLS token, position embeddings, encoder, MLP head
-- **Cost:** global attention $O(N^2)$; Swin (shifted windows) and NAT make it linear
-- **Data hunger:** fixed by DeiT (distillation), masked autoencoding, augmentation, stochastic depth, LayerScale
-- **Hybrids:** CvT, CoAtNet, EfficientViT; uses: medical, remote sensing, video (ViViT)
-- **CNN vs ViT:** CNN has built-in locality (data efficient); ViT learns structure (needs data, scales better)
+*Same encoder, no convolution.*
+
+- **Pipeline:** $224^2$ image, $16\times16$ patches, 196 tokens, linear embed, CLS token (a summary slot), position embeddings, encoder, MLP head.
+- **Price 1, cost:** global attention is $O(N^2)$; Swin (shifted windows) and NAT make it linear.
+- **Price 2, data hunger:** no built-in locality, so it needs DeiT (distillation), masked autoencoding, augmentation, stochastic depth, LayerScale.
+- **CNN vs ViT:** CNN has built-in locality (data efficient); ViT learns structure (needs data, scales better). Hybrids: CvT, CoAtNet, EfficientViT; uses: medical, remote sensing, video (ViViT).
+- **Left open:** every model so far outputs a label. Can one make new images?
 
 ## Week 8: Autoencoders and VAE
 
-- **Discriminative** $P(Y|X)$ vs **generative** $P(X)$
-- **Autoencoder:** bottleneck blocks identity copy; loss = reconstruction
-- **Variants:** sparse (activations), denoising (input), contractive (Jacobian)
-- **VAE:** encode $q(z|x)$; ELBO = reconstruction $-$ KL to $\mathcal N(0,I)$; reparameterisation $z=\mu+\sigma\epsilon$
-- **Latent space:** interpolation (linear, slerp); beta-VAE disentangles at a fidelity cost
-- **Uses:** anomaly detection by reconstruction error, drug discovery, image generation
+*From predicting labels to modelling the data itself.*
+
+- **Discriminative** models learn $P(Y|X)$ (label given input); **generative** models learn $P(X)$ (what data looks like).
+- An **autoencoder** squeezes input through a bottleneck (the **latent space**, a compact code) and rebuilds it; the bottleneck stops it copying; loss = reconstruction error. Variants: sparse (activations), denoising (input), contractive (Jacobian).
+- **Problem:** a plain autoencoder's latent space has gaps, so random points decode to junk.
+- **VAE:** encode to a distribution $q(z|x)$; ELBO = reconstruction $-$ KL to $\mathcal N(0,I)$ (KL keeps the space smooth); reparameterisation $z=\mu+\sigma\epsilon$ keeps training differentiable.
+- **Latent space:** interpolate (linear, slerp); beta-VAE disentangles at a fidelity cost. Uses: anomaly detection by reconstruction error, drug discovery, image generation.
+- **Left open:** VAE samples are blurry.
 
 ## Week 9: GAN
 
-- **Game:** $\min_G\max_D V(D,G)$; Nash equilibrium at $D(x)=0.5$; alternate freeze-and-update
-- **Failures:** vanishing gradient, mode collapse, oscillation
-- **WGAN:** Earth Mover distance, 1-Lipschitz critic; WGAN-GP penalty ($\lambda\approx10$)
-- **Variants:** DCGAN (conv rules), cGAN (label to G and D), CycleGAN ($F(G(x))\approx x$), InfoGAN (mutual information), BiGAN (encoder $E\approx G^{-1}$)
+*Replace the likelihood with a game.*
+
+- A **Generator** makes samples from noise and a **Discriminator** (critic) tells them from real data; $\min_G\max_D V(D,G)$, with Nash equilibrium (neither side can improve alone) at $D(x)=0.5$. Train by alternating, freezing one side.
+- Samples are sharp, but training **fails** in three ways: vanishing gradient, mode collapse (few outputs repeated), oscillation.
+- **WGAN** fixes the deepest failure with Earth Mover distance and a 1-Lipschitz critic; WGAN-GP adds a gradient penalty ($\lambda\approx10$).
+- **Variants add structure:** DCGAN (conv rules), cGAN (label to G and D), CycleGAN ($F(G(x))\approx x$, unpaired translation), InfoGAN (mutual information), BiGAN (encoder $E\approx G^{-1}$).
+- **Left open:** can we get sharp images without an adversary?
 
 ## Week 10: Diffusion
 
-- **Forward:** fixed noising, $\beta$ from 0.0001 to 0.02 over about 1000 steps; $x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon$
-- **Reverse:** Gaussian for small steps; net predicts noise $\epsilon_\theta$ (MSE loss), U-Net with timestep embedding
-- **Latent diffusion:** frozen VAE + cross-attention for text; cheaper
-- **Guidance:** classifier, classifier-free (scale $w$), ControlNet (zero convs)
-- **Trade-off:** VAE blurry but fast, GAN sharp but unstable, diffusion sharp and stable but slow
+*One network, one plain loss.*
+
+- **Forward:** fixed noising, $\beta$ from 0.0001 to 0.02 over about 1000 steps; $x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon$, so any noise level is one shortcut away and labels are free.
+- **Reverse:** small steps keep the undo Gaussian; a U-Net with timestep embedding predicts the noise $\epsilon_\theta$ (MSE loss); sampling starts from pure noise.
+- **Price:** about 1000 sampling steps. **Latent diffusion** works in a frozen VAE's space, with cross-attention for text, to cut cost.
+- **Steering:** classifier guidance, classifier-free (scale $w$), ControlNet (zero convs).
+- **Trade-off:** VAE blurry but fast, GAN sharp but unstable, diffusion sharp and stable but slow.
+- **Left open:** every model so far learned from a dataset of answers.
 
 ## Week 11: Reinforcement learning
 
-- **MDP** $(S,A,T,R)$; Markov property; discount $\gamma$; return vs reward
-- **Bellman equation;** value and policy iteration need a model
-- **Q-learning / DQN:** epsilon-greedy, experience replay, target network
-- **Policy gradient:** REINFORCE, baseline, advantage $A=Q-V$
-- **Actor-critic:** A2C bootstrapping; PPO clipped ratio
-- **RLHF:** SFT, reward model (Bradley-Terry), PPO with KL penalty
+*No answer key, only a delayed score.*
+
+- **MDP** $(S,A,T,R)$: states, actions, transitions, rewards; the Markov property (the present is enough); discount $\gamma$; **return** is the discounted sum of future rewards, reward is one step's score.
+- **Bellman equation** links a state's value to its successors; value and policy iteration need a known model.
+- **Value route:** Q-learning / DQN (epsilon-greedy exploration, experience replay, target network).
+- **Policy route:** REINFORCE, baseline, advantage $A=Q-V$; **actor-critic** (A2C) bootstraps; PPO clips the update ratio.
+- **RLHF:** SFT, reward model (Bradley-Terry), PPO with KL penalty. This hands the idea back to LLMs.
 
 ## Week 12: Fine-tuning, RAG, agents
 
-- **PEFT vs full FT;** **LoRA:** $W_0+BA$, $B=0$ init, merge = no extra latency
-- **QLoRA:** 4-bit NF4; 70B from 840 GB to 46 GB
-- **Pipeline:** instruction/context/output data, templates, evaluate three ways
-- **RAG:** offline load, split, embed, store; online retrieve, augment, generate
-- **Agents:** PEAS; loop observe, reason, act, refine; **agentic RAG** adds evaluator feedback
-- **Orchestration:** four patterns; MCP vs A2A; production: governance, security, audit
+*Three levers to make a pretrained LLM useful.*
+
+- **Change weights:** PEFT vs full fine-tuning; **LoRA** trains a small update, $W_0+BA$ with $B=0$ at start, mergeable with no extra latency; **QLoRA** stores the base in 4-bit NF4 (70B from 840 GB to 46 GB). Pipeline: instruction/context/output data, templates, three ways to evaluate.
+- **Change context:** **RAG** (retrieval-augmented generation): offline load, split, embed, store; online retrieve, augment, generate.
+- **Change the system:** **agents** (PEAS: performance, environment, actuators, sensors) loop observe, reason, act, refine; agentic RAG adds evaluator feedback. Orchestration: four patterns; MCP vs A2A; production needs governance, security, audit.
 
 ## Week 13: Recap
 
-- **Two hinges:** W5 (structure learned) and W11 (describing becomes acting)
-- **Generative chain:** AE (cannot sample) -> VAE (blurry) -> GAN (unstable) -> diffusion (slow)
-- **Recurring patterns:** bias traded for data; proxies get exploited; variance is the standing enemy
+*The whole course as one chain.*
+
+- **Two hinges:** W5 (structure learned) and W11 (describing becomes acting).
+- **Generative chain:** AE (cannot sample) -> VAE (blurry) -> GAN (unstable) -> diffusion (slow).
+- **Recurring patterns:** bias traded for data; proxies get exploited; variance is the standing enemy.
 
 ---
 

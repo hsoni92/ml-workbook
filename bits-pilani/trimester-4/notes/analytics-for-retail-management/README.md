@@ -21,6 +21,16 @@ Reformat class notes only:
 PYTHONPATH=scripts python3 scripts/arm_class_notes_md.py
 ```
 
+## How the course flows
+
+The course has two halves that share one idea: a retailer succeeds by matching what it sells, how it runs and what it charges to what customers want, and then checking with evidence that the match is working.
+
+The management half (weeks 1 to 7) explains how a retailer works. It starts with what retailing is and who the buyer is (week 1), moves to strategy, finance and location (week 2), then to the goods on the shelf (week 3), the people who run the store (week 4), the running of the store itself (week 5) and the messages sent to customers (week 6). Week 7 pulls these decisions together into one plan-measure-audit loop.
+
+The analytics half (weeks 8 to 13) supplies the numbers for that loop. Week 8 covers data and Excel charts. Weeks 9 to 11 use data to decide where to put effort and space (week 9), how much to stock (week 10) and what to charge (week 11). Weeks 12 and 13 look at the customer: what each customer is worth over time (week 12) and what a whole retailer is worth as a result (week 13).
+
+Each weekly note opens by saying how it follows from the previous week, so reading them in order works best. The [mind map](mind-map.md) gives the whole story on one page.
+
 ## Weekly notes
 
 | Week | Note |

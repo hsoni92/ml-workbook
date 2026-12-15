@@ -1,162 +1,170 @@
 # Week 11: Reinforcement Learning
 
-## What you will learn
-- The agent-environment loop, and the difference between state vs observation and reward vs return.
-- How a problem becomes a Markov decision process, and what the Bellman equation says.
-- How Q-learning drops the world model, and what replay and target networks fix in a DQN.
-- How policy gradients, actor-critic and PPO attack variance.
-- How RLHF aligns language models with a reward model and a KL penalty.
+## Where this fits
+Weeks 8 to 10 taught models to generate data they had already seen examples of. In every earlier week a dataset supplied the answer: a label, the next word, the clean image. Reinforcement learning (RL) drops that assumption. Here nobody tells the model the correct action. It acts, the world replies with a score and a new situation, and the model must work out which of its past choices deserve the credit. That score often arrives long after the decision that caused it, and that delay is the difficulty the whole field is organised around. This note builds the vocabulary, the formal frame (the Markov decision process), then two families of method: ones that value situations and ones that adjust the decision rule directly. It ends with RLHF (reinforcement learning from human feedback), the same machinery pointed at a language model, which is the bridge to week 12 on adapting and aligning large language models.
 
-## Introduction to RL
+Running example: a delivery robot in a short corridor. It starts at the left, wants to reach the charging dock on the right, and slips sometimes.
+
+## What you will learn
+- Draw the agent-environment loop and separate state from observation, and reward from return.
+- Write a decision problem as a Markov decision process and say what the Markov property asks of the state.
+- State the Bellman equation and use it, with a known model, to compute values.
+- Explain how Q-learning removes the need for a model, and what experience replay and a target network fix in a deep Q-network (DQN).
+- Explain policy gradients, the variance problem, actor-critic methods and PPO (proximal policy optimisation).
+- Trace the three stages of RLHF through to the KL penalty.
+
+## Key terms
+
+| Term | Plain meaning | Example |
+| --- | --- | --- |
+| Agent | The decision maker | The delivery robot |
+| Environment | Everything outside the agent's direct control | Floor, walls, other robots |
+| State $s$ | Complete true description of the situation | Which cell the robot is in |
+| Observation $o$ | A partial view of the state | What the robot's camera sees |
+| Action $a$ | A move the agent can make | Left, right, or a motor torque |
+| Reward $r_t$ | One scalar score at one step | +1 on reaching the dock |
+| Return $G_t$ | Discounted sum of all future rewards | What the agent actually maximises |
+| Policy $\pi$ | The decision rule mapping what the agent sees to what it does | "Always go right" |
+| Discount $\gamma$ | Number in $[0,1]$ that shrinks later rewards | 0.9 |
+| Value $V$, $Q$ | Expected return from a state, or from a state-action pair | How good is cell 2 |
+| Advantage $A$ | How much better an action is than typical for its state, $Q-V$ | +0.3 |
+| On-policy | Learning only from data produced by the current policy | Old trajectories are discarded |
+
+## Part 1: The problem and its frame
+
+### The loop
 ![Agent and environment loop exchanging actions, rewards and states](diagrams/01-agent-environment-loop.svg)
 
-**Simple idea:** An agent tries things, the world replies with a score and a new situation, and the agent learns to do more of what scored well. Nobody ever tells it the right move.
+Behaviour that leads to reward becomes more likely; behaviour that leads to punishment becomes less likely. Read the loop clockwise: the agent chooses an action $a_t$; the environment answers with a scalar reward $r_t$ and the next state $s_{t+1}$. No supervisor says what the right action was; the only teaching signal is consequence.
 
-**Analogy:** Teaching a dog tricks with treats: no instructions, only consequences, often delayed.
-
-- Loop: agent picks action $a_t$; environment returns reward $r_t$ and next state $s_{t+1}$. Only two channels cross the boundary: actions out, state and reward back.
-- The agent/environment boundary is a modelling choice: everything outside the agent's direct control (physics, rules, other actors) is environment.
+The line between agent and environment is a modelling choice: everything outside the agent's direct control belongs to the environment, including physics, task rules and other actors such as opponents or other vehicles. Exactly two channels cross it: actions go out, state and reward come back.
 
 | Pair | First | Second |
 | --- | --- | --- |
-| State vs observation | Complete true description (chess board) | Partial view (robot camera) |
-| Discrete vs continuous actions | Finite menu: left, right, jump | Real vectors, e.g. joint torques |
-| Reward vs return | Scalar $r_t$ at one step | Discounted sum of future rewards $G_t$ |
+| State vs observation | Complete true description, nothing hidden (a chess board) | Filtered, partial view (a robot camera; nothing behind the lens exists) |
+| Discrete vs continuous actions | A finite menu: left, right, jump, fire | Real-valued vectors, such as joint torques |
+| Reward vs return | One scalar $r_t$ at one time step | Discounted sum of all future rewards $G_t$ |
 
-- The policy $\pi$ maps what the agent sees to what it does.
-- A chess agent will sacrifice a piece (negative reward now) for large return later.
+The action-space distinction matters because algorithms suited to four buttons are not the ones suited to a vector of torques. The reward-versus-return distinction is the one to get right: an agent maximising immediate reward would never sacrifice a chess piece to win the game. The agent optimises return, which is what makes long-horizon behaviour possible. The rest of the note is about estimating it.
 
-**Gotcha:** Reward and return are different; the agent optimises return, not reward.
-
-## Markov decision processes
+### Writing the problem down: the Markov decision process
 ![MDP with stochastic transitions, discounted return example, and plan versus policy](diagrams/02-mdp.svg)
 
-**Simple idea:** Write any decision problem as four lists: situations, moves, how moves change situations (with luck involved), and scores. The present situation is all you need to remember.
+To apply any algorithm, the problem must be written in a standard form. A Markov decision process (MDP) is a tuple of four things: $S$, the set of states; $A$, the set of actions; $T$, the transition function; and $R$, the reward function. A robot crossing a room, a trading system and a chess game all fit.
 
-**Analogy:** A board game where only the current board matters, not how the pieces got there, and dice make outcomes uncertain.
+The Markov property says the future depends only on the present state, not on the history. The agent never needs to remember how it got to a state. Three consequences follow: no history needs tracking, planning stays tractable in large environments, and the designer carries an obligation: the state must contain all relevant context, because anything left out is lost.
 
-- MDP tuple: $S$ states, $A$ actions, $T$ transition function, $R$ reward function.
-- Markov property: the future depends only on the present state. Consequence: no history tracking, tractable planning, and a design duty to put all relevant context into the state.
-- Transitions are stochastic: $T(s,a,s')$ is the probability of reaching $s'$ after $a$ in $s$. Wheels slip, trades fill partially, opponents surprise.
-- Return: $G_t = r_{t+1} + \gamma r_{t+2} + \gamma^2 r_{t+3} + \dots$ with $0\le\gamma\le1$.
-- Toy example (computed, not from source): rewards $1,1,1$ with $\gamma=0.9$ give $1+0.9+0.81=2.71$.
-- $\gamma$ near 0: greedy, myopic. $\gamma$ near 1: far-sighted.
+Transitions are stochastic. $T(s,a,s')$ is the probability of landing in $s'$ after taking $a$ in $s$, and the same action from the same state may lead elsewhere next time. In our corridor, "move right" might slip and leave the robot where it is. Wheels slip, trades fill partially, opponents surprise. So a fixed sequence of moves cannot be relied on.
+
+The return adds up future rewards, shrinking later ones:
+
+$$G_t = r_{t+1} + \gamma r_{t+2} + \gamma^2 r_{t+3} + \dots,\quad 0\le\gamma\le 1$$
+
+Worked example (illustrative). Three rewards of $1,1,1$ with $\gamma=0.9$: $1 + 0.9 + 0.81 = 2.71$. With $\gamma$ near 0, later weights collapse and the agent is greedy; near 1, distant rewards count almost as much as the next one. $\gamma$ says nothing about the environment and everything about the agent.
 
 | | Plan | Policy |
 | --- | --- | --- |
-| Specifies | One fixed action sequence | An action for every reachable state |
-| Under randomness | Breaks when the world deviates | Has an answer wherever the agent lands |
+| Specifies | One action sequence decided in advance | An action for every state the agent could reach |
+| Under randomness | Breaks as soon as the world deviates | Has an answer wherever the agent lands |
+| Needs | The world to cooperate | Only the current state (Markov property) |
 
-- Optimal policy $\pi^*$ maximises expected discounted reward from every state simultaneously.
+Because transitions are random, the object we learn must be a policy, not a plan. A deterministic policy fixes one action per state; a stochastic one gives a distribution. The optimal policy $\pi^*$ maximises expected discounted reward from every state at once.
 
-**Gotcha:** Because transitions are random, the learned object must be a policy, not a plan.
+The frame is now set. What remains is how to find $\pi^*$. The next part tries the first route: assign every situation a value.
 
-## Value functions and the Bellman equation
+## Part 2: Learning by valuing situations
+
+### Value functions and the Bellman equation
 ![Bellman backup tree showing values flowing up from successor states](diagrams/03-bellman-backup.svg)
 
-**Simple idea:** Give every situation a "how good is it to be here" number, and every move a "how good is this move" number. A situation is worth its reward now plus the discounted worth of where you land.
+Two functions answer "how good is it?". The state-value function $V^\pi(s)$ is the expected return starting from $s$ and following $\pi$: how good it is to be here. The action-value function $Q^\pi(s,a)$ is the expected return from taking $a$ in $s$ and then following $\pi$: how good a particular move is. $Q$ is the more useful one for choosing actions.
 
-**Analogy:** A chess position's value equals what you win this move plus what the next position is worth.
+The central idea of the subject: the value of a state is the reward now plus the discounted value of where you land.
 
-- $V^\pi(s)$: expected return from state $s$ following $\pi$. $Q^\pi(s,a)$: expected return from taking $a$ in $s$, then following $\pi$. $Q$ is more useful for control.
-- Bellman equation: $V(s) = \mathbb{E}\big[R + \gamma V(s')\big]$.
-- Backup diagram: state at top, actions below, stochastic successor states below those. Read upward: values propagate back from future states to the current one; repeated backups converge to the true value.
+$$V(s) = \mathbb{E}\big[R + \gamma V(s')\big]$$
+
+Worked example (illustrative, deterministic, $\gamma=0.9$). The corridor has cells 1, 2, 3; cell 3 is the dock, entering it pays $+1$ and ends the episode, and the policy is "always right". Then $V(2) = 1 + 0.9\times 0 = 1$. Cell 1 pays nothing on the step, so $V(1) = 0 + 0.9\times V(2) = 0.9$. Value flows backward from the reward, discounted once per step.
+
+The backup diagram draws this: current state at the top, available actions below it, the stochastic successor states below those. Read downward to see the possibilities; read upward to see values being propagated back from future states to the current one. Repeating the backup converges to the true values.
 
 | Method | What it does | Needs |
 | --- | --- | --- |
-| Dynamic programming | Apply the recursion across all states until convergence | Full model ($T$ and $R$) |
-| Value iteration | Repeat the Bellman optimality update until $V^*$ stabilises | Same model |
-| Policy iteration | Alternate full evaluation and greedy improvement | Same model; often fewer rounds |
+| Dynamic programming | Applies the recursion across all states until values converge | Complete model ($T$ and $R$) |
+| Value iteration | Repeats the Bellman optimality update until $V^*$ stabilises | Same model, sweep over every state per round |
+| Policy iteration | Alternates full evaluation of a policy with greedy improvement | Same model; often fewer rounds |
 
-- Knowing $V^*$ suffices: look one step ahead and take the action leading to the best successor.
+Knowing $V^*$ is enough: look one step ahead and take the action leading to the best successor. But all three methods need the transition function, which outside a simulator is rarely available. That gap is why Q-learning exists.
 
-**Gotcha:** All three need the transition function, rarely available outside a simulator. That gap is why Q-learning exists.
-
-## Q-learning and deep Q-networks
+### Q-learning: valuing without a model
 ![Q-table compared with a DQN using experience replay and a target network](diagrams/04-q-learning-dqn.svg)
 
-**Simple idea:** Keep a cheat sheet scoring every move in every situation, and fix entries as you play. When there are too many situations, let a neural network fill in the sheet.
+Q-learning keeps a lookup grid: one row per state, one column per action, each cell an estimate of discounted future reward. The robot acts in the world and corrects cells from what actually happens, so no model of the environment is needed. Action choice uses epsilon-greedy: mostly take the best known action (exploitation), occasionally a random one (exploration).
 
-**Analogy:** A restaurant rating book you update after each meal; for a city too large for a book, you train a critic who guesses ratings.
+Tables fail when states are too many. Raw Atari frames give an astronomical number of distinct screens, and nearly every one is seen at most once. A deep Q-network (DQN) replaces the table with a network that takes a state (pixels or a vector) and outputs $Q$ for every action at once, through convolutional and fully connected layers.
 
-- Q-table: one row per state, one column per action, each cell an estimated discounted future reward. No environment model needed.
-- Epsilon-greedy: mostly take the best known action, occasionally a random one (exploration vs exploitation).
-- Tables fail on pixels (astronomical numbers of Atari screens, most seen once). DQN: network takes the state and outputs $Q$ for all actions at once.
+A neural network on its own does not converge here. Two additions fix instability, not accuracy:
 
 | Addition | Problem | Fix |
 | --- | --- | --- |
-| Experience replay | Consecutive frames nearly identical; training in order biases weights and causes oscillation | Circular buffer of last $N$ transitions (state, action, reward, next state), sampled as random mini-batches |
-| Target network | Prediction and target from the same network, so each update moves the target too | Frozen copy refreshed from the online network every $C$ steps (for example 1000) |
+| Experience replay | Consecutive frames are nearly identical; training in order biases weights toward the latest trajectory and the network oscillates or diverges | Circular buffer of the last $N$ (state, action, reward, next state) transitions, sampled as random mini-batches |
+| Target network | If prediction and target come from the same network, each update also moves the target, so the network chases its own tail | Frozen copy of the network, refreshed from the online network every $C$ steps (for example 1000) |
 
-**Gotcha:** Replay and target networks are about stability, not accuracy. Removing either breaks training.
+Valuing situations works, but it only indirectly produces a policy. The next part adjusts the decision rule itself.
 
-## Policy gradient methods
+## Part 3: Learning the policy directly
+
+### Policy gradients and REINFORCE
 ![REINFORCE loop and the three variance-reduction fixes](diagrams/05-policy-gradient.svg)
 
-**Simple idea:** Skip scoring situations; tune the decision rule directly, nudging it toward behaviour that earned more return.
+Instead of computing values and deriving a policy, parameterise the policy: a parameter vector $\theta$ defines a probability distribution over actions given states. The aim is to maximise expected return $J(\theta)$ by gradient ascent, as in supervised learning except the quantity climbed is return rather than accuracy. Like a basketball player adjusting the shot after each attempt, there is no table of court positions.
 
-**Analogy:** A basketball player adjusting their shot after each attempt, instead of first building a table of how good every court position is.
+REINFORCE is the original and simplest. It is a Monte Carlo method: it samples complete episodes and uses each total return to estimate the gradient. The estimates are unbiased, since they come from full trajectories. The costs: it needs a whole episode before any update (slow, and impossible in tasks that never end), and it never bootstraps.
 
-- Parameterise the policy with $\theta$; maximise expected return $J(\theta)$ by gradient ascent.
-- REINFORCE: Monte Carlo, samples complete episodes. Unbiased, but needs a full episode before any update, so it is slow and unusable in non-terminating tasks; no bootstrapping.
-- Variance problem: one episode per estimate and episodes differ hugely, so the gradient is noisy.
+Unbiased is not enough. Each estimate comes from one episode, and episodes differ enormously, so the gradient is very noisy. Three successive fixes attack that noise, and none adds bias:
 
 | Fix | Removes | Leaves |
 | --- | --- | --- |
-| Causality | Rewards before the action (it cannot have caused them) | Return that followed |
-| Baseline | Part of return common to all actions in the state | Centred signal |
-| Advantage | Absolute return question | $A = Q - V$: how much better than typical |
+| Causality | Rewards collected before the action, which it cannot have caused | Only the return that followed |
+| Baseline | The part of the return common to every action from this state | A centred signal |
+| Advantage | The question of absolute return | $A = Q - V$: how much better than typical |
 
-- Positive advantage: reinforce; negative: suppress, even when all returns are large.
-- None of these add bias; each removes pure noise.
+The state value $V$ serves as the baseline. A positive advantage means reinforce the action; a negative one means suppress it, even in a state where every return happens to be large.
 
-**Gotcha:** Unbiased does not mean usable. REINFORCE is unbiased and very noisy.
-
-## Actor-critic methods
+### Actor-critic and PPO
 ![Actor and critic exchanging advantage signals, and the REINFORCE to PPO progression](diagrams/06-actor-critic.svg)
 
-**Simple idea:** One network plays (the actor), another judges how good the situation was (the critic). The judge's feedback tells the player how much better a move was than average.
+Vanilla policy gradients have two defects: high variance, and data inefficiency, because they are on-policy and discard trajectories after each update. Actor-critic splits the work between two networks. The actor is the policy $\pi(a\mid s)$ and picks actions. The critic is a value function $V(s)$ and scores states. Together they produce the advantage $A(s,a)$, telling the actor how much better this action was than average. The actor acts, the environment responds, the critic evaluates, the actor updates.
 
-**Analogy:** An athlete and a coach: the athlete acts, the coach scores the position, and the athlete adjusts.
-
-- Vanilla policy gradient problems: high variance, and data inefficiency (on-policy: trajectories discarded after each update).
-- Actor is the policy $\pi(a\mid s)$; critic is $V(s)$; the advantage $A(s,a)$ comes out of the pair.
-
-| Method | Introduced | Bought |
+| Method | What it introduced | What it bought |
 | --- | --- | --- |
-| REINFORCE | Direct policy, Monte Carlo | Continuous actions; unbiased but noisy |
-| Actor-critic | Critic scoring states, advantage | Centred signal, no waiting for full episodes |
-| A2C | Bootstrapping via $V(s')$, synchronous parallel workers | Sooner, lower-variance updates, throughput |
-| PPO | Clipped policy ratio | Safe updates, production reliability |
+| REINFORCE | Direct policy, Monte Carlo estimates | Continuous actions; unbiased but very noisy |
+| Actor-critic | Critic scoring states, giving the advantage | Centred signal; no waiting for full episodes |
+| A2C (advantage actor-critic) | Bootstrapping from $V(s')$, synchronous parallel workers | Sooner, lower-variance updates, better throughput |
+| PPO | Clipped policy ratio | Updates that cannot break the policy; production reliability |
 
-- PPO ratio $r(\theta)$ compares new and old policy probability of the action; it is clipped to $[1-\epsilon,\ 1+\epsilon]$, so one step cannot move the policy far.
-- Bootstrapping introduces a little bias in exchange for much less variance.
+Bootstrapping uses the critic's estimate $V(s')$ instead of waiting for the episode return. It introduces a little bias in exchange for much less variance, which is the first bias in the story.
 
-**Gotcha:** The whole REINFORCE-to-PPO arc is about limiting how much damage one bad gradient estimate can do.
+PPO computes a ratio $r(\theta)$: how much more or less likely the new policy makes the action than the old one. It clips that ratio to $[1-\epsilon,\ 1+\epsilon]$. If an update would push the ratio outside, the objective is clipped back to the edge, so one step cannot move the policy far. Read the "bought" column downward: each entry reduces how much damage one bad gradient estimate can do. That is the whole arc from REINFORCE to PPO.
 
-## RL applications
+## Part 4: Where it goes
+
+### Applications and what the reward decides
 ![Reward sources and consequences for games, robotics and language models](diagrams/07-rl-applications.svg)
 
-**Simple idea:** The same loop everywhere; only where the reward comes from changes, and that decides how hard the job is.
-
-**Analogy:** Practising in a free video game versus practising on a real, breakable robot.
+Every application is the same loop: an agent (a game bot, robot arm, or language model), an environment, an action, a reward. What changes is the reward, and that decides the engineering.
 
 | Domain | Reward source | Consequence |
 | --- | --- | --- |
-| Games (AlphaGo, Atari) | Explicit score from the game | Billions of free simulated steps; failure costs nothing |
+| Games (AlphaGo, Atari) | Explicit score the game provides | Billions of trial-and-error steps in a free simulator; failure costs nothing |
 | Robotics | Designed by an engineer | Each trial costs time and wear; sample efficiency dominates |
-| Language models | Reward model fitted to human comparisons | Optimising an imperfect learned proxy |
+| Language models | Reward model fitted to human comparisons | Optimising a learned proxy, which is imperfect |
 
-- LLM post-training goes beyond supervised imitation: RL optimises verifiable outcomes rather than resemblance to a reference answer.
-- Safe, funny or ethical cannot be written as a function, so RLHF learns the reward from human rankings.
-- Field trend: automated verifiers (GRPO, GSPO) to reduce costly human annotation.
+Language model post-training has moved beyond supervised imitation. Supervised fine-tuning teaches a model to reproduce the style and content of responses it is shown; RL instead optimises verifiable outcomes, which lets models develop reasoning rather than resemble a reference answer. The problem is that "safe", "funny" or "ethical" cannot be written as a function, so there is nothing to put in the reward slot. RLHF solves that indirectly. The field is also shifting toward automated verifiers (GRPO, GSPO) to reduce costly human annotation.
 
-## RLHF
+### RLHF: three stages
 ![RLHF pipeline: SFT, reward model, PPO with KL penalty](diagrams/08-rlhf.svg)
 
-**Simple idea:** Teach a model to behave, then teach a judge what people prefer, then let the model practise against the judge on a leash so it cannot cheat.
-
-**Analogy:** An apprentice copies a master (SFT), a critic learns taste from rankings (reward model), then the apprentice improves under supervision tied to their starting style (KL penalty).
+Pretrained language models optimise next-token prediction; nothing in that objective mentions intent, safety or helpfulness, so base models are unpredictable. Adding the missing qualities to the loss fails because nobody can state them in closed form. RLHF works around that in three stages.
 
 ```mermaid
 flowchart LR
@@ -169,15 +177,22 @@ flowchart LR
 
 | Stage | Produces | Cannot do |
 | --- | --- | --- |
-| SFT | Behavioural baseline: format, tone, refusals | Say which of two good answers is better |
-| Reward model | Continuous score from pairwise rankings | Perfectly stand in for human judgement |
-| PPO + KL penalty | Policy maximising reward, close to start | Fully remove reward hacking |
+| Supervised fine-tuning (SFT) | Behavioural baseline: format, tone, staying on topic, refusing where appropriate | Say which of two acceptable answers is better |
+| Reward model | Continuous score fitted to human pairwise rankings | Perfectly stand in for human judgement |
+| PPO with KL penalty | Policy that maximises reward while staying near its start | Fully remove reward hacking |
 
-- Base models predict next tokens; nothing in that objective mentions intent, safety or helpfulness.
-- Rankings, not absolute scores, because people compare more consistently than they score. Bradley-Terry turns binary comparisons into a continuous score.
-- Stage 3: the LM is the policy, token sequences are actions. The KL term holds the policy near its starting point, limiting drift while it exploits reward-model quirks.
+Stage 1 gives a floor, not a ceiling. Stage 2 generates several outputs per prompt, has humans rank them, and trains a separate reward model to reproduce the preferences. The Bradley-Terry model converts binary pairwise comparisons into a continuous score. Rankings are used instead of absolute scores because people are far more consistent at saying which of two things is better than at putting a number on either. In stage 3 the language model is the policy and its actions are the token sequences it generates; PPO updates it to maximise the reward model's output. Left alone, the model can learn to exploit quirks in the reward model and drift into text that scores well but reads badly. A KL-divergence penalty holds the policy near its starting point. It limits how far the policy can travel while exploiting the proxy; it does not remove the incentive.
 
-**Gotcha:** The KL penalty limits how far the policy can travel while exploiting the proxy; it does not remove the incentive.
+## How the pieces connect
+RL learns from consequence alone. The MDP gives the frame; the Bellman equation turns long-term value into a one-step recursion; Q-learning and DQN apply it without a model; policy gradients bypass values and need variance control, which actor-critic and PPO supply; RLHF points the whole machinery at human preference with a KL leash.
+
+## Common mistakes
+- Treating reward and return as the same. The agent optimises return.
+- Planning with a fixed action sequence under random transitions. The learned object is a policy.
+- Using value or policy iteration without a model; they require $T$ and $R$.
+- Thinking replay and target networks improve accuracy. They provide stability, and removing either breaks training.
+- Equating unbiased with usable. REINFORCE is unbiased and very noisy.
+- Believing the KL penalty cures reward hacking. It only bounds the drift.
 
 ## Quick recall
 **Q:** What makes RL different from supervised learning? **A:** No one gives the correct action; only delayed scalar consequences.

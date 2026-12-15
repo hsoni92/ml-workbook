@@ -1,8 +1,43 @@
 # Optimization Methods for Analytics Formula Sheet (Numericals Focus)
 
-Use this as a quick solve sheet. Sections follow the weekly modules (Weeks 1-12). Each formula has a "Use when" line (when to apply it and what the symbols mean) and a "Watch out" line (common pitfall) where relevant. Section 13 is a method picker, Section 14 gives step-by-step recipes with small worked examples (all arithmetic checked numerically).
+Use this as a quick solve sheet. Start from the question "what am I being asked to do?", jump to the section in the table below, and read the weekly note linked there when a formula is not clear. Each formula has a "Use when" line (the situation it fits and what the symbols mean) and, where it matters, a "Watch out" line (a condition of validity or a common slip). Section 13 is a method picker, Section 14 gives step-by-step recipes with small worked examples (all arithmetic checked), and Section 15 is a pre-solve checklist.
 
-Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), objective $f(x)$ (or $J(w)$), gradient $\nabla f$, Hessian $H=\nabla^2 f$, step size / learning rate $\alpha$, equality multipliers $\lambda$, inequality multipliers $\mu$ or $y$, tolerance $\varepsilon$.
+## When do I use this? (jump table)
+
+| If the question asks you to... | Go to | Weekly note |
+| --- | --- | --- |
+| Turn a word problem into variables, objective, constraints; check feasibility | Section 1 | [Week 1](week-01/01-optimization-foundations-notes.md) |
+| Solve a linear program graphically or with simplex tableaus | Section 2, recipe 14.1 | [Week 2](week-02/01-linear-programming-notes.md) |
+| Form a dual, read shadow prices, reduced costs, or decide whether to re-solve | Section 3 | [Week 3](week-03/01-duality-and-sensitivity-notes.md) |
+| Find and classify a maximum or minimum of a smooth function with no constraints | Section 4, recipe 14.9 | [Week 4](week-04/01-unconstrained-optimization-notes.md) |
+| Run gradient descent steps or tune the step size | Section 5, recipe 14.3 | [Week 5](week-05/01-gradient-descent-notes.md) |
+| Run Newton steps or compare Newton with gradient descent | Section 6, recipe 14.4 | [Week 6](week-06/01-newtons-method-notes.md) |
+| Solve a quadratic program, apply KKT, or fit least squares | Section 7, recipe 14.2 | [Week 7](week-07/01-quadratic-programming-notes.md) |
+| Project a point or a step onto the feasible set (bounds, hyperplane) | Section 8, recipe 14.5 | [Week 8](week-08/01-gradient-projection-notes.md) |
+| Handle equality constraints by splitting variables into basic and nonbasic | Section 9, recipe 14.6 | [Week 9](week-09/01-reduced-gradient-methods-notes.md) |
+| Update primal and dual variables together, or build a merit function | Section 10, recipe 14.8 | [Week 10](week-10/01-primal-dual-optimization-notes.md) |
+| Fit LASSO or ridge, soft-threshold, pick lambda | Section 11, recipe 14.7 | [Week 11](week-11/01-lasso-and-regularization-notes.md) |
+| Decide whether a problem is convex, or certify a convex NLP optimum with KKT | Section 12, recipe 14.2 | [Week 12](week-12/01-nonlinear-convex-optimization-notes.md) |
+| Not sure which method fits | Section 13 | [Mind map](mind-map.md) |
+
+## Symbols used throughout
+
+| Symbol | Meaning |
+| --- | --- |
+| $x$ (also $w$, $\beta$ in learning problems) | Decision vector: the quantities you choose (or the model coefficients you fit) |
+| $f(x)$ (also $J(w)$, $P(x)$, $Z$) | Objective: cost or loss to minimise, or profit to maximise |
+| $\nabla f$ | Gradient: vector of first partial derivatives; points in the direction of steepest increase |
+| $H=\nabla^2 f$ | Hessian: symmetric matrix of second partial derivatives (curvature) |
+| $\alpha$ | Step size or learning rate (a positive number) |
+| $A,\ b,\ c$ | In an LP: constraint matrix, right-hand-side (resource) vector, objective (profit or cost) vector |
+| $s_i$ | Slack: unused amount of constraint $i$ |
+| $y$, $\lambda$, $\mu$ | Dual variables or multipliers: $y$ for LP resource prices, $\lambda$ for equality constraints (any sign), $\mu$ for inequality constraints ($\ge 0$ in the minimisation convention). Week 3 and Week 10 use $y$ or $\lambda$ for the same idea of a price |
+| $\Omega$ | Feasible set: all points satisfying every constraint |
+| $\varepsilon$ | Tolerance used in stopping tests |
+| $\succeq 0$, $\succ 0$ | Positive semidefinite (all eigenvalues $\ge 0$), positive definite (all eigenvalues $>0$) |
+| $\lVert x\rVert$ | Euclidean length of a vector; $\lVert x\rVert_1$ is the sum of absolute values |
+
+Other symbols are defined where they first appear in a section.
 
 ## 0) Conventions used in this course
 
@@ -11,6 +46,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 - KKT sign convention (Weeks 7 and 12): write each inequality as $g(x)\le 0$ (or $Cx+d\le 0$); the stationarity equation then **adds** multiplier times constraint gradient, and inequality multipliers satisfy $\ge 0$.
 
 ## 1) Week 1: Foundations, modelling, feasibility
+
+Explained in [Week 1 note](week-01/01-optimization-foundations-notes.md). Conditions: Modelling formulas need no special conditions; the calculus shortcut needs a differentiable one-variable function.
 
 - General optimisation model: $\min\ \text{or}\ \max\ f(x)$ subject to constraints on $x$
   - Use when: translating a word problem. Decision variables $x$ are what you control; parameters (costs, capacities, demands) are fixed inputs.
@@ -36,6 +73,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
   - Watch out: a critical point is only a candidate until second-order or boundary checks confirm it.
 
 ## 2) Week 2: Linear programming and simplex
+
+Explained in [Week 2 note](week-02/01-linear-programming-notes.md). Conditions: Valid for linear objective and linear constraints only. The starting-basis and ratio-test rules below assume a maximisation with $\le$ constraints and $b\ge 0$.
 
 - LP model (maximisation form): $\max\ c^\top x$ s.t. $Ax\le b,\ x\ge 0$
   - Use when: objective and every constraint are linear in $x$. Template for Solver, `linprog`, simplex.
@@ -64,6 +103,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 
 ## 3) Week 3: Duality and sensitivity (shadow prices)
 
+Explained in [Week 3 note](week-03/01-duality-and-sensitivity-notes.md). Conditions: Shadow prices, reduced costs and ranges hold only while the current optimal basis stays optimal; strong duality needs a feasible, bounded LP.
+
 - Dual of a max problem: primal $\max\ c^\top x,\ Ax\le b,\ x\ge 0$ pairs with dual $\min\ b^\top y,\ A^\top y\ge c,\ y\ge 0$
   - Use when: pricing resources. $y_i$ is the price of resource $i$; $A\to A^\top$, $b$ and $c$ swap roles.
   - Watch out: inequality directions depend on the primal form; derive from the template.
@@ -91,6 +132,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 
 ## 4) Week 4: Unconstrained optimality conditions and convexity
 
+Explained in [Week 4 note](week-04/01-unconstrained-optimization-notes.md). Conditions: Needs a differentiable $f$ (twice for the second-order test) and no constraints.
+
 - Profit: $P(x)=R(x)-C(x)$
   - Use when: unconstrained business models; financing and spending costs sit inside $C(x)$.
 - First-order condition (FOC): $\nabla f(x^*)=0$, in one variable $P'(x)=0$
@@ -108,6 +151,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 
 ## 5) Week 5: Gradient descent and step size
 
+Explained in [Week 5 note](week-05/01-gradient-descent-notes.md). Conditions: Needs a differentiable objective; convergence depends on a suitable step size.
+
 - GD update (minimise): $w_{k+1}=w_k-\alpha\nabla J(w_k)$
   - Use when: iterative first-order search. $w_k$ current parameters, $\nabla J$ direction of steepest increase, $\alpha>0$ the step length (learning rate).
   - Watch out: subtract the gradient to minimise.
@@ -124,6 +169,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 - Ways to pick $\alpha$: trial on a validation loss curve, decay schedule, adaptive optimisers (AdaGrad, RMSProp, Adam)
 
 ## 6) Week 6: Hessian and Newton's method
+
+Explained in [Week 6 note](week-06/01-newtons-method-notes.md). Conditions: Needs a twice-differentiable $f$ and an invertible $H$ (positive definite for a guaranteed descent direction); quadratic convergence is local.
 
 - Hessian entries: $H_{ij}=\dfrac{\partial^2 f}{\partial x_i\partial x_j}$ (symmetric)
   - Use when: measuring curvature. Diagonal entries are each variable's own bending; off-diagonal entries are interactions.
@@ -144,6 +191,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 - GD versus Newton: GD direction $-\nabla f$, often linear convergence, suits very large $n$; Newton direction $-H^{-1}\nabla f$, can be quadratic, suits moderate $n$ and smooth $f$
 
 ## 7) Week 7: Quadratic programming, KKT, least squares
+
+Explained in [Week 7 note](week-07/01-quadratic-programming-notes.md). Conditions: Needs a quadratic objective with linear constraints; global-optimum claims need $H\succeq 0$.
 
 - QP standard form: $\min_x\ \tfrac12x^\top Hx+c^\top x$ s.t. $Ax+b=0,\ Cx+d\le 0$
   - Use when: quadratic objective with linear constraints (risk, interaction, squared error). $H$ symmetric curvature matrix, $c$ linear term.
@@ -170,6 +219,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 
 ## 8) Week 8: Gradient projection (constrained, feasible-point methods)
 
+Explained in [Week 8 note](week-08/01-gradient-projection-notes.md). Conditions: Needs a feasible starting point and a feasible set whose projection is easy to compute (box, simple polyhedron).
+
 - General constrained form: $\min f(x)$ s.t. $g_i(x)=0,\ h_j(x)\le 0$, or bounds $\ell\le x\le u$
   - Use when: feasibility is mandatory. A primal method needs a feasible start $x_0\in\Omega$.
   - Watch out: an infeasible point with a low $f$ is not an admissible answer.
@@ -193,6 +244,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 
 ## 9) Week 9: Reduced gradient (GRG)
 
+Explained in [Week 9 note](week-09/01-reduced-gradient-methods-notes.md). Conditions: Needs differentiable equality constraints and a nonsingular basis matrix $B$ at every iterate.
+
 - Problem: $\min f(X)$ s.t. $g_i(X)=0\ (i=1..m)$ and bounds $l\le X\le u$
 - Partition: basic variables $y$ (determined by the equalities) and nonbasic variables $x$ (free; the search lives here)
   - Use when: equalities remove degrees of freedom. Two weights with $w_1+w_2=1$ have only one free knob.
@@ -208,6 +261,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 - Judge a run by quality, iterations, evaluations (functions, gradients, constraint solves) and runtime, not by iteration count alone
 
 ## 10) Week 10: Primal-dual methods
+
+Explained in [Week 10 note](week-10/01-primal-dual-optimization-notes.md). Conditions: Strong duality and the KKT-based residual tests assume suitable regularity; the update formulas are illustrations, not guaranteed-convergent algorithms.
 
 - Duality statements (minimisation): weak duality, feasible dual objective $\le$ feasible primal objective; strong duality, optimal values equal under suitable conditions
 - Shadow price: $\lambda_i\approx\dfrac{\partial(\text{optimal cost})}{\partial(\text{constraint limit})}$
@@ -231,6 +286,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
   - Watch out: fewer iterations is not more efficient if each step solves a large linear system.
 
 ## 11) Week 11: LASSO, ridge, regularisation
+
+Explained in [Week 11 note](week-11/01-lasso-and-regularization-notes.md). Conditions: Assumes predictors on a common scale (standardised) and $\lambda\ge 0$.
 
 - OLS residual sum of squares: $\mathrm{RSS}(\beta)=\sum_i(y_i-\beta_0-x_i^\top\beta)^2$
 - LASSO (penalised): $\min_{\beta_0,\beta}\ \dfrac{1}{2n}\sum_i(y_i-\beta_0-x_i^\top\beta)^2+\lambda\sum_j\lvert\beta_j\rvert$
@@ -261,6 +318,8 @@ Global symbols: decision vector $x$ (or $w$, $\beta$ in learning problems), obje
 - Bias-variance direction: as $\lambda$ increases, variance typically falls and bias rises; underfit means high train and test error, overfit means low train error but much higher test error
 
 ## 12) Week 12: Nonlinear and convex optimisation
+
+Explained in [Week 12 note](week-12/01-nonlinear-convex-optimization-notes.md). Conditions: KKT is sufficient for a global optimum only for convex problems; for non-convex ones it gives a local candidate.
 
 - Convex set: $x,y\in S,\ \theta\in[0,1]\Rightarrow\theta x+(1-\theta)y\in S$; intersections of convex sets are convex
   - Use when: half-spaces $a^\top x\le b$, equalities $Ax=b$, and sublevel sets of convex functions are convex, so feasible regions built from them are convex.
