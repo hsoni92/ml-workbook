@@ -46,20 +46,16 @@ A handloom unit weaves scarves and shawls. Each scarf earns a profit of ₹2 tho
 **LP model:**
 $$\max Z = 2x_1 + 3x_2 \quad (\text{in ₹ thousand})$$
 subject to:
-$$\begin{aligned}
-x_1 + x_2 &\le 6 && \text{(weaving hours)} \\
-x_1 + 3x_2 &\le 12 && \text{(finishing hours)} \\
-x_1, x_2 &\ge 0
-\end{aligned}$$
+- $x_1 + x_2 \le 6$ (weaving hours)
+- $x_1 + 3x_2 \le 12$ (finishing hours)
+- $x_1, x_2 \ge 0$
 
 **Standard form** (introducing slack variables $s_1, s_2 \ge 0$):
 $$\max Z = 2x_1 + 3x_2 + 0s_1 + 0s_2$$
 subject to:
-$$\begin{aligned}
-x_1 + x_2 + s_1 &= 6 \\
-x_1 + 3x_2 + s_2 &= 12 \\
-x_1, x_2, s_1, s_2 &\ge 0
-\end{aligned}$$
+- $x_1 + x_2 + s_1 = 6$
+- $x_1 + 3x_2 + s_2 = 12$
+- $x_1, x_2, s_1, s_2 \ge 0$
 
 **First simplex iteration:**
 - Initial basic feasible solution (BFS): $x_1 = 0, x_2 = 0, s_1 = 6, s_2 = 12$, with $Z = 0$.
@@ -98,21 +94,17 @@ Let $y_1 \ge 0$ be the dual variable (shadow price) for weaving hours and $y_2 \
 
 $$\min W = 6y_1 + 12y_2$$
 subject to:
-$$\begin{aligned}
-y_1 + y_2 &\ge 2 && \text{(scarves)} \\
-y_1 + 3y_2 &\ge 3 && \text{(shawls)} \\
-y_1, y_2 &\ge 0
-\end{aligned}$$
+- $y_1 + y_2 \ge 2$ (scarves)
+- $y_1 + 3y_2 \ge 3$ (shawls)
+- $y_1, y_2 \ge 0$
 
 The dual has **2 variables** and **2 constraints** because the primal has **2 functional constraints** (one dual variable per primal constraint) and **2 decision variables** (one dual constraint per primal variable).
 
 #### (b)(ii) Complementary Slackness, Strong Duality, and Resource Decisions `[3]`
 
 From (a)(ii), the optimal primal solution is $x_1^* = 3 > 0$ and $x_2^* = 3 > 0$. By **complementary slackness**, since both primal variables are strictly positive, both dual constraints must hold with equality:
-$$\begin{aligned}
-y_1^* + y_2^* &= 2 \\
-y_1^* + 3y_2^* &= 3
-\end{aligned}$$
+- $y_1^* + y_2^* = 2$
+- $y_1^* + 3y_2^* = 3$
 
 Subtracting the first equation from the second:
 $$2y_2^* = 1 \implies y_2^* = 0.5$$
@@ -238,10 +230,8 @@ $$H = X^T X = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{bmatrix} \begin{bmatri
 $$c = -X^T y = -\begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{bmatrix} \begin{bmatrix} 1 \\ 3 \\ 4 \end{bmatrix} = -\begin{bmatrix} 8 \\ 11 \end{bmatrix} = \begin{bmatrix} -8 \\ -11 \end{bmatrix}$$
 
 Normal equations ($H\beta = -c$, i.e. $X^T X \beta = X^T y$):
-$$\begin{aligned}
-3\beta_0 + 3\beta_1 &= 8 \\
-3\beta_0 + 5\beta_1 &= 11
-\end{aligned}$$
+- $3\beta_0 + 3\beta_1 = 8$
+- $3\beta_0 + 5\beta_1 = 11$
 
 Subtracting the first equation from the second:
 $$2\beta_1 = 3 \implies \beta_1 = \frac{3}{2} = \mathbf{1.5}$$
@@ -255,10 +245,8 @@ For $H = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix}$:
 - Leading principal minor $\Delta_2 = \det(H) = (4)(2) - (1)(1) = 7 > 0$
 
 Thus $H$ is **positive definite**. This implies the objective $f(x)$ is **strictly convex**, so it has a **unique global minimiser** given by solving $Hx = -c$:
-$$\begin{aligned}
-4x_1 + x_2 &= 6 \\
-x_1 + 2x_2 &= 5
-\end{aligned}$$
+- $4x_1 + x_2 = 6$
+- $x_1 + 2x_2 = 5$
 
 From the second equation, $x_1 = 5 - 2x_2$. Substitute into the first:
 $$4(5 - 2x_2) + x_2 = 6 \implies 20 - 7x_2 = 6 \implies x_2^* = \mathbf{2}$$
