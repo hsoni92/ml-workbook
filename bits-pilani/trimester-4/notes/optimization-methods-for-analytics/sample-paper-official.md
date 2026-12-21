@@ -196,7 +196,7 @@ Update rule: $x^{(k+1)} = x^{(k)} - \alpha \nabla f(x^{(k)})$ with $\alpha = 0.1
 Hessian matrix (constant for this quadratic):
 $$H = \begin{bmatrix} 6 & 0 \\ 0 & 2 \end{bmatrix}, \qquad H^{-1} = \begin{bmatrix} 1/6 & 0 \\ 0 & 1/2 \end{bmatrix}$$
 
-At $x^{(0)} = (1, 2)$, $\nabla f(x^{(0)}) = \begin{bmatrix} 6 \\ 4 \end{bmatrix}$. Applying Newton’s update:
+At $x^{(0)} = (1, 2)$, $\nabla f(x^{(0)}) = \begin{bmatrix} 6 \\\\ 4 \end{bmatrix}$. Applying Newton’s update:
 $$x^{(1)} = x^{(0)} - H^{-1} \nabla f(x^{(0)}) = \begin{bmatrix} 1 \\ 2 \end{bmatrix} - \begin{bmatrix} 1/6 & 0 \\ 0 & 1/2 \end{bmatrix} \begin{bmatrix} 6 \\ 4 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix} - \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \mathbf{\begin{bmatrix} 0 \\ 0 \end{bmatrix}}$$
 
 With $f(0, 0) = 0$, the global minimiser is reached in one step.
@@ -211,7 +211,7 @@ With $f(0, 0) = 0$, the global minimiser is reached in one step.
 ### (a) `[5]`
 
 - **(i)** An analyst fits the model $y = \beta_0 + \beta_1 x$ to the data points $(0, 1)$, $(1, 3)$ and $(2, 4)$ by least squares. Write the least-squares objective as a quadratic programme $\frac{1}{2}\beta^T H \beta + c^T \beta + \text{constant}$ by identifying $H = X^T X$ and $c = -X^T y$, and then solve the normal equations for $\beta_0$ and $\beta_1$. `[3]`
-- **(ii)** For the quadratic programme: minimise $f(x) = \frac{1}{2}x^T H x + c^T x$ with $H = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix}$ and $c = \begin{bmatrix} -6 \\ -5 \end{bmatrix}$, determine the definiteness of $H$, state what it implies about the minimiser, and find the minimiser and the minimum value. `[2]`
+- **(ii)** For the quadratic programme: minimise $f(x) = \frac{1}{2}x^T H x + c^T x$ with $H = \begin{bmatrix} 4 & 1 \\\\ 1 & 2 \end{bmatrix}$ and $c = \begin{bmatrix} -6 \\\\ -5 \end{bmatrix}$, determine the definiteness of $H$, state what it implies about the minimiser, and find the minimiser and the minimum value. `[2]`
 
 ### (b) `[5]`
 
@@ -240,7 +240,7 @@ $$3\beta_0 + 4.5 = 8 \implies 3\beta_0 = 3.5 \implies \beta_0 = \frac{7}{6} \app
 
 #### (a)(ii) Definiteness and QP Solution `[2]`
 
-For $H = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix}$:
+For $H = \begin{bmatrix} 4 & 1 \\\\ 1 & 2 \end{bmatrix}$:
 - Leading principal minor $\Delta_1 = 4 > 0$
 - Leading principal minor $\Delta_2 = \det(H) = (4)(2) - (1)(1) = 7 > 0$
 
@@ -305,12 +305,12 @@ $$V(0.25, 0.75) = 3(0.25)^2 + (0.75)^2 = 3(0.0625) + 0.5625 = 0.1875 + 0.5625 = 
 ### (a) `[5]`
 
 - **(i)** For a single standardised feature with ordinary least-squares estimate $z = 6$, the LASSO estimate is $\hat{\beta}_L = \operatorname{sign}(z)\max(|z| - \lambda, 0)$ and the ridge estimate is $\hat{\beta}_R = \frac{z}{1 + \lambda}$. Compute both estimates for $\lambda = 2$ and for $\lambda = 7$, and explain which penalty performs feature selection and why. `[3]`
-- **(ii)** Is the set $S = \{(x, y) : y \ge x^2,\; x + y \le 2\}$ convex? Is the function $f(x, y) = x^2 + 6xy + 2y^2$ convex? Justify both answers. `[2]`
+- **(ii)** Is the set $S = \{(x, y) : y \ge x^2, x + y \le 2\}$ convex? Is the function $f(x, y) = x^2 + 6xy + 2y^2$ convex? Justify both answers. `[2]`
 
 ### (b) `[5]`
 
 - **(i)** Solve the integer programme by branch and bound, branching first on $x_1$: maximise $Z = 5x_1 + 4x_2$ subject to $2x_1 + x_2 \le 8$, $x_1 + 3x_2 \le 11$, $x_1, x_2 \ge 0$ and integer. Give the LP relaxation solution at each of the three nodes and identify the optimal integer solution. `[3]`
-- **(ii)** For the LP: minimise $c^T x$ subject to $Ax = b,\; x \ge 0$, with dual: maximise $b^T y$ subject to $A^T y + s = c,\; s \ge 0$, show that the duality gap equals $x^T s$. A primal-dual interior-point method is at the iterate $x = (4, 0.5, 2, 1)$, $s = (0.05, 0.6, 0.1, 0.3)$. Compute the duality gap, the average complementarity $\mu = x^T s / n$, and the target value of $\mu$ for the next iteration when the centring parameter is $\sigma = 0.2$. `[2]`
+- **(ii)** For the LP: minimise $c^T x$ subject to $Ax = b, x \ge 0$, with dual: maximise $b^T y$ subject to $A^T y + s = c, s \ge 0$, show that the duality gap equals $x^T s$. A primal-dual interior-point method is at the iterate $x = (4, 0.5, 2, 1)$, $s = (0.05, 0.6, 0.1, 0.3)$. Compute the duality gap, the average complementarity $\mu = x^T s / n$, and the target value of $\mu$ for the next iteration when the centring parameter is $\sigma = 0.2$. `[2]`
 
 ### Answer
 
@@ -328,7 +328,7 @@ With $z = 6$:
 
 #### (a)(ii) Convexity of Set and Function `[2]`
 
-1. **Set $S = \{(x, y) : y \ge x^2,\; x + y \le 2\}$:** **Yes, convex.**
+1. **Set $S = \{(x, y) : y \ge x^2, x + y \le 2\}$:** **Yes, convex.**
    - $y \ge x^2$ is the epigraph of the convex function $g(x) = x^2$ (since $g''(x) = 2 > 0$), so it is a convex set.
    - $x + y \le 2$ is a closed half-space, which is a convex set.
    - $S$ is the **intersection of two convex sets**, hence convex.

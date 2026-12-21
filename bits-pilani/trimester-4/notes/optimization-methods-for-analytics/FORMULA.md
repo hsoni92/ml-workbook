@@ -209,7 +209,7 @@ Explained in [Week 7 note](week-07/01-quadratic-programming-notes.md). Condition
 - KKT complementary slackness: $\mu_i^*(C_i\omega^*+d_i)=0$
   - Use when: certifying or solving a constrained optimum. $\lambda$ are equality multipliers (sign free), $\mu$ inequality multipliers ($\ge 0$). An inactive inequality has $\mu_i=0$; on an active one $\mu_i>0$ is the marginal value of relaxing it.
   - Watch out: for a convex QP, KKT implies a global optimum; for non-convex problems it is only a local candidate.
-- Equality-only KKT as one linear system: $\begin{bmatrix}H&A^\top\\A&0\end{bmatrix}\begin{bmatrix}x\\\lambda\end{bmatrix}=\begin{bmatrix}-c\\-b\end{bmatrix}$
+- Equality-only KKT as one linear system: $\begin{bmatrix}H&A^\top\\\\A&0\end{bmatrix}\begin{bmatrix}x\\\\\lambda\end{bmatrix}=\begin{bmatrix}-c\\\\-b\end{bmatrix}$
   - Use when: all constraints are equalities (or after guessing the active set). This is just stationarity plus primal feasibility written in matrix form.
 - Least-squares objective: $\min_\beta\ \tfrac12\lVert y-X\beta\rVert^2$, with $H=X^\top X\succeq 0$ and $c=-X^\top y$
   - Use when: OLS as an unconstrained convex QP.
@@ -413,13 +413,13 @@ Worked example A: $\min\ \tfrac12(x_1^2+x_2^2)-2x_1-2x_2$ s.t. $x_1+x_2-2\le 0$.
 
 - Guess inactive ($\mu=0$): stationarity gives $x=(2,2)$. Check: $2+2-2=2>0$, so the constraint is violated. Reject.
 - Guess active: stationarity gives $x_1-2+\mu=0,\ x_2-2+\mu=0$, so $x_1=x_2=2-\mu$; the active constraint $x_1+x_2=2$ gives $2(2-\mu)=2$, so $\mu=1$ and $x=(1,1)$.
-- Matrix form of the same system: $\begin{bmatrix}1&0&1\\0&1&1\\1&1&0\end{bmatrix}\begin{bmatrix}x_1\\x_2\\\mu\end{bmatrix}=\begin{bmatrix}2\\2\\2\end{bmatrix}$, solved by $(1,1,1)$.
+- Matrix form of the same system: $\begin{bmatrix}1&0&1\\\\0&1&1\\\\1&1&0\end{bmatrix}\begin{bmatrix}x_1\\\\x_2\\\\\mu\end{bmatrix}=\begin{bmatrix}2\\\\2\\\\2\end{bmatrix}$, solved by $(1,1,1)$.
 - Verify: stationarity $1-2+1=0$ in both coordinates; feasibility $1+1-2=0\le 0$; $\mu=1\ge 0$; complementary slackness $\mu\cdot 0=0$. Objective: $\tfrac12(2)-2-2=-3$. $H\succ 0$, so this is the global minimum.
 - If the limit were relaxed to $x_1+x_2-5\le 0$: the inactive guess $x=(2,2)$ gives $4-5=-1\le 0$, feasible, with $\mu=0$. The constraint does not bind.
 
 Worked example B (equality only): $\min\ \tfrac12(x_1^2+x_2^2)$ s.t. $x_1+x_2-1=0$. Here $H=I,\ c=0,\ A=(1,\ 1),\ b=-1$.
 
-- Linear system: $\begin{bmatrix}1&0&1\\0&1&1\\1&1&0\end{bmatrix}\begin{bmatrix}x_1\\x_2\\\lambda\end{bmatrix}=\begin{bmatrix}0\\0\\1\end{bmatrix}$ gives $x=(0.5,\ 0.5),\ \lambda=-0.5$. Check: $x_1+\lambda=0$ and $x_1+x_2=1$. (Equality multipliers may be negative.)
+- Linear system: $\begin{bmatrix}1&0&1\\\\0&1&1\\\\1&1&0\end{bmatrix}\begin{bmatrix}x_1\\\\x_2\\\\\lambda\end{bmatrix}=\begin{bmatrix}0\\\\0\\\\1\end{bmatrix}$ gives $x=(0.5,\ 0.5),\ \lambda=-0.5$. Check: $x_1+\lambda=0$ and $x_1+x_2=1$. (Equality multipliers may be negative.)
 
 Worked example C (convex NLP in Week 12 form): $\min\ x_1^2+x_2^2$ s.t. $g(x)=-x_1-x_2\le b=-2$ (that is, $x_1+x_2\ge 2$).
 
@@ -456,13 +456,13 @@ Worked example 1D: $f(x)=x^4-4x$, so $f'=4x^3-4,\ f''=12x^2$; start $x_0=2$.
 - $f'(2)=32-4=28,\ f''(2)=48$. $\Delta x=-28/48=-0.5833$, so $x_1=1.4167$.
 - Next step: $f'(1.4167)=7.3727,\ f''=24.083$, $\Delta x=-0.3061$, so $x_2=1.1105$, moving toward the minimiser $x=1$ (where $f'=0$, $f''=12>0$).
 
-Worked example 2D (quadratic, one step is exact): $f(x)=\tfrac12x^\top Hx+c^\top x$ with $H=\begin{bmatrix}4&1\\1&3\end{bmatrix},\ c=\begin{bmatrix}-1\\-2\end{bmatrix}$; start $x_0=(0,0)$.
+Worked example 2D (quadratic, one step is exact): $f(x)=\tfrac12x^\top Hx+c^\top x$ with $H=\begin{bmatrix}4&1\\\\1&3\end{bmatrix},\ c=\begin{bmatrix}-1\\\\-2\end{bmatrix}$; start $x_0=(0,0)$.
 
 - Hessian check: trace $7$, determinant $4\cdot 3-1\cdot 1=11$; eigenvalues $\tfrac{7\pm\sqrt5}{2}=4.618,\ 2.382$, both positive, so $H\succ 0$ (bowl).
 - $\nabla f(x_0)=Hx_0+c=(-1,\ -2)$. Solve $Hd=(1,\ 2)$: $4d_1+d_2=1,\ d_1+3d_2=2$. From the second, $d_1=2-3d_2$; then $8-12d_2+d_2=1$, so $d_2=7/11=0.6364,\ d_1=1/11=0.0909$.
 - Check: $4/11+7/11=1$ and $1/11+21/11=2$. New gradient $Hd+c=(1-1,\ 2-2)=(0,0)$, so $x_1=(1/11,\ 7/11)$ is the exact minimiser.
 
-Worked example (course Rosenbrock): at $(-1.2,\ 1)$, $\nabla f\approx(-215.6,\ -88)$ and $H\approx\begin{bmatrix}1330&480\\480&200\end{bmatrix}$. Solving $Hd=-\nabla f$ gives $d\approx(0.0247,\ 0.3807)$ and $x_1\approx(-1.1753,\ 1.3807)$. The direction is not $-\nabla f$; $H$ rotates and rescales it.
+Worked example (course Rosenbrock): at $(-1.2,\ 1)$, $\nabla f\approx(-215.6,\ -88)$ and $H\approx\begin{bmatrix}1330&480\\\\480&200\end{bmatrix}$. Solving $Hd=-\nabla f$ gives $d\approx(0.0247,\ 0.3807)$ and $x_1\approx(-1.1753,\ 1.3807)$. The direction is not $-\nabla f$; $H$ rotates and rescales it.
 
 ### 14.5 Projection onto a box, a hyperplane, and the tangent space
 
@@ -549,7 +549,7 @@ Steps (FOC and SOC, one variable):
 
 Worked example (illustrative profit): $P(x)=150x-x^2$. $P'=150-2x=0$ gives $x^*=75$ (marginal benefit equals marginal cost); $P''=-2<0$ for every $x$, so $P$ is concave and $x^*=75$ is the global maximum with $P(75)=11250-5625=5625$.
 
-Hessian classification example: $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ has trace $2$ and determinant $1-4=-3$, so eigenvalues $1\pm 2=3,\ -1$ (mixed signs), which is indefinite (a saddle). Compare $\begin{bmatrix}4&1\\1&3\end{bmatrix}$ in 14.4, which is positive definite.
+Hessian classification example: $\begin{bmatrix}1&2\\\\2&1\end{bmatrix}$ has trace $2$ and determinant $1-4=-3$, so eigenvalues $1\pm 2=3,\ -1$ (mixed signs), which is indefinite (a saddle). Compare $\begin{bmatrix}4&1\\\\1&3\end{bmatrix}$ in 14.4, which is positive definite.
 
 Expected-cost positive-part example: ordering $Q=250$ with demand $D=200$ gives $(Q-D)^+=50$ and $(D-Q)^+=0$ (holding cost applies, no shortage).
 

@@ -85,7 +85,7 @@ $$ p = \big(I - A^\top(AA^\top)^{-1}A\big)s, \qquad Ap = 0. $$
 
 Here $I$ is the identity matrix and the bracket is the matrix that strips from $s$ its component along the constraint normals.
 
-**Worked example (tangent direction).** One active constraint $x_1 + x_2 = \text{const}$, so $A = [1\;\;1]$, and $s = (3,-1)$.
+**Worked example (tangent direction).** One active constraint $x_1 + x_2 = \text{const}$, so $A = [1  1]$, and $s = (3,-1)$.
 1. $AA^\top = 2$, and $As = 3 - 1 = 2$.
 2. The crossing component is $A^\top (AA^\top)^{-1} A s = (1,1)\cdot\tfrac{2}{2} = (1,1)$.
 3. $p = s - (1,1) = (2,-2)$. Check: $Ap = 2 - 2 = 0$.
@@ -137,10 +137,10 @@ On each segment the objective is a one-dimensional function, $q(x(t)) = \tfrac12
 | Cauchy point | First genuine minimum along the projected path |
 
 **Worked example (breakpoints and segments).** Minimise $f(x) = \tfrac12(x_1^2 + x_2^2) - 4x_1 - x_2$ with $x_1 \le 2$ and $x_2 \ge 1$, starting from $(1,2)$.
-1. Gradient: $(x_1 - 4,\; x_2 - 1) = (-3, 1)$, so the move direction $-g$ is $(3,-1)$.
+1. Gradient: $(x_1 - 4, x_2 - 1) = (-3, 1)$, so the move direction $-g$ is $(3,-1)$.
 2. Breakpoint for $x_1$ (upper bound 2, $g_1 < 0$): $t_1 = (1-2)/(-3) = \tfrac13$.
 3. Breakpoint for $x_2$ (lower bound 1, $g_2 > 0$): $t_2 = (2-1)/1 = 1$.
-4. Segment 1, $t \in [0,\tfrac13]$: $x(t) = (1+3t,\; 2-t)$. Then $\tfrac{d}{dt}q = 3(1+3t) - (2-t) - 12 + 1 = 10t - 10$, which is zero at $t=1$, beyond $\tfrac13$. The minimum is at the right endpoint, so continue. At $t = \tfrac13$ the point is $(2, \tfrac53)$.
+4. Segment 1, $t \in [0,\tfrac13]$: $x(t) = (1+3t, 2-t)$. Then $\tfrac{d}{dt}q = 3(1+3t) - (2-t) - 12 + 1 = 10t - 10$, which is zero at $t=1$, beyond $\tfrac13$. The minimum is at the right endpoint, so continue. At $t = \tfrac13$ the point is $(2, \tfrac53)$.
 5. Segment 2, $t \in [\tfrac13, 1]$: $x_1$ is stuck at 2, so $x(t) = (2, 2-t)$ and $\tfrac{d}{dt}q = -(2-t) + 1 = t - 1$, zero at $t = 1$, again the endpoint. The point there is $(2,1)$.
 6. After $t=1$ both variables sit on bounds and the path does not move. The minimum along the path is $(2,1)$.
 
@@ -191,8 +191,8 @@ Now we put numbers on all of this.
 **Example 1: one dimension, a step that overshoots.** Minimise $\tfrac12x^2 - 4x$ with $0 \le x \le 3$. The unconstrained minimum is 4, outside the interval. From $x_0 = 1$: the gradient is $x - 4 = -3$, so with step 1 the trial point is $1 + 3 = 4$. This breaks the upper bound, and $P(4) = 3$. Since the constrained optimum is at the bound, one projected step lands on it. A step that looks too large can reach the active boundary at once and still be correct.
 
 **Example 2: two dimensions, partial correction.** Minimise $\tfrac12(x_1-2)^2 + \tfrac12(x_2-4)^2$ with $0\le x_1, x_2\le 3$, from $(0,1)$. The unconstrained target is $(2,4)$.
-1. Gradient: $(x_1 - 2,\; x_2 - 4) = (-2,-3)$.
-2. $t = \tfrac12$: trial $(0 + 1,\; 1 + 1.5) = (1, 2.5)$, already feasible, so projection leaves it alone.
+1. Gradient: $(x_1 - 2, x_2 - 4) = (-2,-3)$.
+2. $t = \tfrac12$: trial $(0 + 1, 1 + 1.5) = (1, 2.5)$, already feasible, so projection leaves it alone.
 3. $t = 1$: trial $(2, 4)$. Only $x_2 = 4$ breaks its upper bound 3, so $P(2,4) = (2,3)$.
 4. Projection touched only the offending coordinate. $(2,3)$ is the constrained optimum.
 

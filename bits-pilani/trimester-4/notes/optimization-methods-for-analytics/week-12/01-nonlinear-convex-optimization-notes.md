@@ -147,7 +147,11 @@ Equality constraints add multipliers with no sign restriction. For a convex prob
 Piecewise-linear approximation applies to a separable convex objective $f(x)=\sum_if_i(x_i)$: choose breakpoints for each variable, evaluate $f_i$ there, replace each curve by segments and solve the resulting LP. It is an approximation whose quality depends on the range and spacing of breakpoints. For $f(x)=x^2$ on $[0,2]$ with breakpoints $0,1,2$ (values $0,1,4$), the approximation at $x=1.5$ is $\frac{1+4}{2}=2.5$ versus the true $2.25$, and at $x=0.5$ it is $0.5$ versus $0.25$. It overestimates between breakpoints (the chord lies above a convex graph), and adding breakpoints shrinks the error.
 
 ### Worked example: the portfolio
-Two assets, expected returns $\mu=(0.10,\,0.06)$, covariance matrix $Q=\begin{pmatrix}0.04&0\\0&0.01\end{pmatrix}$ (variances of the two assets; no covariance), risk limit $\rho=0.15$ so $\rho^2=0.0225$. Weights $x=(t,\,1-t)$ satisfy the budget; $x\ge 0$ means $0\le t\le 1$.
+Two assets, expected returns $\mu=(0.10, 0.06)$, risk limit $\rho=0.15$ so $\rho^2=0.0225$, and covariance matrix (variances of the two assets; no covariance):
+
+$$Q = \begin{pmatrix}0.04 & 0 \\ 0 & 0.01\end{pmatrix}.$$
+
+Weights $x=(t, 1-t)$ satisfy the budget; $x\ge 0$ means $0\le t\le 1$.
 
 Step 1, classify. $Q$ is diagonal with positive entries, so it is PSD and $x^{\mathsf T}Qx$ is convex; its sublevel set is convex. Return is linear, so maximising it is maximising a concave function over a convex set: a convex problem, and a KKT point will be global.
 

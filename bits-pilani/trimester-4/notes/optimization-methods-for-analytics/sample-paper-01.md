@@ -239,7 +239,7 @@ A dietitian chooses units of food F1 (cost INR $3$ per unit; $2$ protein and $1$
 
 $\min Z = 3x_1 + 2x_2 \quad \text{s.t. } 2x_1 + x_2 \ge 8,\ x_1 + 2x_2 \ge 10,\ x_1, x_2 \ge 0.$
 
-Here $c = (3,2)^\top$, $b = (8,10)^\top$, $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.
+Here $c = (3,2)^\top$, $b = (8,10)^\top$, $A = \begin{pmatrix} 2 & 1 \\\\ 1 & 2 \end{pmatrix}$.
 
 **(b) Dual.** The primal is $\min c^\top x$, $Ax \ge b$, $x \ge 0$, so the dual is $\max b^\top y$, $A^\top y \le c$, $y \ge 0$. One dual variable per primal constraint: $y_1$ = price per protein unit, $y_2$ = price per fibre unit.
 
@@ -369,10 +369,10 @@ Consider $f(x,y) = x^3 + y^3 - 3xy$.
 
 **(b)** Hessian:
 
-$H = \begin{pmatrix} 6x & -3 \\ -3 & 6y \end{pmatrix}.$
+$H = \begin{pmatrix} 6x & -3 \\\\ -3 & 6y \end{pmatrix}.$
 
-- At $(0,0)$: $H = \begin{pmatrix} 0 & -3 \\ -3 & 0 \end{pmatrix}$, $\det H = -9 < 0$ (eigenvalues $\pm 3$), indefinite. **Saddle point**, $f = 0$. (Check: $f(t,t) = 2t^3 - 3t^2 < 0$ for small $t > 0$ while $f(t,-t) = 3t^2 > 0$.)
-- At $(1,1)$: $H = \begin{pmatrix} 6 & -3 \\ -3 & 6 \end{pmatrix}$, $f_{xx} = 6 > 0$ and $\det H = 36 - 9 = 27 > 0$ (eigenvalues $9, 3$), positive definite. **Local minimum**, $f(1,1) = 1 + 1 - 3 = -1$.
+- At $(0,0)$: $H = \begin{pmatrix} 0 & -3 \\\\ -3 & 0 \end{pmatrix}$, $\det H = -9 < 0$ (eigenvalues $\pm 3$), indefinite. **Saddle point**, $f = 0$. (Check: $f(t,t) = 2t^3 - 3t^2 < 0$ for small $t > 0$ while $f(t,-t) = 3t^2 > 0$.)
+- At $(1,1)$: $H = \begin{pmatrix} 6 & -3 \\\\ -3 & 6 \end{pmatrix}$, $f_{xx} = 6 > 0$ and $\det H = 36 - 9 = 27 > 0$ (eigenvalues $9, 3$), positive definite. **Local minimum**, $f(1,1) = 1 + 1 - 3 = -1$.
 
 **(c)** **No.** Along $x = y = -t$: $f = -2t^3 - 3t^2 \to -\infty$ as $t \to \infty$, so $f$ is unbounded below and has no global minimum. Also $f_{xx} = 6x = -6t < 0$ at $(-t,-t)$ for $t > 0$, so the Hessian is not positive semidefinite there, $f$ is not convex on $\mathbb{R}^2$, and a local minimum carries no global guarantee.
 
@@ -390,7 +390,7 @@ A cost function is $g(x,y) = 2x^2 + 3y^2 + 2xy - 10x - 14y$.
 
 #### Answer
 
-**(a)** $\nabla g = (4x + 2y - 10,\ 6y + 2x - 14)$, $H = \begin{pmatrix} 4 & 2 \\ 2 & 6 \end{pmatrix}$, constant. Leading minors: $4 > 0$, $\det H = 24 - 4 = 20 > 0$. $H$ is positive definite (eigenvalues $5 \pm \sqrt{5} > 0$), so $g$ is **strictly convex** on $\mathbb{R}^2$.
+**(a)** $\nabla g = (4x + 2y - 10,\ 6y + 2x - 14)$, $H = \begin{pmatrix} 4 & 2 \\\\ 2 & 6 \end{pmatrix}$, constant. Leading minors: $4 > 0$, $\det H = 24 - 4 = 20 > 0$. $H$ is positive definite (eigenvalues $5 \pm \sqrt{5} > 0$), so $g$ is **strictly convex** on $\mathbb{R}^2$.
 
 **(b)** Solve $4x + 2y = 10$ and $2x + 6y = 14$. From the first, $y = 5 - 2x$; substitute: $2x + 30 - 12x = 14 \Rightarrow x = 1.6$, $y = 1.8$. By strict convexity this stationary point is the **unique global minimizer**:
 

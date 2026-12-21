@@ -85,16 +85,26 @@ Definiteness gives uniqueness; semidefiniteness gives convexity without it.
 
 **Reading $H$ entry by entry.** The diagonal entries are each variable's own curvature (in a portfolio, the asset variances). The off-diagonal entries are interactions: they create cross terms such as $x_1 x_2$ (the covariances). Two small cases:
 
-- $H = \begin{bmatrix}4&0\\0&2\end{bmatrix}$ gives $\tfrac{1}{2}x^\top Hx = 2x_1^2 + x_2^2$. No cross term, so the surface curves along each axis independently.
-- $H = \begin{bmatrix}4&2\\2&3\end{bmatrix}$ gives $2x_1^2 + 2x_1x_2 + 1.5x_2^2$. The cross term tilts the geometry.
+- Two small cases:
+
+  $$H = \begin{bmatrix}4&0\\0&2\end{bmatrix}$$
+
+  gives $\tfrac{1}{2}x^\top Hx = 2x_1^2 + x_2^2$. No cross term, so the surface curves along each axis independently.
+- And:
+
+  $$H = \begin{bmatrix}4&2\\2&3\end{bmatrix}$$
+
+  gives $2x_1^2 + 2x_1x_2 + 1.5x_2^2$. The cross term tilts the geometry.
 
 $H$ itself has no fixed business meaning: it is a covariance matrix in a portfolio, an interaction or increasing-cost effect in production, and the Hessian of a loss in machine learning.
 
 **Stationarity is only half an answer.** Setting the gradient to zero gives $Hx + c = 0$, so if $H$ is invertible the candidate is $x = -H^{-1}c$. Whether that candidate is a minimum depends on $H$: positive definite makes it the unique global minimum, semidefinite allows a minimum that may not be unique, indefinite allows a saddle. The one-variable lesson from week 4 (zero slope is not enough, read the curvature) now appears in matrix form.
 
-**Worked example.** Take $f(x) = 2x_1^2 + x_2^2 - 4x_1 - 2x_2$. This is $H = \begin{bmatrix}4&0\\0&2\end{bmatrix}$ and $c = (-4,-2)$.
+**Worked example.** Take $f(x) = 2x_1^2 + x_2^2 - 4x_1 - 2x_2$. This has:
 
-1. Gradient: $Hx + c = (4x_1 - 4,\; 2x_2 - 2)$.
+$$H = \begin{bmatrix}4&0\\0&2\end{bmatrix}, \quad c = (-4, -2).$$
+
+1. Gradient: $Hx + c = (4x_1 - 4, 2x_2 - 2)$.
 2. Set to zero: $x_1 = 1$, $x_2 = 1$, so the candidate is $(1,1)$.
 3. Both diagonal entries (4 and 2) are positive, so $H \succ 0$. The point $(1,1)$ is the unique global minimum, with $f = 2 + 1 - 4 - 2 = -3$.
 
@@ -153,7 +163,7 @@ Here $C_i$ and $d_i$ are the $i$-th row of $C$ and entry of $d$. For a convex QP
 
 **Dual feasibility is more than a sign rule.** Each multiplier is the marginal effect of relaxing its restriction, a shadow value. Requiring $\mu \ge 0$ checks that this value points the right way for an inequality written "at most zero". So the conditions do two jobs: they test optimality, and they show which restrictions drive the decision and what each is worth.
 
-**Worked example.** Reuse $f(x) = 2x_1^2 + x_2^2 - 4x_1 - 2x_2$ and add a budget cap $x_1 + x_2 \le 1$, written $x_1 + x_2 - 1 \le 0$ (so $C = [1\;1]$, $d = -1$, no equalities).
+**Worked example.** Reuse $f(x) = 2x_1^2 + x_2^2 - 4x_1 - 2x_2$ and add a budget cap $x_1 + x_2 \le 1$, written $x_1 + x_2 - 1 \le 0$ (so $C = [1 1]$, $d = -1$, no equalities).
 
 1. The unconstrained minimum $(1,1)$ has $x_1 + x_2 = 2 > 1$. It is infeasible, so the cap must bind. Guess it is active: $x_1 + x_2 = 1$.
 2. Stationarity: $4x_1 - 4 + \mu = 0$ and $2x_2 - 2 + \mu = 0$. So $x_1 = 1 - \mu/4$, $x_2 = 1 - \mu/2$.
@@ -200,12 +210,19 @@ flowchart LR
   normal -->|solve| betastar["beta*"]
 ```
 
-**Worked example (illustrative data).** Three observations with an intercept: $(x,y) = (1,1), (2,2), (3,2)$. Then
-$X = \begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}$ and $y = (1,2,2)^\top$.
+**Worked example (illustrative data).** Three observations with an intercept: $(x,y) = (1,1), (2,2), (3,2)$. Then:
 
-1. $X^\top X = \begin{bmatrix}3&6\\6&14\end{bmatrix}$ and $X^\top y = (5, 11)^\top$.
-2. Determinant: $3 \cdot 14 - 6 \cdot 6 = 6$, so $(X^\top X)^{-1} = \tfrac16\begin{bmatrix}14&-6\\-6&3\end{bmatrix}$.
-3. $\beta^\star = \tfrac16(14\cdot5 - 6\cdot11,\; -6\cdot5 + 3\cdot11) = \tfrac16(4, 3) = (\tfrac23, \tfrac12)$.
+$$X = \begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}, \quad y = (1,2,2)^\top.$$
+
+1. Normal matrix and right-hand side:
+
+   $$X^\top X = \begin{bmatrix}3&6\\6&14\end{bmatrix}, \quad X^\top y = (5, 11)^\top.$$
+
+2. Determinant: $3 \cdot 14 - 6 \cdot 6 = 6$, so:
+
+   $$(X^\top X)^{-1} = \tfrac16\begin{bmatrix}14&-6\\-6&3\end{bmatrix}.$$
+
+3. $\beta^\star = \tfrac16(14\cdot5 - 6\cdot11, -6\cdot5 + 3\cdot11) = \tfrac16(4, 3) = (\tfrac23, \tfrac12)$.
 4. Predictions: $\tfrac76, \tfrac53, \tfrac{13}{6}$. Residuals: $-\tfrac16, \tfrac13, -\tfrac16$. They sum to zero, as the normal equations require when an intercept is present.
 5. $\mathrm{SSE} = \tfrac1{36} + \tfrac4{36} + \tfrac1{36} = \tfrac16$.
 

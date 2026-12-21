@@ -29,7 +29,7 @@ Covers weeks 5-8 (gradient descent, Newton's method, QP and KKT, gradient projec
 
 Common data for Q.1 and Q.2.1. Let
 
-$f(x) = \tfrac12 x^\top H x + c^\top x = 2x_1^2 + 2x_1x_2 + 1.5x_2^2 - 2x_1 - x_2$, with $H=\begin{bmatrix}4&2\\2&3\end{bmatrix}$ and $c=\begin{bmatrix}-2\\-1\end{bmatrix}$.
+$f(x) = \tfrac12 x^\top H x + c^\top x = 2x_1^2 + 2x_1x_2 + 1.5x_2^2 - 2x_1 - x_2$, with $H=\begin{bmatrix}4&2\\\\2&3\end{bmatrix}$ and $c=\begin{bmatrix}-2\\\\-1\end{bmatrix}$.
 
 ### Q.1.1 — Gradient Descent Iterations and Exact Line Search (12 Marks)
 
@@ -39,7 +39,7 @@ $f(x) = \tfrac12 x^\top H x + c^\top x = 2x_1^2 + 2x_1x_2 + 1.5x_2^2 - 2x_1 - x_
 
 #### Answer
 
-**(a)** $\nabla f(x) = Hx + c = \begin{bmatrix}4x_1+2x_2-2\\2x_1+3x_2-1\end{bmatrix}$ and $\nabla^2 f = H$ (constant).
+**(a)** $\nabla f(x) = Hx + c = \begin{bmatrix}4x_1+2x_2-2\\\\2x_1+3x_2-1\end{bmatrix}$ and $\nabla^2 f = H$ (constant).
 
 Leading principal minors: $4>0$ and $\det H = 12-4 = 8>0$, so $H\succ 0$. The quadratic is strictly convex and has a unique global minimiser.
 
@@ -49,26 +49,26 @@ $$x^\star=(0.5,\,0)^\top,\qquad f(x^\star)=2(0.25)-2(0.5)=-0.5$$
 
 **(b)** Write the update first, $x_{k+1}=x_k-0.1\,\nabla f(x_k)$, since every row of the table comes from it.
 
-At $x_0=(1,1)$ (we need the gradient and $f$ here before the first step): $\nabla f=(4+2-2,\;2+3-1)=(4,4)$, $f(x_0)=2+2+1.5-2-1=2.5$.
+At $x_0=(1,1)$ (we need the gradient and $f$ here before the first step): $\nabla f=(4+2-2, 2+3-1)=(4,4)$, $f(x_0)=2+2+1.5-2-1=2.5$.
 
 | $k$ | $x_k$ | $f(x_k)$ | $\nabla f(x_k)$ |
 |-----|-------|----------|-----------------|
-| 0 | $(1,\;1)$ | $2.5000$ | $(4,\;4)$ |
-| 1 | $(0.6,\;0.6)$ | $0.1800$ | $(1.6,\;2.0)$ |
-| 2 | $(0.44,\;0.40)$ | $-0.3008$ | $(0.56,\;1.08)$ |
-| 3 | $(0.384,\;0.292)$ | $-0.4129$ | $(0.12,\;0.644)$ |
+| 0 | $(1, 1)$ | $2.5000$ | $(4, 4)$ |
+| 1 | $(0.6, 0.6)$ | $0.1800$ | $(1.6, 2.0)$ |
+| 2 | $(0.44, 0.40)$ | $-0.3008$ | $(0.56, 1.08)$ |
+| 3 | $(0.384, 0.292)$ | $-0.4129$ | $(0.12, 0.644)$ |
 
-Sample working: $x_1=(1,1)-0.1(4,4)=(0.6,0.6)$; $\nabla f(x_1)=(2.4+1.2-2,\;1.2+1.8-1)=(1.6,2.0)$; $x_2=(0.6-0.16,\;0.6-0.2)=(0.44,0.40)$.
+Sample working: $x_1=(1,1)-0.1(4,4)=(0.6,0.6)$; $\nabla f(x_1)=(2.4+1.2-2, 1.2+1.8-1)=(1.6,2.0)$; $x_2=(0.6-0.16, 0.6-0.2)=(0.44,0.40)$.
 
 $f$ decreases monotonically toward $f^\star=-0.5$, and $\lVert\nabla f\rVert$ falls from $5.657$ to $0.655$, but after three steps the iterate is still far from $x^\star=(0.5,0)$ in the $x_2$ direction.
 
-**(c)** The exact step needs both $g_0^\top g_0$ and $g_0^\top Hg_0$. Here $g_0=(4,4)$, so $g_0^\top g_0=32$. $Hg_0=(16+8,\;8+12)=(24,20)$, so $g_0^\top Hg_0=4(24)+4(20)=176$.
+**(c)** The exact step needs both $g_0^\top g_0$ and $g_0^\top Hg_0$. Here $g_0=(4,4)$, so $g_0^\top g_0=32$. $Hg_0=(16+8, 8+12)=(24,20)$, so $g_0^\top Hg_0=4(24)+4(20)=176$.
 
 $$\alpha_0=\frac{32}{176}=\frac{2}{11}\approx 0.1818$$
 
 $x_1=(1,1)-\tfrac{2}{11}(4,4)=\left(\tfrac{3}{11},\tfrac{3}{11}\right)\approx(0.2727,\,0.2727)$, and $f(x_1)=-\tfrac{9}{22}\approx -0.4091$.
 
-$\nabla f(x_1)=H x_1+c=\left(\tfrac{18}{11}-2,\;\tfrac{15}{11}-1\right)=\left(-\tfrac{4}{11},\,\tfrac{4}{11}\right)$.
+$\nabla f(x_1)=H x_1+c=\left(\tfrac{18}{11}-2, \tfrac{15}{11}-1\right)=\left(-\tfrac{4}{11},\,\tfrac{4}{11}\right)$.
 
 Check: $\nabla f(x_1)^\top\nabla f(x_0)=4\left(-\tfrac{4}{11}\right)+4\left(\tfrac{4}{11}\right)=0$. Exact line search lands where the directional derivative along the old direction is zero, so successive gradients are orthogonal (the zig-zag).
 
@@ -107,7 +107,7 @@ $$\alpha^\ast=\frac{2}{\lambda_{\max}+\lambda_{\min}}=\frac{2}{7}\approx0.2857,\
 
 Iterations for a $10^{6}$ reduction: $k\ge \dfrac{\ln 10^{-6}}{\ln\rho^\ast}=\dfrac{-13.816}{-0.5293}\approx26.1$, so **27 iterations**.
 
-For $\alpha=0.1$: $\rho=\max(|1-0.1(5.5616)|,\;|1-0.1(1.4384)|)=\max(0.4438,\,0.8562)=0.8562$, so $k\ge 13.816/0.1555\approx 88.96$, i.e. **89 iterations**.
+For $\alpha=0.1$: $\rho=\max(|1-0.1(5.5616)|, |1-0.1(1.4384)|)=\max(0.4438,\,0.8562)=0.8562$, so $k\ge 13.816/0.1555\approx 88.96$, i.e. **89 iterations**.
 
 So the "safe but timid" $\alpha=0.1$ needs about $3.3\times$ more iterations than $\alpha^\ast$.
 
@@ -141,7 +141,7 @@ Subtract twice the second from the first: $-4d_2=4$, so $d_2=-1$. Then $4d_1=-4+
 
 $$d_0=(-0.5,\,-1)^\top,\qquad x_1=x_0+d_0=(0.5,\,0)^\top$$
 
-Check: $\nabla f(x_1)=(2+0-2,\;1+0-1)=(0,0)$.
+Check: $\nabla f(x_1)=(2+0-2, 1+0-1)=(0,0)$.
 
 **(c)** For a quadratic, the second-order Taylor model is the function itself, and $H$ is constant. Newton's method jumps to the minimiser of that model, which is the true minimiser. Hence **one step**, from any start, with $f(x_1)=-0.5$ exactly.
 
@@ -166,7 +166,7 @@ Let $f(x_1,x_2)=x_1^4+x_1x_2+(1+x_2)^2$.
 
 $$\nabla f=\begin{bmatrix}4x_1^3+x_2\\ x_1+2x_2+2\end{bmatrix},\qquad \nabla^2 f=\begin{bmatrix}12x_1^2&1\\1&2\end{bmatrix}$$
 
-**(b)** At $x_0=(1,0)$: $f(x_0)=1+0+1=2$, $g_0=(4,3)$, $H_0=\begin{bmatrix}12&1\\1&2\end{bmatrix}$, $\det H_0=23>0$ (and $12>0$), so $H_0\succ0$.
+**(b)** At $x_0=(1,0)$: $f(x_0)=1+0+1=2$, $g_0=(4,3)$, $H_0=\begin{bmatrix}12&1\\\\1&2\end{bmatrix}$, $\det H_0=23>0$ (and $12>0$), so $H_0\succ0$.
 
 Solve $H_0d=-g_0$ (the Newton step minimises the local quadratic model):
 
@@ -178,23 +178,23 @@ $$d_0=\left(-\tfrac{5}{23},-\tfrac{32}{23}\right)\approx(-0.2174,\,-1.3913)$$
 
 $$x_1=\left(\tfrac{18}{23},-\tfrac{32}{23}\right)\approx(0.7826,\,-1.3913)$$
 
-$f(x_1)\approx-0.5606$. $\nabla f(x_1)=(4(0.7826)^3-1.3913,\;0)=(0.5260,\,0)$, so $\lVert\nabla f(x_1)\rVert\approx0.5260$.
+$f(x_1)\approx-0.5606$. $\nabla f(x_1)=(4(0.7826)^3-1.3913, 0)=(0.5260,\,0)$, so $\lVert\nabla f(x_1)\rVert\approx0.5260$.
 
-**(c)** At $x_1$: $H_1=\begin{bmatrix}12(0.7826)^2&1\\1&2\end{bmatrix}=\begin{bmatrix}7.3497&1\\1&2\end{bmatrix}$ (positive definite, $\det=13.70$). Solving $H_1d=-(0.5260,0)^\top$ gives $d_1\approx(-0.0768,\,0.0384)$.
+**(c)** At $x_1$: $H_1=\begin{bmatrix}12(0.7826)^2&1\\\\1&2\end{bmatrix}=\begin{bmatrix}7.3497&1\\\\1&2\end{bmatrix}$ (positive definite, $\det=13.70$). Solving $H_1d=-(0.5260,0)^\top$ gives $d_1\approx(-0.0768,\,0.0384)$.
 
 $$x_2\approx(0.7058,\,-1.3529)$$
 
 | $k$ | $x_k$ | $f(x_k)$ | $\lVert\nabla f(x_k)\rVert$ |
 |-----|-------|----------|-----------------------------|
-| 0 | $(1,\;0)$ | $2.0000$ | $5.0000$ |
-| 1 | $(0.7826,\;-1.3913)$ | $-0.5606$ | $0.5260$ |
-| 2 | $(0.7058,\;-1.3529)$ | $-0.5822$ | $0.0536$ |
+| 0 | $(1, 0)$ | $2.0000$ | $5.0000$ |
+| 1 | $(0.7826, -1.3913)$ | $-0.5606$ | $0.5260$ |
+| 2 | $(0.7058, -1.3529)$ | $-0.5822$ | $0.0536$ |
 
 The true minimiser is $(0.69588,\,-1.34794)$ with $f^\star=-0.58245$. The gradient norm drops by roughly $10\times$ per step here, and the next two iterations give $8.1\times10^{-4}$ and $1.9\times10^{-7}$: the error is being squared (local quadratic convergence), after a slower first step from a distant start.
 
 (Observation: the second gradient component is $0$ from $k=1$ onward because $\partial f/\partial x_2$ is linear in $x$, so the Newton model is exact in that component.)
 
-**(d)** At $(0,0)$: $g=(0,2)$, $H=\begin{bmatrix}0&1\\1&2\end{bmatrix}$ with $\det H=-1<0$, so $H$ is **indefinite** (eigenvalues $\approx-0.414$ and $2.414$). Solving $Hd=-g$: $d_2=0$ from the first row ($d_2=0$), and $d_1+2d_2=-2$ gives $d_1=-2$, so $d=(-2,0)$.
+**(d)** At $(0,0)$: $g=(0,2)$, $H=\begin{bmatrix}0&1\\\\1&2\end{bmatrix}$ with $\det H=-1<0$, so $H$ is **indefinite** (eigenvalues $\approx-0.414$ and $2.414$). Solving $Hd=-g$: $d_2=0$ from the first row ($d_2=0$), and $d_1+2d_2=-2$ gives $d_1=-2$, so $d=(-2,0)$.
 
 $g^\top d=0\cdot(-2)+2\cdot0=0$: the Newton direction is **not a descent direction** (and $f(d)=17>f(0)=1$, so the full step is far worse). Safeguards: modify the Hessian (add $\mu I$ until positive definite), use damping or a line search, or fall back to the gradient direction when $H$ is not positive definite.
 
@@ -243,7 +243,7 @@ $$\min\; f(x)=x_1^2+x_2^2-2x_1-5x_2\quad\text{s.t.}\quad x_1+x_2\le 3,\;\; x_2\l
 
 #### Answer
 
-**(a)** $f=\tfrac12x^\top Hx+c^\top x$ with $H=\begin{bmatrix}2&0\\0&2\end{bmatrix}$, $c=\begin{bmatrix}-2\\-5\end{bmatrix}$. Constraints $Cx+d\le0$:
+**(a)** $f=\tfrac12x^\top Hx+c^\top x$ with $H=\begin{bmatrix}2&0\\\\0&2\end{bmatrix}$, $c=\begin{bmatrix}-2\\\\-5\end{bmatrix}$. Constraints $Cx+d\le0$:
 
 $$C=\begin{bmatrix}1&1\\0&1\end{bmatrix},\quad d=\begin{bmatrix}-3\\-2.4\end{bmatrix}$$
 
@@ -284,7 +284,7 @@ For $\delta=0.1$: first-order estimate $\Delta f^\star\approx-0.5(0.1)=-0.05$. E
 
 ### Q.3.2 — Definiteness, Convexity, and Least Squares as a QP (8 Marks)
 
-- a. For each of $H_1=\begin{bmatrix}4&2\\2&3\end{bmatrix}$, $H_2=\begin{bmatrix}1&3\\3&1\end{bmatrix}$, $H_3=\begin{bmatrix}2&2\\2&2\end{bmatrix}$, classify definiteness and say what a stationary point of $\tfrac12x^\top Hx+c^\top x$ is (when one exists). (3 marks)
+- a. For each of $H_1=\begin{bmatrix}4&2\\\\2&3\end{bmatrix}$, $H_2=\begin{bmatrix}1&3\\\\3&1\end{bmatrix}$, $H_3=\begin{bmatrix}2&2\\\\2&2\end{bmatrix}$, classify definiteness and say what a stationary point of $\tfrac12x^\top Hx+c^\top x$ is (when one exists). (3 marks)
 - b. Fit $y=\beta_0+\beta_1 t$ to the points $(t,y)=(1,1),(2,2),(3,2)$ by ordinary least squares. Map the problem to the standard QP form (give $H$ and $c$), then solve the normal equations and give the SSE. (4 marks)
 - c. Model B has a lower SSE than model A on the same data. Does that make B the better model? (1 mark)
 
@@ -298,7 +298,7 @@ For $\delta=0.1$: first-order estimate $\Delta f^\star\approx-0.5(0.1)=-0.05$. E
 | $H_2$ | $\det=1-9=-8<0$; eigenvalues $-2,\,4$ | Indefinite | Saddle point |
 | $H_3$ | $\det=0$; eigenvalues $0,\,4$ | Positive semidefinite | If $c\in\text{range}(H_3)$, a whole line of global minimisers (convex but not unique); otherwise $f$ is unbounded below |
 
-**(b)** $X=\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}$, $y=(1,2,2)^\top$. Minimising $\tfrac12\lVert y-X\beta\rVert^2$ is an unconstrained convex QP with
+**(b)** $X=\begin{bmatrix}1&1\\\\1&2\\\\1&3\end{bmatrix}$, $y=(1,2,2)^\top$. Minimising $\tfrac12\lVert y-X\beta\rVert^2$ is an unconstrained convex QP with
 
 $$H=X^\top X=\begin{bmatrix}3&6\\6&14\end{bmatrix},\qquad c=-X^\top y=\begin{bmatrix}-5\\-11\end{bmatrix}$$
 
@@ -310,7 +310,7 @@ Subtract twice the first from the second: $2\beta_1=1$, so $\beta_1=0.5$, and $\
 
 $$\beta^\star=\left(\tfrac23,\,\tfrac12\right)\approx(0.6667,\,0.5)$$
 
-Residuals: $1-\left(\tfrac23+\tfrac12\right)=-\tfrac16$, $\;2-\left(\tfrac23+1\right)=\tfrac13$, $\;2-\left(\tfrac23+\tfrac32\right)=-\tfrac16$. Check: $X^\top r=0$. $\text{SSE}=\tfrac1{36}+\tfrac4{36}+\tfrac1{36}=\tfrac16\approx0.1667$.
+Residuals: $1-\left(\tfrac23+\tfrac12\right)=-\tfrac16$, $2-\left(\tfrac23+1\right)=\tfrac13$, $2-\left(\tfrac23+\tfrac32\right)=-\tfrac16$. Check: $X^\top r=0$. $\text{SSE}=\tfrac1{36}+\tfrac4{36}+\tfrac1{36}=\tfrac16\approx0.1667$.
 
 **(c)** Not necessarily. Lower SSE only means a better fit to **this sample** under a **squared** penalty. It does not guarantee generalisation (overfitting, distribution shift) or that squared loss matches the real business cost of under- versus over-prediction.
 
@@ -362,15 +362,15 @@ Minimise $f(x)=(x_1-2)^2+2(x_2-4)^2$ over the box $\Omega=[0,3]\times[0,3]$ usin
 
 #### Answer
 
-$\nabla f(x)=(2(x_1-2),\;4(x_2-4))$.
+$\nabla f(x)=(2(x_1-2), 4(x_2-4))$.
 
 **(a)** Each iteration is gradient step, then clip to the box. $x_0=(1,1)$, $f(x_0)=1+18=19$, $\nabla f(x_0)=(-2,-12)$.
 
 | $k$ | $x_k$ | $\nabla f(x_k)$ | Trial $y_k=x_k-0.25\nabla f$ | $x_{k+1}=P_\Omega(y_k)$ | $f(x_{k+1})$ |
 |-----|-------|-----------------|------------------------------|-------------------------|--------------|
-| 0 | $(1,\;1)$ | $(-2,\;-12)$ | $(1.5,\;4)$ | $(1.5,\;3)$ | $2.2500$ |
-| 1 | $(1.5,\;3)$ | $(-1,\;-4)$ | $(1.75,\;4)$ | $(1.75,\;3)$ | $2.0625$ |
-| 2 | $(1.75,\;3)$ | $(-0.5,\;-4)$ | $(1.875,\;4)$ | $(1.875,\;3)$ | $2.0156$ |
+| 0 | $(1, 1)$ | $(-2, -12)$ | $(1.5, 4)$ | $(1.5, 3)$ | $2.2500$ |
+| 1 | $(1.5, 3)$ | $(-1, -4)$ | $(1.75, 4)$ | $(1.75, 3)$ | $2.0625$ |
+| 2 | $(1.75, 3)$ | $(-0.5, -4)$ | $(1.875, 4)$ | $(1.875, 3)$ | $2.0156$ |
 
 At each step $y_{k,2}=4>3$ is clipped to $3$; the first coordinate is untouched. $x_1$ moves toward $2$ with error halving each step ($1-2\alpha=0.5$): $0.5,\,0.25,\,0.125$. $x_2$ is pinned at the bound $3$ after the first projection. All accepted iterates are feasible; only the trial points may leave $\Omega$.
 
@@ -404,7 +404,7 @@ $$t_1=\frac{1-3}{-2}=1,\qquad t_2=\frac{1-3}{-12}=\frac16$$
 
 Order: $t_2=\tfrac16<t_1=1$. Coordinate $x_2$ hits its bound first.
 
-**(b)** On $[0,\tfrac16]$ no coordinate has been clipped yet, so the path is the straight line $x(t)=(1+2t,\;1+12t)$, direction $d=(2,12)$. For a quadratic with $G=\text{diag}(2,4)$ (Hessian of $f$), the line-search minimiser is
+**(b)** On $[0,\tfrac16]$ no coordinate has been clipped yet, so the path is the straight line $x(t)=(1+2t, 1+12t)$, direction $d=(2,12)$. For a quadratic with $G=\text{diag}(2,4)$ (Hessian of $f$), the line-search minimiser is
 
 $$t^\ast=\frac{-g^\top d}{d^\top Gd}=\frac{4+144}{2(4)+4(144)}=\frac{148}{584}=\frac{37}{146}\approx0.2534$$
 

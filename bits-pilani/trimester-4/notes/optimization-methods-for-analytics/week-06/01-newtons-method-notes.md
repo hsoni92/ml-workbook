@@ -144,7 +144,7 @@ The large off-diagonal entry shows strong coupling between the variables: a narr
 - $d_1=(215.6\cdot200-480\cdot88)/35600=(43120-42240)/35600=880/35600\approx0.0247$
 - $d_2=(1330\cdot88-480\cdot215.6)/35600=(117040-103488)/35600=13552/35600\approx0.3807$
 
-**Step 4, update.** $x_1=(-1.2+0.0247,\;1+0.3807)=(-1.1753,\;1.3807)$.
+**Step 4, update.** $x_1=(-1.2+0.0247, 1+0.3807)=(-1.1753, 1.3807)$.
 
 The Newton direction $(0.0247,\,0.3807)$ is not the negative gradient $(215.6,\,88)$. The Hessian has turned and rescaled it to follow the valley instead of cutting across it. The new point becomes the next start, and both gradient and Hessian are recomputed there.
 

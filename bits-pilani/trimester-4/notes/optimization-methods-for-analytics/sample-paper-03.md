@@ -40,7 +40,7 @@
 
 Consider
 
-$\min\; f(x) = x_1^2 + 2x_2^2 + 3x_3^2 \quad \text{s.t.}\quad g(x) = x_1^2 + x_2 + x_3 - 3 = 0,\quad x_1, x_2, x_3 \ge 0.$
+$\min f(x) = x_1^2 + 2x_2^2 + 3x_3^2 \quad \text{s.t.}\quad g(x) = x_1^2 + x_2 + x_3 - 3 = 0,\quad x_1, x_2, x_3 \ge 0.$
 The current feasible point is $x^{(0)} = (1,1,1)$. Take $x_3$ as the basic variable $y$ and $(x_1, x_2)$ as the nonbasic variables.
 
 - a. Verify that $x^{(0)}$ is feasible and compute $f(x^{(0)})$. (1)
@@ -68,7 +68,7 @@ Sensitivity of the basic variable:
 $\frac{\mathrm{d}y}{\mathrm{d}x} = -B^{-1}N = [-2,\ -1].$
 Reduced gradient:
 
-$\nabla F = \nabla_x f - N^{\mathsf T}(B^{-1})^{\mathsf T}\nabla_y f = \begin{pmatrix}2\\4\end{pmatrix} - \begin{pmatrix}2\\1\end{pmatrix}(6) = \begin{pmatrix}-10\\-2\end{pmatrix}.$
+$\nabla F = \nabla_x f - N^{\mathsf T}(B^{-1})^{\mathsf T}\nabla_y f = \begin{pmatrix}2\\\\4\end{pmatrix} - \begin{pmatrix}2\\\\1\end{pmatrix}(6) = \begin{pmatrix}-10\\\\-2\end{pmatrix}.$
 Note that $\nabla_x f = (2,4)$ would have pointed in a very different direction: the indirect effect through $x_3$ dominates.
 
 **(c)** Direction: $d = -\nabla F = (10, 2)$. Trial points:
@@ -87,7 +87,7 @@ Feasibility: $g = 1.69 + 1.06 + 0.25 - 3 = 0$ and all components positive.
 $f = 1.3^2 + 2(1.06)^2 + 3(0.25)^2 = 1.69 + 2.2472 + 0.1875 = 4.1247 < 6.$
 New gradient: $\nabla f = (2.6,\ 4.24,\ 1.5)$; $N = [2.6,\ 1]$, $B = 1$.
 
-$\nabla F = \begin{pmatrix}2.6\\4.24\end{pmatrix} - \begin{pmatrix}2.6\\1\end{pmatrix}(1.5) = \begin{pmatrix}-1.30\\ 2.74\end{pmatrix},\qquad \|\nabla F\| \approx 3.03.$
+$\nabla F = \begin{pmatrix}2.6\\\\4.24\end{pmatrix} - \begin{pmatrix}2.6\\\\1\end{pmatrix}(1.5) = \begin{pmatrix}-1.30\\\\ 2.74\end{pmatrix},\qquad \|\nabla F\| \approx 3.03.$
 The norm fell from $10.20$ to $3.03$, so progress was made. The second component is now positive, which shows the line has passed the point where moving $x_2$ further helps.
 
 **(e)** At $\alpha_{\max}$ the basic variable $x_3$ reaches its lower bound $0$. The algorithm must **change the basis**: make $x_3$ nonbasic (fixed at its bound) and bring an admissible nonbasic variable that is not at a bound ($x_1$ or $x_2$) into the basis, provided the new $B$ is nonsingular. It then builds a new reduced objective and reduced gradient.
@@ -131,7 +131,7 @@ Direct check: $F'(0.5) = 8(0.5) - 2 = 2$. They agree. Positive gradient means de
 
 Consider the primal problem
 
-$\min\; f(x) = x_1^2 + x_2^2 \quad \text{s.t.}\quad x_1 + 2x_2 \ge 4.$
+$\min f(x) = x_1^2 + x_2^2 \quad \text{s.t.}\quad x_1 + 2x_2 \ge 4.$
 - a. Write the constraint as $h(x) \le 0$, form the Lagrangian with multiplier $\mu \ge 0$, and derive the dual function $q(\mu) = \min_x \mathcal{L}(x,\mu)$. (3)
 - b. Solve the dual problem $\max_{\mu \ge 0} q(\mu)$. (2)
 - c. Solve the primal problem, and state the duality gap. Why does strong duality hold? (3)
@@ -172,7 +172,7 @@ Raising the requirement by one unit increases the optimal cost by about $1.6$. T
 
 ### Q.2.2 — Complementary Slackness in an LP (8 Marks)
 
-Primal: $\min\; 2x_1 + 3x_2$ s.t. $x_1 + x_2 \ge 4$, $x_1 + 3x_2 \ge 6$, $x_1, x_2 \ge 0$.
+Primal: $\min 2x_1 + 3x_2$ s.t. $x_1 + x_2 \ge 4$, $x_1 + 3x_2 \ge 6$, $x_1, x_2 \ge 0$.
 
 - a. Write the dual. (2)
 - b. A planner claims $x = (3,1)$ is optimal. Use complementary slackness to find the dual solution and confirm optimality. (3)
@@ -182,12 +182,12 @@ Primal: $\min\; 2x_1 + 3x_2$ s.t. $x_1 + x_2 \ge 4$, $x_1 + 3x_2 \ge 6$, $x_1, x
 
 **(a)** One dual variable per primal constraint:
 
-$\max\; 4y_1 + 6y_2 \quad \text{s.t.}\quad y_1 + y_2 \le 2,\quad y_1 + 3y_2 \le 3,\quad y_1, y_2 \ge 0.$
+$\max 4y_1 + 6y_2 \quad \text{s.t.}\quad y_1 + y_2 \le 2,\quad y_1 + 3y_2 \le 3,\quad y_1, y_2 \ge 0.$
 **(b)** At $x = (3,1)$: constraint 1 is $3 + 1 = 4$ (tight) and constraint 2 is $3 + 3 = 6$ (tight); both are primal feasible and the cost is $2(3) + 3(1) = 9$.
 
 Both $x_1 > 0$ and $x_2 > 0$, so by complementary slackness both dual constraints must be tight:
 
-$y_1 + y_2 = 2,\qquad y_1 + 3y_2 = 3 \;\Rightarrow\; y_2 = 0.5,\; y_1 = 1.5.$
+$y_1 + y_2 = 2,\qquad y_1 + 3y_2 = 3  \Rightarrow y_2 = 0.5, y_1 = 1.5.$
 Dual feasible ($y \ge 0$, both constraints hold with equality). Dual objective: $4(1.5) + 6(0.5) = 6 + 3 = 9$.
 
 Primal feasible, dual feasible, complementary slackness, and equal objectives ($9 = 9$), so $x = (3,1)$ is optimal with shadow prices $y = (1.5, 0.5)$.
@@ -210,10 +210,10 @@ No dual-feasible vector satisfies complementary slackness with $(6,0)$, so it is
 
 For standardised, centred data, the LASSO objective is
 
-$\min_\beta\; \frac{1}{2n}\|y - X\beta\|_2^2 + \lambda\|\beta\|_1 \;\;\equiv\;\; \min_\beta\; \tfrac12\beta^{\mathsf T}G\beta - c^{\mathsf T}\beta + \lambda\|\beta\|_1 + \text{const},$
+$\min_\beta \frac{1}{2n}\|y - X\beta\|_2^2 + \lambda\|\beta\|_1   \equiv  \min_\beta \tfrac12\beta^{\mathsf T}G\beta - c^{\mathsf T}\beta + \lambda\|\beta\|_1 + \text{const},$
 with $G = \tfrac1n X^{\mathsf T}X$, $c = \tfrac1n X^{\mathsf T}y$. The coordinate update is $\beta_j \leftarrow S\!\left(c_j - \sum_{k \ne j}G_{jk}\beta_k,\ \lambda\right)$ because $G_{jj} = 1$, where $S(z,\lambda) = \mathrm{sign}(z)\max(\lvert z\rvert - \lambda, 0)$.
 
-Given $G = \begin{pmatrix}1 & 0.5\\ 0.5 & 1\end{pmatrix}$ and $c = (1.6,\ 0.9)^{\mathsf T}$:
+Given $G = \begin{pmatrix}1 & 0.5\\\\ 0.5 & 1\end{pmatrix}$ and $c = (1.6,\ 0.9)^{\mathsf T}$:
 
 - a. Evaluate $S(2.4, 0.5)$, $S(-0.3, 0.5)$, $S(-1.2, 0.5)$ and $S(0.5, 0.5)$. (2)
 - b. With $\lambda = 0.5$, start at $\beta = (0,0)$ and perform two full coordinate-descent sweeps. Then verify the optimality (subgradient) condition at the result. (5)
@@ -262,7 +262,7 @@ For $\lambda \ge 1.6$ all coefficients are exactly zero.
 
 Exact solution with both coefficients positive: $G\beta = c - \lambda\mathbf{1} = (1.5,\ 0.8)$:
 
-$\beta_1 + 0.5\beta_2 = 1.5,\quad 0.5\beta_1 + \beta_2 = 0.8 \;\Rightarrow\; \hat\beta = (1.4667,\ 0.0667) = \left(\tfrac{22}{15},\ \tfrac{1}{15}\right).$
+$\beta_1 + 0.5\beta_2 = 1.5,\quad 0.5\beta_1 + \beta_2 = 0.8  \Rightarrow \hat\beta = (1.4667,\ 0.0667) = \left(\tfrac{22}{15},\ \tfrac{1}{15}\right).$
 Both are positive, so the assumption is consistent; the sweeps (1.475, 0.0625) are approaching this limit.
 
 **Pro tip:** Soft-thresholding is the single most examinable LASSO formula. Memorise: magnitude below $\lambda$ gives exactly 0; otherwise shrink the magnitude by $\lambda$ and keep the sign. In coordinate descent always use the **partial residual** correlation $c_j - \sum_{k\ne j}G_{jk}\beta_k$ (not $c_j$ alone) and the **latest** value of the other coefficients. Verify with: nonzero coordinates have residual correlation $= \pm\lambda$; zero coordinates have magnitude $\le \lambda$. The 'smallest $\lambda$ giving all zeros' is $\max_j\lvert c_j\rvert$.
@@ -315,20 +315,20 @@ Decide, with justification, whether each of the following is convex.
 
 **(a)** Hessian:
 
-$H_a = \begin{pmatrix}4 & 1\\ 1 & 2\end{pmatrix},\quad \det H_a = 8 - 1 = 7 > 0,\quad \mathrm{tr} = 6 > 0.$
+$H_a = \begin{pmatrix}4 & 1\\\\ 1 & 2\end{pmatrix},\quad \det H_a = 8 - 1 = 7 > 0,\quad \mathrm{tr} = 6 > 0.$
 Eigenvalues are $3 \pm \sqrt{2} > 0$ (about $4.41$ and $1.59$). $H_a$ is positive definite everywhere, so $f_a$ is **strictly convex**.
 
 **(b)** Hessian:
 
-$H_b = \begin{pmatrix}2 & 4\\ 4 & 2\end{pmatrix},\quad \det H_b = 4 - 16 = -12 < 0.$
+$H_b = \begin{pmatrix}2 & 4\\\\ 4 & 2\end{pmatrix},\quad \det H_b = 4 - 16 = -12 < 0.$
 Eigenvalues are $6$ and $-2$: indefinite, so $f_b$ is **not convex** (and not concave). Concretely, along the direction $(1,-1)$, $f_b(t,-t) = t^2 - 4t^2 + t^2 = -2t^2$ is concave.
 
 **(c)** Hessian:
 
-$H_c = \begin{pmatrix}e^{x} & 0\\ 0 & 12y^2\end{pmatrix}.$
+$H_c = \begin{pmatrix}e^{x} & 0\\\\ 0 & 12y^2\end{pmatrix}.$
 Eigenvalues $e^x > 0$ and $12y^2 \ge 0$, so $H_c \succeq 0$ everywhere: $f_c$ is **convex**. The Hessian is not positive definite on the line $y = 0$ (second eigenvalue zero), so the Hessian test alone does not settle strict convexity. We argue directly instead: $e^x$ and $y^4$ are each strictly convex in their own variable, and a sum of functions strictly convex in separate variables is strictly convex on $\mathbb{R}^2$. So $f_c$ **is strictly convex**, even though $H_c$ is singular on $y = 0$ (strict convexity does not need a positive definite Hessian).
 
-**(d)** The function $g(x,y) = 1 - xy$ has Hessian $\begin{pmatrix}0 & -1\\ -1 & 0\end{pmatrix}$ with eigenvalues $\pm 1$: **indefinite**, so $g$ itself is not convex and this description does not prove convexity of $C$.
+**(d)** The function $g(x,y) = 1 - xy$ has Hessian $\begin{pmatrix}0 & -1\\\\ -1 & 0\end{pmatrix}$ with eigenvalues $\pm 1$: **indefinite**, so $g$ itself is not convex and this description does not prove convexity of $C$.
 
 But the same set can be written as $\ln x + \ln y \ge 0$, i.e. $h(x,y) = -\ln x - \ln y \le 0$ on $x, y > 0$. The Hessian of $h$ is $\mathrm{diag}(1/x^2,\ 1/y^2) \succ 0$, so $h$ is convex and $C$ is a **sublevel set of a convex function**, hence **convex**.
 
@@ -340,7 +340,7 @@ Conclusion: $C$ is convex even though the first algebraic description uses a non
 
 ### Q.4.2 — KKT Verification for a Convex NLP (12 Marks)
 
-$\min\; f(x) = (x_1 - 3)^2 + (x_2 - 2)^2 \quad \text{s.t.}\quad g_1(x) = x_1^2 + x_2^2 \le 5,\quad g_2(x) = x_1 + 2x_2 \le 4.$
+$\min f(x) = (x_1 - 3)^2 + (x_2 - 2)^2 \quad \text{s.t.}\quad g_1(x) = x_1^2 + x_2^2 \le 5,\quad g_2(x) = x_1 + 2x_2 \le 4.$
 - a. Show the problem is convex. (2)
 - b. Show that the unconstrained minimiser is infeasible and that the point on circle $g_1 = 5$ closest to it (the projection) violates $g_2$. (2)
 - c. Verify that $\bar x = (2,1)$ satisfies all four KKT conditions and find the multipliers. (5)
@@ -409,18 +409,18 @@ State whether each statement is True or False and justify in one or two sentence
 
 ### Q.5.1 — LP Dual and Shadow Price (6 Marks)
 
-A firm solves $\max\; 5x_1 + 4x_2$ s.t. $6x_1 + 4x_2 \le 24$ (resource 1), $x_1 + 2x_2 \le 6$ (resource 2), $x_1, x_2 \ge 0$. The optimal primal solution is $x^* = (3,\ 1.5)$.
+A firm solves $\max 5x_1 + 4x_2$ s.t. $6x_1 + 4x_2 \le 24$ (resource 1), $x_1 + 2x_2 \le 6$ (resource 2), $x_1, x_2 \ge 0$. The optimal primal solution is $x^* = (3,\ 1.5)$.
 
 - a. Write the dual and find its optimal solution using complementary slackness. (4)
 - b. Interpret the dual values and predict the optimal profit if resource 1 rises from $24$ to $25$. (2)
 
 #### Answer
 
-**(a)** Dual: $\min\; 24y_1 + 6y_2$ s.t. $6y_1 + y_2 \ge 5$, $4y_1 + 2y_2 \ge 4$, $y_1, y_2 \ge 0$.
+**(a)** Dual: $\min 24y_1 + 6y_2$ s.t. $6y_1 + y_2 \ge 5$, $4y_1 + 2y_2 \ge 4$, $y_1, y_2 \ge 0$.
 
 Primal optimum: $z^* = 5(3) + 4(1.5) = 21$. Both primal constraints are tight at $(3, 1.5)$ ($18 + 6 = 24$ and $3 + 3 = 6$), and both $x_1, x_2 > 0$ so both dual constraints must be tight:
 
-$6y_1 + y_2 = 5,\qquad 4y_1 + 2y_2 = 4 \;\Rightarrow\; y_1 = 0.75,\; y_2 = 0.5.$
+$6y_1 + y_2 = 5,\qquad 4y_1 + 2y_2 = 4  \Rightarrow y_1 = 0.75, y_2 = 0.5.$
 Dual objective: $24(0.75) + 6(0.5) = 18 + 3 = 21 = z^*$. Strong duality holds.
 
 **(b)** $y_1 = 0.75$: one extra unit of resource 1 increases profit by $0.75$ (while the basis stays optimal); $y_2 = 0.5$ is the marginal value of resource 2. Predicted profit with resource 1 at $25$: $21 + 0.75 = 21.75$. (Re-solving the LP gives exactly $21.75$ at $x = (3.25,\ 1.375)$.)
@@ -431,7 +431,7 @@ Dual objective: $24(0.75) + 6(0.5) = 18 + 3 = 21 = z^*$. Strong duality holds.
 
 ### Q.5.2 — KKT with an Active and an Inactive Constraint (6 Marks)
 
-$\min\; f(x) = (x_1 - 2)^2 + (x_2 - 1)^2 \quad \text{s.t.}\quad x_1 + x_2 \le K,\quad x_1 \ge 0,\; x_2 \ge 0.$
+$\min f(x) = (x_1 - 2)^2 + (x_2 - 1)^2 \quad \text{s.t.}\quad x_1 + x_2 \le K,\quad x_1 \ge 0, x_2 \ge 0.$
 - a. For $K = 2$, find the optimal point and the multiplier of the constraint $x_1 + x_2 \le K$ using KKT. (4)
 - b. For $K = 4$, what are the optimal point and multiplier, and why? (2)
 
