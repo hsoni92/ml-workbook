@@ -5,6 +5,8 @@ class notes and video transcripts.
 
 **Revision:** [Mind map](mind-map.md) - one page for the whole course.
 
+**Exam prep:** [Official sample question paper](sample-paper-official.md) with worked solutions.
+
 **Sources:** [transcriptions](transcriptions/) holds per-week class notes
 (`00-module-NN-class-notes.md`) and video transcripts (`.txt`).
 
