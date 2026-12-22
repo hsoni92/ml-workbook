@@ -246,6 +246,111 @@ $$
 
 ---
 
+## 9. Unconstrained Optimization — Objective
+
+Find the maximum or minimum of a function without constraints.
+
+## 10. First-Order Condition (FOC)
+
+Find stationary points by setting all first derivatives to zero.
+
+For two variables:
+
+$$
+f_x = 0, \quad f_y = 0
+$$
+
+These equations give candidate optimum points.
+
+## 11. Hessian Matrix
+
+The Hessian captures second-order curvature.
+
+$$
+H =
+\begin{bmatrix}
+f_{xx} & f_{xy} \\
+f_{yx} & f_{yy}
+\end{bmatrix}
+$$
+
+For two variables, calculate:
+
+$$
+D = f_{xx}f_{yy} - (f_{xy})^2
+$$
+
+| Condition | Result |
+| :--- | :--- |
+| $D > 0$ and $f_{xx} > 0$ | Local minimum |
+| $D > 0$ and $f_{xx} < 0$ | Local maximum |
+| $D < 0$ | Saddle point |
+| $D = 0$ | Inconclusive |
+
+## 12. Hessian Eigenvalue Shortcut
+
+| Eigenvalues | Hessian | Classification |
+| :--- | :--- | :--- |
+| All positive | Positive definite | Local minimum |
+| All negative | Negative definite | Local maximum |
+| Mixed signs | Indefinite | Saddle point |
+
+For global convexity/concavity, the corresponding Hessian condition must hold throughout the domain.
+
+## 13. Convex vs Concave
+
+- **Convex:** Curves upward. Positive semidefinite Hessian.
+- **Concave:** Curves downward. Negative semidefinite Hessian.
+
+## 14. Gradient Descent
+
+Used to find a minimum by moving opposite to the gradient.
+
+$$
+\boxed{x_{\text{new}} = x_{\text{old}} - \alpha \nabla f(x)}
+$$
+
+- $\alpha$ = learning rate.
+- Too small $\rightarrow$ slow convergence.
+- Too large $\rightarrow$ overshooting or divergence.
+- Appropriate $\rightarrow$ steady convergence.
+
+## 15. Newton's Method
+
+Uses gradient + Hessian to account for curvature.
+
+$$
+\boxed{x_{\text{new}} = x_{\text{old}} - H^{-1} \nabla f(x)}
+$$
+
+| Gradient Descent | Newton's Method |
+| :--- | :--- |
+| First derivatives | First + second derivatives |
+| Learning rate | Inverse Hessian |
+| May need more iterations | Often faster near optimum |
+| Simpler iteration | More computationally expensive |
+
+## 16. Unconstrained Optimization — Exam-Solving Sequence
+
+1. Calculate partial derivatives.
+2. Set derivatives to zero.
+3. Find stationary coordinates.
+4. Calculate Hessian.
+5. Classify the stationary point.
+6. Substitute coordinates into the original function to find the optimum value.
+
+**Most important memory lines:**
+
+- Gradient = slope.
+- Hessian = curvature.
+- Positive definite = minimum.
+- Negative definite = maximum.
+- Indefinite = saddle.
+- Gradient Descent = learning rate.
+- Newton = inverse Hessian.
+
+---
+
 ## Last-minute formula revision
 
 **10 formulas / rules to remember:**
