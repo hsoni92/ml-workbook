@@ -23,10 +23,18 @@
 $$
 ROE = Net\ Profit\ Margin \times Asset\ Turnover \times Equity\ Multiplier
 $$
-- Net profit margin = net income / sales.
-- Asset turnover = sales / total assets.
-- Equity multiplier = total assets / shareholders' equity.
-- ROA = net income / total assets = margin × asset turnover.
+$
+\text{Net Profit Margin}=\frac{\text{Net Income}}{\text{Sales}}
+$
+$
+\text{Asset Turnover}=\frac{\text{Sales}}{\text{Total Assets}}
+$
+$
+\text{Equity Multiplier}=\frac{\text{Total Assets}}{\text{Shareholders' Equity}}
+$
+$
+\text{ROA}=\frac{\text{Net Income}}{\text{Total Assets}}=\text{Net Profit Margin}\times\text{Asset Turnover}
+$
 
 **Interpretation:** boutique/high-end operators often earn higher margin with lower turnover; discount/high-volume operators often earn lower margin with higher turnover. Similar ROA can arise from very different business models. Debt can raise ROE through the multiplier while increasing risk.
 
@@ -34,7 +42,9 @@ $$
 
 ### Unit economics
 - Contribution margin per unit = selling price − variable cost per unit.
-- CAC = acquisition spend / new customers acquired.
+$
+\text{CAC}=\frac{\text{Acquisition Spend}}{\text{New Customers Acquired}}
+$
 - LTV:CAC compares expected customer value with acquisition cost. State whether LTV is revenue or contribution/profit-based; profit-based is more decision-useful.
 
 ### Location strategy
@@ -67,12 +77,12 @@ Prospect → Customer → Client → Supporter → Advocate → Partner. A repea
 
 | Measure | Formula |
 |---|---|
-| Net profit margin | Net income / sales |
-| Asset turnover | Sales / total assets |
-| Equity multiplier | Total assets / equity |
+| Net profit margin | \(\frac{\text{Net Income}}{\text{Sales}}\) |
+| Asset turnover | \(\frac{\text{Sales}}{\text{Total Assets}}\) |
+| Equity multiplier | \(\frac{\text{Total Assets}}{\text{Shareholders' Equity}}\) |
 | ROE | Margin × turnover × multiplier |
-| Contribution/unit | Price − variable cost |
-| CAC | Acquisition spend / new customers |
+| Contribution/unit | Selling price − variable cost |
+| CAC | \(\frac{\text{Acquisition Spend}}{\text{New Customers}}\) |
 | Working capital | Current assets − current liabilities |
 | Effective traffic | Traffic × target share × entry rate |
 
