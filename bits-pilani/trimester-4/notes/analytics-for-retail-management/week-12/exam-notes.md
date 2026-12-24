@@ -33,9 +33,9 @@ Measures trade-offs customers make among product attributes and levels. A typica
 5. Calculate attribute importance from utility range.
 6. Translate preferences into product, price and assortment decisions.
 
-$
+$$
 Relative\ Importance_i=\frac{Utility\ Range_i}{\sum_j Utility\ Range_j}\times100
-$
+$$
 Do not confuse stated preference with actual purchase behaviour.
 
 ### K-means clustering
@@ -47,9 +47,9 @@ Do not confuse stated preference with actual purchase behaviour.
 6. Profile clusters and create actions.
 
 Distance is often Euclidean:
-$
+$$
 d_{ij}=\sqrt{\sum_k(x_{ik}-x_{jk})^2}
-$
+$$
 K-means is sensitive to scale, starting centroids and outliers; clusters require business interpretation.
 
 ### Customer lifetime value (CLV)
@@ -75,10 +75,10 @@ Higher loyalty increases the multiplier non-linearly. If a question explicitly d
 ## 🧮 Worked calculation
 
 A customer contributes ₹500 per year, retention r=0.8, discount d=0.1, for 3 years:
-$
+$$
 CLV=\frac{500(0.8)}{1.1}+\frac{500(0.8^2)}{1.1^2}+\frac{500(0.8^3)}{1.1^3}
 \approx 363.64+264.46+192.34=₹820.44
-$
+$$
 This is before acquisition cost unless specified.
 
 ---
