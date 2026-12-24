@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Physical store
@@ -41,8 +39,6 @@ Forward flow: supplier → receiving → storage → shelf/pick → customer. Re
 
 ---
 
----
-
 ## 🧮 Formula bank
 
 | Measure | Formula |
@@ -59,13 +55,9 @@ Forward flow: supplier → receiving → storage → shelf/pick → customer. Re
 
 ---
 
----
-
 ## 💡 Worked application
 
 A category has COGS ₹24 lakh and average inventory ₹6 lakh: turnover = 4×. If gross margin is ₹9 lakh, GMROI = 9/6 = 1.5. Another category with lower turnover can still be preferable if it generates more gross margin per rupee invested.
-
----
 
 ---
 
@@ -85,8 +77,6 @@ A category has COGS ₹24 lakh and average inventory ₹6 lakh: turnover = 4×. 
 2. **Scorecard:** include sales, gross margin, turnover, availability, return rate and customer role for the category; supplier quality, fill rate, on-time delivery, total landed cost and responsiveness for vendors. Weight criteria according to strategy.
 3. **Returns:** capture reason and condition at receipt; inspect; restock saleable goods, refurbish/return-to-vendor where economical, recycle or dispose safely otherwise. Feed reason data back to merchandising, quality, packaging and forecasting.
 4. **Shrink:** reconcile POS, receiving, transfers, returns and counts; check timing, scanning and master-data errors; then examine access logs and exception patterns. Correct process failures before attributing blame.
-
----
 
 ---
 
