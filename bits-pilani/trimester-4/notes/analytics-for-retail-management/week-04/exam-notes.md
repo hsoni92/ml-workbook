@@ -2,11 +2,15 @@
 
 > **Exam lens:** design the work first, choose an organisation structure that fits the retailer's scale, then recruit, train and retain people.
 
+---
+
 ## 🎯 What you must be able to do
 - Explain the five-step organisation-design process.
 - Compare structures for independent stores, department stores, chains and diversified retailers.
 - Explain make-or-buy decisions and span of control.
 - Apply the HR cycle to retail's high-turnover environment.
+
+---
 
 ---
 
@@ -42,20 +46,28 @@ Retail staffing challenges include long hours, peak demand, part-time work, thin
 
 ---
 
-## 🧮 Useful calculations
+---
+
+## 🧮 Formula bank
 
 - Span of control = direct reports / manager (or count of direct reports per manager).
 - Outsourcing saving = in-house total cost − external provider total cost, adjusted for transition, monitoring and risk.
 - Turnover rate = employees leaving during period / average employees during period × 100 (use the denominator specified in the question).
 
-**Example:** 10 direct reports to one manager → span = 10. In-house processing costs ₹2,50,000; provider costs ₹1,50,000; apparent saving = ₹1,00,000 before transition/oversight costs.
+> 💡 **WORKED EXAMPLE** — 10 direct reports to one manager → span = 10. In-house processing costs ₹2,50,000; provider costs ₹1,50,000; apparent saving = ₹1,00,000 before transition/oversight costs.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Recommend an organisation structure for a retailer growing from one store to a multi-city chain.
 2. Evaluate whether to outsource a support function.
 3. Explain how to manage high frontline turnover without damaging service.
+
+---
 
 ## ✅ Model answers
 
@@ -65,13 +77,19 @@ Retail staffing challenges include long hours, peak demand, part-time work, thin
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Do not decide headcount before listing and grouping tasks.
 - Outsourcing the task does not outsource accountability.
 - A chart without decision rights can still create approval delays.
 - Pay alone rarely fixes unpredictable schedules or poor supervision.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - E-D-G-C-C = organisation design.
 - R-S-T-C-S = HR cycle.
 - Span of control = direct reports per manager.
