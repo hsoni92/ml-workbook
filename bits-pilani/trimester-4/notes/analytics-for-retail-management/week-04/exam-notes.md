@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Organisation design — E-D-G-C-C
@@ -46,8 +44,6 @@ Retail staffing challenges include long hours, peak demand, part-time work, thin
 
 ---
 
----
-
 ## 🧮 Formula bank
 
 - Span of control = direct reports / manager (or count of direct reports per manager).
@@ -55,8 +51,6 @@ Retail staffing challenges include long hours, peak demand, part-time work, thin
 - Turnover rate = employees leaving during period / average employees during period × 100 (use the denominator specified in the question).
 
 > 💡 **WORKED EXAMPLE** — 10 direct reports to one manager → span = 10. In-house processing costs ₹2,50,000; provider costs ₹1,50,000; apparent saving = ₹1,00,000 before transition/oversight costs.
-
----
 
 ---
 
@@ -74,8 +68,6 @@ Retail staffing challenges include long hours, peak demand, part-time work, thin
 1. **Growth structure:** begin owner-managed for a very small store; add functional roles as complexity grows; for a chain, centralise buying, forecasting, brand standards and systems while keeping customer service and local execution close to stores. Use clear reporting lines and formal local-exception approvals.
 2. **Outsourcing:** compare full cost, quality, control, data sensitivity, service risk and scalability. Outsource if provider cost/quality is better and the activity is non-core; retain internal ownership of performance and customer-critical decisions.
 3. **Turnover:** design a repeatable hiring/onboarding funnel, recruit locally for schedule fit, use short practical training and peer mentors, publish predictable shifts, recognise performance and create shift-lead progression. Track turnover, absenteeism, training completion and customer-service outcomes.
-
----
 
 ---
 
