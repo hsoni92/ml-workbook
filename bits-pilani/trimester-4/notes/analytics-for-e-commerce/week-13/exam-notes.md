@@ -52,3 +52,5 @@ Build foundations before advanced models: reliable data → shared definitions/g
 1. App sales ₹2 lakh, ₹50,000 shifted from web: incremental revenue? **₹1.5 lakh; cannibalisation 25%.**
 2. Name four maturity stages. **Descriptive, diagnostic, predictive, prescriptive.**
 3. What belongs in a metric dictionary? **Definition, formula, source, owner, cadence and version.**
+
+undefined
