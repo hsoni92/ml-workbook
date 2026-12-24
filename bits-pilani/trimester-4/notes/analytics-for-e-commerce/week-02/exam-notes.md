@@ -1,10 +1,14 @@
 # Week 2 — Exploratory Analysis & Data Storytelling (Exam Notes)
 
-## What you must be able to do
+---
+
+## 🎯 What you must be able to do
 - Explore a dataset before trusting its average.
 - Detect and investigate outliers; distinguish errors from genuine unusual behaviour.
 - Explain structured vs unstructured data and affinity analysis.
 - Turn analysis into a decision-focused story and choose an appropriate chart.
+
+---
 
 ## EDA sequence: R-S-C-R
 1. **Range:** minimum, maximum, missing values, invalid values and duplicates.
@@ -21,14 +25,18 @@ Minimum, Q1, median, Q3, maximum. The median is often more representative than t
 - Upper fence = Q3 + 1.5 × IQR
 - Values outside fences are **flagged for investigation**, not automatically deleted.
 
-**Example:** Q1 = ₹600, Q3 = ₹1,500. IQR = ₹900. Upper fence = ₹1,500 + 1.5(₹900) = ₹2,850. A ₹50,000 order is unusual, but may be a genuine bulk order.
+> 💡 **WORKED EXAMPLE** — Q1 = ₹600, Q3 = ₹1,500. IQR = ₹900. Upper fence = ₹1,500 + 1.5(₹900) = ₹2,850. A ₹50,000 order is unusual, but may be a genuine bulk order.
 
 Z-score: **Z = (x − mean) / standard deviation**. It expresses distance from the mean in standard deviations; large absolute Z values merit investigation.
+
+---
 
 ## Data types and analysis
 - **Structured:** rows/columns such as orders, prices, quantities, dates; good for counts, sums and rates.
 - **Unstructured:** reviews, chat, images, support comments; useful for understanding *why* a metric changed.
 - Use both: structured data identifies the symptom; text/reviews often reveal the cause.
+
+---
 
 ## Affinity analysis
 Measures products bought together.
@@ -38,8 +46,12 @@ Measures products bought together.
 - Lift > 1: positive association; = 1: independent; < 1: negative association.
 Check support as well: high confidence from very few transactions can be misleading.
 
+---
+
 ## Anomaly vs error
 An anomaly is unusual, not necessarily wrong. Check dates, test accounts, system releases, campaigns, weather/events and operational logs before removing records.
+
+---
 
 ## Data storytelling: C-I-R
 1. **Context:** what metric, period and business question?
@@ -48,25 +60,37 @@ An anomaly is unusual, not necessarily wrong. Check dates, test accounts, system
 
 Use a chart that answers the question: line = trend over time; bar = category comparison; histogram/box plot = distribution; scatter = relationship; funnel = sequential drop-off. Remove decoration that does not communicate data.
 
-## Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try answering these from memory before checking the model answers.*
 - Explain why mean and median can tell different stories (a few high-value orders pull up mean).
 - Given Q1/Q3, calculate IQR fences and explain why a flagged order should not be deleted automatically.
 - Explain how review text complements return-rate data.
 - Calculate lift and interpret whether products are meaningfully associated.
 - Write a short manager-facing insight using context → insight → recommendation.
 
-## Common traps
+---
+
+## ⚠️ Common traps
 - Correlation does not prove causation.
 - Outlier detection is not an automatic deletion rule.
 - High co-purchase count alone does not prove affinity; compare against chance using lift.
 - A chart without a baseline or time context can mislead.
 
-## Quick self-test
+---
+
+## 🔁 Quick recall
+
+*Answer first, then reveal/check the bold answers.*
 1. Q1=10, Q3=30: IQR? **20; upper fence 60; lower fence −20.**
 2. Lift 1.8 means? **A and B occur together 1.8× as often as expected by chance.**
 3. What does a box plot show? **Median, quartiles, spread and potential outliers.**
 
-## Model answers to exam prompts
+---
+
+## ✅ Model answers
 
 1. **Mean vs median:** A few unusually large orders pull the mean upward, while the median is the middle order and is less affected by extremes. Report both when order values are skewed.
 2. **IQR calculation:** IQR = Q3 − Q1. Lower fence = Q1 − 1.5×IQR; upper fence = Q3 + 1.5×IQR. A value outside the fences is a flag, not proof of an error; verify it against order details and business context before excluding it.
