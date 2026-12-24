@@ -30,9 +30,9 @@ Retail productivity means achieving the chosen sales/customer promise with appro
 
 ### Balanced performance measures
 Use multiple measures because one can hide another:
-- Sales per square foot = sales / selling area.
+$\text{Sales per Square Foot}=\frac{\text{Total Sales}}{\text{Selling Area}}$
 - Gross margin dollars = net sales − COGS.
-- Inventory turnover = COGS / average inventory at cost.
+$\text{Inventory Turnover}=\frac{\text{COGS}}{\text{Average Inventory at Cost}}$
 - Also consider customer experience, availability, labour productivity and cash/working capital.
 
 ### Gap analysis
