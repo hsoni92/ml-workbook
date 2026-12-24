@@ -1,10 +1,14 @@
 # Week 4 — Data Modeling & Governance (Exam Notes)
 
-## What you must be able to do
+---
+
+## 🎯 What you must be able to do
 - Assign measures and descriptive attributes to fact/dimension tables.
 - Explain star schema, keys and event schemas.
 - Identify data-quality failures and propose safe fixes.
 - Explain access control, consent and platform implications.
+
+---
 
 ## Data warehouse model
 - **Fact table:** one row per defined business event/grain; contains measurable values (order amount, quantity, discount) and foreign keys.
@@ -15,8 +19,12 @@
 
 **Sample-paper classification:** order amount → fact; quantity → fact; customer city → customer dimension; product category → product dimension; order date → date dimension (fact stores date key).
 
+---
+
 ## Event schema
 A useful event record includes event name, timestamp, user/customer or anonymous ID, session ID, event properties (product, quantity, value, currency), source/device and schema version. Event names and required properties belong in a tracking plan and schema registry.
+
+---
 
 ## Data quality: C-C-R
 A record passes only if it meets:
@@ -30,6 +38,8 @@ Fix examples:
 - Mixed date formats → parse correctly and store one canonical format (e.g. YYYY-MM-DD).
 - Missing phone → retain valid order; mark unknown and address collection issue. Do not delete an entire row if only one field is missing.
 
+---
+
 ## Governance and privacy
 - **RBAC:** role-based access; grant minimum access needed.
 - Data dictionary: agreed field/metric meaning, type, owner and allowed values.
@@ -37,29 +47,43 @@ Fix examples:
 - Minimise collection, protect data, define retention/deletion and audit access.
 - Do not expose phone/email to analysts who do not need identifiable values; mask where possible.
 
+---
+
 ## Platform concepts
 - Monolithic/managed platform: faster launch, less customisation.
 - Headless: custom front end connected to back-end commerce services through APIs; more flexibility and engineering responsibility.
 - ONDC: open network protocol enabling buyer and seller apps to interoperate; it is not one central marketplace.
 
-## Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try answering these from memory before checking the model answers.*
 - Classify fields into fact vs dimension and justify based on measure vs description.
 - For each data-quality issue: explain analytical impact + correction + why blanket deletion is unsafe.
 - Give a phone-number governance rule (purpose, consent, access, masking).
 - Explain why schema versioning and validation prevent silent corruption.
 
-## Common traps
+---
+
+## ⚠️ Common traps
 - Fact table stores measures and keys, not every descriptive label.
 - A foreign key does not guarantee a valid join; check referential integrity.
 - Missing one attribute does not make the whole order invalid.
 - Data governance is not just security; it includes definitions, quality, ownership and permitted use.
 
-## Quick self-test
+---
+
+## 🔁 Quick recall
+
+*Answer first, then reveal/check the bold answers.*
 1. Product category belongs where? **Product dimension.**
 2. Order amount? **Fact table measure.**
 3. Name three quality checks. **Completeness, consistency, range/validity.**
 
-## Model answers to exam prompts
+---
+
+## ✅ Model answers
 
 1. **Fact vs dimension:** Order amount and quantity are measurable facts. Customer city and product category are descriptive dimensions. Order date is usually represented by a date key in the fact table and descriptive calendar attributes in the date dimension. State the fact-table grain before classifying fields.
 2. **Data-quality issue response:** Standardise Pune/pune/PUNE to a canonical city value; investigate duplicate order IDs before deduplicating; parse mixed date formats into one canonical date; retain an otherwise valid order with a missing phone and mark the field unknown. Explain the impact on grouping, counts or joins, and avoid deleting whole records unnecessarily.
