@@ -33,22 +33,22 @@ Centralised buying gains volume discounts and consistency; decentralised buying 
 - Weighted average: averages unit cost across available inventory.
 - Retail method estimates ending inventory at cost using a cost complement.
 
-$
+$$
 Cost\ Complement = \frac{Goods\ Available\ at\ Cost}{Goods\ Available\ at\ Retail}
-$
-$
+$$
+$$
 Ending\ Inventory_{cost} = Ending\ Inventory_{retail} \times Cost\ Complement
-$
+$$
 
 ### Dollar planning
 Open-to-buy (OTB) is the budget still available for purchases:
-$
+$$
 OTB = Planned\ Purchases - Commitments\ Already\ Made
-$
+$$
 Initial markup percentage:
-$
+$$
 IMU\% = \frac{Expenses + Target\ Profit + Planned\ Reductions}{Net\ Sales + Planned\ Reductions}
-$
+$$
 Use the course's stated convention if the question defines a different denominator.
 
 ### Inventory control
