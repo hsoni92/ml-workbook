@@ -2,11 +2,15 @@
 
 > **Exam lens:** start with a business question, choose relevant data, validate it, analyse at the right level and communicate a decision.
 
+---
+
 ## 🎯 What you must be able to do
 - Distinguish descriptive, diagnostic, predictive and prescriptive analytics.
 - Explain transaction data, dimensions, sources, ETL and data quality.
 - Select an Excel chart, pivot table or summary for a business question.
 - Interpret evidence without confusing correlation with causation.
+
+---
 
 ---
 
@@ -53,20 +57,28 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 
 ---
 
-## 🧮 Useful calculations
+---
+
+## 🧮 Formula bank
 - Percentage change = (new − old) / old × 100.
 - Category share = category sales / total sales × 100.
 - Data freshness (if defined this way in the question) = recently validated records / total records × 100.
 - Row share = category value / row total × 100.
 
-**Example:** category A sales ₹6,499 and category B ₹720; total ₹7,219. A share = 6,499/7,219 = 90.03%; B = 9.97%.
+> 💡 **WORKED EXAMPLE** — category A sales ₹6,499 and category B ₹720; total ₹7,219. A share = 6,499/7,219 = 90.03%; B = 9.97%.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. A store has high weekend footfall but falling receipts. Design an analytics investigation.
 2. Choose a chart for store/category comparison, demand distribution and sales drivers.
 3. Explain how data quality and source blind spots can lead to a wrong management decision.
+
+---
 
 ## ✅ Model answers
 
@@ -76,13 +88,19 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Start with the decision question, not the chart or software.
 - Correlation is not causation.
 - A dashboard cannot repair incorrect source data.
 - Do not use a pie chart for many categories or a histogram for category labels.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - D-D-P-P = descriptive, diagnostic, predictive, prescriptive.
 - ETL = extract, transform, load.
 - Match chart to question; pivot to summarise and drill down.
