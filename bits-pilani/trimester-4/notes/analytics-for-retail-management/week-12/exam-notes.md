@@ -65,6 +65,20 @@ Multiplier=\frac{1.10}{1.10-0.80}=3.67,\qquad CLV=₹300\times3.67=₹1,100
 $$
 Higher loyalty increases the multiplier non-linearly. If a question explicitly defines a different timing convention or finite horizon, follow that definition.
  
+### Retention and churn rates
+
+Calculate the percentage of the opening customer base that remains active. Churn is the complement:
+
+$
+\text{Retention Rate}=\frac{\text{Customers Remaining}}{\text{Customers at Start}}\times100\%
+$
+
+$
+\text{Churn Rate}=\frac{\text{Customers Lost}}{\text{Customers at Start}}\times100\%=100\%-\text{Retention Rate}
+$
+
+Use the same starting cohort and measurement period for both rates.
+
 ### Uncertainty and churn
 - **Monte Carlo:** repeatedly sample uncertain inputs to produce a distribution/range of CLV, not a single false-precision estimate.
 - **Markov chain:** model movement between states (active, at-risk, lapsed, reactivated) using transition probabilities.
@@ -74,11 +88,10 @@ Higher loyalty increases the multiplier non-linearly. If a question explicitly d
 
 ## 🧮 Worked calculation
 
-A customer contributes ₹500 per year, retention r=0.8, discount d=0.1, for 3 years:
-$$
-CLV=\frac{500(0.8)}{1.1}+\frac{500(0.8^2)}{1.1^2}+\frac{500(0.8^3)}{1.1^3}
-\approx 363.64+264.46+192.34=₹820.44
-$$
+Using the course convention, annual contribution m=₹300, loyalty r=0.80 and discount d=0.10:
+$
+\text{CLV}=m\times\frac{1+d}{1+d-r}=300\times\frac{1.10}{1.10-0.80}=₹1,100
+$
 This is before acquisition cost unless specified.
 
 ---
