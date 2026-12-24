@@ -2,11 +2,15 @@
 
 > **Exam lens:** show how strategy becomes action, how performance gaps are diagnosed and how audits/scenarios feed the next plan.
 
+---
+
 ## 🎯 What you must be able to do
 - Explain the integrated planning cycle.
 - Evaluate opportunities for strategic fit.
 - Calculate productivity and performance gaps.
 - Use scenario analysis and a retail audit to recommend corrective action.
+
+---
 
 ---
 
@@ -54,6 +58,8 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 
 ---
 
+---
+
 ## 🧮 Formula bank
 
 | Measure | Formula |
@@ -64,14 +70,20 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 | Performance gap | Expected − actual |
 | Scenario combinations | (k^m), where m factors each have k levels |
 
-**Example:** standard sales = ₹200/sq ft; actual = ₹150/sq ft. Gap = ₹50/sq ft. Find the cause (traffic, conversion, stock, staffing or price mix) before choosing a fix.
+> 💡 **WORKED EXAMPLE** — standard sales = ₹200/sq ft; actual = ₹150/sq ft. Gap = ₹50/sq ft. Find the cause (traffic, conversion, stock, staffing or price mix) before choosing a fix.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain why cutting costs is not always improving retail productivity.
 2. Calculate a performance gap and propose diagnosis.
 3. Explain how scenario analysis and retail audits reduce strategic risk.
+
+---
 
 ## ✅ Model answers
 
@@ -81,13 +93,19 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - A performance gap tells you **how much**, not **why**.
 - Do not optimise one metric at the expense of the whole strategy.
 - Scenarios are plausible alternatives, not precise forecasts.
 - An audit without action owners and follow-up is only a report.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - P-A-M-A-A-I = plan, allocate, measure, adapt, audit, improve.
 - Gap = expected − actual.
 - Productivity = strategy delivered with the right resources.
