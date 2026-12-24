@@ -17,21 +17,26 @@
 ### Demand and elasticity
 Demand curve (Q=D(P)) predicts units sold at price P. Usually demand falls as price rises.
 
-**Linear:** (Q=a-bP), where b is units lost per one-unit price increase. Elasticity changes along the line.
+**Linear demand:**
+$Q=a-bP$
+where b is units lost per one-unit price increase. Elasticity changes along the line.
 $$
 E=\frac{\%\Delta Q}{\%\Delta P}
 \qquad |E|=b\frac{P}{Q}
 $$
 Use midpoint percentage changes when comparing two observed points.
 
-**Power:** (Q=A P^E). The exponent E is constant price elasticity (usually negative).
+**Power demand:**
+$Q=AP^E$
+The exponent E is constant price elasticity (usually negative).
 
 - |E|>1: elastic; quantity reacts proportionately more than price.
 - |E|<1: inelastic; quantity reacts proportionately less.
 - |E|=1: unit elastic.
 
 ### Profit maximisation
-Revenue = P×Q. Contribution/profit before fixed costs:
+$\text{Revenue}=P\times Q$
+Contribution/profit before fixed costs:
 $$
 \pi=(P-C)Q(P)
 $$
