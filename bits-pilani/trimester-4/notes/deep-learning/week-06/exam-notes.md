@@ -20,11 +20,11 @@
 Masked LM predicts masked tokens using left and right context; causal LM predicts the next token using only previous context.
 Temperature softmax:
 $$
-p_i=\\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}
+p_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}}
 $$
 Approximate weight memory:
 $$
-\\text{Memory} = \\text{parameters}\\times\\text{bytes per parameter}
+\text{Memory} = \text{parameters}\times\text{bytes per parameter}
 $$
 16-bit = 2 bytes; 4-bit = 0.5 bytes.
 
