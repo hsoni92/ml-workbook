@@ -2,11 +2,15 @@
 
 > **Exam lens:** diagnose the environment, test the economics, select a location and build capabilities that turn opportunities into strengths.
 
+---
+
 ## 🎯 What you must be able to do
 - Apply SWOT and PESTLE to a retail expansion or repositioning scenario.
 - Calculate and interpret DuPont ratios, contribution margin and LTV:CAC.
 - Differentiate trading areas, location types and site-selection factors.
 - Explain unified commerce, retail technology and loyalty.
+
+---
 
 ---
 
@@ -61,7 +65,9 @@ Prospect → Customer → Client → Supporter → Advocate → Partner. A repea
 
 ---
 
-## 🧮 Formulas to memorise
+---
+
+## 🧮 Formula bank
 
 | Measure | Formula |
 |---|---|
@@ -76,18 +82,26 @@ Prospect → Customer → Client → Supporter → Advocate → Partner. A repea
 
 ---
 
+---
+
 ## 💡 Worked application
 
 A boutique hotel may have margin 18% and asset turnover 0.4: ROA = 7.2%. A budget motel may have margin 6% and turnover 1.2: ROA = 7.2%. The boutique relies on pricing power and experience; the motel relies on occupancy, standardisation and cost control. Their risks differ even though the product of the two ratios is equal.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain how a retailer should use PESTLE and SWOT before entering semi-urban/rural markets.
 2. Differentiate primary, secondary and fringe catchments.
 3. Compare a highway travel plaza with an airport/transit-hub site.
 4. Explain the Loyalty Ladder and how a client becomes a supporter.
 5. Contrast a high-margin/low-turnover business with a low-margin/high-turnover business.
+
+---
 
 ## ✅ Model answers
 
@@ -99,6 +113,8 @@ A boutique hotel may have margin 18% and asset turnover 0.4: ROA = 7.2%. A budge
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - SWOT is a diagnosis, not the strategy itself.
 - Location and site are different levels of decision.
@@ -106,7 +122,11 @@ A boutique hotel may have margin 18% and asset turnover 0.4: ROA = 7.2%. A budge
 - ROE can rise through debt even if operating performance has not improved.
 - Repeat purchase alone does not prove emotional/attitudinal loyalty.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - PESTLE = external scan; SWOT = internal/external diagnosis.
 - DuPont = margin × asset turnover × equity multiplier.
 - Primary / secondary / fringe = near / wider / distant.
