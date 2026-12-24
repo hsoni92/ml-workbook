@@ -28,15 +28,15 @@ $$
 Ending\ Customers = Beginning\ Customers + New\ Customers - Lost\ Customers
 $$
 If loyalty rate is r:
-$
+$$
 \text{Lost Customers}=\text{Beginning Customers}\times(1-r)
-$
-$
+$$
+$$
 \text{Retention Rate}=\frac{\text{Customers Remaining}}{\text{Customers at Start}}\times100\%
-$
-$
+$$
+$$
 \text{Churn Rate}=\frac{\text{Customers Lost}}{\text{Customers at Start}}\times100\%=100\%-\text{Retention Rate}
-$
+$$
 Customer growth alone is not enough: combine customer counts with revenue/contribution per customer, service cost, acquisition cost and retention.
 
 ### Discounted value
