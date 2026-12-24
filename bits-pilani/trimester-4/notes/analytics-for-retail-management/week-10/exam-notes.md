@@ -2,11 +2,15 @@
 
 > **Exam lens:** define the forecast decision, recognise the demand pattern, choose a suitable method, calculate and interpret error.
 
+---
+
 ## 🎯 What you must be able to do
 - Explain why forecasts are needed and match forecast level to decision.
 - Distinguish level, trend, seasonality and irregular variation.
 - Calculate regression, moving-average and exponential-smoothing forecasts.
 - Calculate and interpret MAD, MSE, RMSE and MAPE.
+
+---
 
 ---
 
@@ -71,6 +75,8 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 
 ---
 
+---
+
 ## 🧮 Worked calculations
 
 **Moving average:** last three months = 561, 640, 725. Forecast = (561+640+725)/3 = 642 units.
@@ -83,11 +89,17 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Select a forecast method for stable, trending and seasonal demand.
 2. Calculate a moving average or exponential smoothing forecast.
 3. Explain the meaning of negative forecast error.
 4. Compare two models using MAD/MAPE and residual patterns.
+
+---
 
 ## ✅ Model answers
 
@@ -98,6 +110,8 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Forecast is an estimate, not a guarantee.
 - A moving average lags rapid changes.
@@ -105,7 +119,11 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 - MAPE can fail with zero actuals.
 - Regression outside the observed range is risky.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Demand = level + trend + seasonality + irregular.
 - Moving average = mean of last n actuals.
 - Smoothing = α×actual + (1−α)×old forecast.
