@@ -51,3 +51,10 @@
 2. 80 cancellations from 800 opening subscribers: churn? **10%; retention 90%.**
 3. Name the five value-chain stages in order.
 4. Why can blended churn be misleading? **It mixes cohorts of different ages and hides early churn.**
+
+## Model answers to exam prompts
+
+1. **Order journey:** An order moves from placement to payment authorisation, inventory reservation, picking/packing, courier hand-off and delivery. The customer interacts with the commerce platform; the OMS coordinates the order; the gateway/bank processes payment; the warehouse fulfils it; the courier delivers it.
+2. **Revenue beyond product sales:** An e-commerce business can earn seller commissions, advertising/sponsored-placement fees, subscription or membership fees, and fulfilment/service fees.
+3. **Why cohort analysis?** Blended totals combine customers at different lifecycle ages. A new-customer surge can hide poor retention among older customers. Compare cohorts at the same age (for example, Month 3 retention).
+4. **Tracking plan:** For each event define its name, trigger, timestamp, user/session identity, required properties, source, owner and validation rule. Test that events fire once and required fields are populated before using them in reports.
