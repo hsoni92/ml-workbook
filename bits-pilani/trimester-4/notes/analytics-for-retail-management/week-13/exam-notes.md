@@ -18,28 +18,28 @@
 A retailer can report profit while cash is tied up in inventory, receivables or expansion. Working capital absorbs cash; faster inventory turnover can release it, but understocking can harm availability and sales.
 
 A simplified operating cash-flow bridge:
-$
+$$
 Cash\ Flow \approx After\text{-}tax\ Profit + Depreciation - Increase\ in\ Working\ Capital
-$
+$$
 Use the exact free-cash-flow definition supplied in the question; this simplified expression omits other possible investment/capital-expenditure items.
 
 ### Customer base dynamics
-$
+$$
 Ending\ Customers = Beginning\ Customers + New\ Customers - Lost\ Customers
-$
+$$
 If loyalty rate is r:
-$
+$$
 Lost = Beginning\ Customers\times(1-r)
-$
+$$
 Customer growth alone is not enough: combine customer counts with revenue/contribution per customer, service cost, acquisition cost and retention.
 
 ### Discounted value
 Future cash is worth less today:
-$
+$$
 PV_t=\frac{Cash\ Flow_t}{(1+d)^t}
 \qquad
 NPV=\sum_{t=1}^{T}\frac{Cash\ Flow_t}{(1+d)^t}-Initial\ Investment
-$
+$$
 Higher discount rate reduces present value, all else equal. Use the stated rate and timing.
 
 ### Loyalty and enterprise value
