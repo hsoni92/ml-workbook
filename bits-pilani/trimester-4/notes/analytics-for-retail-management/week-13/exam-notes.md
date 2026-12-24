@@ -42,9 +42,13 @@ Customer growth alone is not enough: combine customer counts with revenue/contri
 ### Discounted value
 Future cash is worth less today:
 $$
-$PV_t=\frac{\text{Cash Flow}_t}{(1+d)^t}$
+$$
+PV_t=\frac{\text{Cash Flow}_t}{(1+d)^t}
+$$
 \qquad
-NPV=\sum_{t=1}^{T}\frac{Cash\ Flow_t}{(1+d)^t}-Initial\ Investment
+$
+NPV=\sum_{t=1}^{T}\frac{\text{Cash Flow}_t}{(1+d)^t}-\text{Initial Investment}
+$
 $$
 Higher discount rate reduces present value, all else equal. Use the stated rate and timing.
 
