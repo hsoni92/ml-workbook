@@ -44,3 +44,10 @@
 1. RFM stands for? **Recency, Frequency, Monetary value.**
 2. Start 10,000; end 10,500; new 2,000: retention? **(10,500−2,000)/10,000 = 85%.**
 3. Why target uplift? **It estimates who changes behaviour because of the intervention.**
+
+## Model answers to exam prompts
+
+1. **Order stages/data:** Order placed→payment/confirmation→pick/pack→courier hand-off→delivery. Use timestamps, status, payment failure codes, inventory, warehouse, courier and promised date to isolate failure.
+2. **Stock costs:** Excess slow stock ties up cash and creates storage, markdown and obsolescence costs. Insufficient fast stock causes lost sales, delays and customer switching.
+3. **Calculations:** Turnover=COGS/average inventory; ₹50 lakh/₹10 lakh=5×. GMROI=4×45%=1.8. Reorder point=25×7+30=205 units.
+4. **Return fix:** “Wrong size” suggests size guidance; “arrived damaged” suggests packaging/courier investigation. Track reason-specific returns before/after, ideally against a comparison group.
