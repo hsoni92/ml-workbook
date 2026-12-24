@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 **Retailing** is the sale of goods or services to the final consumer for personal or household use. Retailers break bulk, assemble assortments, hold inventory, provide information/service and make products accessible.
@@ -55,8 +53,6 @@
 
 ---
 
----
-
 ## 🧮 Formula / framework to memorise
 
 **Vroom diagnosis:** Can I do it? (E) → Will doing it lead to the promised result? (I) → Do I care about that result? (V).
@@ -65,13 +61,9 @@
 
 ---
 
----
-
 ## 💡 Worked application
 
 An urban express gym has small premises near offices, app entry, long opening hours, a narrow class range, low-to-mid subscriptions and digital trial offers. A resort club has a large destination site, wide facilities, high membership fees, reservations and personal service. The first competes on convenience and throughput; the second on experience and differentiation.
-
----
 
 ---
 
@@ -89,8 +81,6 @@ An urban express gym has small premises near offices, app entry, long opening ho
 1. **Gym comparison:** Compare location, operating procedures, goods/services, pricing, atmosphere/service and promotion. The studio uses a small accessible site, self-service/app processes, narrow offering, affordable pricing and digital promotion. The resort uses a destination site, staffed operations, broad facilities, premium pricing and high-touch service. Each mix must fit its target customer and cost structure.
 2. **Vroom application:** Make the plan achievable (simple goals and coach support = expectancy); show measurable progress and link it to the promised outcome (instrumentality); tailor outcomes to what the subscriber values (valence). A strong benefit cannot compensate for an impossible plan or invisible results.
 3. **Channel choice:** Match convenience, accessibility, need for demonstration/service, operating feasibility and margin to setup cost. A vending machine suits an urgent low-involvement purchase; a luxury product needing explanation may need a store or direct selling.
-
----
 
 ---
 
