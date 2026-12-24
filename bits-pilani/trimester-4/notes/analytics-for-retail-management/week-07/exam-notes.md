@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Integrated planning loop — P-A-M-A-A-I
@@ -38,9 +36,9 @@ Use multiple measures because one can hide another:
 - Also consider customer experience, availability, labour productivity and cash/working capital.
 
 ### Gap analysis
-[
+$
 Performance\ Gap = Expected\ Performance - Actual\ Performance
-]
+$
 A positive gap means actual is below standard (when the measure is “higher is better”). The gap quantifies the shortfall; diagnosis explains the cause.
 
 ### Scenario analysis
@@ -58,8 +56,6 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 
 ---
 
----
-
 ## 🧮 Formula bank
 
 | Measure | Formula |
@@ -71,8 +67,6 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 | Scenario combinations | (k^m), where m factors each have k levels |
 
 > 💡 **WORKED EXAMPLE** — standard sales = ₹200/sq ft; actual = ₹150/sq ft. Gap = ₹50/sq ft. Find the cause (traffic, conversion, stock, staffing or price mix) before choosing a fix.
-
----
 
 ---
 
@@ -90,8 +84,6 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 1. **Productivity:** judge resources against the chosen positioning. A premium retailer needs knowledgeable staff; cutting them may damage service and conversion. Productivity is the right resource mix for the promised outcome, with costs controlled.
 2. **Gap:** expected ₹200, actual ₹150, so shortfall is ₹50. Break down by store, category, time and customer journey; inspect traffic, conversion, basket size, margin, stock availability and staffing. Select a cause supported by data.
 3. **Control:** scenarios identify plausible futures and pre-agreed triggers/actions; audits check whether strategy, organisation, operations, finance and customer outcomes align. Findings update the next plan.
-
----
 
 ---
 
