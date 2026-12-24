@@ -49,9 +49,9 @@ Promotion should fit the season: early season protect full-price sales with valu
 
 - Reach = unique people exposed.
 - Frequency = average exposures per reached person.
-- Response rate = responses / people contacted × 100.
-- Conversion rate = purchases / eligible visitors or responses × 100.
-- Campaign ROI = (incremental contribution − campaign cost) / campaign cost × 100. Use incremental contribution, not gross sales, where possible.
+$\text{Response Rate}=\frac{\text{Responses}}{\text{People Contacted}}\times100\%$
+$\text{Conversion Rate}=\frac{\text{Purchases}}{\text{Eligible Visitors or Responses}}\times100\%$
+$\text{Campaign ROI}=\frac{\text{Incremental Contribution}-\text{Campaign Cost}}{\text{Campaign Cost}}\times100\%$
 
 ---
 
