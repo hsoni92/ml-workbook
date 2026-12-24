@@ -55,18 +55,18 @@ d_{ij}=\sqrt{\sum_k(x_{ik}-x_{jk})^2}
 K-means is sensitive to scale, starting centroids and outliers; clusters require business interpretation.
 
 ### Customer lifetime value (CLV)
-CLV is present value of expected future customer contribution/profit, adjusted for retention and discounting. A common constant-profit model:
-[
-CLV=\sum_{t=1}^{T}\frac{m\,r^t}{(1+d)^t}
-]
-where m=contribution per period, r=probability of remaining active, d=discount rate. If the question specifies whether period-1 retention is applied as r or starts at t=0, follow that convention. Acquisition cost may be subtracted to obtain net value.
+CLV is the present value of expected future customer contribution/profit, adjusted for retention and discounting. Use the course's constant-profit convention:
+$$
+Multiplier=\\frac{1+d}{1+d-r},\\qquad CLV=m\\times Multiplier
+$$
+where m = contribution per period, r = loyalty/retention rate and d = discount rate. The first period's contribution is received now; each later period is reduced by retention and discounting. Subtract acquisition cost if the question asks for net customer value.
 
-For an infinite horizon with constant m, r and d (and period-1 cash flow discounted/retained):
-[
-CLV=\frac{m r}{1+d-r}
-]
-Use the finite-horizon sum when the question provides a fixed number of periods.
-
+**Worked example:** annual contribution m=₹300, loyalty r=0.80 and discount d=0.10:
+$$
+Multiplier=\\frac{1.10}{1.10-0.80}=3.67,\\qquad CLV=₹300\\times3.67=₹1,100
+$$
+Higher loyalty increases the multiplier non-linearly. If a question explicitly defines a different timing convention or finite horizon, follow that definition.
+ 
 ### Uncertainty and churn
 - **Monte Carlo:** repeatedly sample uncertain inputs to produce a distribution/range of CLV, not a single false-precision estimate.
 - **Markov chain:** model movement between states (active, at-risk, lapsed, reactivated) using transition probabilities.
@@ -86,6 +86,54 @@ CLV=\frac{500(0.8)}{1.1}+\frac{500(0.8^2)}{1.1^2}+\frac{500(0.8^3)}{1.1^3}
 This is before acquisition cost unless specified.
 
 ---
+
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
+1. Explain how profiling differs from segmentation.
+2. Describe conjoint analysis and how attribute importance informs assortment.
+3. Explain K-means and why normalisation matters.
+4. Calculate CLV and explain how loyalty changes customer value.
+5. Explain why Monte Carlo/Markov approaches help with uncertainty and churn.
+
+---
+
+## ✅ Model answers
+
+1. **Profile vs segment:** profiling describes who customers are and how they behave; segmentation groups similar customers for targeted actions. A profile is input; actionable groups are output.
+2. **Conjoint:** present controlled combinations of attribute levels, estimate part-worth utilities, calculate each attribute's utility range and relative importance, then use results to design products/prices. State trade-offs and limitations.
+3. **K-means:** assign customers to nearest centroid, update centroid means and repeat. Normalise because rupee spend can otherwise dominate visit counts purely due to scale.
+4. **CLV:** discount each period's expected contribution and multiply by the probability of remaining active. Higher retention increases the number/weight of future contribution periods and therefore CLV; compare incremental retention cost with incremental CLV.
+5. **Uncertainty:** Monte Carlo samples uncertain inputs to show a range/distribution; Markov models transitions among lifecycle states. Both are more realistic than assuming every customer behaves identically or churn is certain.
+
+---
+
+---
+
+## ⚠️ Common traps
+- Profiling and segmentation are not synonyms.
+- K-means needs comparable feature scales and sensible K.
+- Revenue is not profit; use contribution if the question asks for economic value.
+- CLV must account for retention and time value of money.
+- State the timing convention for the first retained period.
+
+---
+
+## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
+- Conjoint = trade-offs → utilities → relative importance.
+- K-means = assign → update centroid → repeat.
+- CLV = discounted expected future contribution, adjusted for retention.
+- Monte Carlo = distribution; Markov = state transitions.## 💡 Worked calculation
+
+Using the course convention: m=₹300 per year, r=0.8 and d=0.1.
+$$
+CLV=300\\times\\frac{1.10}{1.10-0.80}=₹1,100
+$$
+This is before acquisition cost unless specified.
 
 ---
 
