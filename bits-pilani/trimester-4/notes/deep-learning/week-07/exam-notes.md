@@ -16,7 +16,7 @@
 
 ## Formula bank
 $$
-N_{patches}=\\frac{HW}{P^2}
+N_{patches}=\frac{HW}{P^2}
 $$
 Attention cost grows approximately quadratically with token count: O(N²).
 
