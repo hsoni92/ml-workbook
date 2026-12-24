@@ -65,3 +65,11 @@ Use a chart that answers the question: line = trend over time; bar = category co
 1. Q1=10, Q3=30: IQR? **20; upper fence 60; lower fence −20.**
 2. Lift 1.8 means? **A and B occur together 1.8× as often as expected by chance.**
 3. What does a box plot show? **Median, quartiles, spread and potential outliers.**
+
+## Model answers to exam prompts
+
+1. **Mean vs median:** A few unusually large orders pull the mean upward, while the median is the middle order and is less affected by extremes. Report both when order values are skewed.
+2. **IQR calculation:** IQR = Q3 − Q1. Lower fence = Q1 − 1.5×IQR; upper fence = Q3 + 1.5×IQR. A value outside the fences is a flag, not proof of an error; verify it against order details and business context before excluding it.
+3. **Reviews plus return data:** Return rate shows how often products come back; review text explains why. If returns rise alongside “arrived damaged” comments, investigate packaging and courier handling rather than changing product sizing.
+4. **Affinity example:** If 40 of 100 transactions contain A and 20 contain both A and B, confidence(A→B)=20/40=50%. If B appears in 25% of all transactions, lift=50%/25%=2. B is bought with A twice as often as its baseline prevalence suggests; also check support (20%) and sample size.
+5. **Manager-facing story:** “Checkout conversion fell from 60% to 45% this week, mainly on mobile. Payment failures also increased. Prioritise a mobile payment-flow investigation and track mobile checkout conversion and payment success daily.”
