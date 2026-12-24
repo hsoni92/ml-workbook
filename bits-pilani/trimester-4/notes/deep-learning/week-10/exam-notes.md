@@ -17,11 +17,11 @@
 ## Formula bank
 Forward noising:
 $$
-x_t=\\sqrt{\\bar\\alpha_t}x_0+\\sqrt{1-\\bar\\alpha_t}\\epsilon,\\qquad \\epsilon\\sim\\mathcal N(0,I)
+x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,\qquad \epsilon\sim\mathcal N(0,I)
 $$
 Noise prediction loss:
 $$
-L=\\mathbb E\\left[\\|\\epsilon-\\epsilon_\\theta(x_t,t)\\|^2\\right]
+L=\mathbb E\left[\|\epsilon-\epsilon_\theta(x_t,t)\|^2\right]
 $$
 
 ## Exam-style prompts
