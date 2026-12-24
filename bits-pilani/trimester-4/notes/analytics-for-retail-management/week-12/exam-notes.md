@@ -2,11 +2,15 @@
 
 > **Exam lens:** profile customers, infer preferences, segment them, calculate discounted customer value and use churn risk to allocate retention spend.
 
+---
+
 ## 🎯 What you must be able to do
 - Distinguish profiling, preference measurement and segmentation.
 - Explain conjoint analysis and K-means.
 - Calculate loyalty-adjusted, discounted CLV.
 - Explain Monte Carlo simulation, Markov chains and churn probability.
+
+---
 
 ---
 
@@ -70,6 +74,8 @@ Use the finite-horizon sum when the question provides a fixed number of periods.
 
 ---
 
+---
+
 ## 🧮 Worked calculation
 
 A customer contributes ₹500 per year, retention r=0.8, discount d=0.1, for 3 years:
@@ -81,12 +87,18 @@ This is before acquisition cost unless specified.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain how profiling differs from segmentation.
 2. Describe conjoint analysis and how attribute importance informs assortment.
 3. Explain K-means and why normalisation matters.
 4. Calculate CLV and explain how loyalty changes customer value.
 5. Explain why Monte Carlo/Markov approaches help with uncertainty and churn.
+
+---
 
 ## ✅ Model answers
 
@@ -98,6 +110,8 @@ This is before acquisition cost unless specified.
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Profiling and segmentation are not synonyms.
 - K-means needs comparable feature scales and sensible K.
@@ -105,7 +119,11 @@ This is before acquisition cost unless specified.
 - CLV must account for retention and time value of money.
 - State the timing convention for the first retained period.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Conjoint = trade-offs → utilities → relative importance.
 - K-means = assign → update centroid → repeat.
 - CLV = discounted expected future contribution, adjusted for retention.
