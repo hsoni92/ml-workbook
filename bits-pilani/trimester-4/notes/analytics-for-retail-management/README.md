@@ -5,7 +5,7 @@ and video transcript PDFs.
 
 **Revision:** [Mind map](mind-map.md).
 
-**Exam preparation:** [Official sample questions](sample-paper-official.md).
+**Exam preparation:** [Official sample questions](sample-paper-official.md) · [Week-by-week exam notes](#exam-notes).
 
 **Sources:** [transcriptions/raw/](transcriptions/raw/) (weekly `ARM_WN_Transcripts.pdf`
 and `ARM Week N` / `ARM_WeekN_Class_Notes` PDFs). Organized output:
@@ -50,3 +50,23 @@ Each weekly note opens by saying how it follows from the previous week, so readi
 | 11 | [Retail Pricing Analytics](week-11/01-retail-pricing-analytics-notes.md) |
 | 12 | [Managing Customer Base and Customer Value](week-12/01-managing-customer-base-and-customer-value-notes.md) |
 | 13 | [Retail Valuation](week-13/01-retail-valuation-notes.md) |
+
+## Exam notes
+
+Concise, exam-oriented revision notes are provided alongside the detailed weekly notes. Each file includes learning objectives, key concepts, essential formulas/frameworks, worked examples, scenario prompts, model answers, common traps and quick-recall cues. The structure follows the official sample paper's applied, case-based style; it is a revision aid, not a prediction of the actual exam.
+
+| Week | Exam notes |
+| --- | --- |
+| 1 | [Introduction to Retailing — exam notes](week-01/exam-notes.md) |
+| 2 | [Retailing Strategy — exam notes](week-02/exam-notes.md) |
+| 3 | [Merchandise and Inventory — exam notes](week-03/exam-notes.md) |
+| 4 | [Human Resources and Managing the Store — exam notes](week-04/exam-notes.md) |
+| 5 | [Store Management — exam notes](week-05/exam-notes.md) |
+| 6 | [Communicating with the Customer — exam notes](week-06/exam-notes.md) |
+| 7 | [Integrating and Controlling Retail Strategy — exam notes](week-07/exam-notes.md) |
+| 8 | [Introduction to Retail Analytics — exam notes](week-08/exam-notes.md) |
+| 9 | [Retail Analytics and Resource Allocation — exam notes](week-09/exam-notes.md) |
+| 10 | [Forecasting Sales — exam notes](week-10/exam-notes.md) |
+| 11 | [Retail Pricing Analytics — exam notes](week-11/exam-notes.md) |
+| 12 | [Managing Customer Base and Customer Value — exam notes](week-12/exam-notes.md) |
+| 13 | [Retail Valuation — exam notes](week-13/exam-notes.md) |
