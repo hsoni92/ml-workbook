@@ -2,11 +2,15 @@
 
 > **Exam lens:** protect the store's assets, allocate space/productivity sensibly, keep inventory visible and recover value from returns.
 
+---
+
 ## 🎯 What you must be able to do
 - Explain store space, upkeep and maintenance decisions.
 - Use ABC analysis and inventory controls.
 - Evaluate categories and vendors.
 - Explain forward and reverse logistics, loss prevention and payment management.
+
+---
 
 ---
 
@@ -37,7 +41,9 @@ Forward flow: supplier → receiving → storage → shelf/pick → customer. Re
 
 ---
 
-## 🧮 Formulas to remember
+---
+
+## 🧮 Formula bank
 
 | Measure | Formula |
 |---|---|
@@ -53,17 +59,25 @@ Forward flow: supplier → receiving → storage → shelf/pick → customer. Re
 
 ---
 
+---
+
 ## 💡 Worked application
 
 A category has COGS ₹24 lakh and average inventory ₹6 lakh: turnover = 4×. If gross margin is ₹9 lakh, GMROI = 9/6 = 1.5. Another category with lower turnover can still be preferable if it generates more gross margin per rupee invested.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain how ABC analysis changes inventory-control effort.
 2. Recommend a category/vendor scorecard.
 3. Design a reverse-logistics response for high product returns.
 4. Explain why stock variance should be investigated before being labelled theft.
+
+---
 
 ## ✅ Model answers
 
@@ -74,13 +88,19 @@ A category has COGS ₹24 lakh and average inventory ₹6 lakh: turnover = 4×. 
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - ABC is based on value/importance, not simply unit count.
 - Lowest supplier price may create higher total cost.
 - Returns are both a cost and a source of product/customer insight.
 - Shrink includes error and damage, not only theft.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - A = high-value/high-control; B = medium; C = low-value/simpler control.
 - Category management = define, assess, plan, execute, review.
 - Reverse logistics = recover the maximum safe/economic value.
