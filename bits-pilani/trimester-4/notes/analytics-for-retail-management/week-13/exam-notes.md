@@ -28,15 +28,21 @@ $$
 Ending\ Customers = Beginning\ Customers + New\ Customers - Lost\ Customers
 $$
 If loyalty rate is r:
-$$
-Lost = Beginning\ Customers\times(1-r)
-$$
+$
+\text{Lost Customers}=\text{Beginning Customers}\times(1-r)
+$
+$
+\text{Retention Rate}=\frac{\text{Customers Remaining}}{\text{Customers at Start}}\times100\%
+$
+$
+\text{Churn Rate}=\frac{\text{Customers Lost}}{\text{Customers at Start}}\times100\%=100\%-\text{Retention Rate}
+$
 Customer growth alone is not enough: combine customer counts with revenue/contribution per customer, service cost, acquisition cost and retention.
 
 ### Discounted value
 Future cash is worth less today:
 $$
-PV_t=\frac{Cash\ Flow_t}{(1+d)^t}
+$PV_t=\frac{\text{Cash Flow}_t}{(1+d)^t}$
 \qquad
 NPV=\sum_{t=1}^{T}\frac{Cash\ Flow_t}{(1+d)^t}-Initial\ Investment
 $$
