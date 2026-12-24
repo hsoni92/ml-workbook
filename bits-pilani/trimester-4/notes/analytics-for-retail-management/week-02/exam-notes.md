@@ -111,3 +111,5 @@ A boutique hotel may have margin 18% and asset turnover 0.4: ROA = 7.2%. A budge
 - DuPont = margin × asset turnover × equity multiplier.
 - Primary / secondary / fringe = near / wider / distant.
 - Loyalty ladder = P-C-C-S-A-P.
+
+**Official sample-paper case — boutique hotel vs budget motel:** A boutique hotel may earn higher net margin but lower asset turnover because it has fewer rooms and a high investment per room. A budget motel earns thinner margin but higher turnover through standardised rooms and high occupancy. Example: 18%×0.4=7.2% ROA versus 6%×1.2=7.2%. Similar ROA does not mean similar strategy or risk: the boutique depends on rate/reputation; the motel on occupancy/cost control.
