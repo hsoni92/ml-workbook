@@ -21,13 +21,39 @@
 ---
 
 ## 🧮 Formula bank
-| Metric | Formula |
-|---|---|
-| CAC | Marketing/acquisition spend ÷ new customers acquired |
-| Churn rate | Customers lost during period ÷ customers at start × 100 |
-| Retention rate | Customers remaining ÷ customers at start × 100 = 100% − churn |
-| MRR | Active subscribers × average monthly subscription price |
-| Blended CAC | Total acquisition spend across channels ÷ total new customers across channels |
+### Customer acquisition cost (CAC)
+
+$
+\text{CAC}=\frac{\text{Marketing/acquisition spend}}{\text{New customers acquired}}
+$
+
+### Churn rate
+
+$
+\text{Churn Rate}=\frac{\text{Customers Lost During Period}}{\text{Customers at Start}}\times100\%
+$
+
+### Retention rate
+
+$
+\text{Retention Rate}=\frac{\text{Customers Remaining}}{\text{Customers at Start}}\times100\%
+$
+
+$
+\text{Retention Rate}=100\%-\text{Churn Rate}
+$
+
+### Monthly recurring revenue (MRR)
+
+$
+\text{MRR}=\text{Active Subscribers}\times\text{Average Monthly Subscription Price}
+$
+
+### Blended CAC
+
+$
+\text{Blended CAC}=\frac{\text{Total Acquisition Spend Across Channels}}{\text{Total New Customers Across Channels}}
+$
 
 > 💡 **WORKED EXAMPLE** — ₹50,000 spend brings 100 new customers. CAC = ₹50,000/100 = ₹500. If 150 of 1,000 subscribers cancel, churn = 15%, retention = 85%. At ₹999/month, 850 active subscribers produce MRR = ₹8,49,150.
 
