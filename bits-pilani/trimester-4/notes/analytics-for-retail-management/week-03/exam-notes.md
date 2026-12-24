@@ -111,10 +111,18 @@ where D = annual demand, S = ordering cost per order, i = carrying-cost rate and
 
 *Cover the answers and retrieve the key idea or formula first.*
 - F-I-A-B-T-A = merchandise plan.
-$\text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}$
-$\text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}$
-$\text{ROP}=\text{Daily Demand}\times\text{Lead Time}+\text{Safety Stock}$
-$\text{EOQ}=\sqrt{\frac{2DS}{iC}}$
+$$
+\text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}
+$$
+$$
+\text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}
+$$
+$$
+\text{ROP}=\text{Daily Demand}\times\text{Lead Time}+\text{Safety Stock}
+$$
+$$
+\text{EOQ}=\sqrt{\frac{2DS}{iC}}
+$$
 
 **Official sample-paper case — scrambled merchandising:** A specialty coffee roaster adding artisanal mugs, ceramics and brewing gear widens its assortment beyond its original category. The move can lift gross margin, basket size, gifting sales and brand experience when products complement coffee preparation. Risks include slow-moving inventory, tied-up cash and brand dilution. Keep the extension curated and measure incremental basket contribution, sell-through and GMROI.
 
