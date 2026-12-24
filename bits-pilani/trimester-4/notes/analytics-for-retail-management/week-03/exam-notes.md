@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Merchandise plan — F-I-A-B-T-A
@@ -35,22 +33,22 @@ Centralised buying gains volume discounts and consistency; decentralised buying 
 - Weighted average: averages unit cost across available inventory.
 - Retail method estimates ending inventory at cost using a cost complement.
 
-[
+$
 Cost\ Complement = \frac{Goods\ Available\ at\ Cost}{Goods\ Available\ at\ Retail}
-]
-[
+$
+$
 Ending\ Inventory_{cost} = Ending\ Inventory_{retail} \times Cost\ Complement
-]
+$
 
 ### Dollar planning
 Open-to-buy (OTB) is the budget still available for purchases:
-[
+$
 OTB = Planned\ Purchases - Commitments\ Already\ Made
-]
+$
 Initial markup percentage:
-[
+$
 IMU\% = \frac{Expenses + Target\ Profit + Planned\ Reductions}{Net\ Sales + Planned\ Reductions}
-]
+$
 Use the course's stated convention if the question defines a different denominator.
 
 ### Inventory control
@@ -61,16 +59,12 @@ Use the course's stated convention if the question defines a different denominat
 
 ---
 
----
-
 ## 🧮 Worked calculations
 
 1. **Turnover:** COGS ₹12,00,000 / average inventory ₹2,00,000 = 6 turns.
 2. **GMROI:** gross margin ₹3,00,000 / average inventory ₹2,00,000 = 1.5. Each ₹1 invested in inventory produces ₹1.50 gross margin.
 3. **ROP:** 50 units/day × 7 days + 100 safety stock = 450 units.
 4. **EOQ:** D=10,000, S=₹50, i=25%, C=₹20. EOQ = √(2×10,000×50/(0.25×20)) ≈ 447 units.
-
----
 
 ---
 
@@ -90,8 +84,6 @@ Use the course's stated convention if the question defines a different denominat
 2. **Turnover vs GMROI:** turnover measures speed, not profit. A fast-selling item with a thin margin may return less gross margin per rupee of stock than a slower high-margin item. GMROI combines margin and speed.
 3. **ROP/EOQ:** calculate lead-time demand first, add safety stock for ROP; EOQ balances ordering and holding costs. State units and assumptions, especially whether demand and lead time use matching time units.
 4. **Assortment:** width expands categories and can attract broader missions but adds complexity; depth improves choice within a category but ties up stock. National brands may attract traffic; private labels can improve margin and differentiation.
-
----
 
 ---
 
