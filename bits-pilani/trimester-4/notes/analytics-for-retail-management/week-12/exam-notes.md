@@ -69,13 +69,13 @@ Higher loyalty increases the multiplier non-linearly. If a question explicitly d
 
 Calculate the percentage of the opening customer base that remains active. Churn is the complement:
 
-$
+$$
 \text{Retention Rate}=\frac{\text{Customers Remaining}}{\text{Customers at Start}}\times100\%
-$
+$$
 
-$
+$$
 \text{Churn Rate}=\frac{\text{Customers Lost}}{\text{Customers at Start}}\times100\%=100\%-\text{Retention Rate}
-$
+$$
 
 Use the same starting cohort and measurement period for both rates.
 
@@ -89,9 +89,9 @@ Use the same starting cohort and measurement period for both rates.
 ## 🧮 Worked calculation
 
 Using the course convention, annual contribution m=₹300, loyalty r=0.80 and discount d=0.10:
-$
+$$
 \text{CLV}=m\times\frac{1+d}{1+d-r}=300\times\frac{1.10}{1.10-0.80}=₹1,100
-$
+$$
 This is before acquisition cost unless specified.
 
 ---
