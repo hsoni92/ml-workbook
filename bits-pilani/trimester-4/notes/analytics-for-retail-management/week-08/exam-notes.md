@@ -56,10 +56,10 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 ---
 
 ## 🧮 Formula bank
-- Percentage change = (new − old) / old × 100.
-- Category share = category sales / total sales × 100.
-- Data freshness (if defined this way in the question) = recently validated records / total records × 100.
-- Row share = category value / row total × 100.
+$\text{Percentage Change}=\frac{\text{New Value}-\text{Old Value}}{\text{Old Value}}\times100\%$
+$\text{Category Share}=\frac{\text{Category Sales}}{\text{Total Sales}}\times100\%$
+$\text{Data Freshness}=\frac{\text{Recently Validated Records}}{\text{Total Records}}\times100\%$
+$\text{Row Share}=\frac{\text{Category Value}}{\text{Row Total}}\times100\%$
 
 > 💡 **WORKED EXAMPLE** — category A sales ₹6,499 and category B ₹720; total ₹7,219. A share = 6,499/7,219 = 90.03%; B = 9.97%.
 
