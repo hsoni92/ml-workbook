@@ -5,6 +5,8 @@ and video transcript PDFs.
 
 **Revision:** [Mind map](mind-map.md).
 
+**Exam preparation:** [Comprehensive Test: Sample Paper 1](sample-paper-01.md).
+
 **Sources:** [transcriptions/raw/](transcriptions/raw/) (weekly transcript PDFs
 and `ECOM_WeekN` / `Ecommerce Week N` class-note PDFs). Organized output:
 [transcriptions/week-NN/](transcriptions/).

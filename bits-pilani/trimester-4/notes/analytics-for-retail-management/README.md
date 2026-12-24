@@ -5,6 +5,8 @@ and video transcript PDFs.
 
 **Revision:** [Mind map](mind-map.md).
 
+**Exam preparation:** [Official sample questions](sample-paper-official.md).
+
 **Sources:** [transcriptions/raw/](transcriptions/raw/) (weekly `ARM_WN_Transcripts.pdf`
 and `ARM Week N` / `ARM_WeekN_Class_Notes` PDFs). Organized output:
 [transcriptions/week-NN/](transcriptions/).
