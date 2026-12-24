@@ -49,7 +49,11 @@
 - Influences: cultural, social, personal and psychological.
 - Decision models: economic (deliberate utility), passive (influenced by marketing), cognitive (information processing), emotional (feelings and identity).
 - **Fishbein attitude model:** (A = \sum_i b_i e_i), where (b_i) is belief that the product has attribute (i), and (e_i) is the evaluation of that attribute.
-- **Vroom:** (M = E \times I \times V). Expectancy = effort can produce performance; instrumentality = performance leads to outcome; valence = outcome is valued. If any factor is near zero, motivation collapses.
+**Vroom's motivation formula:**
+$
+M=E\times I\times V
+$
+Expectancy = effort can produce performance; instrumentality = performance leads to outcome; valence = outcome is valued. If any factor is near zero, motivation collapses.
 
 ---
 
