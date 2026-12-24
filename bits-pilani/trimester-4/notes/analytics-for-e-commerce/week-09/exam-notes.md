@@ -42,3 +42,10 @@ Low CAC is not automatically good: compare CAC with expected contribution/CLV an
 1. ₹90,000 spend / 300 customers: CAC? **₹300.**
 2. Lifetime contribution ₹900, CAC ₹300: CLV:CAC? **3:1.**
 3. What does cohort tracking add? **Shows how value/retention changes over time for a defined acquisition group.**
+
+## Model answers to exam prompts
+
+1. **CAC/viability:** CAC=₹50,000/250=₹200. If lifetime contribution is ₹600, CLV:CAC=3:1 and contribution after CAC=₹400. It appears viable under these assumptions; include omitted returns/service costs.
+2. **Cohort:** Customers sharing a start event/time, such as January first-purchase customers. Track Month 1/3/6 retention or contribution to compare acquisition quality.
+3. **Retention/value:** Repeat purchases extend the period generating contribution and can reduce repeated acquisition spending. Compare retention cost with acquisition cost rather than assuming it is always cheaper.
+4. **True profit:** Deduct product cost, shipping, payment fees, support, returns, discounts and acquisition cost from revenue.
