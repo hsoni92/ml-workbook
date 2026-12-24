@@ -1,0 +1,60 @@
+# Week 4 — Data Modeling & Governance (Exam Notes)
+
+## What you must be able to do
+- Assign measures and descriptive attributes to fact/dimension tables.
+- Explain star schema, keys and event schemas.
+- Identify data-quality failures and propose safe fixes.
+- Explain access control, consent and platform implications.
+
+## Data warehouse model
+- **Fact table:** one row per defined business event/grain; contains measurable values (order amount, quantity, discount) and foreign keys.
+- **Dimension table:** descriptive context used to filter/group facts (customer city, product category, date attributes).
+- **Star schema:** central fact table joins directly to dimensions; simple, efficient analytical queries.
+- **Primary key:** uniquely identifies a row. **Foreign key:** references another table's key. **Surrogate key:** generated stable ID; **natural key:** real-world identifier such as SKU.
+- Always state the **grain** (what one fact row represents) before designing a fact table.
+
+**Sample-paper classification:** order amount → fact; quantity → fact; customer city → customer dimension; product category → product dimension; order date → date dimension (fact stores date key).
+
+## Event schema
+A useful event record includes event name, timestamp, user/customer or anonymous ID, session ID, event properties (product, quantity, value, currency), source/device and schema version. Event names and required properties belong in a tracking plan and schema registry.
+
+## Data quality: C-C-R
+A record passes only if it meets:
+- **Completeness:** required values present.
+- **Consistency:** same format/meaning across records (case, date format, duplicate IDs).
+- **Range/validity:** values within allowed limits (quantity not negative, valid status).
+
+Fix examples:
+- Pune/pune/PUNE → standardise and map to master city list.
+- Duplicate order number → investigate transaction identity; deduplicate only confirmed duplicate records.
+- Mixed date formats → parse correctly and store one canonical format (e.g. YYYY-MM-DD).
+- Missing phone → retain valid order; mark unknown and address collection issue. Do not delete an entire row if only one field is missing.
+
+## Governance and privacy
+- **RBAC:** role-based access; grant minimum access needed.
+- Data dictionary: agreed field/metric meaning, type, owner and allowed values.
+- Consent and purpose limitation: use personal data only for the purpose communicated; separate delivery from marketing consent.
+- Minimise collection, protect data, define retention/deletion and audit access.
+- Do not expose phone/email to analysts who do not need identifiable values; mask where possible.
+
+## Platform concepts
+- Monolithic/managed platform: faster launch, less customisation.
+- Headless: custom front end connected to back-end commerce services through APIs; more flexibility and engineering responsibility.
+- ONDC: open network protocol enabling buyer and seller apps to interoperate; it is not one central marketplace.
+
+## Exam-style prompts
+- Classify fields into fact vs dimension and justify based on measure vs description.
+- For each data-quality issue: explain analytical impact + correction + why blanket deletion is unsafe.
+- Give a phone-number governance rule (purpose, consent, access, masking).
+- Explain why schema versioning and validation prevent silent corruption.
+
+## Common traps
+- Fact table stores measures and keys, not every descriptive label.
+- A foreign key does not guarantee a valid join; check referential integrity.
+- Missing one attribute does not make the whole order invalid.
+- Data governance is not just security; it includes definitions, quality, ownership and permitted use.
+
+## Quick self-test
+1. Product category belongs where? **Product dimension.**
+2. Order amount? **Fact table measure.**
+3. Name three quality checks. **Completeness, consistency, range/validity.**
