@@ -20,9 +20,9 @@
 - **Strategy chain:** mission/objectives → target market and positioning → capabilities/resources → action plan → measures and control.
 
 ### Financial checks — DuPont
-$
+$$
 ROE = Net\ Profit\ Margin \times Asset\ Turnover \times Equity\ Multiplier
-$
+$$
 - Net profit margin = net income / sales.
 - Asset turnover = sales / total assets.
 - Equity multiplier = total assets / shareholders' equity.
@@ -47,9 +47,9 @@ $
 Site criteria: target-customer traffic, accessibility, visibility, parking/transit, competition, rent/occupancy cost, demographics, regulations, delivery access and future development.
 
 **Effective traffic** is more useful than raw footfall:
-$
+$$
 Effective\ Traffic = Total\ Traffic \times Target\ Customer\ Share \times Entry\ Rate
-$
+$$
 
 ### Technology and loyalty
 - **Unified commerce:** shared stock, order and customer view across store, web, app and service.
