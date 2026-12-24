@@ -17,7 +17,7 @@
 
 ## Formula bank
 $$
-Attention(Q,K,V)=softmax\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V
+Attention(Q,K,V)=softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 $$
 For a causal mask, future-position scores are set to −∞ before softmax.
 
