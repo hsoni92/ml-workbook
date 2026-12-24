@@ -36,9 +36,9 @@ Use multiple measures because one can hide another:
 - Also consider customer experience, availability, labour productivity and cash/working capital.
 
 ### Gap analysis
-$
+$$
 Performance\ Gap = Expected\ Performance - Actual\ Performance
-$
+$$
 A positive gap means actual is below standard (when the measure is “higher is better”). The gap quantifies the shortfall; diagnosis explains the cause.
 
 ### Scenario analysis
