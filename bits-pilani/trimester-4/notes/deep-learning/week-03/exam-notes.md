@@ -22,9 +22,9 @@ $$K^2C_{in}C_{out}$$
 Depthwise separable weights:
 $$K^2C_{in}+C_{in}C_{out}$$
 Intersection over Union:
-$$IoU=\\frac{\\text{Area of intersection}}{\\text{Area of union}}$$
+$$IoU=\frac{\text{Area of intersection}}{\text{Area of union}}$$
 Mean AP:
-$$mAP=\\frac{1}{N}\\sum_{i=1}^{N}AP_i$$
+$$mAP=\frac{1}{N}\sum_{i=1}^{N}AP_i$$
 
 ## Worked example
 For K=3, C_in=32, C_out=64: standard weights = 9×32×64=18,432. Separable weights = 9×32 + 32×64 = 2,336. Reduction = 18,432/2,336 ≈ 7.89×.
