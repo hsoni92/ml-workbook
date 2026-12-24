@@ -21,13 +21,13 @@ A basket is a transaction. An association rule (A \rightarrow B) asks how often 
 - **Lift:** observed co-occurrence divided by expected co-occurrence if independent.
 
 $$
-Support(A,B)=P(A\cap B)
+$\text{Support}(A,B)=\frac{\text{Baskets Containing Both A and B}}{\text{Total Baskets}}$
 $$
 $$
-Confidence(A\rightarrow B)=\frac{P(A\cap B)}{P(A)}
+$\text{Confidence}(A\rightarrow B)=\frac{\text{Baskets Containing Both A and B}}{\text{Baskets Containing A}}$
 $$
 $$
-Lift(A\rightarrow B)=\frac{Confidence(A\rightarrow B)}{P(B)}
+$\text{Lift}(A\rightarrow B)=\frac{\text{Confidence}(A\rightarrow B)}{\text{Support}(B)}$
 $$
 
 Lift > 1 positive association; = 1 independence; < 1 negative association. High lift is not proof of causation or profit. Check support, volume, margin and validate with a test.
@@ -39,9 +39,9 @@ Lift > 1 positive association; = 1 independence; < 1 negative association. High 
 Score consistently (often 1–5); make sure the recency score direction is correct. Segment into champions, loyal/high-value, new, potential loyalists, at-risk and lapsed. Use actions matched to value and likely response.
 
 ### Direct mail / campaign response
-- Response rate = responses / contacts × 100.
-- Conversion = purchases / responses × 100.
-- ROI = (incremental revenue or contribution − campaign cost) / campaign cost × 100. Prefer incremental contribution where possible.
+$\text{Response Rate}=\frac{\text{Responses}}{\text{Contacts}}\times100\%$
+$\text{Conversion Rate}=\frac{\text{Purchases}}{\text{Responses}}\times100\%$
+$\text{Campaign ROI}=\frac{\text{Incremental Contribution}-\text{Campaign Cost}}{\text{Campaign Cost}}\times100\%$
 A campaign can have positive sales and negative ROI if cost is too high.
 
 ### Response curves and diminishing returns
@@ -54,10 +54,10 @@ A common S-curve has slow initial response, rapid growth after a threshold and s
 ## 🧮 Worked calculation
 
 1,000 baskets; 300 contain A; 250 contain B; 200 contain both.
-- Support = 200/1,000 = 20%.
-- Confidence(A→B) = 200/300 = 66.7%.
+$\text{Support}=\frac{200}{1,000}=20\%$
+$\text{Confidence}(A\rightarrow B)=\frac{200}{300}=66.7\%$
 - Expected joint baskets under independence = 0.30×0.25×1,000 = 75.
-- Lift = 200/75 = 2.67 (or 66.7%/25%).
+$\text{Lift}=\frac{200}{75}=2.67$
 
 Interpretation: B appears with A about 2.67 times as often as independence predicts. Check whether the rule has enough support and commercial value.
 
