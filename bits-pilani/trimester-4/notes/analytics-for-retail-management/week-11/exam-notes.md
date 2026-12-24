@@ -2,11 +2,15 @@
 
 > **Exam lens:** estimate demand at each price, maximise contribution/profit rather than revenue, then evaluate bundles and markdowns.
 
+---
+
 ## 🎯 What you must be able to do
 - Fit and interpret linear and power demand curves.
 - Calculate price elasticity.
 - Find the profit-maximising price for a linear demand curve.
 - Explain Solver constraints, bundles, skimming, protection limits and markdowns.
+
+---
 
 ---
 
@@ -57,6 +61,8 @@ This is the unconstrained optimum. Check feasible price range, competitor/brand 
 
 ---
 
+---
+
 ## 🧮 Worked calculation
 
 Demand: (Q=1,000-4P), unit cost C=₹50.
@@ -65,15 +71,21 @@ P^*=\frac{1,000+4(50)}{2(4)}=\frac{1,200}{8}=₹150
 ]
 At ₹150, Q=400; contribution=(150−50)×400=₹40,000. Check boundaries and demand assumptions before recommending.
 
-**Elasticity example:** at P=₹20, Q=900 and b=4, |E|=4×20/900=0.089 (inelastic at that point).
+> 💡 **WORKED EXAMPLE** — at P=₹20, Q=900 and b=4, |E|=4×20/900=0.089 (inelastic at that point).
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain why revenue is not the right objective for price optimisation.
 2. Calculate the optimum price for a linear demand curve.
 3. Evaluate a bundle where some customers would buy both items separately.
 4. Explain when staged markdowns or protection limits are useful.
+
+---
 
 ## ✅ Model answers
 
@@ -84,6 +96,8 @@ At ₹150, Q=400; contribution=(150−50)×400=₹40,000. Check boundaries and d
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Do not maximise revenue when the question asks for profit.
 - Elasticity is usually negative; interpret magnitude.
@@ -91,7 +105,11 @@ At ₹150, Q=400; contribution=(150−50)×400=₹40,000. Check boundaries and d
 - Solver output is not automatically realistic; check constraints and sensitivity.
 - Bundle sales can cannibalise full-price sales.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Linear demand: Q=a−bP.
 - Profit: (P−C)×Q.
 - Optimum linear price: (a+bC)/(2b).
