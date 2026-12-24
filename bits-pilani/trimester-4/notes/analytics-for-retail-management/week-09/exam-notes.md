@@ -20,15 +20,15 @@ A basket is a transaction. An association rule (A \rightarrow B) asks how often 
 - **Confidence:** share of A baskets that also contain B.
 - **Lift:** observed co-occurrence divided by expected co-occurrence if independent.
 
-$
+$$
 Support(A,B)=P(A\cap B)
-$
-$
+$$
+$$
 Confidence(A\rightarrow B)=\frac{P(A\cap B)}{P(A)}
-$
-$
+$$
+$$
 Lift(A\rightarrow B)=\frac{Confidence(A\rightarrow B)}{P(B)}
-$
+$$
 
 Lift > 1 positive association; = 1 independence; < 1 negative association. High lift is not proof of causation or profit. Check support, volume, margin and validate with a test.
 
