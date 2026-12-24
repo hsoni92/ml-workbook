@@ -12,18 +12,16 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Demand and elasticity
 Demand curve (Q=D(P)) predicts units sold at price P. Usually demand falls as price rises.
 
 **Linear:** (Q=a-bP), where b is units lost per one-unit price increase. Elasticity changes along the line.
-[
+$
 E=\frac{\%\Delta Q}{\%\Delta P}
 \qquad |E|=b\frac{P}{Q}
-]
+$
 Use midpoint percentage changes when comparing two observed points.
 
 **Power:** (Q=A P^E). The exponent E is constant price elasticity (usually negative).
@@ -34,16 +32,16 @@ Use midpoint percentage changes when comparing two observed points.
 
 ### Profit maximisation
 Revenue = P×Q. Contribution/profit before fixed costs:
-[
+$
 \pi=(P-C)Q(P)
-]
+$
 For linear demand (Q=a-bP):
-[
+$
 \pi=(P-C)(a-bP)
-]
-[
+$
+$
 P^*=\frac{a+bC}{2b}
-]
+$
 This is the unconstrained optimum. Check feasible price range, competitor/brand constraints, minimum margin, inventory and model validity. Revenue-maximising price is not necessarily profit-maximising.
 
 ### Excel Solver
@@ -61,19 +59,15 @@ This is the unconstrained optimum. Check feasible price range, competitor/brand 
 
 ---
 
----
-
 ## 🧮 Worked calculation
 
 Demand: (Q=1,000-4P), unit cost C=₹50.
-[
+$
 P^*=\frac{1,000+4(50)}{2(4)}=\frac{1,200}{8}=₹150
-]
+$
 At ₹150, Q=400; contribution=(150−50)×400=₹40,000. Check boundaries and demand assumptions before recommending.
 
 > 💡 **WORKED EXAMPLE** — at P=₹20, Q=900 and b=4, |E|=4×20/900=0.089 (inelastic at that point).
-
----
 
 ---
 
@@ -93,8 +87,6 @@ At ₹150, Q=400; contribution=(150−50)×400=₹40,000. Check boundaries and d
 2. **Optimum:** identify a, b and unit cost C; substitute into (a+bC)/(2b); calculate Q at that price and profit; check constraints and feasible demand range.
 3. **Bundle:** compare bundle contribution with separate purchase contribution. If existing buyers receive a discount on items they would already buy, the discount cannibalises margin. Test incremental basket/profit lift, not bundle take-up alone.
 4. **Markdown/protection:** markdown when stock ages and future demand/value falls; use staged cuts to preserve margin early and clear later. Protection limits reserve capacity/stock for uncertain later demand where high-paying customers may arrive.
-
----
 
 ---
 
