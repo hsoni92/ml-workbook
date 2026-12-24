@@ -2,11 +2,15 @@
 
 > **Exam lens:** decide what to buy, how much to buy, how to budget it, how to measure stock productivity and how to price it.
 
+---
+
 ## 🎯 What you must be able to do
 - Explain buying organisation and merchandise planning.
 - Recall the buying cycle and stock valuation methods.
 - Calculate OTB, initial markup, turnover, GMROI, ROP and EOQ.
 - Explain price elasticity and the pricing process.
+
+---
 
 ---
 
@@ -57,6 +61,8 @@ Use the course's stated convention if the question defines a different denominat
 
 ---
 
+---
+
 ## 🧮 Worked calculations
 
 1. **Turnover:** COGS ₹12,00,000 / average inventory ₹2,00,000 = 6 turns.
@@ -66,11 +72,17 @@ Use the course's stated convention if the question defines a different denominat
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Compare centralised and decentralised buying for a multi-city retailer.
 2. Explain why turnover alone is insufficient to judge inventory.
 3. Calculate ROP and EOQ from given demand, lead time, safety stock and cost inputs.
 4. Explain how assortment width/depth and brand mix affect stock and margin.
+
+---
 
 ## ✅ Model answers
 
@@ -81,13 +93,19 @@ Use the course's stated convention if the question defines a different denominat
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Do not mix retail-value and cost-value inventory in turnover/GMROI.
 - ROP answers **when** to order; EOQ answers **how much** to order.
 - High turnover is not automatically high profitability.
 - OTB subtracts existing commitments from planned purchases; it is not total sales budget.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - F-I-A-B-T-A = merchandise plan.
 - OTB = planned purchases − commitments.
 - GMROI = gross margin dollars / average inventory at cost.
