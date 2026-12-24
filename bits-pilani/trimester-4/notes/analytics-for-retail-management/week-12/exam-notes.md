@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Customer profile and segmentation
@@ -35,9 +33,9 @@ Measures trade-offs customers make among product attributes and levels. A typica
 5. Calculate attribute importance from utility range.
 6. Translate preferences into product, price and assortment decisions.
 
-[
+$
 Relative\ Importance_i=\frac{Utility\ Range_i}{\sum_j Utility\ Range_j}\times100
-]
+$
 Do not confuse stated preference with actual purchase behaviour.
 
 ### K-means clustering
@@ -49,21 +47,21 @@ Do not confuse stated preference with actual purchase behaviour.
 6. Profile clusters and create actions.
 
 Distance is often Euclidean:
-[
+$
 d_{ij}=\sqrt{\sum_k(x_{ik}-x_{jk})^2}
-]
+$
 K-means is sensitive to scale, starting centroids and outliers; clusters require business interpretation.
 
 ### Customer lifetime value (CLV)
 CLV is the present value of expected future customer contribution/profit, adjusted for retention and discounting. Use the course's constant-profit convention:
 $$
-Multiplier=\\frac{1+d}{1+d-r},\\qquad CLV=m\\times Multiplier
+Multiplier=\frac{1+d}{1+d-r},\qquad CLV=m\times Multiplier
 $$
 where m = contribution per period, r = loyalty/retention rate and d = discount rate. The first period's contribution is received now; each later period is reduced by retention and discounting. Subtract acquisition cost if the question asks for net customer value.
 
 **Worked example:** annual contribution m=₹300, loyalty r=0.80 and discount d=0.10:
 $$
-Multiplier=\\frac{1.10}{1.10-0.80}=3.67,\\qquad CLV=₹300\\times3.67=₹1,100
+Multiplier=\frac{1.10}{1.10-0.80}=3.67,\qquad CLV=₹300\times3.67=₹1,100
 $$
 Higher loyalty increases the multiplier non-linearly. If a question explicitly defines a different timing convention or finite horizon, follow that definition.
  
@@ -74,18 +72,14 @@ Higher loyalty increases the multiplier non-linearly. If a question explicitly d
 
 ---
 
----
-
 ## 🧮 Worked calculation
 
 A customer contributes ₹500 per year, retention r=0.8, discount d=0.1, for 3 years:
-[
+$
 CLV=\frac{500(0.8)}{1.1}+\frac{500(0.8^2)}{1.1^2}+\frac{500(0.8^3)}{1.1^3}
 \approx 363.64+264.46+192.34=₹820.44
-]
+$
 This is before acquisition cost unless specified.
-
----
 
 ---
 
@@ -107,8 +101,6 @@ This is before acquisition cost unless specified.
 3. **K-means:** assign customers to nearest centroid, update centroid means and repeat. Normalise because rupee spend can otherwise dominate visit counts purely due to scale.
 4. **CLV:** discount each period's expected contribution and multiply by the probability of remaining active. Higher retention increases the number/weight of future contribution periods and therefore CLV; compare incremental retention cost with incremental CLV.
 5. **Uncertainty:** Monte Carlo samples uncertain inputs to show a range/distribution; Markov models transitions among lifecycle states. Both are more realistic than assuming every customer behaves identically or churn is certain.
-
----
 
 ---
 
@@ -131,7 +123,7 @@ This is before acquisition cost unless specified.
 
 Using the course convention: m=₹300 per year, r=0.8 and d=0.1.
 $$
-CLV=300\\times\\frac{1.10}{1.10-0.80}=₹1,100
+CLV=300\times\frac{1.10}{1.10-0.80}=₹1,100
 $$
 This is before acquisition cost unless specified.
 
@@ -155,8 +147,6 @@ This is before acquisition cost unless specified.
 3. **K-means:** assign customers to nearest centroid, update centroid means and repeat. Normalise because rupee spend can otherwise dominate visit counts purely due to scale.
 4. **CLV:** discount each period's expected contribution and multiply by the probability of remaining active. Higher retention increases the number/weight of future contribution periods and therefore CLV; compare incremental retention cost with incremental CLV.
 5. **Uncertainty:** Monte Carlo samples uncertain inputs to show a range/distribution; Markov models transitions among lifecycle states. Both are more realistic than assuming every customer behaves identically or churn is certain.
-
----
 
 ---
 
