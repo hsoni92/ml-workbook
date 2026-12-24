@@ -57,3 +57,11 @@ Monitor relevance, diversity, bias, feedback loops and business guardrails; mode
 1. Four-week average of 100, 110, 95, 105? **102.5.**
 2. First-click credits which touch? **First/discovery touch.**
 3. New item has no interactions: which approach helps? **Content-based (or hybrid with content signal).**
+
+## Model answers to exam prompts
+
+1. **Fragmented identity:** Separate app/web/store/support records can double-count people and split journeys, distorting unique-customer metrics, attribution and retention. Use permitted identity resolution with reliable identifiers.
+2. **Data-driven steps:** Establish reliable validated data and shared metric definitions/owners first; then embed analysis in accountable decisions with follow-up. Advanced AI cannot fix poor foundations.
+3. **North Star:** A measure of durable customer value, e.g. monthly active repeat customers. Drivers: activation, repeat purchase and retention; guardrails: margin, returns, complaints and privacy.
+4. **Phone governance:** State purpose, use only as permitted, separate delivery from marketing, restrict access, mask for analysis and apply safeguards/retention/deletion rules.
+5. **Cannibalisation:** App sales ₹1,00,000 less ₹70,000 shifted from web gives ₹30,000 incremental revenue. Cannibalisation=70,000/1,00,000=70%.
