@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Positioning and image
@@ -47,8 +45,6 @@ Promotion should fit the season: early season protect full-price sales with valu
 
 ---
 
----
-
 ## 🧮 Useful measures
 
 - Reach = unique people exposed.
@@ -59,13 +55,9 @@ Promotion should fit the season: early season protect full-price sales with valu
 
 ---
 
----
-
 ## 💡 Worked application
 
 A premium bike retailer wants an expert, high-service image but uses only mass discount ads and has no trained staff to explain products. The image gap is operational as well as promotional. Fix staff capability, demonstrations, premium service and relevant targeted communication together.
-
----
 
 ---
 
@@ -83,8 +75,6 @@ A premium bike retailer wants an expert, high-service image but uses only mass d
 1. **Image gap:** audit each customer touchpoint—location, price, assortment, staff, store/website atmosphere and promotion. Identify contradictions, fix the underlying experience and then communicate the corrected promise.
 2. **Promotion mix:** use targeted advertising for reach, PR/community activity for credibility, personal invitations/demonstrations for high-involvement products and a limited trial offer for action. Set a budget and objective for each.
 3. **Causality:** seasonality, competitor actions and other changes may explain sales growth. Compare with a baseline or control group, measure incremental contribution after campaign cost and check whether the target audience responded.
-
----
 
 ---
 
