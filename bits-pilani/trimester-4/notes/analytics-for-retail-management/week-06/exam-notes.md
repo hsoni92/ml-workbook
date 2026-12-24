@@ -2,11 +2,15 @@
 
 > **Exam lens:** align the image the retailer wants with what customers actually experience, then choose and measure the right communication mix.
 
+---
+
 ## 🎯 What you must be able to do
 - Distinguish positioning from retail image.
 - Explain store and website atmosphere.
 - Compare advertising, public relations, personal selling and sales promotion.
 - Plan promotion with objectives, budget, mix, implementation and review.
+
+---
 
 ---
 
@@ -43,6 +47,8 @@ Promotion should fit the season: early season protect full-price sales with valu
 
 ---
 
+---
+
 ## 🧮 Useful measures
 
 - Reach = unique people exposed.
@@ -53,16 +59,24 @@ Promotion should fit the season: early season protect full-price sales with valu
 
 ---
 
+---
+
 ## 💡 Worked application
 
 A premium bike retailer wants an expert, high-service image but uses only mass discount ads and has no trained staff to explain products. The image gap is operational as well as promotional. Fix staff capability, demonstrations, premium service and relevant targeted communication together.
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Diagnose a gap between intended positioning and customer image.
 2. Choose a promotion mix for a local store opening.
 3. Explain why sales growth after a campaign does not prove the campaign caused it.
+
+---
 
 ## ✅ Model answers
 
@@ -72,13 +86,19 @@ A premium bike retailer wants an expert, high-service image but uses only mass d
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Positioning is intended; image is perceived.
 - Publicity is not synonymous with all PR.
 - Discounts can increase volume while reducing profit and weakening positioning.
 - Measure against the stated objective, not a convenient vanity metric.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Four tools = advertising, PR, personal selling, sales promotion.
 - O-B-M-I-R = objective, budget, mix, implement, review.
 - G-N-S-D-O-C-F = personal-selling sequence.
