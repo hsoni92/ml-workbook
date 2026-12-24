@@ -43,9 +43,9 @@ $$
 ### Dollar planning
 Open-to-buy (OTB) is the budget still available for purchases:
 $$
-$
+$$
 \text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}
-$
+$$
 $$
 Initial markup percentage:
 $$
@@ -54,19 +54,19 @@ $$
 Use the course's stated convention if the question defines a different denominator.
 
 ### Inventory control
-$
+$$
 \text{Inventory Turnover}=\frac{\text{Annual COGS}}{\text{Average Inventory at Cost}}
-$
+$$
 If both values are in units, use units sold / average units instead.
-$
+$$
 \text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}=\text{Gross Margin Rate}\times\text{Inventory Turnover}
-$
-$
+$$
+$$
 \text{ROP}=\text{Average Daily Demand}\times\text{Lead Time}+\text{Safety Stock}
-$
-$
+$$
+$$
 \text{EOQ}=\sqrt{\frac{2DS}{iC}}
-$
+$$
 where D = annual demand, S = ordering cost per order, i = carrying-cost rate and C = unit cost.
 
 ---
