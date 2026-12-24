@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Analytics value pipeline
@@ -57,8 +55,6 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 
 ---
 
----
-
 ## 🧮 Formula bank
 - Percentage change = (new − old) / old × 100.
 - Category share = category sales / total sales × 100.
@@ -66,8 +62,6 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 - Row share = category value / row total × 100.
 
 > 💡 **WORKED EXAMPLE** — category A sales ₹6,499 and category B ₹720; total ₹7,219. A share = 6,499/7,219 = 90.03%; B = 9.97%.
-
----
 
 ---
 
@@ -85,8 +79,6 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 1. **Investigation:** define the question (why receipts fall despite traffic); align POS, footfall, staffing, stockout, conversion and basket data by store/time; validate timestamps and coverage; segment by hour/category/payment; identify whether entry-to-purchase conversion or basket value changed; recommend a targeted test and monitor.
 2. **Charts:** bar/column for categories; line for time trends; histogram for distribution; scatter for numeric relationships; Pareto for top contributors; pivot table for multi-dimensional drill-down. State what comparison the visual enables.
 3. **Quality:** missing POS records, duplicate transactions, wrong SKU mapping or delayed inventory updates distort metrics. Validate completeness, consistency, uniqueness and timeliness; reconcile against source totals and document limitations before acting.
-
----
 
 ---
 
