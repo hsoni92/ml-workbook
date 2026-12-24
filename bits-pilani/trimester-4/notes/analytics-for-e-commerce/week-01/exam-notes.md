@@ -1,12 +1,16 @@
 # Week 1 — E-Commerce Analytics Value Chain (Exam Notes)
 
-## What you must be able to do
+---
+
+## 🎯 What you must be able to do
 - Distinguish D2C, marketplace and subscription models; explain who owns customer data and how that affects repeat marketing.
 - Trace an order and a data event from creation to a management decision.
 - Calculate CAC, churn, retention and MRR.
 - Explain why cohort-level performance can reveal problems hidden by blended totals.
 
-## Core concepts
+---
+
+## 🧠 Core concepts
 - **D2C:** brand sells through its own channel; usually owns first-party customer relationship and richer behavioural data.
 - **Marketplace:** platform connects buyers and sellers; platform controls much of the customer relationship/data and charges commission or fees.
 - **Subscription:** recurring payment; success depends on renewal and retention, not just first purchase.
@@ -14,7 +18,9 @@
 - **Session:** group of activity within a visit window. A user can have many sessions and devices.
 - **Cohort:** customers grouped by a shared start event/time (e.g. customers acquired in January).
 
-## Formulas to memorise
+---
+
+## 🧮 Formula bank
 | Metric | Formula |
 |---|---|
 | CAC | Marketing/acquisition spend ÷ new customers acquired |
@@ -23,36 +29,48 @@
 | MRR | Active subscribers × average monthly subscription price |
 | Blended CAC | Total acquisition spend across channels ÷ total new customers across channels |
 
-**Example:** ₹50,000 spend brings 100 new customers. CAC = ₹50,000/100 = ₹500. If 150 of 1,000 subscribers cancel, churn = 15%, retention = 85%. At ₹999/month, 850 active subscribers produce MRR = ₹8,49,150.
+> 💡 **WORKED EXAMPLE** — ₹50,000 spend brings 100 new customers. CAC = ₹50,000/100 = ₹500. If 150 of 1,000 subscribers cancel, churn = 15%, retention = 85%. At ₹999/month, 850 active subscribers produce MRR = ₹8,49,150.
 
-## Data-to-decision value chain
+---
+
+## 🔄 Data-to-decision flow
 1. **Create** — website/app generates an event.
 2. **Collect** — SDK/tag or tracking layer captures and transmits it.
 3. **Process** — validate, clean, deduplicate, join and store.
 4. **Analyse** — query, segment, compare and interpret.
 5. **Report/act** — dashboard or recommendation leads to a business decision.
 
-**Debug backwards:** when a dashboard is wrong, verify report/query → processed data → collection → event creation. Fix the first failing stage, not merely the chart.
+> ⚙️ **DEBUG BACKWARDS** — when a dashboard is wrong, verify report/query → processed data → collection → event creation. Fix the first failing stage, not merely the chart.
 
-## Exam-style answer patterns
+---
+
+## ✍️ Exam answer patterns
 - **Order journey:** order placed → payment authorised → inventory reserved → pick/pack → courier hand-off/tracking → last-mile delivery. Name players (customer, store/OMS, payment gateway/bank, warehouse, courier).
 - **Revenue models besides product sales:** seller commission, advertising/sponsored placement, subscription/membership, fulfilment/service fees.
 - **Why cohort analysis?** New customers can mask older cohorts' churn. Compare each acquisition cohort over the same age/time window.
 - **Tracking plan:** define event name, trigger, required properties, identity, timestamp, owner and validation rule before implementation.
 
-## Common traps
+---
+
+## ⚠️ Common traps
 - A marketplace sale is not necessarily a customer relationship owned by the brand.
 - Do not equate users, sessions and events.
 - Growing total subscribers/MRR can hide high churn in older cohorts.
 - A broken upstream event cannot be fixed by changing a downstream dashboard.
 
-## Quick self-test
+---
+
+## 🔁 Quick recall
+
+*Answer first, then reveal/check the bold answers.*
 1. ₹80,000 spend, 200 new customers: CAC? **₹400.**
 2. 80 cancellations from 800 opening subscribers: churn? **10%; retention 90%.**
 3. Name the five value-chain stages in order.
 4. Why can blended churn be misleading? **It mixes cohorts of different ages and hides early churn.**
 
-## Model answers to exam prompts
+---
+
+## ✅ Model answers
 
 1. **Order journey:** An order moves from placement to payment authorisation, inventory reservation, picking/packing, courier hand-off and delivery. The customer interacts with the commerce platform; the OMS coordinates the order; the gateway/bank processes payment; the warehouse fulfils it; the courier delivers it.
 2. **Revenue beyond product sales:** An e-commerce business can earn seller commissions, advertising/sponsored-placement fees, subscription or membership fees, and fulfilment/service fees.
