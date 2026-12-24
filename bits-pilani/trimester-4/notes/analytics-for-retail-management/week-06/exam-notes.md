@@ -49,9 +49,15 @@ Promotion should fit the season: early season protect full-price sales with valu
 
 - Reach = unique people exposed.
 - Frequency = average exposures per reached person.
-$\text{Response Rate}=\frac{\text{Responses}}{\text{People Contacted}}\times100\%$
-$\text{Conversion Rate}=\frac{\text{Purchases}}{\text{Eligible Visitors or Responses}}\times100\%$
-$\text{Campaign ROI}=\frac{\text{Incremental Contribution}-\text{Campaign Cost}}{\text{Campaign Cost}}\times100\%$
+$$
+\text{Response Rate}=\frac{\text{Responses}}{\text{People Contacted}}\times100\%
+$$
+$$
+\text{Conversion Rate}=\frac{\text{Purchases}}{\text{Eligible Visitors or Responses}}\times100\%
+$$
+$$
+\text{Campaign ROI}=\frac{\text{Incremental Contribution}-\text{Campaign Cost}}{\text{Campaign Cost}}\times100\%
+$$
 
 ---
 
