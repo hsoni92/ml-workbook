@@ -58,3 +58,10 @@ Fix examples:
 1. Product category belongs where? **Product dimension.**
 2. Order amount? **Fact table measure.**
 3. Name three quality checks. **Completeness, consistency, range/validity.**
+
+## Model answers to exam prompts
+
+1. **Fact vs dimension:** Order amount and quantity are measurable facts. Customer city and product category are descriptive dimensions. Order date is usually represented by a date key in the fact table and descriptive calendar attributes in the date dimension. State the fact-table grain before classifying fields.
+2. **Data-quality issue response:** Standardise Pune/pune/PUNE to a canonical city value; investigate duplicate order IDs before deduplicating; parse mixed date formats into one canonical date; retain an otherwise valid order with a missing phone and mark the field unknown. Explain the impact on grouping, counts or joins, and avoid deleting whole records unnecessarily.
+3. **Phone-number governance:** Collect/use a phone number only for a stated, permitted purpose; separate delivery communication from marketing use; restrict access by role, mask it for analysis and apply retention/deletion rules. Honour applicable consent and privacy requirements.
+4. **Schema versioning:** Versioned event schemas make changes explicit. Validation catches missing or wrongly typed fields before they silently corrupt downstream tables, metrics and dashboards.
