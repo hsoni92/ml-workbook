@@ -2,11 +2,15 @@
 
 > **Exam lens:** identify the retail format and customer, then explain why the chosen strategy fits them.
 
+---
+
 ## 🎯 What you must be able to do
 - Define retailing and explain the retailer's role in the supply chain.
 - Compare ownership, store formats and channels.
 - Apply consumer-behaviour and motivation theories to a purchase scenario.
 - Explain the six-dimension store strategy mix.
+
+---
 
 ---
 
@@ -51,11 +55,15 @@
 
 ---
 
+---
+
 ## 🧮 Formula / framework to memorise
 
 **Vroom diagnosis:** Can I do it? (E) → Will doing it lead to the promised result? (I) → Do I care about that result? (V).
 
 **Six Ps of retail:** Product, Price, Place, Promotion, Presentation, People. Use the course's six-dimension mix (L-O-G-P-A-P) when the question asks for store strategy dimensions.
+
+---
 
 ---
 
@@ -65,10 +73,16 @@ An urban express gym has small premises near offices, app entry, long opening ho
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Contrast an urban express gym with a full-service resort club using the store strategy mix.
 2. Apply Vroom's theory to a subscription service launching a premium coaching tier.
 3. Explain why a channel should be selected based on customer need and product characteristics.
+
+---
 
 ## ✅ Model answers
 
@@ -78,13 +92,19 @@ An urban express gym has small premises near offices, app entry, long opening ho
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Do not confuse the retailer's **positioning** with the customer's actual **image** of it.
 - Do not list the six strategy dimensions without explaining how they fit together.
 - Vroom is multiplicative, not additive: one weak link can undermine motivation.
 - A channel decision is not simply “online is cheaper”; consider experience and fulfilment.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Retailing = selling to the final consumer.
 - S-I-T = small transactions, impulse purchases, traffic generation.
 - L-O-G-P-A-P = location, operations, goods, pricing, atmosphere, promotion.
