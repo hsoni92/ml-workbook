@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Forecasting process
@@ -32,33 +30,33 @@ Forecast level should match the decision: corporate/category forecasts guide bud
 - **Seasonality:** repeating calendar pattern.
 - **Irregular:** unpredictable noise/events.
 
-[
+$
 Sales = Level + Trend + Seasonal + Irregular
-]
+$
 (Use multiplicative decomposition if the course/question specifies percentage seasonal effects.)
 
 ### Methods
 **Factor adjustment:** start with baseline and apply quantified drivers (promotion, competitor, trend, weather). Compound sequential percentages when effects are sequential:
-[
+$
 Forecast = Baseline\times(1+f_1)\times(1+f_2)\times...
-]
+$
 
 **Regression:** explain sales using predictors such as price, advertising and promotion:
-[
+$
 \hat{Y}=b_0+b_1X_1+...+b_kX_k
-]
+$
 Interpret each coefficient holding other included variables constant. Association does not guarantee causation; avoid extrapolating far beyond observed data.
 
 **Moving average:**
-[
+$
 F_{t+1}=\frac{A_t+A_{t-1}+...+A_{t-n+1}}{n}
-]
+$
 Smooths noise but lags when trend changes.
 
 **Exponential smoothing:**
-[
+$
 F_{t+1}=\alpha A_t+(1-\alpha)F_t,\quad 0<\alpha<1
-]
+$
 Higher alpha reacts faster; lower alpha smooths more.
 
 ### Forecast errors
@@ -75,8 +73,6 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 
 ---
 
----
-
 ## 🧮 Worked calculations
 
 **Moving average:** last three months = 561, 640, 725. Forecast = (561+640+725)/3 = 642 units.
@@ -86,8 +82,6 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 
 **Factor adjustment:** baseline 5,000; promotion +8%, competitor −5%, trend +10%:
 5,000×1.08×0.95×1.10 = 5,643 (approximately). Explain that sequential effects compound.
-
----
 
 ---
 
@@ -107,8 +101,6 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 2. **Calculation:** show the window or alpha and substitute values. State units and horizon; explain whether the method smooths or reacts to recent change.
 3. **Negative error:** under Actual−Forecast, a negative error means forecast exceeded actual demand (over-forecast), risking excess stock and markdowns.
 4. **Model comparison:** compare error on the same holdout periods and scale; lower MAD/RMSE/MAPE may indicate better accuracy, but inspect bias and residual plots. A model that systematically under-forecasts can still create stock-outs despite a moderate average error.
-
----
 
 ---
 
