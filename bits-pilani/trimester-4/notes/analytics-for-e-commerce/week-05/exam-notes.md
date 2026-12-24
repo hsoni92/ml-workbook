@@ -52,3 +52,10 @@ Compare page traffic with conversion:
 1. 120 returns from 600 sold: return rate? **20%.**
 2. 250 clicks from 5,000 impressions: CTR? **5%.**
 3. High traffic/low conversion indicates? **Persuasion failure.**
+
+## Model answers to exam prompts
+
+1. **Four PDP measures:** Page views measure exposure; add-to-cart rate measures purchase intent; PDP conversion measures completed purchases; return rate measures post-purchase quality/match. Ratings and review volume provide trust context.
+2. **Damaged-product reviews:** Repeated damage complaints can lower ratings and trust, increase returns and reduce future conversion. Analyse return reasons by SKU and courier, inspect packaging/handling, fix the root cause and monitor damage-related returns and conversion after the change.
+3. **Zero-result searches:** They reveal unmet demand or catalogue-language gaps. Review query frequency, add synonyms or correct taxonomy, and source products where demand is meaningful. Track zero-result rate and subsequent search conversion.
+4. **Exposure vs persuasion:** High views with low add-to-cart suggests a persuasion problem (content, price, trust or delivery promise). Low views with high conversion suggests an exposure problem (ranking or discovery). Diagnose with both traffic and conversion rates.
