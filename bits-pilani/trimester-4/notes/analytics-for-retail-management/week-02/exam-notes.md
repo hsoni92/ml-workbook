@@ -23,18 +23,18 @@
 $$
 ROE = Net\ Profit\ Margin \times Asset\ Turnover \times Equity\ Multiplier
 $$
-$
+$$
 \text{Net Profit Margin}=\frac{\text{Net Income}}{\text{Sales}}
-$
-$
+$$
+$$
 \text{Asset Turnover}=\frac{\text{Sales}}{\text{Total Assets}}
-$
-$
+$$
+$$
 \text{Equity Multiplier}=\frac{\text{Total Assets}}{\text{Shareholders' Equity}}
-$
-$
+$$
+$$
 \text{ROA}=\frac{\text{Net Income}}{\text{Total Assets}}=\text{Net Profit Margin}\times\text{Asset Turnover}
-$
+$$
 
 **Interpretation:** boutique/high-end operators often earn higher margin with lower turnover; discount/high-volume operators often earn lower margin with higher turnover. Similar ROA can arise from very different business models. Debt can raise ROE through the multiplier while increasing risk.
 
@@ -42,9 +42,9 @@ $
 
 ### Unit economics
 - Contribution margin per unit = selling price − variable cost per unit.
-$
+$$
 \text{CAC}=\frac{\text{Acquisition Spend}}{\text{New Customers Acquired}}
-$
+$$
 - LTV:CAC compares expected customer value with acquisition cost. State whether LTV is revenue or contribution/profit-based; profit-based is more decision-useful.
 
 ### Location strategy
