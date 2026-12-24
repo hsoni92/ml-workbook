@@ -50,3 +50,10 @@ Product cards compete on image, title, price, rating, availability, delivery pro
 1. 408 clicks / 8,000 impressions: CTR? **5.1%.**
 2. Test 220 sales, control 200: lift? **10%.**
 3. Rank top-five for 3 of 8 terms: share of search? **37.5%.**
+
+## Model answers to exam prompts
+
+1. **Calculations:** CTR = clicks/impressions×100; placement lift = (test sales−control sales)/control sales×100; share of search = top-five relevant-query appearances/total relevant queries×100. For 408/8,000, CTR=5.1%; for 220 vs 200 sales, lift=10%; for 3 of 8 queries, share of search=37.5%.
+2. **Why baseline/control?** Raw clicks can rise simply because a placement receives more exposure. Compare the same placement, audience and period with a baseline or holdout to estimate whether it caused incremental outcomes.
+3. **Cannibalisation and holdout:** Cannibalisation occurs when promoted-product sales replace sales that would have happened on another product/channel. A randomly assigned holdout does not receive the placement; the difference between treatment and control estimates incremental impact.
+4. **Homepage selection:** Consider customer relevance/seasonality, conversion and sales contribution, margin and ratings, and stock availability. Avoid featuring items that are unavailable or sell well only by displacing other products.
