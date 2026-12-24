@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Situation analysis
@@ -22,9 +20,9 @@
 - **Strategy chain:** mission/objectives → target market and positioning → capabilities/resources → action plan → measures and control.
 
 ### Financial checks — DuPont
-[
+$
 ROE = Net\ Profit\ Margin \times Asset\ Turnover \times Equity\ Multiplier
-]
+$
 - Net profit margin = net income / sales.
 - Asset turnover = sales / total assets.
 - Equity multiplier = total assets / shareholders' equity.
@@ -49,9 +47,9 @@ ROE = Net\ Profit\ Margin \times Asset\ Turnover \times Equity\ Multiplier
 Site criteria: target-customer traffic, accessibility, visibility, parking/transit, competition, rent/occupancy cost, demographics, regulations, delivery access and future development.
 
 **Effective traffic** is more useful than raw footfall:
-[
+$
 Effective\ Traffic = Total\ Traffic \times Target\ Customer\ Share \times Entry\ Rate
-]
+$
 
 ### Technology and loyalty
 - **Unified commerce:** shared stock, order and customer view across store, web, app and service.
@@ -62,8 +60,6 @@ Effective\ Traffic = Total\ Traffic \times Target\ Customer\ Share \times Entry\
 
 ### Loyalty ladder — P-C-C-S-A-P
 Prospect → Customer → Client → Supporter → Advocate → Partner. A repeat buyer becomes a supporter through recognition, community, referral mechanisms, personalised journeys and visible feedback loops.
-
----
 
 ---
 
@@ -82,13 +78,9 @@ Prospect → Customer → Client → Supporter → Advocate → Partner. A repea
 
 ---
 
----
-
 ## 💡 Worked application
 
 A boutique hotel may have margin 18% and asset turnover 0.4: ROA = 7.2%. A budget motel may have margin 6% and turnover 1.2: ROA = 7.2%. The boutique relies on pricing power and experience; the motel relies on occupancy, standardisation and cost control. Their risks differ even though the product of the two ratios is equal.
-
----
 
 ---
 
@@ -110,8 +102,6 @@ A boutique hotel may have margin 18% and asset turnover 0.4: ROA = 7.2%. A budge
 3. **Site choice:** highway plaza depends on vehicle count, safe entry/exit, signage, parking and land/build cost. Airport/hub depends on passenger footfall, dwell time, target mix, concession rent, security and delivery restrictions. Compare effective traffic and rent-to-sales, not raw footfall alone.
 4. **Loyalty:** prospect is aware; customer buys once; client repeats; supporter recommends; advocate actively promotes; partner helps shape the business. Move a client to supporter through community, recognition, referral rewards, useful personalised engagement and acting on feedback.
 5. **DuPont:** margin × turnover produces ROA. A premium operator earns more profit per sale but uses assets less frequently; a discount operator earns less per sale but sells assets/inventory faster. Compare risks and the operational drivers, not just ROE.
-
----
 
 ---
 
