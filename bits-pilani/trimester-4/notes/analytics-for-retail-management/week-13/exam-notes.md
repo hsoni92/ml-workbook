@@ -12,36 +12,34 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Profit is not cash
 A retailer can report profit while cash is tied up in inventory, receivables or expansion. Working capital absorbs cash; faster inventory turnover can release it, but understocking can harm availability and sales.
 
 A simplified operating cash-flow bridge:
-[
+$
 Cash\ Flow \approx After\text{-}tax\ Profit + Depreciation - Increase\ in\ Working\ Capital
-]
+$
 Use the exact free-cash-flow definition supplied in the question; this simplified expression omits other possible investment/capital-expenditure items.
 
 ### Customer base dynamics
-[
+$
 Ending\ Customers = Beginning\ Customers + New\ Customers - Lost\ Customers
-]
+$
 If loyalty rate is r:
-[
+$
 Lost = Beginning\ Customers\times(1-r)
-]
+$
 Customer growth alone is not enough: combine customer counts with revenue/contribution per customer, service cost, acquisition cost and retention.
 
 ### Discounted value
 Future cash is worth less today:
-[
+$
 PV_t=\frac{Cash\ Flow_t}{(1+d)^t}
 \qquad
 NPV=\sum_{t=1}^{T}\frac{Cash\ Flow_t}{(1+d)^t}-Initial\ Investment
-]
+$
 Higher discount rate reduces present value, all else equal. Use the stated rate and timing.
 
 ### Loyalty and enterprise value
@@ -52,8 +50,6 @@ Spending should be allocated until the marginal value of the next unit of acquis
 
 ---
 
----
-
 ## 🧮 Worked calculation
 
 A retailer starts with 10,000 customers, acquires 2,000 and retains 90% of the opening base:
@@ -61,8 +57,6 @@ A retailer starts with 10,000 customers, acquires 2,000 and retains 90% of the o
 - Ending customers = 10,000+2,000−1,000 = 11,000.
 
 If year-1 cash flow is ₹10 lakh and discount rate is 10%, year-1 PV = 10/1.10 = ₹9.09 lakh.
-
----
 
 ---
 
@@ -84,8 +78,6 @@ If year-1 cash flow is ₹10 lakh and discount rate is 10%, year-1 PV = 10/1.10 
 3. **PV/NPV:** discount each period's cash flow by (1+d)^t, sum present values and subtract initial investment. State period and currency; do not compare undiscounted totals.
 4. **Loyalty:** retention preserves future contribution and reduces the need to replace lost customers through acquisition. Model the added cash flows and subtract retention-programme cost; higher loyalty is valuable only if economically achieved.
 5. **Spend allocation:** estimate acquisition and retention response curves, calculate marginal contribution/NPV for the next unit of spend, and shift budget toward the higher marginal return until returns are balanced or a constraint binds.
-
----
 
 ---
 
