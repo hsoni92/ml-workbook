@@ -159,7 +159,7 @@ flowchart LR
   M --> P["Privacy: consent to use data"]
   P --> C["Capability: maturity and roadmap"]
   C --> A["Adoption: team and trust"]
-  A -.->|"better decisions"| ID
+  A -.->|better decisions| ID
 ```
 
 Each week of the course supplies a lens that this operating system depends on:

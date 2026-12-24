@@ -53,7 +53,7 @@ flowchart LR
   C --> D["Referral"]
   D --> E["Revenue"]
   E --> A
-  C -.->|"weak stage"| F["Nested funnel"]
+  C -.->|weak stage| F[Nested funnel]
 ```
 
 Follow one meditation-app user over 60 days. On day 0 a social ad brings her in at an acquisition cost of 50 cents. On day 1 she completes a ten-minute breathing session (activation). From weeks 2 to 9 she returns three times a week (loyalty). At week 8 an in-app incentive prompts her to refer a friend. By week 9 she converts to a \$12 monthly plan (revenue). Each milestone came from a different product decision: ad copy, onboarding, contextual notifications, referral prompts and trial pricing. Compounding the conversion rates along this pipeline turns 1,000 acquired leads into 24 paying subscribers, or 2.4%. For new product categories, teams sometimes add a sixth, earlier stage, awareness.

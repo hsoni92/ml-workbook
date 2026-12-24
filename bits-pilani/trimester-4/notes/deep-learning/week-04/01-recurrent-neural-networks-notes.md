@@ -207,7 +207,7 @@ The fix mirrors a human translator, who looks back at specific source words whil
 ```mermaid
 flowchart LR
   A[Encoder RNN] --> B[Context vector] --> C[Decoder RNN]
-  A -.->|"attention: new c_t each step"| C
+  A -.->|attention: new c_t each step| C
 ```
 
 The alignments are learnable and differentiable, so the whole system trains end to end. This idea is the stepping stone to the Transformer in Week 5.

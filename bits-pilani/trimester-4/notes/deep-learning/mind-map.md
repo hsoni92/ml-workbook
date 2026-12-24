@@ -8,18 +8,18 @@ The course has a direction: structure that people build into a model (locality i
 
 ```mermaid
 flowchart TD
-    W1["W1 Foundations<br/>forward, loss, backprop, update"] -->|"dense layers ignore image layout"| W2["W2 CNN<br/>structure: locality"]
-    W2 -->|"which designs, and where and which pixels"| W3["W3 Architectures, YOLO, U-Net"]
-    W3 -->|"images only; text is ordered"| W4["W4 RNN, LSTM, GRU<br/>structure: order"]
-    W4 -->|"serial, forgets early words"| W5["W5 Transformer<br/>structure learned: attention"]
-    W5 -->|"one blueprint, which parts to keep"| W6["W6 BERT, GPT, LLMs"]
-    W5 -->|"same encoder on pictures"| W7["W7 ViT<br/>attention on image patches"]
-    W7 -->|"classify to generate"| W8["W8 AE and VAE<br/>compress, then sample"]
-    W8 -->|"VAE samples are blurry"| W9["W9 GAN<br/>generator vs critic"]
-    W9 -->|"unstable training"| W10["W10 Diffusion<br/>denoise step by step"]
-    W10 -->|"no dataset gives the answer"| W11["W11 RL<br/>learn by reward"]
-    W6 -->|"adapt a pretrained LLM"| W12["W12 Fine-tune, RAG, agents"]
-    W11 -->|"RLHF reshapes models"| W12
+    W1["W1 Foundations<br/>forward, loss, backprop, update"] -->|dense layers ignore image layout| W2["W2 CNN<br/>structure: locality"]
+    W2 -->|which designs, and where and which pixels| W3["W3 Architectures, YOLO, U-Net"]
+    W3 -->|images only; text is ordered| W4["W4 RNN, LSTM, GRU<br/>structure: order"]
+    W4 -->|serial, forgets early words| W5["W5 Transformer<br/>structure learned: attention"]
+    W5 -->|one blueprint, which parts to keep| W6["W6 BERT, GPT, LLMs"]
+    W5 -->|same encoder on pictures| W7["W7 ViT<br/>attention on image patches"]
+    W7 -->|classify to generate| W8["W8 AE and VAE<br/>compress, then sample"]
+    W8 -->|VAE samples are blurry| W9["W9 GAN<br/>generator vs critic"]
+    W9 -->|unstable training| W10["W10 Diffusion<br/>denoise step by step"]
+    W10 -->|no dataset gives the answer| W11[W11 RL: learn by reward]
+    W6 -->|adapt a pretrained LLM| W12["W12 Fine-tune, RAG, agents"]
+    W11 -->|RLHF reshapes models| W12
     W12 --> W13["W13 Recap"]
 ```
 

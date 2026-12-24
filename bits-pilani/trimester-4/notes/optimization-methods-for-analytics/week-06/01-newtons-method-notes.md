@@ -99,8 +99,8 @@ where $d_k$ is the **Newton direction**. The gradient supplies the slope in ever
 ```mermaid
 flowchart LR
   A["x_k"] -->|gradient and Hessian| B["Linear system"]
-  B -->|"solve H d = -grad"| C["d_k"]
-  C -->|"x_k + d_k"| D["x_k+1"]
+  B -->|solve H d = -grad| C[d_k]
+  C -->|x_k + d_k| D[x_k+1]
   D -->|recompute| A
 ```
 
@@ -184,7 +184,7 @@ Hybrid and approximate second-order methods sit between the two. The question is
 ```mermaid
 flowchart TB
   A["Gradient descent"] -->|many cheap steps| C["High-precision answer"]
-  B["Newton's method"] -->|few costly steps| C
+  B[Newton method] -->|few costly steps| C
 ```
 
 ## How the pieces connect

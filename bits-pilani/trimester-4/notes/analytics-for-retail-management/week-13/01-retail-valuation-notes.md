@@ -283,7 +283,7 @@ flowchart LR
   ST[Strategy and stores<br/>Weeks 1 to 7] --> DA[Data and decisions<br/>Weeks 8 to 11]
   DA --> CV[Customer value<br/>Week 12]
   CV --> RV[Retail value<br/>Week 13]
-  RV -->|"where to spend next"| ST
+  RV -->|where to spend next| ST
 ```
 
 ## How the pieces connect

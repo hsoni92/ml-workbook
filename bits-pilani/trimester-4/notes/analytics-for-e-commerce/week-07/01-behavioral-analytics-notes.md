@@ -224,11 +224,11 @@ Behavioural segments are never final. Browsers become repeaters, and loyal custo
 flowchart TD
   M["Join events by user ID: journey map"] --> P["Paths and flows: clusters, loops"]
   P --> L{"Drop-off vs own baseline"}
-  L -->|"within mu + 2 sigma"| N["Natural drop-off: accept or tune"]
-  L -->|"above the limit"| I["Root-cause: what changed, which segment"]
+  L -->|within mu + 2 sigma| N["Natural drop-off: accept or tune"]
+  L -->|above the limit| I["Root-cause: what changed, which segment"]
   I --> F["Fix and re-measure"]
   M --> S["Behavioural segments"]
-  S --> T["Matched offers and exclusions"]
+  S --> T[Offers and exclusions]
 ```
 The user ID makes the journey possible. Paths show where behaviour is unusual, baselines say whether the unusual is a problem, root-cause work finds the defect, and behavioural segments decide who receives which response. Week 8 picks up from here: once you know where and why customers stall, how do you design and test a fix?
 

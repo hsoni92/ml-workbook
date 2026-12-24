@@ -234,7 +234,7 @@ flowchart TD
   C --> D["Optimal solution"]
   D --> E["Sensitivity analysis"]
   E --> F["Managerial decision"]
-  F -->|"inputs change"| B
+  F -->|inputs change| B
 ```
 
 Part 1 showed that many problems share one anatomy. Part 2 wrote that anatomy as mathematics. Part 3 defined which decisions are allowed and which is best, and showed why uncertainty turns costs into expected costs. Part 4 found optima by calculus, and Part 5 tested them. Week 2 keeps the same anatomy but demands that everything be linear, which unlocks a complete solution method.

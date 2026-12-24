@@ -281,7 +281,7 @@ flowchart LR
   B --> C[Place: trading area and site]
   C --> D[Systems: unified commerce, AI, in-store tech]
   D --> E[Retain: loyalty with privacy]
-  E -. data and results feed back .-> A
+  E -.->|data and results feed back| A
 ```
 
 Diagnosis decides whether to expand, financial checks decide whether it can pay, location decides where, systems decide how it runs, and loyalty decides whether customers return. The loop closes because loyalty data refreshes the next diagnosis.

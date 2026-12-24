@@ -196,8 +196,8 @@ The encoder ($N$ layers) reads the whole source at once; its output is handed to
 
 ```mermaid
 flowchart LR
-  S[Source + PE] --> E["Encoder xN"] --> M[("memory K,V")]
-  T[Target so far + PE] --> D["Decoder xN"] --> L[Linear + softmax] --> W[next token]
+  S[Source + PE] --> E[Encoder xN] --> M[Memory K and V]
+  T[Target so far + PE] --> D[Decoder xN] --> L[Linear + softmax] --> W[next token]
   M --> D
 ```
 

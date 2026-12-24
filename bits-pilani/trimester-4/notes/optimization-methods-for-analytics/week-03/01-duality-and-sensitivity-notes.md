@@ -151,8 +151,8 @@ A week later, Premium Soda's price has risen, labour availability has improved a
 flowchart LR
   S["Solved optimum"] --> P["Change one parameter"]
   P --> R{"Still inside the allowed range?"}
-  R -->|"yes"| K["Keep the plan"]
-  R -->|"no"| V["Re-optimize"]
+  R -->|yes| K[Keep the plan]
+  R -->|no| V[Re-optimize]
 ```
 
 For an objective coefficient, the allowed interval is the range of optimality. Geometrically, a profit coefficient sets the slope of the profit line. Changing it rotates the line, and the same corner keeps winning until the line has rotated past a neighbouring corner. In the soda example, Regular Soda earns ₹20. At ₹22 or ₹24 the plan is unchanged; at ₹26 the line has rotated out of range, a different corner wins and the model must be solved again.

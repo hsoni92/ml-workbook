@@ -182,7 +182,7 @@ flowchart LR
   S --> A["Attribution: which marketing created demand"]
   A --> R["Recommenders: which items to show"]
   R --> AI["AI automates all, people guard edge cases"]
-  AI -.->|"post-mortems and retraining"| F
+  AI -.->|post-mortems and retraining| F
 ```
 Forecasting sets how much to stock and when; seasonality tells you whether a surge will repeat; attribution tells you which spending drives it; recommenders turn visitors into purchases of the right items; AI scales each step, with people guarding the cases the data never saw. Throughout, the same habits apply: start simple, state the assumptions, and keep one consistent rule.
 
