@@ -12,8 +12,6 @@
 
 ---
 
----
-
 ## 🧠 Core concepts
 
 ### Market basket analysis
@@ -22,15 +20,15 @@ A basket is a transaction. An association rule (A \rightarrow B) asks how often 
 - **Confidence:** share of A baskets that also contain B.
 - **Lift:** observed co-occurrence divided by expected co-occurrence if independent.
 
-[
+$
 Support(A,B)=P(A\cap B)
-]
-[
+$
+$
 Confidence(A\rightarrow B)=\frac{P(A\cap B)}{P(A)}
-]
-[
+$
+$
 Lift(A\rightarrow B)=\frac{Confidence(A\rightarrow B)}{P(B)}
-]
+$
 
 Lift > 1 positive association; = 1 independence; < 1 negative association. High lift is not proof of causation or profit. Check support, volume, margin and validate with a test.
 
@@ -53,8 +51,6 @@ A common S-curve has slow initial response, rapid growth after a threshold and s
 
 ---
 
----
-
 ## 🧮 Worked calculation
 
 1,000 baskets; 300 contain A; 250 contain B; 200 contain both.
@@ -64,8 +60,6 @@ A common S-curve has slow initial response, rapid growth after a threshold and s
 - Lift = 200/75 = 2.67 (or 66.7%/25%).
 
 Interpretation: B appears with A about 2.67 times as often as independence predicts. Check whether the rule has enough support and commercial value.
-
----
 
 ---
 
@@ -85,8 +79,6 @@ Interpretation: B appears with A about 2.67 times as often as independence predi
 2. **Calculation:** use joint baskets / all baskets for support; joint / A baskets for confidence; confidence / B support for lift. Interpret lift relative to 1 and state the base rate.
 3. **RFM:** high monetary but poor recency suggests valuable but at-risk/lapsed. Investigate reason, then use personalised service recovery or a relevant win-back—not a blanket discount. Measure incremental return.
 4. **Allocation:** products and customers have different response curves and marginal returns. Give the next unit of space/effort to the option with the highest incremental contribution, until marginal returns converge or constraints bind.
-
----
 
 ---
 
