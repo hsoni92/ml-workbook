@@ -87,3 +87,5 @@ Interpretation: B appears with A about 2.67 times as often as independence predi
 - Support = joint / all; confidence = joint / A; lift = confidence / support(B).
 - RFM = recency, frequency, monetary.
 - Allocate by marginal return, not equal shares.
+
+**Official sample-paper case — gardening lifecycle intervention:** Analyse baskets for planter/soil/seed pairs and later irrigation/lighting purchases using support, confidence and lift; rank rules by lift, support, margin and volume, then test bundles. Capture consented loyalty IDs and segment new, repeat and at-risk customers with RFM. Send a care guide after the first purchase, a low-cost irrigation starter offer when plants establish, and a relevant lighting offer later/seasonally. Maintain good-better-best assortment tiers so budget customers retain entry options. Protect margin and test against a control group; track 90-day second purchase, irrigation/lighting penetration, repeat-order value, gross margin and budget-customer retention.
