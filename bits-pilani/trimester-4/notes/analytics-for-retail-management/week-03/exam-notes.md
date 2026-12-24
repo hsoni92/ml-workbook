@@ -93,3 +93,7 @@ Use the course's stated convention if the question defines a different denominat
 - GMROI = gross margin dollars / average inventory at cost.
 - ROP = daily demand × lead time + safety stock.
 - EOQ = √(2DS / iC).
+
+**Official sample-paper case — scrambled merchandising:** A specialty coffee roaster adding artisanal mugs, ceramics and brewing gear widens its assortment beyond its original category. The move can lift gross margin, basket size, gifting sales and brand experience when products complement coffee preparation. Risks include slow-moving inventory, tied-up cash and brand dilution. Keep the extension curated and measure incremental basket contribution, sell-through and GMROI.
+
+**Official sample-paper case — buying structure:** For a multi-city bookstore, centralise core textbooks/stationery and supplier negotiations to gain volume discounts and consistent standards; allow local teams to add regional-language titles, local authors and syllabus-specific lines using local sales evidence. A hybrid model balances scale with local relevance.
