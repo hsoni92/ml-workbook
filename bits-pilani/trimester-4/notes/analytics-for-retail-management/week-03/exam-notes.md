@@ -43,7 +43,9 @@ $$
 ### Dollar planning
 Open-to-buy (OTB) is the budget still available for purchases:
 $$
-OTB = Planned\ Purchases - Commitments\ Already\ Made
+$
+\text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}
+$
 $$
 Initial markup percentage:
 $$
@@ -52,10 +54,20 @@ $$
 Use the course's stated convention if the question defines a different denominator.
 
 ### Inventory control
-- Stock turnover = annual COGS / average inventory at cost (or units sold / average units, if both are units).
-- GMROI = gross margin dollars / average inventory at cost = gross margin rate × turnover.
-- ROP = average daily demand × lead time + safety stock.
-- EOQ = (sqrt{2DS/(iC)}), where D=annual demand, S=ordering cost/order, i=carrying-cost rate, C=unit cost.
+$
+\text{Inventory Turnover}=\frac{\text{Annual COGS}}{\text{Average Inventory at Cost}}
+$
+If both values are in units, use units sold / average units instead.
+$
+\text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}=\text{Gross Margin Rate}\times\text{Inventory Turnover}
+$
+$
+\text{ROP}=\text{Average Daily Demand}\times\text{Lead Time}+\text{Safety Stock}
+$
+$
+\text{EOQ}=\sqrt{\frac{2DS}{iC}}
+$
+where D = annual demand, S = ordering cost per order, i = carrying-cost rate and C = unit cost.
 
 ---
 
@@ -99,10 +111,10 @@ Use the course's stated convention if the question defines a different denominat
 
 *Cover the answers and retrieve the key idea or formula first.*
 - F-I-A-B-T-A = merchandise plan.
-- OTB = planned purchases − commitments.
-- GMROI = gross margin dollars / average inventory at cost.
-- ROP = daily demand × lead time + safety stock.
-- EOQ = √(2DS / iC).
+$\text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}$
+$\text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}$
+$\text{ROP}=\text{Daily Demand}\times\text{Lead Time}+\text{Safety Stock}$
+$\text{EOQ}=\sqrt{\frac{2DS}{iC}}$
 
 **Official sample-paper case — scrambled merchandising:** A specialty coffee roaster adding artisanal mugs, ceramics and brewing gear widens its assortment beyond its original category. The move can lift gross margin, basket size, gifting sales and brand experience when products complement coffee preparation. Risks include slow-moving inventory, tied-up cash and brand dilution. Keep the extension curated and measure incremental basket contribution, sell-through and GMROI.
 
