@@ -49,3 +49,10 @@ Showing delivery date on PDP can reduce **trust uncertainty** (and checkout fric
 1. Control 5%, treatment 5.5%: absolute lift? **0.5 percentage points.**
 2. Relative lift? **10%.**
 3. Why use guardrails? **To ensure conversion gains do not damage margin, returns or customer experience.**
+
+## Model answers to exam prompts
+
+1. **Intervention choice:** Match the fix to evidence: delivery dates reduce trust uncertainty, simpler checkout reduces friction, and relevant products improve match to intent.
+2. **Small sample:** 8/200=4%; 9/200=4.5%, a 0.5 percentage-point (12.5% relative) lift, but only one extra purchase. The sample is too small to declare a winner; run a powered randomised test.
+3. **A/B design:** Hypothesis: delivery dates improve purchase conversion by reducing uncertainty. Randomly assign current page (A) and delivery-date page (B); primary metric is conversion; guardrails include returns, revenue/order, margin and speed. Run concurrently with adequate sample; roll out only if credible and guardrails hold.
+4. **Randomisation/one change:** Randomisation reduces group-selection bias. Testing one main change makes the cause of an effect identifiable.
