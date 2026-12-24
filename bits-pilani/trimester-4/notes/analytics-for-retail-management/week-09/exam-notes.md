@@ -2,11 +2,15 @@
 
 > **Exam lens:** use basket behaviour, customer value and response curves to decide where to place products and where to spend limited effort.
 
+---
+
 ## 🎯 What you must be able to do
 - Calculate support, confidence and lift for market-basket rules.
 - Explain RFM and direct-mail campaign evaluation.
 - Understand response curves and diminishing returns.
 - Allocate shelf space or sales effort using marginal return.
+
+---
 
 ---
 
@@ -49,6 +53,8 @@ A common S-curve has slow initial response, rapid growth after a threshold and s
 
 ---
 
+---
+
 ## 🧮 Worked calculation
 
 1,000 baskets; 300 contain A; 250 contain B; 200 contain both.
@@ -61,11 +67,17 @@ Interpretation: B appears with A about 2.67 times as often as independence predi
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain how market-basket insights can improve cross-merchandising.
 2. Calculate support, confidence and lift from transaction counts.
 3. Recommend an RFM action for a high-spend customer who has not purchased recently.
 4. Explain why equal resource allocation is usually inefficient.
+
+---
 
 ## ✅ Model answers
 
@@ -76,6 +88,8 @@ Interpretation: B appears with A about 2.67 times as often as independence predi
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Confidence alone ignores how popular B is; lift adjusts for the baseline.
 - Lift is association, not causation.
@@ -83,7 +97,11 @@ Interpretation: B appears with A about 2.67 times as often as independence predi
 - Do not confuse average return with marginal return from the next unit.
 - RFM recency direction is reversed from “days since last purchase”: fewer days is better.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Support = joint / all; confidence = joint / A; lift = confidence / support(B).
 - RFM = recency, frequency, monetary.
 - Allocate by marginal return, not equal shares.
