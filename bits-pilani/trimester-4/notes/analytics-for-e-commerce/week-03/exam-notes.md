@@ -61,3 +61,10 @@ Rows = acquisition/signup cohort; columns = age since acquisition (Month 0, Mont
 1. Revenue ₹6 lakh from 1,200 orders: AOV? **₹500.**
 2. 300 of 1,000 visitors add to cart: rate? **30%.**
 3. Cohort starts with 500; 125 active in Month 3: retention? **25%.**
+
+## Model answers to exam prompts
+
+1. **Dashboard interpretation:** State the metric, period and target; quantify the change versus the previous period; identify whether it is above/below target; then recommend a breakdown (device, channel, geography or customer type) to locate the cause. Do not claim a cause from the dashboard alone.
+2. **Dashboard improvements:** Add a time trend with previous-period baseline and target, and add actionable segmentation or reason-level breakdowns. Show metric definitions and owners so users interpret figures consistently.
+3. **Funnel calculation:** For 10,000 product views, 2,000 carts, 1,000 checkouts and 800 orders, step conversion is 20%, 50% and 80%; corresponding drop-off is 80%, 50% and 20%. The largest leakage is product view to cart.
+4. **Leading/lagging and dashboard types:** Searches, add-to-cart and complaints are leading signals; revenue and churn are lagging outcomes. Executive dashboards summarise strategic KPIs and trends; operational dashboards show detailed, near-real-time process metrics and exceptions.
