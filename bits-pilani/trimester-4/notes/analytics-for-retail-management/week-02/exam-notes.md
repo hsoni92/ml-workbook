@@ -58,7 +58,9 @@ Site criteria: target-customer traffic, accessibility, visibility, parking/trans
 
 **Effective traffic** is more useful than raw footfall:
 $$
-$\text{Effective Traffic}=\text{Total Traffic}\times\text{Target Customer Share}\times\text{Entry Rate}$
+$$
+\text{Effective Traffic}=\text{Total Traffic}\times\text{Target Customer Share}\times\text{Entry Rate}
+$$
 $$
 
 ### Technology and loyalty
