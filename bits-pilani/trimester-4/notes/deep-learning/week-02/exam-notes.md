@@ -18,7 +18,7 @@
 ## Formula bank
 For input size N, filter F, padding P and stride S:
 $$
-O=\\left\\lfloor\\frac{N-F+2P}{S}\\right\\rfloor+1
+O=\left\lfloor\frac{N-F+2P}{S}\right\rfloor+1
 $$
 Convolution weights (bias excluded):
 $$
