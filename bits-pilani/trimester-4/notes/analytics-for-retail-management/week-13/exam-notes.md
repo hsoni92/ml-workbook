@@ -2,11 +2,15 @@
 
 > **Exam lens:** convert operating and customer economics into future cash flows, discount them, then allocate acquisition/retention spending where marginal value is highest.
 
+---
+
 ## 🎯 What you must be able to do
 - Explain why enterprise value depends on future cash, not revenue or accounting profit alone.
 - Explain inventory/working-capital effects on cash flow.
 - Project customer counts and customer-generated cash flows.
 - Explain discounting, loyalty sensitivity and marketing-spend optimisation.
+
+---
 
 ---
 
@@ -48,6 +52,8 @@ Spending should be allocated until the marginal value of the next unit of acquis
 
 ---
 
+---
+
 ## 🧮 Worked calculation
 
 A retailer starts with 10,000 customers, acquires 2,000 and retains 90% of the opening base:
@@ -58,12 +64,18 @@ If year-1 cash flow is ₹10 lakh and discount rate is 10%, year-1 PV = 10/1.10 
 
 ---
 
-## 📝 Exam-style prompts
+---
+
+## 📝 Practice prompts
+
+*Try each scenario from memory before checking the model answers.*
 1. Explain why two retailers with the same revenue can have different valuations.
 2. Project ending customers using acquisition and loyalty.
 3. Calculate present value/NPV from future cash flows.
 4. Explain why higher loyalty can create more enterprise value.
 5. Explain how to split spend between customer acquisition and retention.
+
+---
 
 ## ✅ Model answers
 
@@ -75,6 +87,8 @@ If year-1 cash flow is ₹10 lakh and discount rate is 10%, year-1 PV = 10/1.10 
 
 ---
 
+---
+
 ## ⚠️ Common traps
 - Revenue and accounting profit are not cash flow.
 - Inventory growth can consume cash even when sales rise.
@@ -82,7 +96,11 @@ If year-1 cash flow is ₹10 lakh and discount rate is 10%, year-1 PV = 10/1.10 
 - Customer base projection must separate opening customers, churn and new customers.
 - More spend is not always better; consider marginal return and programme cost.
 
+---
+
 ## 🔁 Quick recall
+
+*Cover the answers and retrieve the key idea or formula first.*
 - Ending base = beginning + new − lost.
 - Cash flow bridge = after-tax profit + depreciation − increase in working capital (simplified).
 - PV = CF/(1+d)^t; NPV = sum of PVs − initial investment.
