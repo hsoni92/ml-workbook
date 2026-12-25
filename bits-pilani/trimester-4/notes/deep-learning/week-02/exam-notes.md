@@ -17,13 +17,17 @@
 
 ## Formula bank
 For input size N, filter F, padding P and stride S:
+
 $$
 O=\left\lfloor\frac{N-F+2P}{S}\right\rfloor+1
 $$
+
 Convolution weights (bias excluded):
+
 $$
 F_hF_wC_{in}C_{out}
 $$
+
 With one bias per output channel, add C_out.
 
 ## Worked example
