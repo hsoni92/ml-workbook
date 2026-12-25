@@ -49,7 +49,9 @@ Retail staffing challenges include long hours, peak demand, part-time work, thin
 $$
 \text{Span of Control}=\frac{\text{Number of Direct Reports}}{\text{Number of Managers}}
 $$
+
 - Outsourcing saving = in-house total cost − external provider total cost, adjusted for transition, monitoring and risk.
+
 $$
 \text{Employee Turnover Rate}=\frac{\text{Employees Leaving During Period}}{\text{Average Number of Employees During Period}}\times100\%
 $$
