@@ -36,6 +36,7 @@ Measures trade-offs customers make among product attributes and levels. A typica
 $$
 Relative\ Importance_i=\frac{Utility\ Range_i}{\sum_j Utility\ Range_j}\times100
 $$
+
 Do not confuse stated preference with actual purchase behaviour.
 
 ### K-means clustering
@@ -47,22 +48,28 @@ Do not confuse stated preference with actual purchase behaviour.
 6. Profile clusters and create actions.
 
 Distance is often Euclidean:
+
 $$
 d_{ij}=\sqrt{\sum_k(x_{ik}-x_{jk})^2}
 $$
+
 K-means is sensitive to scale, starting centroids and outliers; clusters require business interpretation.
 
 ### Customer lifetime value (CLV)
 CLV is the present value of expected future customer contribution/profit, adjusted for retention and discounting. Use the course's constant-profit convention:
+
 $$
 Multiplier=\frac{1+d}{1+d-r},\qquad CLV=m\times Multiplier
 $$
+
 where m = contribution per period, r = loyalty/retention rate and d = discount rate. The first period's contribution is received now; each later period is reduced by retention and discounting. Subtract acquisition cost if the question asks for net customer value.
 
 **Worked example:** annual contribution m=₹300, loyalty r=0.80 and discount d=0.10:
+
 $$
 Multiplier=\frac{1.10}{1.10-0.80}=3.67,\qquad CLV=₹300\times3.67=₹1,100
 $$
+
 Higher loyalty increases the multiplier non-linearly. If a question explicitly defines a different timing convention or finite horizon, follow that definition.
  
 ### Retention and churn rates
@@ -89,9 +96,11 @@ Use the same starting cohort and measurement period for both rates.
 ## 🧮 Worked calculation
 
 Using the course convention, annual contribution m=₹300, loyalty r=0.80 and discount d=0.10:
+
 $$
 \text{CLV}=m\times\frac{1+d}{1+d-r}=300\times\frac{1.10}{1.10-0.80}=₹1,100
 $$
+
 This is before acquisition cost unless specified.
 
 ---
@@ -135,9 +144,11 @@ This is before acquisition cost unless specified.
 - Monte Carlo = distribution; Markov = state transitions.## 💡 Worked calculation
 
 Using the course convention: m=₹300 per year, r=0.8 and d=0.1.
+
 $$
 CLV=300\times\frac{1.10}{1.10-0.80}=₹1,100
 $$
+
 This is before acquisition cost unless specified.
 
 ---
