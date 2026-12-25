@@ -199,49 +199,49 @@ Keep each display equation on its own line so Markdown math renderers recognize 
 
 **Convolution output size** for input size $N$, filter size $F$, stride $S$ and padding $P$ on each side:
 
-$
-O = \\left\\lfloor \\frac{N - F + 2P}{S} \\right\\rfloor + 1
-$
+$$
+O = \left\lfloor \frac{N - F + 2P}{S} \right\rfloor + 1
+$$
 
 For a rectangular input and filter, apply the formula independently to height and width, using $H,F_h$ and $W,F_w$. With valid padding, $P=0$. With same padding and stride 1, the output spatial size matches the input.
 
 **Convolution parameters**, with input channels $C_{in}$, output channels $C_{out}$, filter height $F_h$ and width $F_w$:
 
-$
-\\text{weights} = F_h F_w C_{in} C_{out}
-$
+$$
+\text{weights} = F_h F_w C_{in} C_{out}
+$$
 
-$
-\\text{parameters with bias} = F_h F_w C_{in} C_{out} + C_{out}
-$
+$$
+\text{parameters with bias} = F_h F_w C_{in} C_{out} + C_{out}
+$$
 
-There is one bias per output channel. For a $3 \\times 3$ filter, 16 input channels and 32 output channels, the layer has $3 \\cdot 3 \\cdot 16 \\cdot 32 = 4{,}608$ weights, or 4,640 parameters when biases are included. The output spatial size does not change this parameter count.
+There is one bias per output channel. For a $3 \times 3$ filter, 16 input channels and 32 output channels, the layer has $3 \cdot 3 \cdot 16 \cdot 32 = 4{,}608$ weights, or 4,640 parameters when biases are included. The output spatial size does not change this parameter count.
 
 **Pooling output size** follows the same spatial rule when the pooling operation has no padding:
 
-$
-O = \\left\\lfloor \\frac{N - K}{S} \\right\\rfloor + 1
-$
+$$
+O = \left\lfloor \frac{N - K}{S} \right\rfloor + 1
+$$
 
-Here $K$ is the pooling window size. A $2 \\times 2$ window with stride 2 maps a $4 \\times 4$ feature map to $2 \\times 2$.
+Here $K$ is the pooling window size. A $2 \times 2$ window with stride 2 maps a $4 \times 4$ feature map to $2 \times 2$.
 
 **Flattened feature count** for a feature volume of height $H$, width $W$ and depth $C$:
 
-$
+$$
 N_{flat} = HWC
-$
+$$
 
 **Classification metrics** from true positives (TP), true negatives (TN), false positives (FP) and false negatives (FN):
 
-$
-\\text{Accuracy} = \\frac{TP + TN}{TP + TN + FP + FN}
-$
+$$
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+$$
 
-$
-\\text{Precision} = \\frac{TP}{TP + FP}, \\qquad
-\\text{Recall} = \\frac{TP}{TP + FN}, \\qquad
-F_1 = \\frac{2\\,\\text{Precision}\\,\\text{Recall}}{\\text{Precision} + \\text{Recall}
-$
+$$
+\text{Precision} = \frac{TP}{TP + FP}, \qquad
+\text{Recall} = \frac{TP}{TP + FN}, \qquad
+F_1 = \frac{2\,\text{Precision}\,\text{Recall}}{\text{Precision} + \text{Recall}}
+$$
 
 ## Quick recall
 **Q:** Why do dense nets struggle on images? **A:** Flattening destroys spatial structure, parameters explode, and there is no translation tolerance.
