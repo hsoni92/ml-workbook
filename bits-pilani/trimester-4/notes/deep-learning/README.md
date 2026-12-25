@@ -5,7 +5,7 @@ class notes and video transcripts.
 
 **Revision:** [Mind map](mind-map.md) - one page for the whole course.
 
-**Exam prep:** [Official sample question paper](sample-paper-official.md) with worked solutions.
+**Exam prep:** [Formula bank](week-02/01-convolutional-neural-networks-notes.md#formula-bank) and [official sample question paper](sample-paper-official.md) with worked solutions.
 
 **Sources:** [transcriptions](transcriptions/) holds per-week class notes
 (`00-module-NN-class-notes.md`) and video transcripts (`.txt`).
