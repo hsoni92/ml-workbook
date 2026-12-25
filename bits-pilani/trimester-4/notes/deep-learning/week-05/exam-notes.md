@@ -16,9 +16,11 @@
 - Encoder block: self-attention + feed-forward network, residuals and LayerNorm. Decoder adds masked self-attention and, in encoder-decoder models, cross-attention.
 
 ## Formula bank
+
 $$
 Attention(Q,K,V)=softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 $$
+
 For a causal mask, future-position scores are set to −∞ before softmax.
 
 ## Exam-style prompts
