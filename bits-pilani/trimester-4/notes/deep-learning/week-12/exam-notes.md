@@ -17,9 +17,11 @@
 
 ## Formula bank
 LoRA update:
+
 $$
 W=W_0+BA
 $$
+
 where B and A are low-rank trainable matrices; base W0 is frozen.
 
 ## Exam-style prompts
