@@ -56,15 +56,19 @@ Pivot fields: rows/axis, columns/legend, values and filters. Slicers make filter
 ---
 
 ## 🧮 Formula bank
+
 $$
 \text{Percentage Change}=\frac{\text{New Value}-\text{Old Value}}{\text{Old Value}}\times100\%
 $$
+
 $$
 \text{Category Share}=\frac{\text{Category Sales}}{\text{Total Sales}}\times100\%
 $$
+
 $$
 \text{Data Freshness}=\frac{\text{Recently Validated Records}}{\text{Total Records}}\times100\%
 $$
+
 $$
 \text{Row Share}=\frac{\text{Category Value}}{\text{Row Total}}\times100\%
 $$
