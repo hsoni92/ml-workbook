@@ -18,18 +18,25 @@
 
 ## Formula bank
 Softmax:
+
 $$
 p_i=\frac{e^{z_i}}{\sum_j e^{z_j}}
 $$
+
 Cross-entropy for one-hot target:
+
 $$
 L=-\sum_i y_i\log p_i=-\log p_{\text{true}}
 $$
+
 Momentum:
+
 $$
 v_t=\beta v_{t-1}+g_t,\qquad w_t=w_{t-1}-\eta v_t
 $$
+
 Linear-layer parameters for N inputs and M outputs:
+
 $$
 \text{Parameters}=MN+M=M(N+1)
 $$
