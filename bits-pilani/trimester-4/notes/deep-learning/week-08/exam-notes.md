@@ -16,10 +16,13 @@
 
 ## Formula bank
 Reparameterisation:
+
 $$
 z=\mu+\sigma\odot\epsilon,\qquad \epsilon\sim\mathcal N(0,I)
 $$
+
 Conceptual ELBO:
+
 $$
 ELBO=\text{Reconstruction term}-D_{KL}(q(z|x)\|p(z))
 $$

@@ -15,9 +15,11 @@
 - CNNs have locality/translation bias and are data-efficient; ViTs learn relationships flexibly and scale well with data.
 
 ## Formula bank
+
 $$
 N_{patches}=\frac{HW}{P^2}
 $$
+
 Attention cost grows approximately quadratically with token count: O(N²).
 
 ## Worked example

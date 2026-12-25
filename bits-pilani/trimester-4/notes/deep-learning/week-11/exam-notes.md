@@ -18,10 +18,13 @@
 
 ## Formula bank
 Return:
+
 $$
 G_t=\sum_{k=0}^{\infty}\gamma^k r_{t+k+1}
 $$
+
 Q-learning:
+
 $$
 Q(s,a)\leftarrow Q(s,a)+\alpha\left[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\right]
 $$

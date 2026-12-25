@@ -33,30 +33,38 @@ Forecast level should match the decision: corporate/category forecasts guide bud
 $$
 Sales = Level + Trend + Seasonal + Irregular
 $$
+
 (Use multiplicative decomposition if the course/question specifies percentage seasonal effects.)
 
 ### Methods
 **Factor adjustment:** start with baseline and apply quantified drivers (promotion, competitor, trend, weather). Compound sequential percentages when effects are sequential:
+
 $$
 Forecast = Baseline\times(1+f_1)\times(1+f_2)\times...
 $$
 
 **Regression:** explain sales using predictors such as price, advertising and promotion:
+
 $$
 \hat{Y}=b_0+b_1X_1+...+b_kX_k
 $$
+
 Interpret each coefficient holding other included variables constant. Association does not guarantee causation; avoid extrapolating far beyond observed data.
 
 **Moving average:**
+
 $$
 F_{t+1}=\frac{A_t+A_{t-1}+...+A_{t-n+1}}{n}
 $$
+
 Smooths noise but lags when trend changes.
 
 **Exponential smoothing:**
+
 $$
 F_{t+1}=\alpha A_t+(1-\alpha)F_t,\quad 0<\alpha<1
 $$
+
 Higher alpha reacts faster; lower alpha smooths more.
 
 ### Forecast errors

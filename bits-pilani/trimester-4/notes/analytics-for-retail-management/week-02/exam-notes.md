@@ -20,18 +20,23 @@
 - **Strategy chain:** mission/objectives → target market and positioning → capabilities/resources → action plan → measures and control.
 
 ### Financial checks — DuPont
+
 $$
 ROE = Net\ Profit\ Margin \times Asset\ Turnover \times Equity\ Multiplier
 $$
+
 $$
 \text{Net Profit Margin}=\frac{\text{Net Income}}{\text{Sales}}
 $$
+
 $$
 \text{Asset Turnover}=\frac{\text{Sales}}{\text{Total Assets}}
 $$
+
 $$
 \text{Equity Multiplier}=\frac{\text{Total Assets}}{\text{Shareholders' Equity}}
 $$
+
 $$
 \text{ROA}=\frac{\text{Net Income}}{\text{Total Assets}}=\text{Net Profit Margin}\times\text{Asset Turnover}
 $$
@@ -42,9 +47,11 @@ $$
 
 ### Unit economics
 - Contribution margin per unit = selling price − variable cost per unit.
+
 $$
 \text{CAC}=\frac{\text{Acquisition Spend}}{\text{New Customers Acquired}}
 $$
+
 - LTV:CAC compares expected customer value with acquisition cost. State whether LTV is revenue or contribution/profit-based; profit-based is more decision-useful.
 
 ### Location strategy
@@ -57,9 +64,12 @@ $$
 Site criteria: target-customer traffic, accessibility, visibility, parking/transit, competition, rent/occupancy cost, demographics, regulations, delivery access and future development.
 
 **Effective traffic** is more useful than raw footfall:
+
 $$
 $$
+
 \text{Effective Traffic}=\text{Total Traffic}\times\text{Target Customer Share}\times\text{Entry Rate}
+
 $$
 $$
 

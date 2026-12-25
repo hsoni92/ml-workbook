@@ -36,37 +36,50 @@ Centralised buying gains volume discounts and consistency; decentralised buying 
 $$
 Cost\ Complement = \frac{Goods\ Available\ at\ Cost}{Goods\ Available\ at\ Retail}
 $$
+
 $$
 Ending\ Inventory_{cost} = Ending\ Inventory_{retail} \times Cost\ Complement
 $$
 
 ### Dollar planning
 Open-to-buy (OTB) is the budget still available for purchases:
+
 $$
 $$
+
 \text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}
+
 $$
 $$
+
 Initial markup percentage:
+
 $$
 IMU\% = \frac{Expenses + Target\ Profit + Planned\ Reductions}{Net\ Sales + Planned\ Reductions}
 $$
+
 Use the course's stated convention if the question defines a different denominator.
 
 ### Inventory control
+
 $$
 \text{Inventory Turnover}=\frac{\text{Annual COGS}}{\text{Average Inventory at Cost}}
 $$
+
 If both values are in units, use units sold / average units instead.
+
 $$
 \text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}=\text{Gross Margin Rate}\times\text{Inventory Turnover}
 $$
+
 $$
 \text{ROP}=\text{Average Daily Demand}\times\text{Lead Time}+\text{Safety Stock}
 $$
+
 $$
 \text{EOQ}=\sqrt{\frac{2DS}{iC}}
 $$
+
 where D = annual demand, S = ordering cost per order, i = carrying-cost rate and C = unit cost.
 
 ---
@@ -111,15 +124,19 @@ where D = annual demand, S = ordering cost per order, i = carrying-cost rate and
 
 *Cover the answers and retrieve the key idea or formula first.*
 - F-I-A-B-T-A = merchandise plan.
+
 $$
 \text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}
 $$
+
 $$
 \text{GMROI}=\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}
 $$
+
 $$
 \text{ROP}=\text{Daily Demand}\times\text{Lead Time}+\text{Safety Stock}
 $$
+
 $$
 \text{EOQ}=\sqrt{\frac{2DS}{iC}}
 $$
