@@ -19,10 +19,13 @@
 
 ## Formula bank
 Adversarial objective (conceptual):
+
 $$
 \min_G\max_D\;\mathbb E_{x\sim p_{data}}[\log D(x)]+\mathbb E_{z}[\log(1-D(G(z)))]
 $$
+
 Cycle consistency:
+
 $$
 F(G(x))\approx x,\qquad G(F(y))\approx y
 $$
