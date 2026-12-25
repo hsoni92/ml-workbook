@@ -17,9 +17,11 @@
 
 ## Formula bank
 A simplified recurrence:
+
 $$
 h_t=f(W_{hh}h_{t-1}+W_{xh}x_t+b)
 $$
+
 Discount nothing here: RNN shares W across time, not independent weights per position.
 
 ## Exam-style prompts
