@@ -35,7 +35,7 @@ Use the convention $g_i(x, y) \le 0$ and $L = f + \sum_i \lambda_i g_i$, with $\
 Write the inequality constraints in $g_i \le 0$ form and construct the Lagrangian. Include the non-negativity constraints in your feasibility checks.
 
 ### (b) Solve using KKT [5]
-Find the optimum $(x^*, y^*)$ and the multipliers for the first two constraints. Show:
+Find the optimum $(x^{\ast}, y^{\ast})$ and the multipliers for the first two constraints. Show:
 - Stationarity (first-order partial derivatives of the Lagrangian set to zero).
 - Primal feasibility.
 - Dual feasibility.
