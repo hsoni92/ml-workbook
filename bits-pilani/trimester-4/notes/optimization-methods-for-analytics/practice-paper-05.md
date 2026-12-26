@@ -21,7 +21,9 @@ Consider the convex optimisation problem
 
 \[
 
+
 min f(x,y)=(x-4)^2+(y-3)^2
+
 
 \]
 
@@ -29,14 +31,16 @@ subject to
 
 \[
 
-x+yle5,qquad xle2.5,qquad xge0, yge0.
+
+x+y\le5,q\quad x\le2.5,q\quad x\ge0, y\ge0.
+
 
 \]
 
-Use the convention (g_i(x,y)le0) and \(L=f+sum_ilambda_i g_i\), with \(lambda_ige0\).
+Use the convention (g_i(x,y)le0) and \(L=f+sum_ilambda_i g_i\), with \(lambda_i\ge0\).
 
 ### (a) Form the Lagrangian [2]
-Write the inequality constraints in \(g_ile0\) form and construct the Lagrangian. Include the non-negativity constraints in your feasibility checks.
+Write the inequality constraints in \(g_i\le0\) form and construct the Lagrangian. Include the non-negativity constraints in your feasibility checks.
 
 ### (b) Solve using KKT [5]
 Find the optimum (\(x^*,y^*\)) and the multipliers for the first two constraints. Show:
@@ -59,7 +63,9 @@ Solve the integer programme:
 
 \[
 
-\\max Z=5x_1+4x_2
+
+\max Z=5x_1+4x_2
+
 
 \]
 
@@ -67,7 +73,9 @@ subject to
 
 \[
 
-2x_1+x_2le8,qquad x_1+2x_2le8,qquad x_1,x_2ge0,
+
+2x_1+x_2\le8,q\quad x_1+2x_2\le8,q\quad x_1,x_2\ge0,
+
 
 \]
 
@@ -94,7 +102,9 @@ For
 
 \[
 
+
 f(x,y)=x^2-4y^2,
+
 
 \]
 
@@ -108,7 +118,7 @@ Classify each set as convex or non-convex, giving a brief reason:
 3. (S_3={(x,y):yge x^2, x+yle2}).
 
 ### (c) QCQP recognition [2]
-Consider minimising \(x^2+2y^2\) subject to \(x^2+y^2le9\) and (x+yle3).
+Consider minimising \(x^2+2y^2\) subject to \(x^2+y^2\le9\) and (x+yle3).
 1. Explain why this is a QCQP.
 2. State whether its objective is convex and whether each feasible constraint defines a convex set.
 
@@ -132,7 +142,9 @@ For a maximisation problem, use
 
 \[
 
+
 ar c_j=c_j-\(y^*\)^Ta_j
+
 
 \]
 
