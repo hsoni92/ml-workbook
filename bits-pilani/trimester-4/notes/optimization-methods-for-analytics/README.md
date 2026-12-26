@@ -3,6 +3,8 @@
 Crisp Feynman-style notes per teaching week, built from official module
 class notes and video transcript PDFs.
 
+**Simplex refresher:** [Simplex Method — Step by Step](simplex-step-by-step.md) — worked tableau, pivot selection, row operations, variable swaps, and stopping rule.
+
 **Revision:** [Mind map](mind-map.md) — course arc, method picker, formula sheet. [Exam-solving guide](exam-solving-guide.md) — keyword-to-method map with steps and worked examples.
 
 **Full-syllabus practice:** [Practice Paper 04](practice-paper-04.md), [Practice Paper 05](practice-paper-05.md), and [separate worked solutions](practice-papers-04-05-solutions.md). Each paper is 40 marks / 2 hours and together they cover Weeks 1–12.
