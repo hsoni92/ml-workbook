@@ -54,8 +54,8 @@ The smallest non-negative ratio is 4, so **$s_1$ leaves**. The pivot element is 
 The feasible corner points are:
 
 - $(0, 0)$
-- $(4, 0)$, from $x_2 = 0, \; 2x_1 = 8$
-- $(0, 4)$, from $x_1 = 0, \; 2x_2 = 8$
+- $(4, 0)$, from $x_2 = 0, \quad 2x_1 = 8$
+- $(0, 4)$, from $x_1 = 0, \quad 2x_2 = 8$
 - Intersection of $2x_1 + x_2 = 8$ and $x_1 + 2x_2 = 8$.
 
 At the intersection, subtracting the equations gives $x_1 = x_2$. Thus $3x_1 = 8$, so
@@ -412,19 +412,19 @@ $$
 
 ### (c) LASSO and Ridge [3]
 
-1. $z = -5, \; \lambda = 2$:
+1. $z = -5, \quad \lambda = 2$:
 
 $$
-\hat{\beta}_L = \operatorname{sign}(-5)\max(5 - 2, 0) = \boxed{-3}.
+\hat{\beta}_L = \mathrm{sign}(-5)\max(5 - 2, 0) = \boxed{-3}.
 $$
 
-2. $z = 1.5, \; \lambda = 2$:
+2. $z = 1.5, \quad \lambda = 2$:
 
 $$
 \hat{\beta}_L = +1 \cdot \max(1.5 - 2, 0) = \boxed{0}.
 $$
 
-3. $z = 6, \; \lambda = 2$:
+3. $z = 6, \quad \lambda = 2$:
 
 $$
 \hat{\beta}_R = \frac{6}{1 + 2} = \boxed{2}.
@@ -633,7 +633,7 @@ Its eigenvalues are $2$ and $-8$, with mixed signs. Therefore the Hessian is ind
 
 1. $S_1 = \{(x, y) : x^2 + y^2 \le 25\}$: **Convex.** It is the filled disk of radius 5; the line segment between any two points in the disk remains inside it.
 2. $S_2 = \{(x, y) : x^2 + y^2 \ge 25\}$: **Non-convex.** It is the exterior of the disk including the boundary; two opposite points on the circle can have a midpoint at the origin, which is not in the set.
-3. $S_3 = \{(x, y) : y \ge x^2, \; x + y \le 2\}$: **Convex.** $y \ge x^2$ is the epigraph of the convex function $x^2$, and $x + y \le 2$ is a half-space. The intersection of convex sets is convex.
+3. $S_3 = \{(x, y) : y \ge x^2, \quad x + y \le 2\}$: **Convex.** $y \ge x^2$ is the epigraph of the convex function $x^2$, and $x + y \le 2$ is a half-space. The intersection of convex sets is convex.
 
 ### (c) QCQP recognition [2]
 

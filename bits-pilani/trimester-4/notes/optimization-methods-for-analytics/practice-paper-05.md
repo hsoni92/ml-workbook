@@ -26,7 +26,7 @@ $$
 subject to
 
 $$
-x + y \le 5, \qquad x \le 2.5, \qquad x \ge 0, \; y \ge 0.
+x + y \le 5, \qquad x \le 2.5, \qquad x \ge 0, \quad y \ge 0.
 $$
 
 Use the convention $g_i(x, y) \le 0$ and $L = f + \sum_i \lambda_i g_i$, with $\lambda_i \ge 0$.
@@ -95,7 +95,7 @@ Classify each set as convex or non-convex, giving a brief reason:
 
 1. $S_1 = \{(x, y) : x^2 + y^2 \le 25\}$.
 2. $S_2 = \{(x, y) : x^2 + y^2 \ge 25\}$.
-3. $S_3 = \{(x, y) : y \ge x^2, \; x + y \le 2\}$.
+3. $S_3 = \{(x, y) : y \ge x^2, \quad x + y \le 2\}$.
 
 ### (c) QCQP recognition [2]
 Consider minimising $x^2 + 2y^2$ subject to $x^2 + y^2 \le 9$ and $x + y \le 3$.

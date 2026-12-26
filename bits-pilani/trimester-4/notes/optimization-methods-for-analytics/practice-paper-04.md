@@ -128,7 +128,7 @@ calculate:
 For the simplified standardised single-feature formulas:
 
 $$
-\hat{\beta}_{\text{LASSO}} = \operatorname{sign}(z)\max(|z| - \lambda, 0),
+\hat{\beta}_{\text{LASSO}} = \mathrm{sign}(z)\max(|z| - \lambda, 0),
 \qquad
 \hat{\beta}_{\text{Ridge}} = \frac{z}{1 + \lambda},
 $$
