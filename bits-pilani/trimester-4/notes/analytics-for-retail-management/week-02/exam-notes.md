@@ -73,7 +73,9 @@ Site criteria: target-customer traffic, accessibility, visibility, parking/trans
 $$
 $$
 
+$$
 \text{Effective Traffic}=\text{Total Traffic}\times\text{Target Customer Share}\times\text{Entry Rate}
+$$
 
 $$
 $$

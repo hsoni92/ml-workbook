@@ -50,11 +50,7 @@ $$
 Open-to-buy (OTB) is the budget still available for purchases:
 
 $$
-$$
-
 \text{OTB}=\text{Planned Purchases}-\text{Committed Purchases}
-
-$$
 $$
 
 Initial markup percentage:

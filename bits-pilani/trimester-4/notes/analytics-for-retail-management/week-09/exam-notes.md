@@ -20,7 +20,7 @@
 ## 🧠 Core concepts
 
 ### Market basket analysis
-A basket is a transaction. An association rule (A \rightarrow B) asks how often B appears when A appears.
+A basket is a transaction. An association rule ($A \rightarrow B$) asks how often B appears when A appears.
 - **Support:** share of all baskets containing both A and B.
 - **Confidence:** share of A baskets that also contain B.
 - **Lift:** observed co-occurrence divided by expected co-occurrence if independent.
@@ -28,23 +28,29 @@ A basket is a transaction. An association rule (A \rightarrow B) asks how often 
 $$
 $$
 
+$$
 \text{Support}(A,B)=\frac{\text{Baskets Containing Both A and B}}{\text{Total Baskets}}
-
-$$
 $$
 
 $$
 $$
 
+$$
+$$
+
+$$
 \text{Confidence}(A\rightarrow B)=\frac{\text{Baskets Containing Both A and B}}{\text{Baskets Containing A}}
-
-$$
 $$
 
 $$
 $$
 
+$$
+$$
+
+$$
 \text{Lift}(A\rightarrow B)=\frac{\text{Confidence}(A\rightarrow B)}{\text{Support}(B)}
+$$
 
 $$
 $$

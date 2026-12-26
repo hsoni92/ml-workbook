@@ -58,13 +58,17 @@ Future cash is worth less today:
 $$
 $$
 
+$$
 PV_t=\frac{\text{Cash Flow}_t}{(1+d)^t}
+$$
 
 $$
 \qquad
 $$
 
+$$
 NPV=\sum_{t=1}^{T}\frac{\text{Cash Flow}_t}{(1+d)^t}-\text{Initial Investment}
+$$
 
 $$
 $$
