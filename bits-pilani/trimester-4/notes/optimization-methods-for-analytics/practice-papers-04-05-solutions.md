@@ -793,15 +793,29 @@ LASSO's $L_1$ penalty can set coefficients exactly to zero, so it can perform fe
 
 ### (a) Form the Lagrangian [2]
 
-Write the first two inequalities as
+First, rewrite every inequality constraint in the standard $g_i(x, y) \le 0$ form:
 
 $$
-g_1(x, y) = x + y - 5 \le 0, \qquad g_2(x, y) = x - 2.5 \le 0.
+g_1(x, y) = x + y - 5 \le 0, \qquad g_2(x, y) = x - 2.5 \le 0,
 $$
 
-The non-negativity conditions are $-x \le 0$ and $-y \le 0$.
+$$
+g_3(x, y) = -x \le 0, \qquad g_4(x, y) = -y \le 0.
+$$
 
-For the optimum found below, $x, y > 0$, so their multipliers are zero. The Lagrangian for the first two constraints is
+Next, apply the standard Lagrangian definition for a minimisation problem with inequality constraints:
+
+$$
+L(x, y, \lambda) = f(x, y) + \sum_{i=1}^{4} \lambda_i g_i(x, y), \qquad \lambda_i \ge 0.
+$$
+
+Substituting the objective $f(x, y) = (x - 4)^2 + (y - 3)^2$ and all four constraints gives the **full Lagrangian**:
+
+$$
+L = (x - 4)^2 + (y - 3)^2 + \lambda_1(x + y - 5) + \lambda_2(x - 2.5) + \lambda_3(-x) + \lambda_4(-y).
+$$
+
+Finally, simplify using complementary slackness ($\lambda_i g_i = 0$): at the optimum found in part (b), both $x^* > 0$ and $y^* > 0$, so $g_3 = -x^* < 0$ and $g_4 = -y^* < 0$ are strictly inactive (not binding). Therefore $\lambda_3 = 0$ and $\lambda_4 = 0$, so those last two terms drop out, leaving:
 
 $$
 L = (x - 4)^2 + (y - 3)^2 + \lambda_1(x + y - 5) + \lambda_2(x - 2.5).
