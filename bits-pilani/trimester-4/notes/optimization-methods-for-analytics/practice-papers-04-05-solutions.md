@@ -75,9 +75,9 @@ Evaluate $Z = 5x_1 + 4x_2$:
 
 Therefore,
 
-$$
+```math
 \boxed{x_1^* = x_2^* = \frac{8}{3}, \quad Z^* = 24 \text{ thousand}}
-$$
+```
 
 Both resource constraints bind at the optimum.
 
@@ -133,9 +133,9 @@ $$
 
 Strong duality check:
 
-$$
+```math
 W^* = 8(2) + 8(1) = 24 = Z^*.
-$$
+```
 
 **Shadow-price interpretation.** Locally, one extra machine-hour is worth ₹2 thousand and one extra labour-hour is worth ₹1 thousand, provided the current optimal basis remains valid.
 
@@ -177,11 +177,11 @@ $$
 
 Set the gradient to zero:
 
-$$
+```math
 2x - 6 = 0 \Rightarrow x^* = 3,
 \qquad
 4y + 8 = 0 \Rightarrow y^* = -2.
-$$
+```
 
 Thus the stationary point is $(3, -2)$.
 
@@ -737,9 +737,9 @@ At $(0.5, 0.5)$, $g_r = 2 - 1 = 1 > 0$. For minimisation, decrease $w_1$ (and in
 
 Set the reduced gradient to zero:
 
-$$
+```math
 6w_1 - 2 = 0 \Rightarrow w_1^* = \frac{1}{3}, \qquad w_2^* = \frac{2}{3}.
-$$
+```
 
 $$
 V^* = 2\left(\frac{1}{9}\right) + \frac{4}{9} = \boxed{\frac{2}{3}}.
@@ -817,9 +817,9 @@ $$
 
 Thus
 
-$$
+```math
 \boxed{x^* = 2.5, \quad y^* = 2.5}.
-$$
+```
 
 **Stationarity:** Differentiate the Lagrangian with respect to both decision variables and set the first derivatives to zero:
 
@@ -954,9 +954,9 @@ $$
 
 The best integer-feasible solution is
 
-$$
+```math
 \boxed{(x_1^*, x_2^*) = (3, 2), \quad Z^* = 23}.
-$$
+```
 
 For maximisation, an LP-relaxation value is an upper bound on the best integer value in that branch. Prune a branch when its upper bound is less than or equal to the current incumbent (or when it is infeasible). Here the two branch optima are integer-feasible, with values 22 and 23; the incumbent is 23.
 
