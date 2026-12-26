@@ -4,7 +4,7 @@ A quick visual refresher for when the tableau, pivot element, row operations, or
 
 > **The whole method in one line:** choose the entering column → choose the leaving row → pivot → repeat until no negative coefficient remains in the objective row.
 
-This walkthrough uses the common maximisation tableau convention where the objective equation is written as \(Z-c_1x_1-c_2x_2=0\).
+This walkthrough uses the common maximisation tableau convention where the objective equation is written as $Z-c_1x_1-c_2x_2=0$.
 
 ---
 
@@ -12,156 +12,156 @@ This walkthrough uses the common maximisation tableau convention where the objec
 
 Maximise:
 
-\[
+$
 Z=5x_1+4x_2
-\]
+$
 
 Subject to:
 
-\[
+$
 \begin{aligned}
 2x_1+x_2&\leq 8\\
 x_1+2x_2&\leq 8\\
 x_1,x_2&\geq 0
 \end{aligned}
-\]
+$
 
 ## Step 1 — Convert inequalities into equations
 
-Add one slack variable for each \(\leq\) constraint:
+Add one slack variable for each $\leq$ constraint:
 
-\[
+$
 \begin{aligned}
 2x_1+x_2+s_1&=8\\
 x_1+2x_2+s_2&=8
 \end{aligned}
-\]
+$
 
 Objective row:
 
-\[
+$
 Z-5x_1-4x_2=0
-\]
+$
 
 **Initial basic feasible solution (BFS):** set the decision variables to zero. The slack variables take the RHS values.
 
-\[
+$
 x_1=x_2=0,\qquad s_1=s_2=8
-\]
+$
 
 ## Step 2 — Build the initial tableau
 
-| Basic variable | \(x_1\) | \(x_2\) | \(s_1\) | \(s_2\) | RHS |
+| Basic variable | $x_1$ | $x_2$ | $s_1$ | $s_2$ | RHS |
 |---|---:|---:|---:|---:|---:|
-| \(s_1\) | 2 | 1 | 1 | 0 | 8 |
-| \(s_2\) | 1 | 2 | 0 | 1 | 8 |
-| \(Z\) | -5 | -4 | 0 | 0 | 0 |
+| $s_1$ | 2 | 1 | 1 | 0 | 8 |
+| $s_2$ | 1 | 2 | 0 | 1 | 8 |
+| $Z$ | -5 | -4 | 0 | 0 | 0 |
 
 **Important:** the leftmost column names the current basic variables. It changes when variables enter and leave the basis.
 
-## Step 3 — First pivot: \(x_1\) enters, \(s_1\) leaves
+## Step 3 — First pivot: $x_1$ enters, $s_1$ leaves
 
 ### 3A. Choose the entering variable
 
-Look across the objective row. The most negative coefficient is \(-5\), under \(x_1\).
+Look across the objective row. The most negative coefficient is $-5$, under $x_1$.
 
-<badge color="success">Entering variable: \(x_1\)</badge>
+<badge color="success">Entering variable: $x_1$</badge>
 
 ### 3B. Choose the leaving variable (minimum-ratio test)
 
-Divide each RHS by its **positive** entry in the \(x_1\) column:
+Divide each RHS by its **positive** entry in the $x_1$ column:
 
 | Row | Ratio | Result |
 |---|---:|---:|
-| \(s_1\) | \(8/2\) | **4** |
-| \(s_2\) | \(8/1\) | 8 |
+| $s_1$ | $8/2$ | **4** |
+| $s_2$ | $8/1$ | 8 |
 
-The smallest positive ratio is 4, so \(s_1\) leaves.
+The smallest positive ratio is 4, so $s_1$ leaves.
 
-<badge color="success">Leaving variable: \(s_1\)</badge>
+<badge color="success">Leaving variable: $s_1$</badge>
 
 ### 3C. Identify the pivot element
 
-Find the intersection of the entering column \(x_1\) and leaving row \(s_1\).
+Find the intersection of the entering column $x_1$ and leaving row $s_1$.
 
 <badge color="success">Pivot element = 2</badge>
 
-| Basic variable | \(x_1\) | \(x_2\) | \(s_1\) | \(s_2\) | RHS |
+| Basic variable | $x_1$ | $x_2$ | $s_1$ | $s_2$ | RHS |
 |---|---:|---:|---:|---:|---:|
-| **\(s_1\) ← leaving** | **2 ← PIVOT** | 1 | 1 | 0 | 8 |
-| \(s_2\) | 1 | 2 | 0 | 1 | 8 |
-| \(Z\) | -5 | -4 | 0 | 0 | 0 |
+| **$s_1$ ← leaving** | **2 ← PIVOT** | 1 | 1 | 0 | 8 |
+| $s_2$ | 1 | 2 | 0 | 1 | 8 |
+| $Z$ | -5 | -4 | 0 | 0 | 0 |
 
 ### 3D. Perform the row operations
 
 **First:** divide the entire pivot row by 2, so the pivot becomes 1.
 
-\[
+$
 R_1^{new}=R_1^{old}/2
-\]
+$
 
-\[
+$
 R_1^{new}=[1,\ 0.5,\ 0.5,\ 0,\ 4]
-\]
+$
 
-**Then:** make every other entry in the \(x_1\) column zero. Use:
+**Then:** make every other entry in the $x_1$ column zero. Use:
 
-\[
+$
 R_i^{new}=R_i^{old}-
 (\text{current entry in pivot column})R_1^{new}
-\]
+$
 
-For the second row, the current entry is \(+1\):
+For the second row, the current entry is $+1$:
 
-\[
+$
 R_2^{new}=R_2^{old}-1R_1^{new}
-\]
+$
 
-For the objective row, the current entry is \(-5\):
+For the objective row, the current entry is $-5$:
 
-\[
+$
 R_Z^{new}=R_Z^{old}-(-5)R_1^{new}
 =R_Z^{old}+5R_1^{new}
-\]
+$
 
 ### 3E. Tableau after the first pivot
 
-| Basic variable | \(x_1\) | \(x_2\) | \(s_1\) | \(s_2\) | RHS |
+| Basic variable | $x_1$ | $x_2$ | $s_1$ | $s_2$ | RHS |
 |---|---:|---:|---:|---:|---:|
-| **\(x_1\) ← enters** | 1 | 0.5 | 0.5 | 0 | 4 |
-| \(s_2\) | 0 | 1.5 | -0.5 | 1 | 4 |
-| \(Z\) | 0 | -1.5 | 2.5 | 0 | 20 |
+| **$x_1$ ← enters** | 1 | 0.5 | 0.5 | 0 | 4 |
+| $s_2$ | 0 | 1.5 | -0.5 | 1 | 4 |
+| $Z$ | 0 | -1.5 | 2.5 | 0 | 20 |
 
-**Notice the swap:** \(x_1\) replaces \(s_1\) in the Basic column. \(s_2\) stays.
+**Notice the swap:** $x_1$ replaces $s_1$ in the Basic column. $s_2$ stays.
 
-**Check:** there is still a negative objective-row coefficient (\(-1.5\)), so we are not finished.
+**Check:** there is still a negative objective-row coefficient ($-1.5$), so we are not finished.
 
 ---
 
-## Step 4 — Second pivot: \(x_2\) enters, \(s_2\) leaves
+## Step 4 — Second pivot: $x_2$ enters, $s_2$ leaves
 
 ### 4A. Choose the entering variable
 
-The most negative coefficient in the objective row is now \(-1.5\), under \(x_2\).
+The most negative coefficient in the objective row is now $-1.5$, under $x_2$.
 
-<badge color="success">Entering variable: \(x_2\)</badge>
+<badge color="success">Entering variable: $x_2$</badge>
 
 ### 4B. Minimum-ratio test
 
-Use positive entries in the \(x_2\) column:
+Use positive entries in the $x_2$ column:
 
 | Row | Ratio | Result |
 |---|---:|---:|
-| \(x_1\) | \(4/0.5\) | 8 |
-| \(s_2\) | \(4/1.5\) | **\(8/3\)** |
+| $x_1$ | $4/0.5$ | 8 |
+| $s_2$ | $4/1.5$ | **$8/3$** |
 
-The smallest positive ratio is \(8/3\), so \(s_2\) leaves.
+The smallest positive ratio is $8/3$, so $s_2$ leaves.
 
-<badge color="success">Leaving variable: \(s_2\)</badge>
+<badge color="success">Leaving variable: $s_2$</badge>
 
 ### 4C. Identify the pivot element
 
-Intersection of the \(x_2\) column and \(s_2\) row:
+Intersection of the $x_2$ column and $s_2$ row:
 
 <badge color="success">Pivot element = 1.5</badge>
 
@@ -169,37 +169,37 @@ Intersection of the \(x_2\) column and \(s_2\) row:
 
 Divide the pivot row by 1.5:
 
-\[
+$
 R_2^{new}=R_2^{old}/1.5
-\]
+$
 
-\[
+$
 R_2^{new}=[0,\ 1,\ -1/3,\ 2/3,\ 8/3]
-\]
+$
 
-Now clear the other entries in the \(x_2\) column.
+Now clear the other entries in the $x_2$ column.
 
-The first row has \(+0.5\) in that column:
+The first row has $+0.5$ in that column:
 
-\[
+$
 R_1^{new}=R_1^{old}-0.5R_2^{new}
-\]
+$
 
-The objective row has \(-1.5\) in that column:
+The objective row has $-1.5$ in that column:
 
-\[
+$
 R_Z^{new}=R_Z^{old}+1.5R_2^{new}
-\]
+$
 
 ### 4E. Final tableau
 
-| Basic variable | \(x_1\) | \(x_2\) | \(s_1\) | \(s_2\) | RHS |
+| Basic variable | $x_1$ | $x_2$ | $s_1$ | $s_2$ | RHS |
 |---|---:|---:|---:|---:|---:|
-| \(x_1\) | 1 | 0 | \(2/3\) | \(-1/3\) | \(8/3\) |
-| **\(x_2\) ← enters** | 0 | 1 | \(-1/3\) | \(2/3\) | \(8/3\) |
-| \(Z\) | 0 | 0 | 2 | 1 | 24 |
+| $x_1$ | 1 | 0 | $2/3$ | $-1/3$ | $8/3$ |
+| **$x_2$ ← enters** | 0 | 1 | $-1/3$ | $2/3$ | $8/3$ |
+| $Z$ | 0 | 0 | 2 | 1 | 24 |
 
-**Second swap:** \(x_2\) replaces \(s_2\). The Basic column is now \(x_1,x_2\).
+**Second swap:** $x_2$ replaces $s_2$. The Basic column is now $x_1,x_2$.
 
 ## Step 5 — Read the answer and stop
 
@@ -207,13 +207,13 @@ There are no negative coefficients left in the objective row, so this tableau is
 
 The basic variables equal their RHS values. Non-basic variables are zero:
 
-\[
+$
 \boxed{x_1=\frac{8}{3},\qquad x_2=\frac{8}{3}}
-\]
+$
 
-\[
+$
 \boxed{Z_{\max}=24}
-\]
+$
 
 ---
 
@@ -226,7 +226,7 @@ The basic variables equal their RHS values. Non-basic variables are zero:
 | Leaving variable | Smallest non-negative ratio RHS ÷ positive pivot-column entry. |
 | Pivot element | Intersection of entering column and leaving row. |
 | Normalise pivot row | Divide the entire pivot row by the pivot element. |
-| Clear pivot column | \(R_i^{new}=R_i^{old}-(\text{column entry})R_{pivot}^{new}\). |
+| Clear pivot column | $R_i^{new}=R_i^{old}-(\text{column entry})R_{pivot}^{new}$. |
 | Update Basic column | Entering variable replaces leaving variable. |
 | Stop | No negative objective-row coefficients remain. |
 
@@ -234,6 +234,6 @@ The basic variables equal their RHS values. Non-basic variables are zero:
 
 1. **Pivot element is not chosen separately.** It is the intersection after you have chosen entering and leaving variables.
 2. **Do not divide every row by the pivot.** Divide only the pivot row; use row operations on the others.
-3. **Do not keep \(s_1,s_2\) in the Basic column forever.** Each entering variable replaces the leaving variable.
+3. **Do not keep $s_1,s_2$ in the Basic column forever.** Each entering variable replaces the leaving variable.
 
-> **Convention note:** These entering/stopping rules apply to a maximisation tableau written with negative objective coefficients, \(Z-c^Tx=0\). If your notes use a different objective-row convention, the signs/rules may be written differently.
+> **Convention note:** These entering/stopping rules apply to a maximisation tableau written with negative objective coefficients, $Z-c^Tx=0$. If your notes use a different objective-row convention, the signs/rules may be written differently.
