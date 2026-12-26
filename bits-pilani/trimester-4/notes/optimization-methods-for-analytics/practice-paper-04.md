@@ -23,7 +23,7 @@ A workshop makes two products. Product A earns ₹5 thousand per unit and uses 2
 Define the decision variables, write the LP model, and convert its constraints to equality form using slack variables.
 
 ### (b) First simplex iteration [2]
-Using the objective row convention \\(Z-5x_1-4x_2=0\\), identify the entering and leaving variables in the first iteration. Show the minimum-ratio test.
+Using the objective row convention $Z - 5x_1 - 4x_2 = 0$, identify the entering and leaving variables in the first iteration. Show the minimum-ratio test.
 
 ### (c) Corner-point solution [2]
 Find the feasible corner points, evaluate the objective at each, and state the optimal production plan and maximum profit.
@@ -40,15 +40,9 @@ Find the feasible corner points, evaluate the objective at each, and state the o
 
 Consider
 
-\[
-
-
-
-f(x,y)=x^2+2y^2-6x+8y+5.
-
-
-
-\]
+$$
+f(x,y) = x^2 + 2y^2 - 6x + 8y + 5.
+$$
 
 ### (a) First- and second-order conditions [4]
 1. Find the stationary point by setting the gradient to zero.
@@ -56,10 +50,10 @@ f(x,y)=x^2+2y^2-6x+8y+5.
 3. Calculate the function value at the stationary point. State why the result is a global optimum.
 
 ### (b) Gradient Descent [3]
-For (g(x,y)=x^2+2y^2), start at ((1,1)) with learning rate \\(alpha=0.1\\). Perform two gradient-descent iterations. Report each new point and objective value.
+For $g(x,y) = x^2 + 2y^2$, start at $(1,1)$ with learning rate $\alpha = 0.1$. Perform two gradient-descent iterations. Report each new point and objective value.
 
 ### (c) Newton's Method [2]
-For the same (g(x,y)), perform one Newton step from ((1,1)). Show the gradient and Hessian used.
+For the same $g(x,y)$, perform one Newton step from $(1,1)$. Show the gradient and Hessian used.
 
 ### (d) Concept check [1]
 State one consequence of choosing a learning rate that is too large, and one computational disadvantage of Newton's method for a problem with many variables.
@@ -70,30 +64,28 @@ State one consequence of choosing a learning rate that is too large, and one com
 
 ### (a) Least Squares as a QP [6]
 
-Fit the model \\(\hat y=eta_0+eta_1x\\) to the data:
+Fit the model $\hat{y} = \beta_0 + \beta_1 x$ to the data:
 
-| (x) | (y) |
+| $x$ | $y$ |
 |---:|---:|
 | 0 | 1 |
 | 1 | 2 |
 | 2 | 2 |
 
-1. Write the design matrix (X), response vector (y), and parameter vector (eta).
-2. Calculate \\(H=X^TX\\) and \\(c=-X^Ty\\), so that the half-SSE objective is \\(rac12eta^THeta+c^Teta+	ext{constant}\\).
-3. Solve the normal equations and report \\(eta_0,eta_1\\).
-4. State whether (H) is positive definite and what that implies about the least-squares solution.
+1. Write the design matrix $X$, response vector $y$, and parameter vector $\beta$.
+2. Calculate $H = X^T X$ and $c = -X^T y$, so that the half-SSE objective is $\frac{1}{2}\beta^T H \beta + c^T \beta + \text{constant}$.
+3. Solve the normal equations and report $\beta_0, \beta_1$.
+4. State whether $H$ is positive definite and what that implies about the least-squares solution.
 
 ### (b) Gradient Projection [4]
 
 Minimise
 
-\[
+$$
+f(x_1, x_2) = \frac{1}{2}\left[(x_1 - 4)^2 + (x_2 - 2)^2\right]
+$$
 
-f\\(x_1,x_2\\)=rac12\left[\\(x_1-4\\)^2+\\(x_2-2\\)^2ight]
-
-\]
-
-subject to \\(0\le x_1\le3\\) and \\(0\le x_2\le3\\). Starting from (x^{(0)}=(1,1)) with \\(alpha=1\\):
+subject to $0 \le x_1 \le 3$ and $0 \le x_2 \le 3$. Starting from $x^{(0)} = (1,1)$ with $\alpha = 1$:
 
 1. Calculate the gradient and the unconstrained trial point.
 2. Project the trial point onto the box constraints.
@@ -107,62 +99,44 @@ subject to \\(0\le x_1\le3\\) and \\(0\le x_2\le3\\). Starting from (x^{(0)}=(1,
 
 Minimise
 
-\[
+$$
+V(w_1, w_2) = 2w_1^2 + w_2^2
+$$
 
+subject to $w_1 + w_2 = 1$, $w_1, w_2 \ge 0$. Take $w_2$ as the basic variable.
 
-
-V\\(w_1,w_2\\)=2w_1^2+w_2^2
-
-
-
-\]
-
-subject to \\(w_1+w_2=1\\), \\(w_1,w_2\ge0\\). Take \\(w_2\\) as the basic variable.
-
-1. Eliminate \\(w_2\\) and derive the reduced gradient with respect to \\(w_1\\).
-2. Evaluate it at (\\(w_1,w_2\\)=(0.5,0.5)) and state the descent direction for \\(w_1\\).
+1. Eliminate $w_2$ and derive the reduced gradient with respect to $w_1$.
+2. Evaluate it at $(w_1, w_2) = (0.5, 0.5)$ and state the descent direction for $w_1$.
 3. Find the optimal weights and minimum variance.
 
 ### (b) Primal-Dual complementarity [3]
 
 Given
 
-\[
-
-
-
-x=(2,1,3)^T,q\quad s=(0.1,0.2,0.1)^T,q\quad \sigma=0.2,
-
-
-
-\]
+$$
+x = (2, 1, 3)^T, \qquad s = (0.1, 0.2, 0.1)^T, \qquad \sigma = 0.2,
+$$
 
 calculate:
 
-1. The duality gap \\(x^Ts\\).
-2. The average complementarity (mu=\\(x^Ts\\)/n).
-3. The next complementarity target (sigmamu).
+1. The duality gap $x^T s$.
+2. The average complementarity $\mu = x^T s / n$.
+3. The next complementarity target $\sigma \mu$.
 
 ### (c) LASSO and Ridge [3]
 
 For the simplified standardised single-feature formulas:
 
-\[
-
-
-
-\hateta_{	ext{LASSO}}=\operatorname{\operatorname{sign}}(z)\max\\(|z|-\lambda,0\\),
-q\quad
-\hateta_{	ext{Rid\ge}}=rac{z}{1+\lambda},
-
-
-
-\]
+$$
+\hat{\beta}_{\text{LASSO}} = \operatorname{sign}(z)\max(|z| - \lambda, 0),
+\qquad
+\hat{\beta}_{\text{Ridge}} = \frac{z}{1 + \lambda},
+$$
 
 calculate:
-1. LASSO coefficient for \\(z=-5,\lambda=2\\).
-2. LASSO coefficient for \\(z=1.5,\lambda=2\\).
-3. Ridge coefficient for \\(z=6,\lambda=2\\).
+1. LASSO coefficient for $z = -5, \lambda = 2$.
+2. LASSO coefficient for $z = 1.5, \lambda = 2$.
+3. Ridge coefficient for $z = 6, \lambda = 2$.
 
 ### (d) Concept check [1]
 State the key difference between LASSO and Ridge in terms of exact zero coefficients and feature selection.
