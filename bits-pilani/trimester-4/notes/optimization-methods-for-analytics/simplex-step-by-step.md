@@ -33,13 +33,13 @@ For the common **primal maximisation** form
 $\max Z=c^Tx
 \quad\text{subject to}\quad
 Ax\leq b,\quad x\geq0,
-$
+$$
 the dual is
 
 $\min W=b^Ty
 \quad\text{subject to}\quad
 A^Ty\geq c,\quad y\geq0.
-$
+$$
 **Memory trick: rows become columns; columns become rows.**
 
 1. **Objective:** Max becomes Min.
@@ -54,13 +54,13 @@ $
 Primal:
 
 $\max Z=5x_1+4x_2
-$
+$$
 $\begin{aligned}
 2x_1+x_2&\leq8\\
 x_1+2x_2&\leq8\\
 x_1,x_2&\geq0
 \end{aligned}
-$
+$$
 There are **2 primal constraints**, so create $y_1,y_2$. There are **2 primal variables**, so the dual has 2 constraints.
 
 - Dual objective uses the primal RHS values: $\min W=8y_1+8y_2$.
@@ -78,7 +78,7 @@ y_1+2y_2&\geq4\\
 y_1,y_2&\geq0
 \end{aligned}
 }
-$
+$$
 **Exam shortcut:** Count first. Number of primal constraints = number of dual variables; number of primal variables = number of dual constraints.
 
 > **Important:** This shortcut assumes the standard form shown above. If the primal has $\geq$ or $=$ constraints, or unrestricted variables, the dual signs and inequality directions change. Do not apply the sign rules blindly.
