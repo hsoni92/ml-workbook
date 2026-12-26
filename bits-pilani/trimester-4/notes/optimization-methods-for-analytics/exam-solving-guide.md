@@ -155,7 +155,13 @@ If $f$ is convex (or concave), the stationary point is the global minimum (or ma
 
 ### Worked examples
 
-**Classify.** $f=x^2+xy+y^2-3x$. $\nabla f=(2x+y-3,\ x+2y)=0$ gives $(2,-1)$. $H=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, $D=3>0$, $f_{xx}=2>0$, so minimum. $f(2,-1)=4-2+1-6=-3$.
+**Classify.** $f=x^2+xy+y^2-3x$. $\nabla f=(2x+y-3,\ x+2y)=0$ gives $(2,-1)$.
+
+$$
+H=\begin{bmatrix}2 & 1 \\ 1 & 2\end{bmatrix}
+$$
+
+$D=3>0$, $f_{xx}=2>0$, so minimum. $f(2,-1)=4-2+1-6=-3$.
 
 **Gradient descent.** $f=x^2$, $x_0=3$, $\alpha=0.1$. $\nabla f=2x=6$. $x_1=3-0.1(6)=2.4$.
 
@@ -173,7 +179,19 @@ $$
 
 Steps: build $X$ (column of 1s for the intercept) and $y$; compute $X^TX$ and $X^Ty$; solve for $\beta$; compute errors and SSE if asked.
 
-**Example.** Points $(1,1),(2,2),(3,2)$. $X^TX=\begin{bmatrix}3&6\\6&14\end{bmatrix}$, $X^Ty=\begin{bmatrix}5\\11\end{bmatrix}$, $\det=6$. $\beta=\tfrac16\begin{bmatrix}14&-6\\-6&3\end{bmatrix}\begin{bmatrix}5\\11\end{bmatrix}=\begin{bmatrix}2/3\\1/2\end{bmatrix}$. So $\hat y=0.667+0.5x$.
+**Example.** Points $(1,1),(2,2),(3,2)$.
+
+$$
+X^TX=\begin{bmatrix}3 & 6 \\ 6 & 14\end{bmatrix},\qquad
+X^Ty=\begin{bmatrix}5 \\ 11\end{bmatrix},\qquad
+\det=6
+$$
+
+$$
+\beta=\frac{1}{6}\begin{bmatrix}14 & -6 \\ -6 & 3\end{bmatrix}\begin{bmatrix}5 \\ 11\end{bmatrix}=\begin{bmatrix}2/3 \\ 1/2\end{bmatrix}
+$$
+
+So $\hat y=0.667+0.5x$.
 
 ### Quadratic programming
 
