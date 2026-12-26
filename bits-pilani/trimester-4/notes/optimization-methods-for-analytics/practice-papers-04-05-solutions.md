@@ -127,7 +127,7 @@ The purchase costs $0.8(0.5) = 0.4$ thousand, so the estimated net gain is $1 - 
 
 $$
 \bar{c}_j = c_j - (y^*)^T a_j
-= 1 - \left[\begin{array}{cc} 2 & 1 \end{array}\right] \left[\begin{array}{cc} 1 \\ 1 \end{array}\right]
+= 1 - \begin{bmatrix} 2 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix}
 = 1 - 3 = \boxed{-2}.
 $$
 
@@ -164,7 +164,7 @@ Thus the stationary point is $(3, -2)$.
 Second derivatives give
 
 $$
-H = \left[\begin{array}{cc} 2 & 0 \\ 0 & 4 \end{array}\right].
+H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix}.
 $$
 
 Both eigenvalues are positive (equivalently, the leading principal minors are $2 > 0$ and $\det H = 8 > 0$). Hence $H$ is positive definite: the function is strictly convex, and the stationary point is its unique global minimum.
@@ -180,7 +180,7 @@ $$
 For $g(x, y) = x^2 + 2y^2$,
 
 $$
-\nabla g(x, y) = \left[\begin{array}{cc} 2x \\ 4y \end{array}\right],
+\nabla g(x, y) = \begin{bmatrix} 2x \\ 4y \end{bmatrix},
 \qquad
 (x, y)_{k+1} = (x, y)_k - 0.1\,\nabla g(x, y)_k.
 $$
@@ -222,11 +222,11 @@ The objective decreases, as expected for these steps.
 For $g = x^2 + 2y^2$,
 
 $$
-\nabla g = \left[\begin{array}{cc} 2x \\ 4y \end{array}\right],
+\nabla g = \begin{bmatrix} 2x \\ 4y \end{bmatrix},
 \qquad
-H = \left[\begin{array}{cc} 2 & 0 \\ 0 & 4 \end{array}\right],
+H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix},
 \qquad
-H^{-1} = \left[\begin{array}{cc} 1/2 & 0 \\ 0 & 1/4 \end{array}\right].
+H^{-1} = \begin{bmatrix} 1/2 & 0 \\ 0 & 1/4 \end{bmatrix}.
 $$
 
 At $(1, 1)$, the gradient is $(2, 4)^T$. Therefore,
@@ -234,12 +234,12 @@ At $(1, 1)$, the gradient is $(2, 4)^T$. Therefore,
 $$
 \begin{aligned}
 x_{\text{new}}
-&= \left[\begin{array}{cc} 1 \\ 1 \end{array}\right]
-- \left[\begin{array}{cc} 1/2 & 0 \\ 0 & 1/4 \end{array}\right]
-\left[\begin{array}{cc} 2 \\ 4 \end{array}\right] \\
-&= \left[\begin{array}{cc} 1 \\ 1 \end{array}\right]
-- \left[\begin{array}{cc} 1 \\ 1 \end{array}\right]
-= \boxed{\left[\begin{array}{cc} 0 \\ 0 \end{array}\right]}.
+&= \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+- \begin{bmatrix} 1/2 & 0 \\ 0 & 1/4 \end{bmatrix}
+\begin{bmatrix} 2 \\ 4 \end{bmatrix} \\
+&= \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+- \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+= \boxed{\begin{bmatrix} 0 \\ 0 \end{bmatrix}}.
 \end{aligned}
 $$
 
@@ -258,25 +258,25 @@ A learning rate that is too large can overshoot the minimum, cause oscillation, 
 The model is $\hat{y} = \beta_0 + \beta_1 x$. Therefore,
 
 $$
-X = \left[\begin{array}{cc} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{array}\right],
+X = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix},
 \qquad
-y = \left[\begin{array}{cc} 1 \\ 2 \\ 2 \end{array}\right],
+y = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix},
 \qquad
-\beta = \left[\begin{array}{cc} \beta_0 \\ \beta_1 \end{array}\right].
+\beta = \begin{bmatrix} \beta_0 \\ \beta_1 \end{bmatrix}.
 $$
 
 Calculate
 
 $$
-X^T X = \left[\begin{array}{cc} 3 & 3 \\ 3 & 5 \end{array}\right] = H
+X^T X = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix} = H
 $$
 
 and
 
 $$
-X^T y = \left[\begin{array}{cc} 5 \\ 6 \end{array}\right],
+X^T y = \begin{bmatrix} 5 \\ 6 \end{bmatrix},
 \qquad
-c = -X^T y = \left[\begin{array}{cc} -5 \\ -6 \end{array}\right].
+c = -X^T y = \begin{bmatrix} -5 \\ -6 \end{bmatrix}.
 $$
 
 The half-SSE expansion is
@@ -291,10 +291,10 @@ Here $\frac{1}{2}y^T y = \frac{1}{2}(1 + 4 + 4) = 4.5$.
 The normal equations are
 
 $$
-\left[\begin{array}{cc} 3 & 3 \\ 3 & 5 \end{array}\right]
-\left[\begin{array}{cc} \beta_0 \\ \beta_1 \end{array}\right]
+\begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}
+\begin{bmatrix} \beta_0 \\ \beta_1 \end{bmatrix}
 =
-\left[\begin{array}{cc} 5 \\ 6 \end{array}\right].
+\begin{bmatrix} 5 \\ 6 \end{bmatrix}.
 $$
 
 That is,
@@ -320,13 +320,13 @@ Thus $H$ is positive definite. The least-squares objective is strictly convex an
 ### (b) Gradient Projection [4]
 
 $$
-\nabla f(x_1, x_2) = \left[\begin{array}{cc} x_1 - 4 \\ x_2 - 2 \end{array}\right].
+\nabla f(x_1, x_2) = \begin{bmatrix} x_1 - 4 \\ x_2 - 2 \end{bmatrix}.
 $$
 
 At $x^{(0)} = (1, 1)$,
 
 $$
-\nabla f(x^{(0)}) = \left[\begin{array}{cc} -3 \\ -1 \end{array}\right].
+\nabla f(x^{(0)}) = \begin{bmatrix} -3 \\ -1 \end{bmatrix}.
 $$
 
 Unconstrained trial step:
@@ -412,10 +412,10 @@ $$
 
 ### (c) LASSO and Ridge [3]
 
-1. $z = -5, \quad \lambda = 2$:
+1. $z = -5, \; \lambda = 2$:
 
 $$
-\hat{\beta}_L = \mathrm{sign}(-5)\max(5 - 2, 0) = \boxed{-3}.
+\hat{\beta}_L = \operatorname{sign}(-5)\max(5 - 2, 0) = \boxed{-3}.
 $$
 
 2. $z = 1.5, \; \lambda = 2$:
@@ -527,7 +527,7 @@ Both constraints $x + y \le 5$ and $x \le 2.5$ are binding. In general, a bindin
 The objective is strictly convex because its Hessian is
 
 $$
-H = \left[\begin{array}{cc} 2 & 0 \\ 0 & 2 \end{array}\right] \succ 0.
+H = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} \succ 0.
 $$
 
 The feasible region is an intersection of half-spaces and non-negativity constraints, so it is convex. For this convex problem, a point satisfying KKT is a global minimum; strict convexity makes the minimiser unique.
@@ -624,7 +624,7 @@ $$
 the Hessian is
 
 $$
-H = \left[\begin{array}{cc} 2 & 0 \\ 0 & -8 \end{array}\right].
+H = \begin{bmatrix} 2 & 0 \\ 0 & -8 \end{bmatrix}.
 $$
 
 Its eigenvalues are $2$ and $-8$, with mixed signs. Therefore the Hessian is indefinite, and the function is **neither convex nor concave** (it has a saddle shape).
@@ -642,7 +642,7 @@ The objective $x^2 + 2y^2$ is quadratic and both constraints include quadratic o
 The objective Hessian is
 
 $$
-H = \left[\begin{array}{cc} 2 & 0 \\ 0 & 4 \end{array}\right] \succ 0,
+H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix} \succ 0,
 $$
 
 so the objective is strictly convex.
