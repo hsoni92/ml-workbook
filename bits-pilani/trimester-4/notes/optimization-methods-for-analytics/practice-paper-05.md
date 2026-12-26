@@ -22,7 +22,9 @@ Consider the convex optimisation problem
 \[
 
 
-min f(x,y)=(x-4)^2+(y-3)^2
+
+\min f(x,y)=(x-4)^2+(y-3)^2
+
 
 
 \]
@@ -32,18 +34,20 @@ subject to
 \[
 
 
+
 x+y\le5,q\quad x\le2.5,q\quad x\ge0, y\ge0.
+
 
 
 \]
 
-Use the convention (g_i(x,y)le0) and \(L=f+sum_ilambda_i g_i\), with \(lambda_i\ge0\).
+Use the convention (g_i(x,y)le0) and \\(L=f+\sum_i\lambda_i g_i\\), with \\(\lambda_i\ge0\\).
 
 ### (a) Form the Lagrangian [2]
-Write the inequality constraints in \(g_i\le0\) form and construct the Lagrangian. Include the non-negativity constraints in your feasibility checks.
+Write the inequality constraints in \\(g_i\le0\\) form and construct the Lagrangian. Include the non-negativity constraints in your feasibility checks.
 
 ### (b) Solve using KKT [5]
-Find the optimum (\(x^*,y^*\)) and the multipliers for the first two constraints. Show:
+Find the optimum (\\(x^*,y^*\\)) and the multipliers for the first two constraints. Show:
 - Stationarity (first-order partial derivatives of the Lagrangian set to zero).
 - Primal feasibility.
 - Dual feasibility.
@@ -64,7 +68,9 @@ Solve the integer programme:
 \[
 
 
+
 \max Z=5x_1+4x_2
+
 
 
 \]
@@ -74,18 +80,20 @@ subject to
 \[
 
 
+
 2x_1+x_2\le8,q\quad x_1+2x_2\le8,q\quad x_1,x_2\ge0,
+
 
 
 \]
 
-where \(x_1,x_2\) must be integers.
+where \\(x_1,x_2\\) must be integers.
 
 ### (a) LP relaxation [3]
 Ignore integrality, solve the intersection of the two resource constraints, and calculate the LP-relaxation objective value.
 
 ### (b) Branch [2]
-Branch on the fractional value of \(x_1\) using the floor and ceiling constraints.
+Branch on the fractional value of \\(x_1\\) using the floor and ceiling constraints.
 
 ### (c) Solve the branches [3]
 For each branch, find its best feasible integer solution and objective value. Show how the constraints limit the other variable.
@@ -103,7 +111,9 @@ For
 \[
 
 
+
 f(x,y)=x^2-4y^2,
+
 
 
 \]
@@ -118,7 +128,7 @@ Classify each set as convex or non-convex, giving a brief reason:
 3. (S_3={(x,y):yge x^2, x+yle2}).
 
 ### (c) QCQP recognition [2]
-Consider minimising \(x^2+2y^2\) subject to \(x^2+y^2\le9\) and (x+yle3).
+Consider minimising \\(x^2+2y^2\\) subject to \\(x^2+y^2\le9\\) and (x+yle3).
 1. Explain why this is a QCQP.
 2. State whether its objective is convex and whether each feasible constraint defines a convex set.
 
@@ -129,7 +139,7 @@ State the condition under which a local minimum is guaranteed to be global in co
 
 ## Q4. Integrated LP Duality, Sensitivity and Optimality Concepts [10]
 
-A maximisation LP has an optimal dual solution (y^*=(2,1)^T). The two resource constraints have right-hand sides (b=(8,8)^T). A proposed new activity has profit coefficient \(c_j=1\) and resource-use column (a_j=(1,1)^T).
+A maximisation LP has an optimal dual solution (y^*=(2,1)^T). The two resource constraints have right-hand sides (b=(8,8)^T). A proposed new activity has profit coefficient \\(c_j=1\\) and resource-use column (a_j=(1,1)^T).
 
 ### (a) Shadow-price interpretation [3]
 Assuming the current optimal basis remains valid:
@@ -143,7 +153,9 @@ For a maximisation problem, use
 \[
 
 
-ar c_j=c_j-\(y^*\)^Ta_j
+
+ar c_j=c_j-\\(y^*\\)^Ta_j
+
 
 
 \]
