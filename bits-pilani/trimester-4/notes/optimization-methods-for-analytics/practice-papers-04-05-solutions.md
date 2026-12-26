@@ -1,6 +1,6 @@
 # Practice Papers 04–05 — Worked Solutions
 
-This file contains the answer key and full working for [Practice Paper 04](sample-paper-04.md) and [Practice Paper 05](sample-paper-05.md). Attempt each paper before using this file to cross-check.
+This file contains the answer key and full working for [Practice Paper 04](practice-paper-04.md) and [Practice Paper 05](practice-paper-05.md). Attempt each paper before using this file to cross-check.
 
 ---
 
