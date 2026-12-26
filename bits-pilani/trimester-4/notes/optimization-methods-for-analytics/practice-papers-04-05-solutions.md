@@ -95,17 +95,41 @@ $$
 2y_1 + y_2 \ge 5, \qquad y_1 + 2y_2 \ge 4, \qquad y_1, y_2 \ge 0.
 $$
 
-Since both primal variables are positive at the optimum, complementary slackness says both dual constraints bind:
+Since $x_1^*>0$ and $x_2^*>0$, complementary slackness says the corresponding dual constraints are equalities:
 
-$$
-2y_1 + y_2 = 5, \qquad y_1 + 2y_2 = 4.
-$$
+$
+2y_1+y_2=5,
+\qquad
+y_1+2y_2=4.
+$
 
-Solving gives
+**Solve the two equations.** Multiply the first equation by 2:
 
-$$
-\boxed{y_1 = 2, \quad y_2 = 1}.
-$$
+$
+4y_1+2y_2=10.
+$
+
+Subtract the second equation $y_1+2y_2=4$:
+
+$
+3y_1=6
+\quad\Rightarrow\quad
+y_1=2.
+$
+
+Substitute $y_1=2$ into $2y_1+y_2=5$:
+
+$
+4+y_2=5
+\quad\Rightarrow\quad
+y_2=1.
+$
+
+Therefore,
+
+$
+\boxed{y_1=2,\qquad y_2=1}.
+$
 
 Strong duality check:
 
@@ -125,11 +149,11 @@ The purchase costs $0.8(0.5) = 0.4$ thousand, so the estimated net gain is $1 - 
 
 **Reduced cost of the proposed activity.** Its column is $a_j = (1, 1)^T$, and its profit is $c_j = 1$:
 
-```math
+$$
 \bar{c}_j = c_j - (y^*)^T a_j
 = 1 - \begin{bmatrix} 2 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix}
 = 1 - 3 = \boxed{-2}.
-```
+$$
 
 For a maximisation problem, a negative reduced cost means introducing this activity would not improve the objective at the current optimum. It is not attractive to introduce.
 
@@ -163,9 +187,9 @@ Thus the stationary point is $(3, -2)$.
 
 Second derivatives give
 
-```math
+$$
 H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix}.
-```
+$$
 
 Both eigenvalues are positive (equivalently, the leading principal minors are $2 > 0$ and $\det H = 8 > 0$). Hence $H$ is positive definite: the function is strictly convex, and the stationary point is its unique global minimum.
 
@@ -177,71 +201,234 @@ $$
 
 ### (b) Gradient Descent [3]
 
-For $g(x, y) = x^2 + 2y^2$,
+For $g(x, y) = x^2 + 2y^2$.
 
-```math
-\nabla g(x, y) = \begin{bmatrix} 2x \\ 4y \end{bmatrix},
+**Step 1 — Find the gradient.** Differentiate with respect to each variable separately. When differentiating with respect to $x$, treat $y$ as constant; when differentiating with respect to $y$, treat $x$ as constant.
+
+$
+\frac{\partial g}{\partial x}=2x,
 \qquad
-(x, y)_{k+1} = (x, y)_k - 0.1\,\nabla g(x, y)_k.
-```
+\frac{\partial g}{\partial y}=4y.
+$
 
-Start at $(1, 1)$.
+Put the two partial derivatives into a column vector:
+
+$
+\nabla g(x,y)=
+\begin{bmatrix}
+2x\\
+4y
+\end{bmatrix}.
+$
+
+**Step 2 — Write the Gradient Descent update.** The general rule is
+
+$
+\text{new point}=\text{old point}-\alpha\times\text{gradient}.
+$
+
+Here the learning rate is $\alpha=0.1$, so
+
+$
+(x,y)_{k+1}=(x,y)_k-0.1\,\nabla g(x,y)_k.
+$
+
+Start at $(x,y)_0=(1,1)$.
 
 **Iteration 1**
 
-$$
-\nabla g(1, 1) = (2, 4),
-$$
+**Step 3 — Substitute the starting point into the gradient.**
 
-$$
-(x, y)_1 = (1, 1) - 0.1(2, 4) = \boxed{(0.8, 0.6)}.
-$$
+$
+\nabla g(1,1)=
+\begin{bmatrix}
+2(1)\\
+4(1)
+\end{bmatrix}
+=
+\begin{bmatrix}
+2\\
+4
+\end{bmatrix}
+=(2,4).
+$
 
-$$
-g(0.8, 0.6) = 0.8^2 + 2(0.6)^2 = 0.64 + 0.72 = \boxed{1.36}.
-$$
+**Step 4 — Substitute the gradient into the update formula.** Calculate each coordinate:
+
+$
+\begin{aligned}
+x_1&=1-0.1(2)=1-0.2=0.8,\\
+y_1&=1-0.1(4)=1-0.4=0.6.
+\end{aligned}
+$
+
+Therefore,
+
+$
+\boxed{(x,y)_1=(0.8,0.6)}.
+$
+
+To check the objective after the update, substitute $x=0.8$ and $y=0.6$ into the original function:
+
+$
+\begin{aligned}
+g(0.8,0.6)
+&=(0.8)^2+2(0.6)^2\\
+&=0.64+2(0.36)\\
+&=0.64+0.72\\
+&=\boxed{1.36}.
+\end{aligned}
+$
 
 **Iteration 2**
 
-$$
-\nabla g(0.8, 0.6) = (1.6, 2.4),
-$$
+**Iteration 2**
 
-$$
-(x, y)_2 = (0.8, 0.6) - 0.1(1.6, 2.4) = \boxed{(0.64, 0.36)}.
-$$
+Repeat the same steps using the updated point $(0.8,0.6)$.
 
-$$
-g(0.64, 0.36) = 0.4096 + 2(0.1296) = \boxed{0.6688}.
-$$
+**Step 1 — Calculate the new gradient.**
+
+$
+\nabla g(0.8,0.6)=
+\begin{bmatrix}
+2(0.8)\\
+4(0.6)
+\end{bmatrix}
+=
+\begin{bmatrix}
+1.6\\
+2.4
+\end{bmatrix}
+=(1.6,2.4).
+$
+
+**Step 2 — Apply the update formula coordinate by coordinate.**
+
+$
+\begin{aligned}
+x_2&=0.8-0.1(1.6)=0.8-0.16=0.64,\\
+y_2&=0.6-0.1(2.4)=0.6-0.24=0.36.
+\end{aligned}
+$
+
+Therefore,
+
+$
+\boxed{(x,y)_2=(0.64,0.36)}.
+$
+
+**Step 3 — Evaluate the objective at the new point.**
+
+$
+\begin{aligned}
+g(0.64,0.36)
+&=(0.64)^2+2(0.36)^2\\
+&=0.4096+2(0.1296)\\
+&=0.4096+0.2592\\
+&=\boxed{0.6688}.
+\end{aligned}
+$
 
 The objective decreases, as expected for these steps.
 
 ### (c) Newton's Method [2]
 
-For $g = x^2 + 2y^2$,
+For $g=x^2+2y^2$, Newton's update is
 
-```math
-\nabla g = \begin{bmatrix} 2x \\ 4y \end{bmatrix},
-\qquad
-H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix},
-\qquad
-H^{-1} = \begin{bmatrix} 1/2 & 0 \\ 0 & 1/4 \end{bmatrix}.
-```
+$
+x_{\text{new}}=x_{\text{old}}-H^{-1}\nabla g(x_{\text{old}}).
+$
 
-At $(1, 1)$, the gradient is $(2, 4)^T$. Therefore,
+**Step 1 — Find the gradient and Hessian.** The gradient contains the first derivatives:
 
-```math
+$
+\nabla g=
+\begin{bmatrix}
+2x\\
+4y
+\end{bmatrix}.
+$
+
+The Hessian contains the second derivatives:
+
+$
+H=
+\begin{bmatrix}
+\frac{\partial^2g}{\partial x^2}&\frac{\partial^2g}{\partial x\partial y}\\
+\frac{\partial^2g}{\partial y\partial x}&\frac{\partial^2g}{\partial y^2}
+\end{bmatrix}
+=
+\begin{bmatrix}
+2&0\\
+0&4
+\end{bmatrix}.
+$
+
+**Step 2 — Find the inverse Hessian.** This is a diagonal matrix, so take the reciprocal of each non-zero diagonal entry; the zero entries stay zero.
+
+$
+H^{-1}=
+\begin{bmatrix}
+1/2&0\\
+0&1/4
+\end{bmatrix}.
+$
+
+**Step 3 — Substitute the starting point $(1,1)$.**
+
+$
+\nabla g(1,1)=
+\begin{bmatrix}
+2(1)\\
+4(1)
+\end{bmatrix}
+=
+\begin{bmatrix}
+2\\
+4
+\end{bmatrix}.
+$
+
+**Step 4 — Multiply the inverse Hessian by the gradient.** Multiply each matrix row by the column vector:
+
+$
+\begin{aligned}
+H^{-1}\nabla g(1,1)
+&=
+\begin{bmatrix}
+1/2&0\\
+0&1/4
+\end{bmatrix}
+\begin{bmatrix}
+2\\
+4
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+(1/2)(2)+(0)(4)\\
+(0)(2)+(1/4)(4)
+\end{bmatrix}
+=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}.
+\end{aligned}
+$
+
+**Step 5 — Apply Newton's update.**
+
+$
 \begin{aligned}
 x_{\text{new}}
-&= \begin{bmatrix} 1 \\ 1 \end{bmatrix}
-- \begin{bmatrix} 1/2 & 0 \\ 0 & 1/4 \end{bmatrix}
-\begin{bmatrix} 2 \\ 4 \end{bmatrix} \\
-&= \begin{bmatrix} 1 \\ 1 \end{bmatrix}
-- \begin{bmatrix} 1 \\ 1 \end{bmatrix}
-= \boxed{\begin{bmatrix} 0 \\ 0 \end{bmatrix}}.
+&=
+\begin{bmatrix}1\\1\end{bmatrix}
+-
+\begin{bmatrix}1\\1\end{bmatrix}\\
+&=
+\boxed{\begin{bmatrix}0\\0\end{bmatrix}}.
 \end{aligned}
-```
+$
 
 The minimiser is reached in one step because the objective is a strictly convex quadratic and its Hessian is constant.
 
@@ -255,29 +442,124 @@ A learning rate that is too large can overshoot the minimum, cause oscillation, 
 
 ### (a) Least Squares as a QP [6]
 
-The model is $\hat{y} = \beta_0 + \beta_1 x$. Therefore,
+The model is $\hat y=\beta_0+\beta_1x$. The observations supplied in the question are $(x,y)=(0,1),(1,2),(2,2)$.
 
-```math
-X = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix},
-\qquad
-y = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix},
-\qquad
-\beta = \begin{bmatrix} \beta_0 \\ \beta_1 \end{bmatrix}.
-```
+**Step 1 — Build the design matrix $X$.** For every observation, the model is
 
-Calculate
+$
+\hat y_i=1\cdot\beta_0+x_i\cdot\beta_1.
+$
 
-```math
-X^T X = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix} = H
-```
+So each row of $X$ contains:
+- a 1 for the intercept coefficient $\beta_0$;
+- the observation's $x_i$ value for the slope coefficient $\beta_1$.
 
-and
+Using $x=0,1,2$:
 
-```math
-X^T y = \begin{bmatrix} 5 \\ 6 \end{bmatrix},
-\qquad
-c = -X^T y = \begin{bmatrix} -5 \\ -6 \end{bmatrix}.
-```
+$
+X=
+\begin{bmatrix}
+1&0\\
+1&1\\
+1&2
+\end{bmatrix}.
+$
+
+**Step 2 — Build the observed-output vector $y$.** Stack the actual $y$ values in the same order as the rows of $X$:
+
+$
+y=
+\begin{bmatrix}
+1\\
+2\\
+2
+\end{bmatrix}.
+$
+
+**Step 3 — Define the unknown coefficient vector.**
+
+$
+\beta=
+\begin{bmatrix}
+\beta_0\\
+\beta_1
+\end{bmatrix}.
+$
+
+This gives the compact model $\hat y=X\beta$. Least squares chooses $\beta$ to minimise the squared difference between actual values $y$ and predicted values $X\beta$.
+
+**Step 4 — Transpose $X$.** Rows become columns:
+
+$
+X^T=
+\begin{bmatrix}
+1&1&1\\
+0&1&2
+\end{bmatrix}.
+$
+
+**Step 5 — Calculate $X^TX$ by row-times-column multiplication.**
+
+$
+\begin{aligned}
+X^TX
+&=
+\begin{bmatrix}
+1&1&1\\
+0&1&2
+\end{bmatrix}
+\begin{bmatrix}
+1&0\\
+1&1\\
+1&2
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+1(1)+1(1)+1(1)&1(0)+1(1)+1(2)\\
+0(1)+1(1)+2(1)&0(0)+1(1)+2(2)
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+3&3\\
+3&5
+\end{bmatrix}
+=H.
+\end{aligned}
+$
+
+**Step 6 — Calculate $X^Ty$ the same way.**
+
+$
+\begin{aligned}
+X^Ty
+&=
+\begin{bmatrix}
+1&1&1\\
+0&1&2
+\end{bmatrix}
+\begin{bmatrix}
+1\\2\\2
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+1(1)+1(2)+1(2)\\
+0(1)+1(2)+2(2)
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+5\\6
+\end{bmatrix}.
+\end{aligned}
+$
+
+For the QP form $\frac12\beta^TH\beta+c^T\beta+\text{constant}$, the linear coefficient is $c=-X^Ty$:
+
+$
+c=
+-\begin{bmatrix}5\\6\end{bmatrix}
+=
+\begin{bmatrix}-5\\-6\end{bmatrix}.
+$
 
 The half-SSE expansion is
 
@@ -288,26 +570,68 @@ $$
 
 Here $\frac{1}{2}y^T y = \frac{1}{2}(1 + 4 + 4) = 4.5$.
 
-The normal equations are
+**Step 7 — Form the normal equations.** At the least-squares minimum, the gradient of the squared-error objective is zero. This gives the normal-equation rule
 
-```math
-\begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}
-\begin{bmatrix} \beta_0 \\ \beta_1 \end{bmatrix}
+$
+X^TX\beta=X^Ty.
+$
+
+Substitute the matrices already calculated:
+
+$
+\begin{bmatrix}
+3&3\\
+3&5
+\end{bmatrix}
+\begin{bmatrix}
+\beta_0\\
+\beta_1
+\end{bmatrix}
 =
-\begin{bmatrix} 5 \\ 6 \end{bmatrix}.
-```
+\begin{bmatrix}
+5\\
+6
+\end{bmatrix}.
+$
 
-That is,
+**Step 8 — Convert the matrix equation into two ordinary equations.** Multiply each row by the coefficient column:
 
-$$
-3\beta_0 + 3\beta_1 = 5, \qquad 3\beta_0 + 5\beta_1 = 6.
-$$
+$
+3\beta_0+3\beta_1=5,
+\qquad
+3\beta_0+5\beta_1=6.
+$
 
-Subtracting gives $2\beta_1 = 1$, so $\beta_1 = 0.5$. Then
+**Step 9 — Eliminate $\beta_0$.** Subtract the first equation from the second:
 
-$$
-3\beta_0 + 1.5 = 5 \Rightarrow \boxed{\beta_0 = \frac{7}{6} \approx 1.167, \quad \beta_1 = 0.5}.
-$$
+$
+(3\beta_0+5\beta_1)-(3\beta_0+3\beta_1)=6-5.
+$
+
+The $3\beta_0$ terms cancel:
+
+$
+2\beta_1=1
+\quad\Rightarrow\quad
+\boxed{\beta_1=0.5}.
+$
+
+**Step 10 — Substitute back to find $\beta_0$.** Use the first equation:
+
+$
+\begin{aligned}
+3\beta_0+3(0.5)&=5\\
+3\beta_0+1.5&=5\\
+3\beta_0&=3.5\\
+\beta_0&=\frac{3.5}{3}=\frac{7}{6}\approx1.167.
+\end{aligned}
+$
+
+Therefore,
+
+$
+\boxed{\beta_0=\frac76\approx1.167,\qquad\beta_1=0.5}.
+$
 
 Definiteness check:
 
@@ -319,27 +643,54 @@ Thus $H$ is positive definite. The least-squares objective is strictly convex an
 
 ### (b) Gradient Projection [4]
 
-```math
-\nabla f(x_1, x_2) = \begin{bmatrix} x_1 - 4 \\ x_2 - 2 \end{bmatrix}.
-```
+The gradient is the vector of first partial derivatives. For the objective in the question, these derivatives are $f_{x_1}=x_1-4$ and $f_{x_2}=x_2-2$.
 
-At $x^{(0)} = (1, 1)$,
+**Step 1 — Write the gradient.**
 
-```math
-\nabla f(x^{(0)}) = \begin{bmatrix} -3 \\ -1 \end{bmatrix}.
-```
+$
+\nabla f(x_1,x_2)=
+\begin{bmatrix}
+x_1-4\\
+x_2-2
+\end{bmatrix}.
+$
 
-Unconstrained trial step:
+**Step 2 — Substitute the starting point $x^{(0)}=(1,1)$.**
 
-$$
-\tilde{x}^{(1)} = (1, 1) - 1(-3, -1) = (4, 2).
-$$
+$
+\nabla f(1,1)=
+\begin{bmatrix}
+1-4\\
+1-2
+\end{bmatrix}
+=
+\begin{bmatrix}
+-3\\
+-1
+\end{bmatrix}.
+$
 
-Project onto $0 \le x_1, x_2 \le 3$:
+**Step 3 — Take the ordinary gradient step before enforcing the bounds.** The update is $\tilde x^{(1)}=x^{(0)}-\alpha\nabla f(x^{(0)})$. Here $\alpha=1$:
 
-$$
-\boxed{x^{(1)} = (3, 2)}.
-$$
+$
+\begin{aligned}
+\tilde x^{(1)}
+&=(1,1)-1(-3,-1)\\
+&=(1+3,1+1)\\
+&=(4,2).
+\end{aligned}
+$
+
+**Step 4 — Project the trial point onto the feasible box.** The bounds are $0\le x_1\le3$ and $0\le x_2\le3$. Keep a coordinate if it lies inside the bounds; otherwise replace it with the nearest bound.
+
+- First coordinate: $4$ is above the upper bound $3$, so it becomes $3$.
+- Second coordinate: $2$ is already between $0$ and $3$, so it stays $2$.
+
+Therefore,
+
+$
+\boxed{x^{(1)}=(3,2)}.
+$
 
 At this point,
 
@@ -526,9 +877,9 @@ Both constraints $x + y \le 5$ and $x \le 2.5$ are binding. In general, a bindin
 
 The objective is strictly convex because its Hessian is
 
-```math
+$$
 H = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} \succ 0.
-```
+$$
 
 The feasible region is an intersection of half-spaces and non-negativity constraints, so it is convex. For this convex problem, a point satisfying KKT is a global minimum; strict convexity makes the minimiser unique.
 
@@ -623,9 +974,9 @@ $$
 
 the Hessian is
 
-```math
+$$
 H = \begin{bmatrix} 2 & 0 \\ 0 & -8 \end{bmatrix}.
-```
+$$
 
 Its eigenvalues are $2$ and $-8$, with mixed signs. Therefore the Hessian is indefinite, and the function is **neither convex nor concave** (it has a saddle shape).
 
@@ -641,9 +992,9 @@ The objective $x^2 + 2y^2$ is quadratic and both constraints include quadratic o
 
 The objective Hessian is
 
-```math
+$$
 H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix} \succ 0,
-```
+$$
 
 so the objective is strictly convex.
 
