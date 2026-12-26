@@ -97,39 +97,39 @@ $$
 
 Since $x_1^*>0$ and $x_2^*>0$, complementary slackness says the corresponding dual constraints are equalities:
 
-$
+$$
 2y_1+y_2=5,
 \qquad
 y_1+2y_2=4.
-$
+$$
 
 **Solve the two equations.** Multiply the first equation by 2:
 
-$
+$$
 4y_1+2y_2=10.
-$
+$$
 
 Subtract the second equation $y_1+2y_2=4$:
 
-$
+$$
 3y_1=6
 \quad\Rightarrow\quad
 y_1=2.
-$
+$$
 
 Substitute $y_1=2$ into $2y_1+y_2=5$:
 
-$
+$$
 4+y_2=5
 \quad\Rightarrow\quad
 y_2=1.
-$
+$$
 
 Therefore,
 
-$
+$$
 \boxed{y_1=2,\qquad y_2=1}.
-$
+$$
 
 Strong duality check:
 
@@ -205,33 +205,33 @@ For $g(x, y) = x^2 + 2y^2$.
 
 **Step 1 — Find the gradient.** Differentiate with respect to each variable separately. When differentiating with respect to $x$, treat $y$ as constant; when differentiating with respect to $y$, treat $x$ as constant.
 
-$
+$$
 \frac{\partial g}{\partial x}=2x,
 \qquad
 \frac{\partial g}{\partial y}=4y.
-$
+$$
 
 Put the two partial derivatives into a column vector:
 
-$
+```math
 \nabla g(x,y)=
 \begin{bmatrix}
 2x\\
 4y
 \end{bmatrix}.
-$
+```
 
 **Step 2 — Write the Gradient Descent update.** The general rule is
 
-$
+$$
 \text{new point}=\text{old point}-\alpha\times\text{gradient}.
-$
+$$
 
 Here the learning rate is $\alpha=0.1$, so
 
-$
+$$
 (x,y)_{k+1}=(x,y)_k-0.1\,\nabla g(x,y)_k.
-$
+$$
 
 Start at $(x,y)_0=(1,1)$.
 
@@ -239,7 +239,7 @@ Start at $(x,y)_0=(1,1)$.
 
 **Step 3 — Substitute the starting point into the gradient.**
 
-$
+```math
 \nabla g(1,1)=
 \begin{bmatrix}
 2(1)\\
@@ -251,26 +251,26 @@ $
 4
 \end{bmatrix}
 =(2,4).
-$
+```
 
 **Step 4 — Substitute the gradient into the update formula.** Calculate each coordinate:
 
-$
+```math
 \begin{aligned}
 x_1&=1-0.1(2)=1-0.2=0.8,\\
 y_1&=1-0.1(4)=1-0.4=0.6.
 \end{aligned}
-$
+```
 
 Therefore,
 
-$
+$$
 \boxed{(x,y)_1=(0.8,0.6)}.
-$
+$$
 
 To check the objective after the update, substitute $x=0.8$ and $y=0.6$ into the original function:
 
-$
+```math
 \begin{aligned}
 g(0.8,0.6)
 &=(0.8)^2+2(0.6)^2\\
@@ -278,7 +278,7 @@ g(0.8,0.6)
 &=0.64+0.72\\
 &=\boxed{1.36}.
 \end{aligned}
-$
+```
 
 **Iteration 2**
 
@@ -288,7 +288,7 @@ Repeat the same steps using the updated point $(0.8,0.6)$.
 
 **Step 1 — Calculate the new gradient.**
 
-$
+```math
 \nabla g(0.8,0.6)=
 \begin{bmatrix}
 2(0.8)\\
@@ -300,26 +300,26 @@ $
 2.4
 \end{bmatrix}
 =(1.6,2.4).
-$
+```
 
 **Step 2 — Apply the update formula coordinate by coordinate.**
 
-$
+```math
 \begin{aligned}
 x_2&=0.8-0.1(1.6)=0.8-0.16=0.64,\\
 y_2&=0.6-0.1(2.4)=0.6-0.24=0.36.
 \end{aligned}
-$
+```
 
 Therefore,
 
-$
+$$
 \boxed{(x,y)_2=(0.64,0.36)}.
-$
+$$
 
 **Step 3 — Evaluate the objective at the new point.**
 
-$
+```math
 \begin{aligned}
 g(0.64,0.36)
 &=(0.64)^2+2(0.36)^2\\
@@ -327,7 +327,7 @@ g(0.64,0.36)
 &=0.4096+0.2592\\
 &=\boxed{0.6688}.
 \end{aligned}
-$
+```
 
 The objective decreases, as expected for these steps.
 
@@ -335,23 +335,23 @@ The objective decreases, as expected for these steps.
 
 For $g=x^2+2y^2$, Newton's update is
 
-$
+$$
 x_{\text{new}}=x_{\text{old}}-H^{-1}\nabla g(x_{\text{old}}).
-$
+$$
 
 **Step 1 — Find the gradient and Hessian.** The gradient contains the first derivatives:
 
-$
+```math
 \nabla g=
 \begin{bmatrix}
 2x\\
 4y
 \end{bmatrix}.
-$
+```
 
 The Hessian contains the second derivatives:
 
-$
+```math
 H=
 \begin{bmatrix}
 \frac{\partial^2g}{\partial x^2}&\frac{\partial^2g}{\partial x\partial y}\\
@@ -362,21 +362,21 @@ H=
 2&0\\
 0&4
 \end{bmatrix}.
-$
+```
 
 **Step 2 — Find the inverse Hessian.** This is a diagonal matrix, so take the reciprocal of each non-zero diagonal entry; the zero entries stay zero.
 
-$
+```math
 H^{-1}=
 \begin{bmatrix}
 1/2&0\\
 0&1/4
 \end{bmatrix}.
-$
+```
 
 **Step 3 — Substitute the starting point $(1,1)$.**
 
-$
+```math
 \nabla g(1,1)=
 \begin{bmatrix}
 2(1)\\
@@ -387,11 +387,11 @@ $
 2\\
 4
 \end{bmatrix}.
-$
+```
 
 **Step 4 — Multiply the inverse Hessian by the gradient.** Multiply each matrix row by the column vector:
 
-$
+```math
 \begin{aligned}
 H^{-1}\nabla g(1,1)
 &=
@@ -414,11 +414,11 @@ H^{-1}\nabla g(1,1)
 1
 \end{bmatrix}.
 \end{aligned}
-$
+```
 
 **Step 5 — Apply Newton's update.**
 
-$
+```math
 \begin{aligned}
 x_{\text{new}}
 &=
@@ -428,7 +428,7 @@ x_{\text{new}}
 &=
 \boxed{\begin{bmatrix}0\\0\end{bmatrix}}.
 \end{aligned}
-$
+```
 
 The minimiser is reached in one step because the objective is a strictly convex quadratic and its Hessian is constant.
 
@@ -446,9 +446,9 @@ The model is $\hat y=\beta_0+\beta_1x$. The observations supplied in the questio
 
 **Step 1 — Build the design matrix $X$.** For every observation, the model is
 
-$
+$$
 \hat y_i=1\cdot\beta_0+x_i\cdot\beta_1.
-$
+$$
 
 So each row of $X$ contains:
 - a 1 for the intercept coefficient $\beta_0$;
@@ -456,51 +456,51 @@ So each row of $X$ contains:
 
 Using $x=0,1,2$:
 
-$
+```math
 X=
 \begin{bmatrix}
 1&0\\
 1&1\\
 1&2
 \end{bmatrix}.
-$
+```
 
 **Step 2 — Build the observed-output vector $y$.** Stack the actual $y$ values in the same order as the rows of $X$:
 
-$
+```math
 y=
 \begin{bmatrix}
 1\\
 2\\
 2
 \end{bmatrix}.
-$
+```
 
 **Step 3 — Define the unknown coefficient vector.**
 
-$
+```math
 \beta=
 \begin{bmatrix}
 \beta_0\\
 \beta_1
 \end{bmatrix}.
-$
+```
 
 This gives the compact model $\hat y=X\beta$. Least squares chooses $\beta$ to minimise the squared difference between actual values $y$ and predicted values $X\beta$.
 
 **Step 4 — Transpose $X$.** Rows become columns:
 
-$
+```math
 X^T=
 \begin{bmatrix}
 1&1&1\\
 0&1&2
 \end{bmatrix}.
-$
+```
 
 **Step 5 — Calculate $X^TX$ by row-times-column multiplication.**
 
-$
+```math
 \begin{aligned}
 X^TX
 &=
@@ -525,11 +525,11 @@ X^TX
 \end{bmatrix}
 =H.
 \end{aligned}
-$
+```
 
 **Step 6 — Calculate $X^Ty$ the same way.**
 
-$
+```math
 \begin{aligned}
 X^Ty
 &=
@@ -550,16 +550,16 @@ X^Ty
 5\\6
 \end{bmatrix}.
 \end{aligned}
-$
+```
 
 For the QP form $\frac12\beta^TH\beta+c^T\beta+\text{constant}$, the linear coefficient is $c=-X^Ty$:
 
-$
+```math
 c=
 -\begin{bmatrix}5\\6\end{bmatrix}
 =
 \begin{bmatrix}-5\\-6\end{bmatrix}.
-$
+```
 
 The half-SSE expansion is
 
@@ -572,13 +572,13 @@ Here $\frac{1}{2}y^T y = \frac{1}{2}(1 + 4 + 4) = 4.5$.
 
 **Step 7 — Form the normal equations.** At the least-squares minimum, the gradient of the squared-error objective is zero. This gives the normal-equation rule
 
-$
+$$
 X^TX\beta=X^Ty.
-$
+$$
 
 Substitute the matrices already calculated:
 
-$
+```math
 \begin{bmatrix}
 3&3\\
 3&5
@@ -592,46 +592,46 @@ $
 5\\
 6
 \end{bmatrix}.
-$
+```
 
 **Step 8 — Convert the matrix equation into two ordinary equations.** Multiply each row by the coefficient column:
 
-$
+$$
 3\beta_0+3\beta_1=5,
 \qquad
 3\beta_0+5\beta_1=6.
-$
+$$
 
 **Step 9 — Eliminate $\beta_0$.** Subtract the first equation from the second:
 
-$
+$$
 (3\beta_0+5\beta_1)-(3\beta_0+3\beta_1)=6-5.
-$
+$$
 
 The $3\beta_0$ terms cancel:
 
-$
+$$
 2\beta_1=1
 \quad\Rightarrow\quad
 \boxed{\beta_1=0.5}.
-$
+$$
 
 **Step 10 — Substitute back to find $\beta_0$.** Use the first equation:
 
-$
+```math
 \begin{aligned}
 3\beta_0+3(0.5)&=5\\
 3\beta_0+1.5&=5\\
 3\beta_0&=3.5\\
 \beta_0&=\frac{3.5}{3}=\frac{7}{6}\approx1.167.
 \end{aligned}
-$
+```
 
 Therefore,
 
-$
+$$
 \boxed{\beta_0=\frac76\approx1.167,\qquad\beta_1=0.5}.
-$
+$$
 
 Definiteness check:
 
@@ -647,17 +647,17 @@ The gradient is the vector of first partial derivatives. For the objective in th
 
 **Step 1 — Write the gradient.**
 
-$
+```math
 \nabla f(x_1,x_2)=
 \begin{bmatrix}
 x_1-4\\
 x_2-2
 \end{bmatrix}.
-$
+```
 
 **Step 2 — Substitute the starting point $x^{(0)}=(1,1)$.**
 
-$
+```math
 \nabla f(1,1)=
 \begin{bmatrix}
 1-4\\
@@ -668,18 +668,18 @@ $
 -3\\
 -1
 \end{bmatrix}.
-$
+```
 
 **Step 3 — Take the ordinary gradient step before enforcing the bounds.** The update is $\tilde x^{(1)}=x^{(0)}-\alpha\nabla f(x^{(0)})$. Here $\alpha=1$:
 
-$
+```math
 \begin{aligned}
 \tilde x^{(1)}
 &=(1,1)-1(-3,-1)\\
 &=(1+3,1+1)\\
 &=(4,2).
 \end{aligned}
-$
+```
 
 **Step 4 — Project the trial point onto the feasible box.** The bounds are $0\le x_1\le3$ and $0\le x_2\le3$. Keep a coordinate if it lies inside the bounds; otherwise replace it with the nearest bound.
 
@@ -688,9 +688,9 @@ $
 
 Therefore,
 
-$
+$$
 \boxed{x^{(1)}=(3,2)}.
-$
+$$
 
 At this point,
 
