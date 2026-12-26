@@ -12,42 +12,42 @@ This walkthrough uses the common maximisation tableau convention where the objec
 
 Maximise:
 
-$
+$$
 Z=5x_1+4x_2
-$
+$$
 
 Subject to:
 
-$
+$$
 \begin{aligned}
 2x_1+x_2&\leq 8\\
 x_1+2x_2&\leq 8\\
 x_1,x_2&\geq 0
 \end{aligned}
-$
+$$
 
 ## Step 1 — Convert inequalities into equations
 
 Add one slack variable for each $\leq$ constraint:
 
-$
+$$
 \begin{aligned}
 2x_1+x_2+s_1&=8\\
 x_1+2x_2+s_2&=8
 \end{aligned}
-$
+$$
 
 Objective row:
 
-$
+$$
 Z-5x_1-4x_2=0
-$
+$$
 
 **Initial basic feasible solution (BFS):** set the decision variables to zero. The slack variables take the RHS values.
 
-$
+$$
 x_1=x_2=0,\qquad s_1=s_2=8
-$
+$$
 
 ## Step 2 — Build the initial tableau
 
@@ -96,33 +96,33 @@ Find the intersection of the entering column $x_1$ and leaving row $s_1$.
 
 **First:** divide the entire pivot row by 2, so the pivot becomes 1.
 
-$
+$$
 R_1^{new}=R_1^{old}/2
-$
+$$
 
-$
+$$
 R_1^{new}=[1,\ 0.5,\ 0.5,\ 0,\ 4]
-$
+$$
 
 **Then:** make every other entry in the $x_1$ column zero. Use:
 
-$
+$$
 R_i^{new}=R_i^{old}-
 (\text{current entry in pivot column})R_1^{new}
-$
+$$
 
 For the second row, the current entry is $+1$:
 
-$
+$$
 R_2^{new}=R_2^{old}-1R_1^{new}
-$
+$$
 
 For the objective row, the current entry is $-5$:
 
-$
+$$
 R_Z^{new}=R_Z^{old}-(-5)R_1^{new}
 =R_Z^{old}+5R_1^{new}
-$
+$$
 
 ### 3E. Tableau after the first pivot
 
@@ -169,27 +169,27 @@ Intersection of the $x_2$ column and $s_2$ row:
 
 Divide the pivot row by 1.5:
 
-$
+$$
 R_2^{new}=R_2^{old}/1.5
-$
+$$
 
-$
+$$
 R_2^{new}=[0,\ 1,\ -1/3,\ 2/3,\ 8/3]
-$
+$$
 
 Now clear the other entries in the $x_2$ column.
 
 The first row has $+0.5$ in that column:
 
-$
+$$
 R_1^{new}=R_1^{old}-0.5R_2^{new}
-$
+$$
 
 The objective row has $-1.5$ in that column:
 
-$
+$$
 R_Z^{new}=R_Z^{old}+1.5R_2^{new}
-$
+$$
 
 ### 4E. Final tableau
 
@@ -207,13 +207,13 @@ There are no negative coefficients left in the objective row, so this tableau is
 
 The basic variables equal their RHS values. Non-basic variables are zero:
 
-$
+$$
 \boxed{x_1=\frac{8}{3},\qquad x_2=\frac{8}{3}}
-$
+$$
 
-$
+$$
 \boxed{Z_{\max}=24}
-$
+$$
 
 ---
 
