@@ -5,6 +5,8 @@ class notes and video transcript PDFs.
 
 **Revision:** [Mind map](mind-map.md) — course arc, method picker, formula sheet. [Exam-solving guide](exam-solving-guide.md) — keyword-to-method map with steps and worked examples.
 
+**Full-syllabus practice:** [Practice Paper 04](sample-paper-04.md), [Practice Paper 05](sample-paper-05.md), and [separate worked solutions](practice-papers-04-05-solutions.md). Each paper is 40 marks / 2 hours and together they cover Weeks 1–12.
+
 **Exam prep:** [Formula sheet](FORMULA.md), [Exam tricks (Weeks 1-12)](EXAM-TRICKS.md), [Story-based learning](stories/Story-Based-Learning.md), [Official sample paper (Dec 2026)](sample-paper-official.md), practice sample papers
 [01 (weeks 1-4)](sample-paper-01.md), [02 (weeks 5-8)](sample-paper-02.md), [03 (weeks 9-12)](sample-paper-03.md).
 
