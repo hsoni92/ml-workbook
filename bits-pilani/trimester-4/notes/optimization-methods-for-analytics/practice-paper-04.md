@@ -42,7 +42,9 @@ Consider
 
 \[
 
+
 f(x,y)=x^2+2y^2-6x+8y+5.
+
 
 \]
 
@@ -66,7 +68,7 @@ State one consequence of choosing a learning rate that is too large, and one com
 
 ### (a) Least Squares as a QP [6]
 
-Fit the model \(\\hat y=eta_0+eta_1x\) to the data:
+Fit the model \(\hat y=eta_0+eta_1x\) to the data:
 
 | (x) | (y) |
 |---:|---:|
@@ -84,10 +86,12 @@ Fit the model \(\\hat y=eta_0+eta_1x\) to the data:
 Minimise
 
 \[
-f\(x_1,x_2\)=rac12left[\(x_1-4\)^2+\(x_2-2\)^2ight]
+
+f\(x_1,x_2\)=rac12\left[\(x_1-4\)^2+\(x_2-2\)^2ight]
+
 \]
 
-subject to \(0le x_1le3\) and \(0le x_2le3\). Starting from (x^{(0)}=(1,1)) with \(alpha=1\):
+subject to \(0\le x_1\le3\) and \(0\le x_2\le3\). Starting from (x^{(0)}=(1,1)) with \(alpha=1\):
 
 1. Calculate the gradient and the unconstrained trial point.
 2. Project the trial point onto the box constraints.
@@ -103,11 +107,13 @@ Minimise
 
 \[
 
+
 V\(w_1,w_2\)=2w_1^2+w_2^2
+
 
 \]
 
-subject to \(w_1+w_2=1\), \(w_1,w_2ge0\). Take \(w_2\) as the basic variable.
+subject to \(w_1+w_2=1\), \(w_1,w_2\ge0\). Take \(w_2\) as the basic variable.
 
 1. Eliminate \(w_2\) and derive the reduced gradient with respect to \(w_1\).
 2. Evaluate it at (\(w_1,w_2\)=(0.5,0.5)) and state the descent direction for \(w_1\).
@@ -119,7 +125,9 @@ Given
 
 \[
 
-x=(2,1,3)^T,qquad s=(0.1,0.2,0.1)^T,qquad \\sigma=0.2,
+
+x=(2,1,3)^T,q\quad s=(0.1,0.2,0.1)^T,q\quad \sigma=0.2,
+
 
 \]
 
@@ -135,16 +143,18 @@ For the simplified standardised single-feature formulas:
 
 \[
 
-\\hateta_{	ext{LASSO}}=\\operatorname{\\operatorname{sign}}(z)\\max\(|z|-\\\\lambda,0\),
-qquad
-\\hateta_{	ext{Ridge}}=rac{z}{1+\\lambda},
+
+\hateta_{	ext{LASSO}}=\operatorname{\operatorname{sign}}(z)\max\(|z|-\lambda,0\),
+q\quad
+\hateta_{	ext{Rid\ge}}=rac{z}{1+\lambda},
+
 
 \]
 
 calculate:
-1. LASSO coefficient for \(z=-5,\\lambda=2\).
-2. LASSO coefficient for \(z=1.5,\\lambda=2\).
-3. Ridge coefficient for \(z=6,\\lambda=2\).
+1. LASSO coefficient for \(z=-5,\lambda=2\).
+2. LASSO coefficient for \(z=1.5,\lambda=2\).
+3. Ridge coefficient for \(z=6,\lambda=2\).
 
 ### (d) Concept check [1]
 State the key difference between LASSO and Ridge in terms of exact zero coefficients and feature selection.
