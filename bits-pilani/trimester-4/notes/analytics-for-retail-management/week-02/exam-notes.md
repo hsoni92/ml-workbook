@@ -89,12 +89,12 @@ Prospect → Customer → Client → Supporter → Advocate → Partner. A repea
 
 | Measure | Formula |
 |---|---|
-| Net profit margin | \(\frac{\text{Net Income}}{\text{Sales}}\) |
-| Asset turnover | \(\frac{\text{Sales}}{\text{Total Assets}}\) |
-| Equity multiplier | \(\frac{\text{Total Assets}}{\text{Shareholders' Equity}}\) |
+| Net profit margin | $\frac{\text{Net Income}}{\text{Sales}}$ |
+| Asset turnover | $\frac{\text{Sales}}{\text{Total Assets}}$ |
+| Equity multiplier | $\frac{\text{Total Assets}}{\text{Shareholders' Equity}}$ |
 | ROE | Margin × turnover × multiplier |
 | Contribution/unit | Selling price − variable cost |
-| CAC | \(\frac{\text{Acquisition Spend}}{\text{New Customers}}\) |
+| CAC | $\frac{\text{Acquisition Spend}}{\text{New Customers}}$ |
 | Working capital | Current assets − current liabilities |
 | Effective traffic | Traffic × target share × entry rate |
 

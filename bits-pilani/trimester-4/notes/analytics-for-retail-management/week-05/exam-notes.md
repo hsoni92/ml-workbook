@@ -44,12 +44,12 @@ Forward flow: supplier → receiving → storage → shelf/pick → customer. Re
 | Measure | Formula |
 |---|---|
 | ABC annual usage value | Annual unit demand × unit cost |
-| Inventory turnover | \(\frac{\text{COGS}}{\text{Average Inventory at Cost}}\) |
-| GMROI | \(\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}\) |
+| Inventory turnover | $\frac{\text{COGS}}{\text{Average Inventory at Cost}}$ |
+| GMROI | $\frac{\text{Gross Margin Dollars}}{\text{Average Inventory at Cost}}$ |
 | Reorder point | Daily demand × lead time + safety stock |
-| Shrink rate | \(\frac{\text{Book Inventory}-\text{Physical Inventory}}{\text{Sales}}\) (confirm course definition) |
-| Vendor on-time rate | \(\frac{\text{On-time Deliveries}}{\text{Total Deliveries}}\times100\%\) |
-| Fill rate | \(\frac{\text{Units Supplied}}{\text{Units Ordered}}\times100\%\) |
+| Shrink rate | $\frac{\text{Book Inventory}-\text{Physical Inventory}}{\text{Sales}}$ (confirm course definition) |
+| Vendor on-time rate | $\frac{\text{On-time Deliveries}}{\text{Total Deliveries}}\times100\%$ |
+| Fill rate | $\frac{\text{Units Supplied}}{\text{Units Ordered}}\times100\%$ |
 
 **Careful:** shrink-rate definitions vary. If asked, state numerator and denominator explicitly rather than silently assuming one.
 

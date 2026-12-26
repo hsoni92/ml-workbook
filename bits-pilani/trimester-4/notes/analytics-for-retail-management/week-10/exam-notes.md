@@ -72,10 +72,10 @@ Define error as **Actual − Forecast** (unless the question states another conv
 
 | Metric | Formula | Meaning |
 |---|---|---|
-| MAD | \(\frac{\sum |\text{Actual}-\text{Forecast}|}{n}\) | Average absolute miss in units |
-| MSE | \(\frac{\sum (\text{Actual}-\text{Forecast})^2}{n}\) | Penalises large errors |
-| RMSE | \(\sqrt{\frac{\sum (\text{Actual}-\text{Forecast})^2}{n}}\) | Error in original units |
-| MAPE | \(\frac{1}{n}\sum\left|\frac{\text{Actual}-\text{Forecast}}{\text{Actual}}\right|\times100\%\) | Average percentage miss |
+| MAD | $\frac{\sum |\text{Actual}-\text{Forecast}|}{n}$ | Average absolute miss in units |
+| MSE | $\frac{\sum (\text{Actual}-\text{Forecast})^2}{n}$ | Penalises large errors |
+| RMSE | $\sqrt{\frac{\sum (\text{Actual}-\text{Forecast})^2}{n}}$ | Error in original units |
+| MAPE | $\frac{1}{n}\sum\left|\frac{\text{Actual}-\text{Forecast}}{\text{Actual}}\right|\times100\%$ | Average percentage miss |
 
 MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bias/sign as well as error size.
 
