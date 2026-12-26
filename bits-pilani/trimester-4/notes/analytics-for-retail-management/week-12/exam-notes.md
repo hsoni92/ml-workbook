@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 11](../week-11/exam-notes.md) | [Course Home](../README.md) | [Next: Week 13 →](../week-13/exam-notes.md)
+
+---
+
 # Week 12 — Managing Customer Base and Customer Value (Exam Notes)
 
 > **Exam lens:** profile customers, infer preferences, segment them, calculate discounted customer value and use churn risk to allocate retention spend.
@@ -190,3 +195,8 @@ This is before acquisition cost unless specified.
 - K-means = assign → update centroid → repeat.
 - CLV = discounted expected future contribution, adjusted for retention.
 - Monte Carlo = distribution; Markov = state transitions.
+
+---
+
+[← Previous: Week 11](../week-11/exam-notes.md) | [Course Home](../README.md) | [Next: Week 13 →](../week-13/exam-notes.md)
+<!-- /exam-notes-nav -->

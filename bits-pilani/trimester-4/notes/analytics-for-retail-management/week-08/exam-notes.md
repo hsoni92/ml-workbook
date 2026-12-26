@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 07](../week-07/exam-notes.md) | [Course Home](../README.md) | [Next: Week 09 →](../week-09/exam-notes.md)
+
+---
+
 # Week 8 — Introduction to Retail Analytics (Exam Notes)
 
 > **Exam lens:** start with a business question, choose relevant data, validate it, analyse at the right level and communicate a decision.
@@ -108,3 +113,8 @@ $$
 - D-D-P-P = descriptive, diagnostic, predictive, prescriptive.
 - ETL = extract, transform, load.
 - Match chart to question; pivot to summarise and drill down.
+
+---
+
+[← Previous: Week 07](../week-07/exam-notes.md) | [Course Home](../README.md) | [Next: Week 09 →](../week-09/exam-notes.md)
+<!-- /exam-notes-nav -->

@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 04](../week-04/exam-notes.md) | [Course Home](../README.md) | [Next: Week 06 →](../week-06/exam-notes.md)
+
+---
+
 # Week 5 — Store Management (Exam Notes)
 
 > **Exam lens:** protect the store's assets, allocate space/productivity sensibly, keep inventory visible and recover value from returns.
@@ -94,3 +99,8 @@ A category has COGS ₹24 lakh and average inventory ₹6 lakh: turnover = 4×. 
 - A = high-value/high-control; B = medium; C = low-value/simpler control.
 - Category management = define, assess, plan, execute, review.
 - Reverse logistics = recover the maximum safe/economic value.
+
+---
+
+[← Previous: Week 04](../week-04/exam-notes.md) | [Course Home](../README.md) | [Next: Week 06 →](../week-06/exam-notes.md)
+<!-- /exam-notes-nav -->

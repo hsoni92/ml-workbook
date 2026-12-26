@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 12](../week-12/exam-notes.md) | [Course Home](../README.md)
+
+---
+
 # Week 13 — Course Recap & Model Selection (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -72,3 +77,8 @@
 
 ## Quick recall
 The course moves from learned representations → structured vision/sequence models → attention → generation → action → deployed systems.
+
+---
+
+[← Previous: Week 12](../week-12/exam-notes.md) | [Course Home](../README.md)
+<!-- /exam-notes-nav -->

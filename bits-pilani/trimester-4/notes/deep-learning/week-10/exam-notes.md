@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 09](../week-09/exam-notes.md) | [Course Home](../README.md) | [Next: Week 11 →](../week-11/exam-notes.md)
+
+---
+
 # Week 10 — Diffusion Models (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -48,3 +53,8 @@ $$
 
 ## Quick recall
 Diffusion learns to remove noise. Forward = fixed corruption; reverse = learned denoising; latent diffusion saves compute.
+
+---
+
+[← Previous: Week 09](../week-09/exam-notes.md) | [Course Home](../README.md) | [Next: Week 11 →](../week-11/exam-notes.md)
+<!-- /exam-notes-nav -->

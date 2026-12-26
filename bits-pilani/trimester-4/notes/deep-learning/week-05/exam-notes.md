@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 04](../week-04/exam-notes.md) | [Course Home](../README.md) | [Next: Week 06 →](../week-06/exam-notes.md)
+
+---
+
 # Week 5 — Transformers & Self-Attention (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -44,3 +49,8 @@ For a causal mask, future-position scores are set to −∞ before softmax.
 
 ## Quick recall
 Attention = compare Q with K, softmax weights, combine V. √d_k stabilises scores; position encoding restores order.
+
+---
+
+[← Previous: Week 04](../week-04/exam-notes.md) | [Course Home](../README.md) | [Next: Week 06 →](../week-06/exam-notes.md)
+<!-- /exam-notes-nav -->

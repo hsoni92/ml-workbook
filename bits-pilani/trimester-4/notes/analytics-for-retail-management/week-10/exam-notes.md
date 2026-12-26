@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 09](../week-09/exam-notes.md) | [Course Home](../README.md) | [Next: Week 11 →](../week-11/exam-notes.md)
+
+---
+
 # Week 10 — Forecasting Sales (Exam Notes)
 
 > **Exam lens:** define the forecast decision, recognise the demand pattern, choose a suitable method, calculate and interpret error.
@@ -128,3 +133,8 @@ MAPE is undefined/unstable when actuals are zero or near zero. Always inspect bi
 - Moving average = mean of last n actuals.
 - Smoothing = α×actual + (1−α)×old forecast.
 - Error convention here = actual − forecast.
+
+---
+
+[← Previous: Week 09](../week-09/exam-notes.md) | [Course Home](../README.md) | [Next: Week 11 →](../week-11/exam-notes.md)
+<!-- /exam-notes-nav -->

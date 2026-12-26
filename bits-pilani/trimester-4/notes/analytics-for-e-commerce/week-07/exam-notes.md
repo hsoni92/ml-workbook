@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 06](../week-06/exam-notes.md) | [Course Home](../README.md) | [Next: Week 08 →](../week-08/exam-notes.md)
+
+---
+
 # Week 7 — Behavioral Analytics (Exam Notes)
 
 ---
@@ -80,3 +85,8 @@ Attribution allocates conversion credit across touchpoints. First-click gives cr
 2. **Choose an intervention:** If customers hesitate because delivery timing is unclear, show the delivery date on the product page; this reduces trust uncertainty and may prevent checkout abandonment. If the issue is excessive form effort, simplify checkout instead.
 3. **Funnel vs path:** A funnel measures progress through predefined ordered steps; path analysis shows the actual routes taken. Repeated loops may mean confusion or normal comparison behaviour, so segment users and compare their eventual conversion before deciding.
 4. **Behavioural segments/actions:** Send relevant replenishment or cross-sell messages to frequent buyers; offer help or a reminder to cart abandoners; use a personalised win-back or feedback request for dormant customers. Evaluate incremental response, not just opens or clicks.
+
+---
+
+[← Previous: Week 06](../week-06/exam-notes.md) | [Course Home](../README.md) | [Next: Week 08 →](../week-08/exam-notes.md)
+<!-- /exam-notes-nav -->

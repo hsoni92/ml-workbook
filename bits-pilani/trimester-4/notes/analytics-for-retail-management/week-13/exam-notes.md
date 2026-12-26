@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 12](../week-12/exam-notes.md) | [Course Home](../README.md)
+
+---
+
 # Week 13 — Retail Valuation (Exam Notes)
 
 > **Exam lens:** convert operating and customer economics into future cash flows, discount them, then allocate acquisition/retention spending where marginal value is highest.
@@ -121,3 +126,8 @@ If year-1 cash flow is ₹10 lakh and discount rate is 10%, year-1 PV = 10/1.10 
 - Cash flow bridge = after-tax profit + depreciation − increase in working capital (simplified).
 - PV = CF/(1+d)^t; NPV = sum of PVs − initial investment.
 - Allocate spend by marginal return.
+
+---
+
+[← Previous: Week 12](../week-12/exam-notes.md) | [Course Home](../README.md)
+<!-- /exam-notes-nav -->

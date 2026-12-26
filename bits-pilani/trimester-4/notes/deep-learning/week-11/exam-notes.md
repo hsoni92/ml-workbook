@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 10](../week-10/exam-notes.md) | [Course Home](../README.md) | [Next: Week 12 →](../week-12/exam-notes.md)
+
+---
+
 # Week 11 — Reinforcement Learning (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -53,3 +58,8 @@ Q=2, reward=3, next max Q=5, α=0.5, γ=0.9. Target=3+0.9×5=7.5; TD error=7.5�
 
 ## Quick recall
 RL = state → action → reward → next state. Q-learning bootstraps; DQN approximates Q; PPO constrains policy updates.
+
+---
+
+[← Previous: Week 10](../week-10/exam-notes.md) | [Course Home](../README.md) | [Next: Week 12 →](../week-12/exam-notes.md)
+<!-- /exam-notes-nav -->

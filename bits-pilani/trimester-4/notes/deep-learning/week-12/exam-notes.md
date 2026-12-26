@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 11](../week-11/exam-notes.md) | [Course Home](../README.md) | [Next: Week 13 →](../week-13/exam-notes.md)
+
+---
+
 # Week 12 — LLM Fine-Tuning, RAG & Agents (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -46,3 +51,8 @@ where B and A are low-rank trainable matrices; base W0 is frozen.
 
 ## Quick recall
 Three levers: change weights (LoRA), change context (RAG), change system (agents).
+
+---
+
+[← Previous: Week 11](../week-11/exam-notes.md) | [Course Home](../README.md) | [Next: Week 13 →](../week-13/exam-notes.md)
+<!-- /exam-notes-nav -->

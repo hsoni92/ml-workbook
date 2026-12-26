@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 12](../week-12/exam-notes.md) | [Course Home](../README.md)
+
+---
+
 # Week 13 — Analytics Strategy & Course Synthesis (Exam Notes)
 
 ---
@@ -84,3 +89,8 @@ Build foundations before advanced models: reliable data → shared definitions/g
 3. **North Star:** A measure of durable customer value, e.g. monthly active repeat customers. Drivers: activation, repeat purchase and retention; guardrails: margin, returns, complaints and privacy.
 4. **Phone governance:** State purpose, use only as permitted, separate delivery from marketing, restrict access, mask for analysis and apply safeguards/retention/deletion rules.
 5. **Cannibalisation:** App sales ₹1,00,000 less ₹70,000 shifted from web gives ₹30,000 incremental revenue. Cannibalisation=70,000/1,00,000=70%.
+
+---
+
+[← Previous: Week 12](../week-12/exam-notes.md) | [Course Home](../README.md)
+<!-- /exam-notes-nav -->

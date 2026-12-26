@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 01](../week-01/exam-notes.md) | [Course Home](../README.md) | [Next: Week 03 →](../week-03/exam-notes.md)
+
+---
+
 # Week 2 — Convolutional Neural Networks (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -55,3 +60,8 @@ Input 32×32, 3×3 filter, stride 1, no padding: output is 30×30. With 16 input
 
 ## Quick recall
 CNN = local filters + shared weights + feature maps. Output size depends on N, F, P and S.
+
+---
+
+[← Previous: Week 01](../week-01/exam-notes.md) | [Course Home](../README.md) | [Next: Week 03 →](../week-03/exam-notes.md)
+<!-- /exam-notes-nav -->

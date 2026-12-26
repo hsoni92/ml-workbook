@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 09](../week-09/exam-notes.md) | [Course Home](../README.md) | [Next: Week 11 →](../week-11/exam-notes.md)
+
+---
+
 # Week 10 — Retention, RFM & Customer Profitability (Exam Notes)
 
 ---
@@ -71,3 +76,8 @@
 2. **Stock costs:** Excess slow stock ties up cash and creates storage, markdown and obsolescence costs. Insufficient fast stock causes lost sales, delays and customer switching.
 3. **Calculations:** Turnover=COGS/average inventory; ₹50 lakh/₹10 lakh=5×. GMROI=4×45%=1.8. Reorder point=25×7+30=205 units.
 4. **Return fix:** “Wrong size” suggests size guidance; “arrived damaged” suggests packaging/courier investigation. Track reason-specific returns before/after, ideally against a comparison group.
+
+---
+
+[← Previous: Week 09](../week-09/exam-notes.md) | [Course Home](../README.md) | [Next: Week 11 →](../week-11/exam-notes.md)
+<!-- /exam-notes-nav -->

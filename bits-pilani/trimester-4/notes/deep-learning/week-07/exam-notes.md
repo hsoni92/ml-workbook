@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 06](../week-06/exam-notes.md) | [Course Home](../README.md) | [Next: Week 08 →](../week-08/exam-notes.md)
+
+---
+
 # Week 7 — Vision Transformers (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -46,3 +51,8 @@ A 224×224 image split into 16×16 patches gives (224/16)² = 14² = 196 patch t
 
 ## Quick recall
 ViT = image patches → embeddings + position → encoder → head. Smaller patches mean more tokens and higher attention cost.
+
+---
+
+[← Previous: Week 06](../week-06/exam-notes.md) | [Course Home](../README.md) | [Next: Week 08 →](../week-08/exam-notes.md)
+<!-- /exam-notes-nav -->

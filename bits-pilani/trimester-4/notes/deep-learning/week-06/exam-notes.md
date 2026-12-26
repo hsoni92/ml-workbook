@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 05](../week-05/exam-notes.md) | [Course Home](../README.md) | [Next: Week 07 →](../week-07/exam-notes.md)
+
+---
+
 # Week 6 — BERT, GPT & Large Language Models (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -58,3 +63,8 @@ A 7B model's weights need about 7×10⁹×2 = 14 GB at 16-bit, and 7×10⁹×0.5
 
 ## Quick recall
 BERT = bidirectional understanding; GPT = causal generation. Higher T = flatter probabilities. KV cache saves recomputation.
+
+---
+
+[← Previous: Week 05](../week-05/exam-notes.md) | [Course Home](../README.md) | [Next: Week 07 →](../week-07/exam-notes.md)
+<!-- /exam-notes-nav -->

@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 10](../week-10/exam-notes.md) | [Course Home](../README.md) | [Next: Week 12 →](../week-12/exam-notes.md)
+
+---
+
 # Week 11 — Operations, Fulfilment & Inventory (Exam Notes)
 
 ---
@@ -90,3 +95,8 @@ Turnover alone ignores margin. Example: A turns 10× at 10% margin → GMROI 1.0
 3. **Attribution:** For a ₹400 order with four touches, first-click gives ₹400 to the first touch; last-click gives ₹400 to the final touch. These are allocation rules, not proof of causality.
 4. **Cold start:** Collaborative filtering lacks history for new users/items. Content-based uses item attributes; hybrid combines attributes and interaction signals.
 5. **Human oversight:** Monitor relevance, diversity, bias, feedback loops and business guardrails; use human review for high-impact decisions because models can fail as data/conditions change.
+
+---
+
+[← Previous: Week 10](../week-10/exam-notes.md) | [Course Home](../README.md) | [Next: Week 12 →](../week-12/exam-notes.md)
+<!-- /exam-notes-nav -->

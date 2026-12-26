@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 06](../week-06/exam-notes.md) | [Course Home](../README.md) | [Next: Week 08 →](../week-08/exam-notes.md)
+
+---
+
 # Week 7 — Integrating and Controlling Retail Strategy (Exam Notes)
 
 > **Exam lens:** show how strategy becomes action, how performance gaps are diagnosed and how audits/scenarios feed the next plan.
@@ -111,3 +116,8 @@ Audit horizontally across functions, then vertically into a problem area. Findin
 - P-A-M-A-A-I = plan, allocate, measure, adapt, audit, improve.
 - Gap = expected − actual.
 - Productivity = strategy delivered with the right resources.
+
+---
+
+[← Previous: Week 06](../week-06/exam-notes.md) | [Course Home](../README.md) | [Next: Week 08 →](../week-08/exam-notes.md)
+<!-- /exam-notes-nav -->

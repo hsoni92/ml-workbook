@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 08](../week-08/exam-notes.md) | [Course Home](../README.md) | [Next: Week 10 →](../week-10/exam-notes.md)
+
+---
+
 # Week 9 — Retail Analytics and Resource Allocation (Exam Notes)
 
 > **Exam lens:** use basket behaviour, customer value and response curves to decide where to place products and where to spend limited effort.
@@ -133,3 +138,8 @@ Interpretation: B appears with A about 2.67 times as often as independence predi
 - Allocate by marginal return, not equal shares.
 
 **Official sample-paper case — gardening lifecycle intervention:** Analyse baskets for planter/soil/seed pairs and later irrigation/lighting purchases using support, confidence and lift; rank rules by lift, support, margin and volume, then test bundles. Capture consented loyalty IDs and segment new, repeat and at-risk customers with RFM. Send a care guide after the first purchase, a low-cost irrigation starter offer when plants establish, and a relevant lighting offer later/seasonally. Maintain good-better-best assortment tiers so budget customers retain entry options. Protect margin and test against a control group; track 90-day second purchase, irrigation/lighting penetration, repeat-order value, gross margin and budget-customer retention.
+
+---
+
+[← Previous: Week 08](../week-08/exam-notes.md) | [Course Home](../README.md) | [Next: Week 10 →](../week-10/exam-notes.md)
+<!-- /exam-notes-nav -->

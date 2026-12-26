@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 03](../week-03/exam-notes.md) | [Course Home](../README.md) | [Next: Week 05 →](../week-05/exam-notes.md)
+
+---
+
 # Week 4 — Recurrent Neural Networks (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -45,3 +50,8 @@ Discount nothing here: RNN shares W across time, not independent weights per pos
 
 ## Quick recall
 RNN carries state; LSTM protects it with gates; GRU is lighter. Main issue: serial processing and long-range gradient flow.
+
+---
+
+[← Previous: Week 03](../week-03/exam-notes.md) | [Course Home](../README.md) | [Next: Week 05 →](../week-05/exam-notes.md)
+<!-- /exam-notes-nav -->

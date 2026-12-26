@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 07](../week-07/exam-notes.md) | [Course Home](../README.md) | [Next: Week 09 →](../week-09/exam-notes.md)
+
+---
+
 # Week 8 — Conversion Rate Optimisation (Exam Notes)
 
 ---
@@ -78,3 +83,8 @@ Showing delivery date on PDP can reduce **trust uncertainty** (and checkout fric
 2. **Small sample:** 8/200=4%; 9/200=4.5%, a 0.5 percentage-point (12.5% relative) lift, but only one extra purchase. The sample is too small to declare a winner; run a powered randomised test.
 3. **A/B design:** Hypothesis: delivery dates improve purchase conversion by reducing uncertainty. Randomly assign current page (A) and delivery-date page (B); primary metric is conversion; guardrails include returns, revenue/order, margin and speed. Run concurrently with adequate sample; roll out only if credible and guardrails hold.
 4. **Randomisation/one change:** Randomisation reduces group-selection bias. Testing one main change makes the cause of an effect identifiable.
+
+---
+
+[← Previous: Week 07](../week-07/exam-notes.md) | [Course Home](../README.md) | [Next: Week 09 →](../week-09/exam-notes.md)
+<!-- /exam-notes-nav -->

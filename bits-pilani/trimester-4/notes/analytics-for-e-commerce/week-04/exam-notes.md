@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 03](../week-03/exam-notes.md) | [Course Home](../README.md) | [Next: Week 05 →](../week-05/exam-notes.md)
+
+---
+
 # Week 4 — Data Modeling & Governance (Exam Notes)
 
 ---
@@ -89,3 +94,8 @@ Fix examples:
 2. **Data-quality issue response:** Standardise Pune/pune/PUNE to a canonical city value; investigate duplicate order IDs before deduplicating; parse mixed date formats into one canonical date; retain an otherwise valid order with a missing phone and mark the field unknown. Explain the impact on grouping, counts or joins, and avoid deleting whole records unnecessarily.
 3. **Phone-number governance:** Collect/use a phone number only for a stated, permitted purpose; separate delivery communication from marketing use; restrict access by role, mask it for analysis and apply retention/deletion rules. Honour applicable consent and privacy requirements.
 4. **Schema versioning:** Versioned event schemas make changes explicit. Validation catches missing or wrongly typed fields before they silently corrupt downstream tables, metrics and dashboards.
+
+---
+
+[← Previous: Week 03](../week-03/exam-notes.md) | [Course Home](../README.md) | [Next: Week 05 →](../week-05/exam-notes.md)
+<!-- /exam-notes-nav -->

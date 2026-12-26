@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 10](../week-10/exam-notes.md) | [Course Home](../README.md) | [Next: Week 12 →](../week-12/exam-notes.md)
+
+---
+
 # Week 11 — Retail Pricing Analytics (Exam Notes)
 
 > **Exam lens:** estimate demand at each price, maximise contribution/profit rather than revenue, then evaluate bundles and markdowns.
@@ -132,3 +137,8 @@ At ₹150, Q=400; contribution=(150−50)×400=₹40,000. Check boundaries and d
 - Profit: (P−C)×Q.
 - Optimum linear price: (a+bC)/(2b).
 - Solver = objective, decision cells, constraints.
+
+---
+
+[← Previous: Week 10](../week-10/exam-notes.md) | [Course Home](../README.md) | [Next: Week 12 →](../week-12/exam-notes.md)
+<!-- /exam-notes-nav -->

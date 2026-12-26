@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 03](../week-03/exam-notes.md) | [Course Home](../README.md) | [Next: Week 05 →](../week-05/exam-notes.md)
+
+---
+
 # Week 4 — Human Resources and Managing the Store (Exam Notes)
 
 > **Exam lens:** design the work first, choose an organisation structure that fits the retailer's scale, then recruit, train and retain people.
@@ -91,3 +96,8 @@ $$
 - E-D-G-C-C = organisation design.
 - R-S-T-C-S = HR cycle.
 - Span of control = direct reports per manager.
+
+---
+
+[← Previous: Week 03](../week-03/exam-notes.md) | [Course Home](../README.md) | [Next: Week 05 →](../week-05/exam-notes.md)
+<!-- /exam-notes-nav -->

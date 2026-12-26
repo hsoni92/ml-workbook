@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 08](../week-08/exam-notes.md) | [Course Home](../README.md) | [Next: Week 10 →](../week-10/exam-notes.md)
+
+---
+
 # Week 9 — Customer Lifecycle & Customer Lifetime Value (Exam Notes)
 
 ---
@@ -71,3 +76,8 @@ Low CAC is not automatically good: compare CAC with expected contribution/CLV an
 2. **Cohort:** Customers sharing a start event/time, such as January first-purchase customers. Track Month 1/3/6 retention or contribution to compare acquisition quality.
 3. **Retention/value:** Repeat purchases extend the period generating contribution and can reduce repeated acquisition spending. Compare retention cost with acquisition cost rather than assuming it is always cheaper.
 4. **True profit:** Deduct product cost, shipping, payment fees, support, returns, discounts and acquisition cost from revenue.
+
+---
+
+[← Previous: Week 08](../week-08/exam-notes.md) | [Course Home](../README.md) | [Next: Week 10 →](../week-10/exam-notes.md)
+<!-- /exam-notes-nav -->

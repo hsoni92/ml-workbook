@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 05](../week-05/exam-notes.md) | [Course Home](../README.md) | [Next: Week 07 →](../week-07/exam-notes.md)
+
+---
+
 # Week 6 — Communicating with the Customer (Exam Notes)
 
 > **Exam lens:** align the image the retailer wants with what customers actually experience, then choose and measure the right communication mix.
@@ -101,3 +106,8 @@ A premium bike retailer wants an expert, high-service image but uses only mass d
 - Four tools = advertising, PR, personal selling, sales promotion.
 - O-B-M-I-R = objective, budget, mix, implement, review.
 - G-N-S-D-O-C-F = personal-selling sequence.
+
+---
+
+[← Previous: Week 05](../week-05/exam-notes.md) | [Course Home](../README.md) | [Next: Week 07 →](../week-07/exam-notes.md)
+<!-- /exam-notes-nav -->

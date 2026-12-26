@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 08](../week-08/exam-notes.md) | [Course Home](../README.md) | [Next: Week 10 →](../week-10/exam-notes.md)
+
+---
+
 # Week 9 — Generative Adversarial Networks (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -52,3 +57,8 @@ $$
 
 ## Quick recall
 GAN = forger vs detector. cGAN controls; CycleGAN translates unpaired; WGAN-GP stabilises the critic.
+
+---
+
+[← Previous: Week 08](../week-08/exam-notes.md) | [Course Home](../README.md) | [Next: Week 10 →](../week-10/exam-notes.md)
+<!-- /exam-notes-nav -->

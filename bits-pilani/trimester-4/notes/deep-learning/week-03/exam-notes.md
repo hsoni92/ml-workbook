@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 02](../week-02/exam-notes.md) | [Course Home](../README.md) | [Next: Week 04 →](../week-04/exam-notes.md)
+
+---
+
 # Week 3 — CNN Architectures, YOLO & U-Net (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -52,3 +57,8 @@ NMS at threshold 0.5: keep A (0.9); suppress B if IoU(A,B)=0.7; keep C if IoU(A,
 
 ## Quick recall
 What / where / which pixels = classification / detection / segmentation. YOLO detects; U-Net segments.
+
+---
+
+[← Previous: Week 02](../week-02/exam-notes.md) | [Course Home](../README.md) | [Next: Week 04 →](../week-04/exam-notes.md)
+<!-- /exam-notes-nav -->

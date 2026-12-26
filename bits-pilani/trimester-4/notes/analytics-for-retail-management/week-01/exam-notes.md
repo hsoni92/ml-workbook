@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[Course Home](../README.md) | [Next: Week 02 →](../week-02/exam-notes.md)
+
+---
+
 # Week 1 — Introduction to Retailing (Exam Notes)
 
 > **Exam lens:** identify the retail format and customer, then explain why the chosen strategy fits them.
@@ -105,3 +110,8 @@ An urban express gym has small premises near offices, app entry, long opening ho
 - S-I-T = small transactions, impulse purchases, traffic generation.
 - L-O-G-P-A-P = location, operations, goods, pricing, atmosphere, promotion.
 - Vroom = expectancy × instrumentality × valence.
+
+---
+
+[Course Home](../README.md) | [Next: Week 02 →](../week-02/exam-notes.md)
+<!-- /exam-notes-nav -->

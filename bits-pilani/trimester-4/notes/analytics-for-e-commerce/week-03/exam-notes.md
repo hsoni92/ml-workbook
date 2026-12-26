@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 02](../week-02/exam-notes.md) | [Course Home](../README.md) | [Next: Week 04 →](../week-04/exam-notes.md)
+
+---
+
 # Week 3 — Dashboards, KPIs & Funnels (Exam Notes)
 
 ---
@@ -92,3 +97,8 @@ Rows = acquisition/signup cohort; columns = age since acquisition (Month 0, Mont
 2. **Dashboard improvements:** Add a time trend with previous-period baseline and target, and add actionable segmentation or reason-level breakdowns. Show metric definitions and owners so users interpret figures consistently.
 3. **Funnel calculation:** For 10,000 product views, 2,000 carts, 1,000 checkouts and 800 orders, step conversion is 20%, 50% and 80%; corresponding drop-off is 80%, 50% and 20%. The largest leakage is product view to cart.
 4. **Leading/lagging and dashboard types:** Searches, add-to-cart and complaints are leading signals; revenue and churn are lagging outcomes. Executive dashboards summarise strategic KPIs and trends; operational dashboards show detailed, near-real-time process metrics and exceptions.
+
+---
+
+[← Previous: Week 02](../week-02/exam-notes.md) | [Course Home](../README.md) | [Next: Week 04 →](../week-04/exam-notes.md)
+<!-- /exam-notes-nav -->

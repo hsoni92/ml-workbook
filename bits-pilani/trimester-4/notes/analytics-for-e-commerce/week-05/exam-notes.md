@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 04](../week-04/exam-notes.md) | [Course Home](../README.md) | [Next: Week 06 →](../week-06/exam-notes.md)
+
+---
+
 # Week 5 — Product Detail Page Analytics (Exam Notes)
 
 ---
@@ -81,3 +86,8 @@ Compare page traffic with conversion:
 2. **Damaged-product reviews:** Repeated damage complaints can lower ratings and trust, increase returns and reduce future conversion. Analyse return reasons by SKU and courier, inspect packaging/handling, fix the root cause and monitor damage-related returns and conversion after the change.
 3. **Zero-result searches:** They reveal unmet demand or catalogue-language gaps. Review query frequency, add synonyms or correct taxonomy, and source products where demand is meaningful. Track zero-result rate and subsequent search conversion.
 4. **Exposure vs persuasion:** High views with low add-to-cart suggests a persuasion problem (content, price, trust or delivery promise). Low views with high conversion suggests an exposure problem (ranking or discovery). Diagnose with both traffic and conversion rates.
+
+---
+
+[← Previous: Week 04](../week-04/exam-notes.md) | [Course Home](../README.md) | [Next: Week 06 →](../week-06/exam-notes.md)
+<!-- /exam-notes-nav -->

@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 07](../week-07/exam-notes.md) | [Course Home](../README.md) | [Next: Week 09 →](../week-09/exam-notes.md)
+
+---
+
 # Week 8 — Autoencoders & Variational Autoencoders (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -48,3 +53,8 @@ $$
 
 ## Quick recall
 AE compresses and reconstructs. VAE makes latent space sampleable: distribution + KL + reparameterisation.
+
+---
+
+[← Previous: Week 07](../week-07/exam-notes.md) | [Course Home](../README.md) | [Next: Week 09 →](../week-09/exam-notes.md)
+<!-- /exam-notes-nav -->

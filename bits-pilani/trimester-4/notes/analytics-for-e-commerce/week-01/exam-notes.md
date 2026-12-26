@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[Course Home](../README.md) | [Next: Week 02 →](../week-02/exam-notes.md)
+
+---
+
 # Week 1 — E-Commerce Analytics Value Chain (Exam Notes)
 
 ---
@@ -102,3 +107,8 @@ $$
 2. **Revenue beyond product sales:** An e-commerce business can earn seller commissions, advertising/sponsored-placement fees, subscription or membership fees, and fulfilment/service fees.
 3. **Why cohort analysis?** Blended totals combine customers at different lifecycle ages. A new-customer surge can hide poor retention among older customers. Compare cohorts at the same age (for example, Month 3 retention).
 4. **Tracking plan:** For each event define its name, trigger, timestamp, user/session identity, required properties, source, owner and validation rule. Test that events fire once and required fields are populated before using them in reports.
+
+---
+
+[Course Home](../README.md) | [Next: Week 02 →](../week-02/exam-notes.md)
+<!-- /exam-notes-nav -->

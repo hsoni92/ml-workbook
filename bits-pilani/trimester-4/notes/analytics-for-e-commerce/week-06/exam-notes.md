@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 05](../week-05/exam-notes.md) | [Course Home](../README.md) | [Next: Week 07 →](../week-07/exam-notes.md)
+
+---
+
 # Week 6 — Merchandising Analytics (Exam Notes)
 
 ---
@@ -79,3 +84,8 @@ Product cards compete on image, title, price, rating, availability, delivery pro
 2. **Why baseline/control?** Raw clicks can rise simply because a placement receives more exposure. Compare the same placement, audience and period with a baseline or holdout to estimate whether it caused incremental outcomes.
 3. **Cannibalisation and holdout:** Cannibalisation occurs when promoted-product sales replace sales that would have happened on another product/channel. A randomly assigned holdout does not receive the placement; the difference between treatment and control estimates incremental impact.
 4. **Homepage selection:** Consider customer relevance/seasonality, conversion and sales contribution, margin and ratings, and stock availability. Avoid featuring items that are unavailable or sell well only by displacing other products.
+
+---
+
+[← Previous: Week 05](../week-05/exam-notes.md) | [Course Home](../README.md) | [Next: Week 07 →](../week-07/exam-notes.md)
+<!-- /exam-notes-nav -->

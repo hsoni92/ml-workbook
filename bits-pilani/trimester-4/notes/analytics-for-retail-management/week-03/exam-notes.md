@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 02](../week-02/exam-notes.md) | [Course Home](../README.md) | [Next: Week 04 →](../week-04/exam-notes.md)
+
+---
+
 # Week 3 — Merchandise and Inventory (Exam Notes)
 
 > **Exam lens:** decide what to buy, how much to buy, how to budget it, how to measure stock productivity and how to price it.
@@ -144,3 +149,8 @@ $$
 **Official sample-paper case — scrambled merchandising:** A specialty coffee roaster adding artisanal mugs, ceramics and brewing gear widens its assortment beyond its original category. The move can lift gross margin, basket size, gifting sales and brand experience when products complement coffee preparation. Risks include slow-moving inventory, tied-up cash and brand dilution. Keep the extension curated and measure incremental basket contribution, sell-through and GMROI.
 
 **Official sample-paper case — buying structure:** For a multi-city bookstore, centralise core textbooks/stationery and supplier negotiations to gain volume discounts and consistent standards; allow local teams to add regional-language titles, local authors and syllabus-specific lines using local sales evidence. A hybrid model balances scale with local relevance.
+
+---
+
+[← Previous: Week 02](../week-02/exam-notes.md) | [Course Home](../README.md) | [Next: Week 04 →](../week-04/exam-notes.md)
+<!-- /exam-notes-nav -->

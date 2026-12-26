@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[Course Home](../README.md) | [Next: Week 02 →](../week-02/exam-notes.md)
+
+---
+
 # Week 1 — Deep Learning Foundations & Optimization (Exam Notes)
 
 ## 🎯 What you must be able to do
@@ -67,3 +72,8 @@ Momentum example: w=1, v=2, g=4, β=0.9, η=0.1. New v=0.9(2)+4=5.8; new w=1−0
 
 ## Quick recall
 Forward → loss → backprop → update. Adam = first moment + second moment. ReLU can die; Leaky ReLU keeps gradient alive.
+
+---
+
+[Course Home](../README.md) | [Next: Week 02 →](../week-02/exam-notes.md)
+<!-- /exam-notes-nav -->

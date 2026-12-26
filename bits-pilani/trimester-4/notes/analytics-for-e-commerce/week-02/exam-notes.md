@@ -1,3 +1,8 @@
+<!-- exam-notes-nav -->
+[← Previous: Week 01](../week-01/exam-notes.md) | [Course Home](../README.md) | [Next: Week 03 →](../week-03/exam-notes.md)
+
+---
+
 # Week 2 — Exploratory Analysis & Data Storytelling (Exam Notes)
 
 ---
@@ -97,3 +102,8 @@ Use a chart that answers the question: line = trend over time; bar = category co
 3. **Reviews plus return data:** Return rate shows how often products come back; review text explains why. If returns rise alongside “arrived damaged” comments, investigate packaging and courier handling rather than changing product sizing.
 4. **Affinity example:** If 40 of 100 transactions contain A and 20 contain both A and B, confidence(A→B)=20/40=50%. If B appears in 25% of all transactions, lift=50%/25%=2. B is bought with A twice as often as its baseline prevalence suggests; also check support (20%) and sample size.
 5. **Manager-facing story:** “Checkout conversion fell from 60% to 45% this week, mainly on mobile. Payment failures also increased. Prioritise a mobile payment-flow investigation and track mobile checkout conversion and payment success daily.”
+
+---
+
+[← Previous: Week 01](../week-01/exam-notes.md) | [Course Home](../README.md) | [Next: Week 03 →](../week-03/exam-notes.md)
+<!-- /exam-notes-nav -->
