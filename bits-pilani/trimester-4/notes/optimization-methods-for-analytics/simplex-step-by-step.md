@@ -26,6 +26,75 @@ x_1,x_2&\geq 0
 \end{aligned}
 $$
 
+## Quick trick — Form the dual LP
+
+For the common **primal maximisation** form
+
+$
+\max Z=c^Tx
+\quad\text{subject to}\quad
+Ax\leq b,\quad x\geq0,
+$
+
+the dual is
+
+$
+\min W=b^Ty
+\quad\text{subject to}\quad
+A^Ty\geq c,\quad y\geq0.
+$
+
+**Memory trick: rows become columns; columns become rows.**
+
+1. **Objective:** Max becomes Min.
+2. **Dual variables:** Create one dual variable for every primal constraint (every row of $A$).
+3. **Dual constraints:** Create one dual constraint for every primal variable (every column of $A$).
+4. **Transpose:** Turn each column of the primal coefficient matrix into a row in the dual constraints.
+5. **RHS and objective coefficients swap:** Primal RHS $b$ becomes the dual objective coefficients; primal objective coefficients $c$ become the dual constraint RHS.
+6. **Signs (for this standard form):** Primal $\leq$ constraints give dual variables $\geq0$; primal variables $\geq0$ give dual $\geq$ constraints.
+
+### Apply the trick to this example
+
+Primal:
+
+$
+\max Z=5x_1+4x_2
+$
+
+$
+\begin{aligned}
+2x_1+x_2&\leq8\\
+x_1+2x_2&\leq8\\
+x_1,x_2&\geq0
+\end{aligned}
+$
+
+There are **2 primal constraints**, so create $y_1,y_2$. There are **2 primal variables**, so the dual has 2 constraints.
+
+- Dual objective uses the primal RHS values: $\min W=8y_1+8y_2$.
+- The $x_1$ column $(2,1)$ gives $2y_1+y_2\geq5$.
+- The $x_2$ column $(1,2)$ gives $y_1+2y_2\geq4$.
+- Since the primal constraints are $\leq$, $y_1,y_2\geq0$.
+
+Therefore, the dual is
+
+$
+\boxed{
+\begin{aligned}
+\min W&=8y_1+8y_2\\
+2y_1+y_2&\geq5\\
+y_1+2y_2&\geq4\\
+y_1,y_2&\geq0
+\end{aligned}
+}
+$
+
+**Exam shortcut:** Count first. Number of primal constraints = number of dual variables; number of primal variables = number of dual constraints.
+
+> **Important:** This shortcut assumes the standard form shown above. If the primal has $\geq$ or $=$ constraints, or unrestricted variables, the dual signs and inequality directions change. Do not apply the sign rules blindly.
+
+---
+
 ## Step 1 — Convert inequalities into equations
 
 Add one slack variable for each $\leq$ constraint:
