@@ -412,10 +412,10 @@ $$
 
 ### (c) LASSO and Ridge [3]
 
-1. $z = -5, \; \lambda = 2$:
+1. $z = -5, \quad \lambda = 2$:
 
 $$
-\hat{\beta}_L = \operatorname{sign}(-5)\max(5 - 2, 0) = \boxed{-3}.
+\hat{\beta}_L = \mathrm{sign}(-5)\max(5 - 2, 0) = \boxed{-3}.
 $$
 
 2. $z = 1.5, \; \lambda = 2$:
