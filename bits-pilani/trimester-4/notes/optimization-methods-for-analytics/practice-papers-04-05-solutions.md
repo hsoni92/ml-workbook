@@ -149,11 +149,11 @@ The purchase costs $0.8(0.5) = 0.4$ thousand, so the estimated net gain is $1 - 
 
 **Reduced cost of the proposed activity.** Its column is $a_j = (1, 1)^T$, and its profit is $c_j = 1$:
 
-$$
+```math
 \bar{c}_j = c_j - (y^*)^T a_j
 = 1 - \begin{bmatrix} 2 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix}
 = 1 - 3 = \boxed{-2}.
-$$
+```
 
 For a maximisation problem, a negative reduced cost means introducing this activity would not improve the objective at the current optimum. It is not attractive to introduce.
 
@@ -187,9 +187,9 @@ Thus the stationary point is $(3, -2)$.
 
 Second derivatives give
 
-$$
+```math
 H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix}.
-$$
+```
 
 Both eigenvalues are positive (equivalently, the leading principal minors are $2 > 0$ and $\det H = 8 > 0$). Hence $H$ is positive definite: the function is strictly convex, and the stationary point is its unique global minimum.
 
@@ -877,9 +877,9 @@ Both constraints $x + y \le 5$ and $x \le 2.5$ are binding. In general, a bindin
 
 The objective is strictly convex because its Hessian is
 
-$$
+```math
 H = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} \succ 0.
-$$
+```
 
 The feasible region is an intersection of half-spaces and non-negativity constraints, so it is convex. For this convex problem, a point satisfying KKT is a global minimum; strict convexity makes the minimiser unique.
 
@@ -974,9 +974,9 @@ $$
 
 the Hessian is
 
-$$
+```math
 H = \begin{bmatrix} 2 & 0 \\ 0 & -8 \end{bmatrix}.
-$$
+```
 
 Its eigenvalues are $2$ and $-8$, with mixed signs. Therefore the Hessian is indefinite, and the function is **neither convex nor concave** (it has a saddle shape).
 
@@ -992,9 +992,9 @@ The objective $x^2 + 2y^2$ is quadratic and both constraints include quadratic o
 
 The objective Hessian is
 
-$$
+```math
 H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix} \succ 0,
-$$
+```
 
 so the objective is strictly convex.
 
