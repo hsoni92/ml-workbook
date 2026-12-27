@@ -46,43 +46,132 @@ flowchart TD
 
 *Question: what is retailing and who is the buyer?*
 
-- **Retailing** sells goods/services to the final consumer by breaking bulk, assembling assortments, holding stock and providing service.
-- **S-I-T traits:** small average transactions, impulse purchases and constant traffic generation.
-- **Ownership:** independent (flexible, low scale), chain/corporate (scale, standardised) or franchise (proven brand, fees/rules).
-- **Store strategy mix (L-O-G-P-A-P):** location, operating procedures, goods/services, pricing, atmosphere/service and promotion — all six must reinforce one positioning.
-- **Channels:** store-based, non-store, electronic and omnichannel/unified commerce.
-- **Buyer & motivation:** need → want → demand; influences (cultural, social, personal, psychological); decision models (economic, passive, cognitive, emotional); Fishbein attitude and **Vroom** motivation (expectancy × instrumentality × valence — if any factor is zero, motivation collapses).
+- **Retailing** sells goods/services to the final consumer by:
+  - Breaking bulk
+  - Assembling assortments
+  - Holding stock and providing service
+- **S-I-T traits:**
+  - **S**mall average transactions
+  - **I**mpulse purchases
+  - **T**raffic generation (constant need to attract visitors)
+- **Ownership:**
+  - Independent — flexible, low scale
+  - Chain/corporate — scale, standardised
+  - Franchise — proven brand, fees/rules
+- **Store strategy mix (L-O-G-P-A-P)** — all six must reinforce one positioning:
+  1. Location
+  2. Operating procedures
+  3. Goods/services
+  4. Pricing
+  5. Atmosphere/service
+  6. Promotion
+- **Channels:**
+  - Store-based
+  - Non-store
+  - Electronic (web/app)
+  - Omnichannel / unified commerce
+- **Buyer & motivation:**
+  - Progression: need → want → demand
+  - Influences: cultural, social, personal, psychological
+  - Decision models: economic, passive, cognitive, emotional
+  - Fishbein attitude model
+  - **Vroom** motivation: expectancy × instrumentality × valence (if any factor is zero, motivation collapses)
 - **Left open:** how to choose a disciplined position among these options.
 
 ## Week 2: Retailing strategy
 
 *Question: how does a retailer decide where to stand and where to trade?*
 
-- **Diagnosis:** **PESTLE** scans external forces; **SWOT** maps internal strengths/weaknesses and external opportunities/threats — diagnosis must turn into capability and action.
-- **Finance:** **DuPont** splits ROE into margin × asset turnover × equity multiplier (high-margin/low-turn boutiques vs low-margin/high-turn discounters can share the same ROA with different risks). **Profit is not cash** — inventory ties up working capital. Unit economics checks contribution margin and LTV:CAC.
-- **Location:** trading area has primary (core), secondary (wider) and fringe (distant) catchments; **location** is the area, **site** is the property. Judge by **effective traffic**, not raw footfall.
-- **Technology & loyalty:** unified commerce shares stock, orders and customer data across channels. Repeat buying is not true loyalty. **Loyalty ladder (P-C-C-S-A-P):** prospect → customer → client → supporter → advocate → partner.
+- **Diagnosis** (must turn into capability and action):
+  - **PESTLE** — scans external forces
+  - **SWOT** — maps internal strengths/weaknesses and external opportunities/threats
+- **Finance:**
+  - **DuPont** — splits ROE into margin × asset turnover × equity multiplier (high-margin/low-turn boutiques vs low-margin/high-turn discounters can share the same ROA with different risks)
+  - **Profit is not cash** — inventory ties up working capital
+  - **Unit economics** — contribution margin and LTV:CAC
+- **Location:**
+  - Trading area catchments: primary (core), secondary (wider), fringe (distant)
+  - **Location** = broad area; **site** = exact property
+  - Judge by **effective traffic**, not raw footfall
+- **Technology & loyalty:**
+  - Unified commerce shares stock, orders and customer data across channels
+  - Repeat buying is not true loyalty
+  - **Loyalty ladder (P-C-C-S-A-P):**
+    1. Prospect
+    2. Customer
+    3. Client
+    4. Supporter
+    5. Advocate
+    6. Partner
 - **Left open:** turning the strategy into goods on the shelf.
 
 ## Week 3: Merchandise and inventory
 
 *Question: what to buy, how much, and at what price?*
 
-- **Merchandise plan (F-I-A-B-T-A):** forecast, innovativeness, assortment (width vs depth), brand mix (national vs private label), timing and allocation.
-- **Buying cycle (G-S-E-N-C-R-R-R):** goal → select → evaluate → negotiate → commit → receive → reorder → review. Centralised buying wins discounts; decentralised reacts locally; **hybrid** balances both.
-- **Valuation:** FIFO, LIFO (where allowed), weighted average and the retail method (uses cost complement).
-- **Budget & control:** **OTB** (open-to-buy) tracks remaining purchase budget; **IMU%** sets initial markup. **Turnover** measures speed, **GMROI** combines margin and speed, **ROP** says *when* to order and **EOQ** says *how much*.
+- **Merchandise plan (F-I-A-B-T-A):**
+  1. Forecast
+  2. Innovativeness
+  3. Assortment (width vs depth)
+  4. Brand mix (national vs private label)
+  5. Timing
+  6. Allocation
+- **Buying cycle (G-S-E-N-C-R-R-R):**
+  1. Goal
+  2. Select suppliers
+  3. Evaluate suppliers
+  4. Negotiate
+  5. Commit / order
+  6. Receive / inspect
+  7. Reorder
+  8. Review performance
+- **Buying structure:**
+  - Centralised — volume discounts, consistency
+  - Decentralised — reacts faster locally
+  - **Hybrid** — central core/terms, local exceptions
+- **Inventory valuation:**
+  - FIFO
+  - LIFO (where allowed)
+  - Weighted average
+  - Retail method (uses cost complement)
+- **Budget & control:**
+  - **OTB** (open-to-buy) — remaining purchase budget
+  - **IMU%** — sets initial markup
+  - **Turnover** — measures speed only
+  - **GMROI** — combines margin and speed
+  - **ROP** — answers *when* to order
+  - **EOQ** — answers *how much* to order
 - **Left open:** who runs the store and executes the buying plan.
 
 ## Week 4: Human resources and managing the store
 
 *Question: how are work and people organised so the strategy happens?*
 
-- **Organisation design (E-D-G-C-C):** establish tasks → decide who performs them → group into jobs → classify authority/reporting → chart the structure.
-- **Structures by scale:** owner-manager → functional → department → chain (central standards, local execution) → diversified group. **Span of control** balances layers against manager overload.
-- **Make-or-buy:** outsource non-core work when total cost/quality improves, but accountability and customer-critical data stay internal.
-- **HR cycle (R-S-T-C-S):** recruit → select → train → compensate → supervise. Built to cope with high retail turnover using predictable shifts, coaching, recognition and progression — not pay alone.
-- **Motivation:** Herzberg hygiene factors prevent dissatisfaction; motivators create satisfaction.
+- **Organisation design (E-D-G-C-C):**
+  1. Establish tasks
+  2. Decide who performs them
+  3. Group into jobs
+  4. Classify authority/reporting
+  5. Chart the structure
+- **Structures by scale:**
+  1. Owner-manager
+  2. Functional
+  3. Department
+  4. Chain (central standards, local execution)
+  5. Diversified group
+- **Span of control:** balances management layers against manager overload.
+- **Make-or-buy:**
+  - Outsource non-core work when total cost/quality improves
+  - Keep accountability and customer-critical data internal
+- **HR cycle (R-S-T-C-S)** — built to cope with high turnover via predictable shifts, coaching, recognition and progression (not pay alone):
+  1. Recruit
+  2. Select
+  3. Train
+  4. Compensate
+  5. Supervise
+- **Motivation (Herzberg):**
+  - Hygiene factors — prevent dissatisfaction
+  - Motivators — create satisfaction
 - **Left open:** what those people manage once the doors open.
 
 ## Week 5: Store management
@@ -90,30 +179,63 @@ flowchart TD
 *Question: what is actually managed inside the store day to day?*
 
 - **Physical store:** space, layout, lighting, energy, safety and maintenance protect the shopping mission and asset value.
-- **Inventory & ABC:** rank items by annual usage value — **A** (high value, tight control), **B** (medium), **C** (low value, simple control). Keep stock visible with scanning and cycle counts.
-- **Loss prevention:** **shrink** comes from theft, error, fraud or damage; use layered controls and investigate process errors before blaming theft.
-- **Categories & vendors:** treat each category as a mini-business (destination, routine, seasonal, convenience). Score vendors on quality, fill rate, on-time delivery and total landed cost — not lowest price alone.
-- **Logistics:** forward flow gets stock to the shelf; **reverse logistics** recovers value from returns (restock, refurbish, return to vendor, recycle, dispose) and feeds reason data back.
+- **Inventory & ABC** (ranked by annual usage value; kept visible via scanning and cycle counts):
+  - **A items** — high value, tight control
+  - **B items** — medium value, routine control
+  - **C items** — low value, simple control
+- **Loss prevention:**
+  - **Shrink** comes from theft, error, fraud or damage
+  - Use layered controls
+  - Investigate process errors before blaming theft
+- **Categories & vendors:**
+  - Treat each category as a mini-business: destination, routine, seasonal, convenience
+  - Score vendors on quality, fill rate, on-time delivery and total landed cost — not lowest price alone
+- **Logistics:**
+  - **Forward flow** — gets stock to the shelf
+  - **Reverse logistics** — recovers value from returns (restock, refurbish, return to vendor, recycle, dispose) and feeds reason data back
 - **Left open:** how the store communicates its promise to customers.
 
 ## Week 6: Communicating with the customer
 
 *Question: how does a retailer shape the impression customers form?*
 
-- **Positioning vs image:** positioning is what you *intend*; retail image is what customers *perceive*. An **image gap** cannot be fixed by advertising alone — fix the experience first.
+- **Positioning vs image:**
+  - Positioning — what the retailer *intends*
+  - Retail image — what customers *perceive*
+  - **Image gap** — cannot be fixed by advertising alone; fix the experience first
 - **Atmosphere:** store layout, lighting, music, signage and website usability reinforce positioning across touchpoints.
-- **Four promotion tools:** advertising (paid reach), public relations (credibility; publicity is unpaid coverage), personal selling (**G-N-S-D-O-C-F**: greet, needs, suggest, demonstrate, overcome, close, follow up) and sales promotion (short-term action, watch discount training).
-- **Promotional planning (O-B-M-I-R):** objectives → budget → mix → implement → review against a baseline or control.
+- **Four promotion tools:**
+  - Advertising — paid, controlled reach
+  - Public relations — credibility (publicity is unpaid coverage)
+  - Personal selling (**G-N-S-D-O-C-F**): greet → needs → suggest → demonstrate → overcome → close → follow up
+  - Sales promotion — short-term action (watch discount training)
+- **Promotional planning (O-B-M-I-R):**
+  1. Objectives
+  2. Budget
+  3. Mix
+  4. Implement
+  5. Review against a baseline or control
 - **Left open:** checking whether all of these decisions actually fit together.
 
 ## Week 7: Integrating and controlling retail strategy
 
 *Question: do all decisions work together, and how do we know?*
 
-- **Planning loop (P-A-M-A-A-I):** plan → allocate → measure → adapt → audit → improve. Screen new ideas for strategic fit, economics, capability and cannibalisation.
+- **Planning loop (P-A-M-A-A-I):**
+  1. Plan
+  2. Allocate
+  3. Measure
+  4. Adapt
+  5. Audit
+  6. Improve
+- **Opportunity screening:** check strategic fit, economics, capability and cannibalisation.
 - **Productivity:** right resources for the chosen positioning — **not** simply lowest cost (cutting expert staff can hurt conversion and profit).
-- **Balanced measures & gaps:** combine sales/sq ft, gross margin, turnover, availability and cash. A **performance gap** (expected − actual) shows *how much* is missing; diagnosis explains *why*.
-- **Scenario analysis & audit:** scenarios build readiness with triggers (not predictions). Retail audits scan horizontally across functions, then vertically into problem areas, ending with owners and deadlines.
+- **Balanced measures & gaps:**
+  - Combine sales/sq ft, gross margin, turnover, availability and cash
+  - **Performance gap** (`expected − actual`) shows *how much* is missing; diagnosis explains *why*
+- **Scenario analysis & audit:**
+  - Scenarios — build readiness with triggers (not predictions)
+  - Retail audit — scan horizontally across functions, then vertically into problem areas, ending with owners and deadlines
 - **Left open:** the "measure" step now needs trustworthy data and analytical tools.
 
 ---
@@ -122,61 +244,132 @@ flowchart TD
 
 *Question: how do we get reliable evidence from daily records?*
 
-- **Four types (D-D-P-P):** descriptive (what happened), diagnostic (why), predictive (what next), prescriptive (what to do). Always start with the business question, not the chart.
-- **Data & 5 dimensions:** link transactions to product, customer, store/channel, time and payment/promo context. Join internal (POS, inventory, loyalty) and external data carefully.
-- **ETL & quality:** extract, transform, load into a clean store; check completeness, accuracy, consistency, validity, uniqueness and timeliness. Protect privacy with RBAC and minimal identifiers.
-- **Excel visuals:** bar (compare), line (trend), stacked/pie (few parts), scatter/bubble (relationships), histogram (distribution), Pareto (top drivers), pivot tables/slicers (multi-dimensional drill-down).
+- **Four analytics types (D-D-P-P)** — always start with the business question, not the chart:
+  1. **D**escriptive — what happened?
+  2. **D**iagnostic — why did it happen?
+  3. **P**redictive — what is likely to happen?
+  4. **P**rescriptive — what should we do?
+- **5 transaction dimensions** (join internal POS/inventory/loyalty with external data carefully):
+  1. Product / SKU
+  2. Customer
+  3. Store / channel
+  4. Time / date
+  5. Payment / promo context
+- **ETL & data quality:**
+  - Extract, transform, load into one clean store
+  - Check completeness, accuracy, consistency, validity, uniqueness and timeliness
+  - Protect privacy with RBAC and minimal identifiers
+- **Excel visuals:**
+  - Bar / column — compare categories
+  - Line — trend over time
+  - Stacked / pie — parts of a whole (few categories)
+  - Scatter / bubble — relationships (2 or 3 variables)
+  - Histogram — numeric distribution
+  - Pareto — top contributors
+  - Pivot tables / slicers — multi-dimensional drill-down
 - **Left open:** using that evidence to allocate limited resources.
 
 ## Week 9: Retail analytics and resource allocation
 
 *Question: where should limited effort, budget and space go?*
 
-- **Market basket analysis:** finds what sells together using **support** (how common), **confidence** (if A, how often B) and **lift** (observed vs chance; >1 positive, =1 independent, <1 negative). Lift is association, not causation or profit.
-- **RFM scoring:** recency (*fewer* days = better), frequency and monetary value segment customers (champions, loyal, new, at-risk, lapsed) for targeted offers.
-- **Campaign response:** track response rate, conversion rate and incremental campaign ROI (positive sales can still mean negative ROI).
-- **Response curves:** extra effort, calls or shelf space face **diminishing returns** (often S-curve). Allocate until marginal returns are equal across options — not equal shares.
+- **Market basket analysis** (association, not causation or profit):
+  - **Support** — how common the pair is
+  - **Confidence** — if A is bought, how often B is bought
+  - **Lift** — observed vs chance (`> 1` positive, `= 1` independent, `< 1` negative)
+- **RFM scoring:**
+  - **R**ecency — *fewer* days since last purchase = better
+  - **F**requency — number of purchases
+  - **M**onetary — spend or contribution
+  - Segments: champions, loyal, new, at-risk, lapsed
+- **Campaign response:**
+  - Response rate
+  - Conversion rate
+  - Incremental campaign ROI (positive sales can still mean negative ROI)
+- **Response curves:**
+  - Extra effort, calls or shelf space face **diminishing returns** (often S-curve)
+  - Allocate until **marginal returns** are equal across options — not equal shares
 - **Left open:** allocation needs a reliable estimate of future demand.
 
 ## Week 10: Forecasting sales
 
 *Question: how much will sell?*
 
-- **Process & level:** define SKU/store/horizon/decision first — category forecasts guide budgets, SKU-store forecasts guide replenishment.
-- **Demand components:** level (baseline), trend (direction), seasonality (repeating calendar pattern) and irregular (noise).
-- **Methods:** factor adjustment (compound sequential %), regression (causal drivers, avoid extrapolation), moving average (smooths noise, lags trend) and exponential smoothing (weights recent actuals by α).
-- **Errors (Actual − Forecast):** positive = under-forecast, negative = over-forecast. Use **MAD**, **MSE**, **RMSE** and **MAPE** (fails at zero actuals) and always check bias on unseen/holdout data.
+- **Process & level:** define SKU, store, horizon and decision first
+  - Category forecasts guide budgets
+  - SKU-store forecasts guide replenishment
+- **Demand components:**
+  - Level (baseline)
+  - Trend (long-run direction)
+  - Seasonality (repeating calendar pattern)
+  - Irregular (noise)
+- **Methods:**
+  - Factor adjustment — compound sequential percentages
+  - Regression — causal drivers (avoid extrapolation)
+  - Moving average — smooths noise, lags trend
+  - Exponential smoothing — weights recent actuals by α
+- **Errors (`Actual − Forecast`):**
+  - Positive = under-forecast; negative = over-forecast
+  - Metrics: **MAD**, **MSE**, **RMSE** and **MAPE** (fails at zero actuals)
+  - Always check bias on unseen / holdout data
 - **Left open:** demand can now be linked directly to price.
 
 ## Week 11: Retail pricing analytics
 
 *Question: which price earns the most profit?*
 
-- **Demand & elasticity:** linear (`Q = a − bP`, elasticity varies along the line) vs power (`Q = AP^E`, constant elasticity). Elastic means `|E| > 1`; inelastic means `|E| < 1`.
-- **Profit maximisation:** optimise contribution `(P − C) × Q`, **not** revenue `P × Q`. Use **Excel Solver** with realistic constraints (floor, cap, margin, demand ≥ 0).
-- **Value beyond one price:** **bundles** (watch cannibalisation of separate sales), **price skimming** (launch high, cut later) and visual displays.
-- **Uncertainty & ageing stock:** **protection limits** reserve scarce stock for later high-paying demand; staged **markdowns** clear ageing inventory while protecting early margin.
+- **Demand curves & elasticity:**
+  - Linear (`Q = a − bP`) — elasticity varies along the line
+  - Power (`Q = AP^E`) — constant elasticity
+  - Elastic: `|E| > 1`; inelastic: `|E| < 1`
+- **Profit maximisation:**
+  - Optimise contribution `(P − C) × Q`, **not** revenue `P × Q`
+  - Use **Excel Solver** with realistic constraints (floor, cap, margin, demand ≥ 0)
+- **Value beyond one price:**
+  - Bundles — watch cannibalisation of separate sales
+  - Price skimming — launch high, cut later
+  - Visual displays — raise perceived value / attention
+- **Uncertainty & ageing stock:**
+  - Protection limits — reserve scarce stock for later high-paying demand
+  - Staged markdowns — clear ageing inventory while protecting early margin
 - **Left open:** shifting focus from the value of a product to the value of the buyer.
 
 ## Week 12: Managing customer base and customer value
 
 *Question: who are the customers and what is each worth?*
 
-- **Profiling vs segmentation:** profiling describes customers (demographic, psychographic, behavioural, preference, response); segmentation groups similar customers for action.
-- **Conjoint analysis:** measures trade-offs among attribute levels using part-worth utilities and relative importance (stated preference, not always actual buying).
-- **K-means clustering:** normalise features first (so spend doesn't dominate visits), assign to nearest centroid, update means and repeat; interpret clusters for business action.
+- **Profiling vs segmentation:**
+  - Profiling — describes customers (demographic, psychographic, behavioural, preference, response)
+  - Segmentation — groups similar customers for targeted action
+- **Conjoint analysis:**
+  - Measures trade-offs among attribute levels
+  - Uses part-worth utilities and relative importance (stated preference, not always actual buying)
+- **K-means clustering:**
+  1. Normalise features first (so spend doesn't dominate visits)
+  2. Assign to nearest centroid
+  3. Update means and repeat
+  4. Interpret clusters for business action
 - **CLV:** discounted future contribution adjusted for retention — higher loyalty raises value non-linearly.
-- **Uncertainty & churn:** **Monte Carlo** gives a distribution/range of CLV; **Markov chains** model transitions between active/at-risk/lapsed states; activity probability avoids crude yes/no churn labels.
+- **Uncertainty & churn:**
+  - Monte Carlo — distribution / range of CLV
+  - Markov chains — transitions between active, at-risk and lapsed states
+  - Activity probability — avoids crude yes/no churn labels
 - **Left open:** adding individual customer values up to value the whole retailer.
 
 ## Week 13: Retail valuation
 
 *Question: what is the retailer worth, and how should it spend to grow?*
 
-- **Profit is not cash:** inventory and working capital absorb cash; faster turnover frees cash but risks stock-outs.
-- **Customer base dynamics:** ending customers = beginning + new − lost (apply churn to the opening base).
+- **Profit is not cash:**
+  - Inventory and working capital absorb cash
+  - Faster turnover frees cash, but risks stock-outs
+- **Customer base dynamics:**
+  - Ending customers = beginning + new − lost
+  - Apply churn rate to the opening base
 - **Discounted value:** future cash is worth less today — discount each period to get **PV** and **NPV**.
-- **Loyalty & spend split:** retention compounds value and cuts replacement cost, though programmes cost money. Split budget between acquisition and retention until their **marginal returns** are equal.
+- **Loyalty & spend split:**
+  - Retention compounds value and cuts replacement cost (though programmes cost money)
+  - Split budget between acquisition and retention until their **marginal returns** are equal
 
 ---
 
